@@ -2066,13 +2066,10 @@ long long mwlSbTrnsEx(void) { zeebo_stub_hit(__builtin_return_address(0)); retur
 long long mwl_sfd_dmy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long mwl_sfd_wait_vsync(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long mwlrnv2_calc_texsize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdExecPeripheralServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long pdExecPeripheralServerUser(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long pdExitPeripheral(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long pdGetMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long pdGetOptimize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdGetPeripheral(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdGetPeripheralError(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long pdGetPeripheralInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long pdGunCheck(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long pdGunEnter(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
@@ -2083,7 +2080,6 @@ long long pdGunLeave(void) { zeebo_stub_hit(__builtin_return_address(0)); return
 long long pdGunSetCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long pdGunSetFlashColor(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long pdGunSetTrigger(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdInitPeripheral(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long pdInitPeripheralEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long pdSetMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long pdSetOptimize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }

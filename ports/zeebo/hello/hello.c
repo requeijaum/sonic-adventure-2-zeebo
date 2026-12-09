@@ -233,11 +233,14 @@ static void sa2z_make_texture(TSa2Z *me)
     glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 }
 
+static void sa2z_hid_poll(void);
+
 static void sa2z_tick(void *cx)
 {
     TSa2Z *me = (TSa2Z *)cx;
 
     me->frame++;
+    sa2z_hid_poll();
     if (zchain_run) {
         zchain_run(); /* the vertical blank's handlers */
     }
@@ -259,6 +262,210 @@ static void sa2z_tick(void *cx)
     ISHELL_SetTimer(me->a.m_pIShell, FRAME_MS, sa2z_tick, me);
 }
 
+
+/* ---- the Z-Pad through IHID: every button and both sticks (EVT_KEY only gives the d-pad and a few keys). One controller. The UID
+ * numbering is the Z-Pad's, not the header's: the printed 1 (the lower one) arrives as the UID the header calls Button_2
+ * (measured in zeebx and by the SA1 port). Buttons go to the Shinobi bits at once (PDD_DGT_*); the triggers are TL and TR */
+#include "AEEHID.bid"
+#include "AEEIHID.h"
+#include "AEEIHIDDevice.h"
+#include "AEEHIDDevice_Joystick.h"
+
+void zpad_hid(unsigned bits, int lx, int ly, int rx, int ry);
+
+static IHID *sa2z_hid;
+static IHIDDevice *sa2z_dev;
+static unsigned sa2z_hid_bits;
+static int sa2z_axis_field[4] = {-1, -1, -1, -1};
+static int sa2z_axis_min[6], sa2z_axis_max[6];
+static int sa2z_hid_retry;
+
+static int sa2z_field(const AEEHIDPositionInfo *p, int i)
+{
+    switch (i) {
+    case 0:
+        return p->nX;
+    case 1:
+        return p->nY;
+    case 2:
+        return p->nZ;
+    case 3:
+        return p->nRx;
+    case 4:
+        return p->nRy;
+    default:
+        return p->nRz;
+    }
+}
+
+static unsigned sa2z_uid_bits(int uid)
+{
+    switch ((unsigned)uid) {
+    case AEEUID_HIDJoystick_DPad_Up:
+        return 1u << 4;
+    case AEEUID_HIDJoystick_DPad_Down:
+        return 1u << 5;
+    case AEEUID_HIDJoystick_DPad_Left:
+        return 1u << 6;
+    case AEEUID_HIDJoystick_DPad_Right:
+        return 1u << 7;
+    case AEEUID_HIDJoystick_Start:
+    case AEEUID_HIDJoystick_Back:
+        return 1u << 3;
+    case AEEUID_HIDJoystick_Button_2:
+        return 1u << 2; /* A */
+    case AEEUID_HIDJoystick_Button_1:
+        return 1u << 10; /* X */
+    case AEEUID_HIDJoystick_Button_3:
+        return 1u << 9; /* Y */
+    case AEEUID_HIDJoystick_Button_4:
+        return 1u << 1; /* B */
+    case AEEUID_HIDJoystick_Left_Shoulder_Upper:
+        return 1u << 17; /* L */
+    case AEEUID_HIDJoystick_Right_Shoulder_Upper:
+        return 1u << 16; /* R */
+    default:
+        return 0;
+    }
+}
+
+static void sa2z_hid_open_device(void)
+{
+    int h[4], n = 0, f, i;
+    AEEHIDPositionInfo ax, lo, hi;
+    static const int want[4] = {AEEUID_HIDJoystick_LeftThumb_X, AEEUID_HIDJoystick_LeftThumb_Y, AEEUID_HIDJoystick_RightThumb_X,
+                                AEEUID_HIDJoystick_RightThumb_Y};
+
+    if (!sa2z_hid || IHID_GetConnectedDevices(sa2z_hid, AEEUID_HID_Joystick_Device, h, 4, &n) != SUCCESS || n < 1) {
+        return;
+    }
+    if (IHID_CreateDevice(sa2z_hid, h[0], &sa2z_dev) != SUCCESS || !sa2z_dev) {
+        sa2z_dev = 0;
+        return;
+    }
+    MEMSET(&ax, 0, sizeof(ax));
+    MEMSET(&lo, 0, sizeof(lo));
+    MEMSET(&hi, 0, sizeof(hi));
+    IHIDDevice_GetAxesInfo(sa2z_dev, &ax);
+    IHIDDevice_GetMinPositionInfo(sa2z_dev, &lo);
+    IHIDDevice_GetMaxPositionInfo(sa2z_dev, &hi);
+    for (i = 0; i < 4; i++) {
+        sa2z_axis_field[i] = -1;
+    }
+    for (f = 0; f < 6; f++) {
+        sa2z_axis_min[f] = sa2z_field(&lo, f);
+        sa2z_axis_max[f] = sa2z_field(&hi, f);
+        for (i = 0; i < 4; i++) {
+            if (sa2z_field(&ax, f) == want[i]) {
+                sa2z_axis_field[i] = f;
+            }
+        }
+    }
+    sa2z_hid_bits = 0;
+}
+
+static void sa2z_hid_open(IShell *shell)
+{
+    if (ISHELL_CreateInstance(shell, AEECLSID_HID, (void **)&sa2z_hid) != SUCCESS) {
+        sa2z_hid = 0;
+        return;
+    }
+    sa2z_hid_open_device();
+}
+
+static void sa2z_hid_close(void)
+{
+    if (sa2z_dev) {
+        IHIDDevice_Release(sa2z_dev);
+        sa2z_dev = 0;
+    }
+    if (sa2z_hid) {
+        IHID_Release(sa2z_hid);
+        sa2z_hid = 0;
+    }
+}
+
+static int sa2z_axis(int i, const AEEHIDPositionInfo *p)
+{
+    int f = sa2z_axis_field[i], span, v;
+
+    if (f < 0) {
+        return 0;
+    }
+    span = sa2z_axis_max[f] - sa2z_axis_min[f];
+    if (span <= 0) {
+        return 0;
+    }
+    v = (int)(((long long)(sa2z_field(p, f) - sa2z_axis_min[f]) * 255) / span) - 128;
+    return v < -128 ? -128 : (v > 127 ? 127 : v);
+}
+
+/* once a frame, before the game's slice */
+static void sa2z_hid_poll(void)
+{
+    AEEHIDButtonInfo b;
+    AEEHIDPositionInfo p;
+    uint32 ts = 0;
+    boolean lost = FALSE;
+    int events;
+
+    if (!sa2z_dev) {
+        if (sa2z_hid && --sa2z_hid_retry <= 0) {
+            sa2z_hid_retry = 60;
+            sa2z_hid_open_device();
+        }
+        if (!sa2z_dev) {
+            return;
+        }
+    }
+    for (events = 0; events < 64 && IHIDDevice_GetNextButtonEvent(sa2z_dev, &b, &ts, &lost) == SUCCESS; events++) {
+        unsigned bit = sa2z_uid_bits(b.nButtonUID);
+
+        if (b.nState) {
+            sa2z_hid_bits |= bit;
+        } else {
+            sa2z_hid_bits &= ~bit;
+        }
+    }
+    MEMSET(&p, 0, sizeof(p));
+    if (IHIDDevice_GetPositionState(sa2z_dev, &p) == SUCCESS) {
+        zpad_hid(sa2z_hid_bits, sa2z_axis(0, &p), sa2z_axis(1, &p), sa2z_axis(2, &p), sa2z_axis(3, &p));
+    } else {
+        zpad_hid(sa2z_hid_bits, 0, 0, 0, 0);
+    }
+}
+
+void zpad_key(int down, unsigned bits);
+
+/* the Zeebo's keys as Shinobi button bits (PDD_DGT_*): the d-pad, 1 as A (the Z-Pad and zeebx send it as AVK_CONFIRM, 0xe064), Home
+ * (AVK_CLR) as B, the soft keys as Start and X, Send as Y */
+static unsigned sa2z_key_bits(uint16 key)
+{
+    switch (key) {
+    case AVK_UP:
+        return 1u << 4;
+    case AVK_DOWN:
+        return 1u << 5;
+    case AVK_LEFT:
+        return 1u << 6;
+    case AVK_RIGHT:
+        return 1u << 7;
+    case AVK_SELECT:
+    case 0xe064:
+        return 1u << 2;
+    case AVK_CLR:
+        return 1u << 1;
+    case AVK_SOFT1:
+        return 1u << 3;
+    case AVK_SOFT2:
+        return 1u << 10;
+    case AVK_SEND:
+        return 1u << 9;
+    default:
+        return 0;
+    }
+}
+
 static boolean sa2z_event(IApplet *pi, AEEEvent ev, uint16 w, uint32 dw)
 {
     TSa2Z *me = (TSa2Z *)pi;
@@ -266,10 +473,17 @@ static boolean sa2z_event(IApplet *pi, AEEEvent ev, uint16 w, uint32 dw)
     (void)w;
     (void)dw;
     switch (ev) {
+    case EVT_KEY:
+        zpad_key(1, sa2z_key_bits(w));
+        return TRUE;
+    case EVT_KEY_RELEASE:
+        zpad_key(0, sa2z_key_bits(w));
+        return TRUE;
     case EVT_APP_START:
         DBGPRINTF("SA2Z start");
         DBGPRINTF("SA2Z selftest prs=%d float=%d div=%d jump=%d vms=%d fibers=%d", selftest_prs(), selftest_float(), selftest_div(),
                   selftest_jump(), selftest_vms(), selftest_fibers());
+        sa2z_hid_open(me->a.m_pIShell);
         me->has_gl = zeebo_egl_iniciar(&me->egl, me->a.m_pIShell, me->a.m_pIDisplay);
         DBGPRINTF("SA2Z gl=%d size=%dx%d", me->has_gl, me->egl.largura, me->egl.altura);
         if (me->has_gl) {

@@ -61,7 +61,10 @@ static inline void zasm_call(uintptr_t target, uintptr_t *r, float *f, zasm_fpul
     if (target == (uintptr_t)&modff) {
         f[0] = modff(f[4], (float *)r[4]);
     } else {
-        __builtin_trap();
+        /* any other callee is a function of the tree (njCnkSimpleTextureNearClip from the Clip body): called with the SH-4's
+         * argument registers as its C prototype takes them, four integers and then floats (on the stack in the soft-float ABI,
+         * where a callee that takes fewer ignores them). The pointer result is in r[0] */
+        r[0] = ((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t, float, float))target)(r[4], r[5], r[6], r[7], f[4], f[5]);
     }
 }
 #endif

@@ -285,3 +285,9 @@ mostra "PRESENTED BY" e o logotipo SEGA texturizados (`sa2g.gl.bmp`).
 que mudavam com o layout, e o "heap broken" na carga de texturas, vinham disso. Corrigido (`zeebo_ram[]`); o jogo agora roda 1600 quadros no zeebx
 (11 vezes menos instruções por quadro) e fica na tela de título, com "PRESS START BUTTON" piscando; logotipo, fundo e textos texturizados certos
 em inspeção visual de 4 quadros (`--frames=N` + `sa2g.gl.bmp`). `FRAMES` do applet passou de 600 para 100000.
+**Entrada.** `hello.c` lê o Z-Pad pelo IHID (todos os botões e os dois analógicos; o EVT_KEY só traz a cruz e poucas teclas) e o entrega a `pad_zeebo.c`, que
+faz o papel de `pdInitPeripheral`/`pdExecPeripheralServer`/`pdGetPeripheral` (on/off/press/release como no Dreamcast; só a porta A0 tem controle).
+`gen_hw_stubs.py` recebe agora a lista de arquivos à mão (`shinobi_zeebo.c`, `pad_zeebo.c`, `platform_stubs_zeebo.c`, `zstubs_sdk.c`, `sdk_shims_zeebo.c`).
+No zeebx: `--teclas=MS:start`. Com Start o jogo sai do título e carrega a primeira fase (`stg13*`, `MINIMAL_*`, `E_*TEX`) e desenha o HUD.
+`zasm_call` (zasm.h) deixou de travar em alvos que não são `modff`: chama o alvo como função (4 inteiros + 2 floats), o que destravou o
+`njCnkSimpleTextureClip` → `njCnkSimpleTextureNearClip`. Em 120 s virtuais não há mais exceção ARM; a cena sai com texturas erradas (ver abaixo).
