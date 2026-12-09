@@ -90,6 +90,21 @@ void zeebo_file_close(void *file)
     }
 }
 
+/* a small file whole (the config files zeebo_egl.c looks for); its length, 0 or below where there is none */
+int zfile_read(const char *path, void *dst, int cap)
+{
+    int size = 0;
+    void *f = zeebo_file_open(path, &size);
+    int got;
+
+    if (f == NULL) {
+        return -1;
+    }
+    got = zeebo_file_read(f, 0, dst, size < cap ? size : cap);
+    zeebo_file_close(f);
+    return got;
+}
+
 /* the applet's check of the service: write a file, read it back through the interface. 0 where it all agrees */
 int zfile_selftest(void)
 {

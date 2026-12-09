@@ -26,13 +26,13 @@ COMMON := -c -Os -fno-builtin -ffreestanding -nostdinc -fno-common -ffunction-se
           -I$(shell $(CC) -print-file-name=include)
 # BREW's applet files: the SDK's headers
 BREW := $(COMMON) -DDYNAMIC_APP -DBREW_STATIC_APP -DAEE_SIMULATOR=0 -D'__declspec(x)=' \
-        -I$(SRC)/hello -I$(VENDOR)/shadow40/inc -I$(VENDOR)/inc -I$(VENDOR)/brew40/sdk/inc \
+        -I$(SRC)/hello -I$(SRC)/platform -I$(VENDOR)/shadow40/inc -I$(VENDOR)/inc -I$(VENDOR)/brew40/sdk/inc \
         -I$(VENDOR)/brew40/sdk/inc/gles/gles_1_1
 # the tree's own sources (ported code): the tree's headers, none of BREW's
 TREE := $(COMMON) -DNONMATCHING -DZEEBO -DNDEBUG -I$(SRC)/include -isystem $(ROOT)/tools/sh4zam/include -include $(SRC)/include/zeebo_prelude.h \
        -I$(ROOT)/sdk/include -I$(ROOT)/src
 
-OBJS := $(BUILD)/hello.o $(BUILD)/selftest.o $(BUILD)/prs_zeebo.o $(BUILD)/setjmp_zeebo.o $(BUILD)/vmsasm_zeebo.o $(BUILD)/fiber_zeebo_s.o $(BUILD)/fiber_zeebo.o $(BUILD)/sg_syfb.o $(BUILD)/memset.o $(BUILD)/memcpy.o $(BUILD)/zfile_zeebo.o $(BUILD)/AEEModGen.o $(BUILD)/AEEAppGen.o
+OBJS := $(BUILD)/hello.o $(BUILD)/selftest.o $(BUILD)/prs_zeebo.o $(BUILD)/setjmp_zeebo.o $(BUILD)/vmsasm_zeebo.o $(BUILD)/fiber_zeebo_s.o $(BUILD)/fiber_zeebo.o $(BUILD)/sg_syfb.o $(BUILD)/memset.o $(BUILD)/memcpy.o $(BUILD)/zfile_zeebo.o $(BUILD)/zeebo_egl.o $(BUILD)/sdk-egl-1x.o $(BUILD)/sdk-gles-1x.o $(BUILD)/sdk-gles-ext.o $(BUILD)/AEEModGen.o $(BUILD)/AEEAppGen.o
 
 LIBGCC := $(dir $(shell $(CC) $(ARCH) -print-libgcc-file-name))
 LDLIBS := -L$(LIBGCC) -lgcc
@@ -80,6 +80,18 @@ $(BUILD)/memcpy.o: $(ROOT)/sdk/runtime/memcpy.c | $(BUILD)
 $(BUILD)/vmsasm_zeebo.o: $(SRC)/src/vmsasm_zeebo.c | $(BUILD)
 	@echo "  CC   vmsasm_zeebo.c"
 	@$(CC) $(TREE) -o $@ $<
+$(BUILD)/zeebo_egl.o: $(SRC)/platform/zeebo_egl.c | $(BUILD)
+	@echo "  CC   zeebo_egl.c"
+	@$(CC) $(BREW) -I$(SRC)/platform -o $@ $<
+$(BUILD)/sdk-egl-1x.o: $(VENDOR)/sdk40/src/EGL_1x.c | $(BUILD)
+	@echo "  CC   EGL_1x.c (SDK)"
+	@$(CC) $(BREW) -o $@ $<
+$(BUILD)/sdk-gles-1x.o: $(VENDOR)/sdk40/src/GLES_1x.c | $(BUILD)
+	@echo "  CC   GLES_1x.c (SDK)"
+	@$(CC) $(BREW) -o $@ $<
+$(BUILD)/sdk-gles-ext.o: $(VENDOR)/sdk40/src/GLES_ext.c | $(BUILD)
+	@echo "  CC   GLES_ext.c (SDK)"
+	@$(CC) $(BREW) -o $@ $<
 $(BUILD)/AEEModGen.o: $(GEN_DIR)/AEEModGen.c | $(BUILD)
 	@echo "  CC   AEEModGen.c (SDK)"
 	@$(CC) $(BREW) -o $@ $<

@@ -4,6 +4,8 @@
 #include "AEEStdLib.h"
 #include "AEEAppGen.h"
 #include "sa2z.bid"
+#include "gles/gl.h"
+#include "zeebo_egl.h"
 
 int selftest_prs(void);
 int selftest_float(void);
@@ -19,15 +21,81 @@ int zfile_selftest(void);
 
 typedef struct {
     AEEApplet a;
+    TZeeboEgl egl;
+    int has_gl;
+    GLuint tex;
     uint32 frame;
     uint32 start_ms;
 } TSa2Z;
+
+/* hooks zeebo_egl.c calls */
+void zeebo_egl_resized(int w, int h)
+{
+    glViewport(0, 0, w, h);
+}
+
+/* a Gouraud triangle that turns, and a textured quad: the two things a Chunk model's vertices become */
+static void sa2z_draw(TSa2Z *me)
+{
+    static const GLfloat tri[] = {-0.5f, -0.4f, 0.5f, -0.4f, 0.0f, 0.5f};
+    static const GLubyte col[] = {255, 0, 0, 255, 0, 255, 0, 255, 0, 0, 255, 255};
+    static const GLfloat quad[] = {-1.0f, -1.0f, -0.6f, -1.0f, -1.0f, -0.6f, -0.6f, -0.6f};
+    static const GLfloat uv[] = {0, 0, 1, 0, 0, 1, 1, 1};
+
+    glClearColor(0.1f, 0.1f, 0.3f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+    glRotatef((GLfloat)(me->frame * 3), 0.0f, 0.0f, 1.0f);
+    glEnableClientState(GL_VERTEX_ARRAY);
+    glEnableClientState(GL_COLOR_ARRAY);
+    glDisable(GL_TEXTURE_2D);
+    glVertexPointer(2, GL_FLOAT, 0, tri);
+    glColorPointer(4, GL_UNSIGNED_BYTE, 0, col);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+    glDisableClientState(GL_COLOR_ARRAY);
+    glLoadIdentity();
+    glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, me->tex);
+    glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+    glVertexPointer(2, GL_FLOAT, 0, quad);
+    glTexCoordPointer(2, GL_FLOAT, 0, uv);
+    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+    glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+}
+
+static void sa2z_make_texture(TSa2Z *me)
+{
+    GLubyte px[8 * 8 * 4];
+    int i;
+
+    for (i = 0; i < 64; i++) {
+        GLubyte on = (GLubyte)((((i & 7) ^ (i >> 3)) & 1) ? 255 : 40);
+
+        px[i * 4] = on;
+        px[i * 4 + 1] = on;
+        px[i * 4 + 2] = 0;
+        px[i * 4 + 3] = 255;
+    }
+    glGenTextures(1, &me->tex);
+    glBindTexture(GL_TEXTURE_2D, me->tex);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 8, 8, 0, GL_RGBA, GL_UNSIGNED_BYTE, px);
+    glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+}
 
 static void sa2z_tick(void *cx)
 {
     TSa2Z *me = (TSa2Z *)cx;
 
     me->frame++;
+    if (me->has_gl) {
+        sa2z_draw(me);
+        zeebo_egl_swap(&me->egl);
+    }
     if (me->frame >= FRAMES) {
         uint32 ms = GETUPTIMEMS() - me->start_ms;
 
@@ -50,6 +118,11 @@ static boolean sa2z_event(IApplet *pi, AEEEvent ev, uint16 w, uint32 dw)
         DBGPRINTF("SA2Z start");
         DBGPRINTF("SA2Z selftest prs=%d float=%d div=%d jump=%d vms=%d fibers=%d", selftest_prs(), selftest_float(), selftest_div(),
                   selftest_jump(), selftest_vms(), selftest_fibers());
+        me->has_gl = zeebo_egl_iniciar(&me->egl, me->a.m_pIShell, me->a.m_pIDisplay);
+        DBGPRINTF("SA2Z gl=%d size=%dx%d", me->has_gl, me->egl.largura, me->egl.altura);
+        if (me->has_gl) {
+            sa2z_make_texture(me);
+        }
         DBGPRINTF("SA2Z zfile init=%d selftest=%d", zfile_init(me->a.m_pIShell), zfile_selftest());
         me->frame = 0;
         me->start_ms = GETUPTIMEMS();

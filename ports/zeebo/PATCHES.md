@@ -101,3 +101,7 @@ qemu não modela (cache, store queue).
 | backend de `zeebo_file.h` (o que o `gdfs_zeebo.c` lê) | `ports/zeebo/platform/zfile_zeebo.c`: BREW `IFileMgr`, arquivos soltos no armazenamento do app (nome do pacote, depois minúsculo). Sem ZPAK ainda: o SA1 empacota por causa do eNAND, o SA2 pode acrescentar isso atrás da mesma interface | autoteste `zfile` no zeebx: cria um arquivo de 64 bytes, abre pelo nome em maiúsculas, confere tamanho e 16 bytes lidos no deslocamento 20, e recusa um arquivo inexistente (`init=0 selftest=0`) |
 
 | `src/system/sbinit.c` | guarda `ZEEBO` em `MEMORY_END`: o heap do `syMallocInit` é `zeebo_heap` (`src/heap_zeebo.c`, 4 MB no .bss, como a arena do SA1), não o fim da memória principal do DC. Tira o último símbolo do linker script (`_BSG_END`) | só compila para ARM |
+
+| origem | corpo | verificação |
+|---|---|---|
+| contexto EGL/GLES 1.x do BREW | `ports/zeebo/platform/zeebo_egl.[ch]`, do `brew_egl` do SA1 (mesmo autor) com nomes `zeebo_egl_*`; `zfile_read` (arquivo pequeno inteiro) em `zfile_zeebo.c`; os objetos `EGL_1x`/`GLES_1x`/`GLES_ext` do SDK entram no applet | zeebx: `gl=1 size=640x480`, 600 quadros; `--dump-gl` mostra o fundo azul, um triângulo Gouraud girando (vértices R/G/B interpolados) e um quad xadrez texturizado (`glTexParameterx`: o GLES 1.1 não tem a versão `i`). 0 VFP. É a base do sink de vértices da rota B |
