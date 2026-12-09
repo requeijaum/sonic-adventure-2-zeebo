@@ -416,3 +416,10 @@ Por quadro de fase: ~960 lotes, 30,7 mil vértices, ~58 M instruções; o passo 
 Chunk gerados é o suspeito, não medido por função), `zeebo_ta_submit` 13 ms, desenho 77 ms. O hash FNV de texels por lote respondia por 73 ms; agora cada textura é
 conferida uma vez por desenho (`stamp`/`drawframe` em `hello.c`): total ~184 → ~117 ms por quadro (5,4 → 8,5 fps no zeebx, que não mede o custo GL no aparelho). Próximas, por valor:
 corpos de vértice Chunk à mão (25-40 ms), culling (8-10 ms por 10% de vértices), `put()` do TA (4-6 ms), hash→carimbo de upload (10 ms). Não validado no Zeebo real.
+
+**Lista do TA e estado GL.** O jogo dá à lista opaca só o padrão de 100 palavras (`NOBUF_WORDS`) e escreve 0x40658 palavras por quadro; a reserva fixa de 0x40000 transbordava para a fatia da lista seguinte
+(daí o `TA list overflow` e os "comandos desconhecidos": na verdade o leitor lia dados da lista vizinha como comando; os `0,150,152…` do relatório eram as palavras `u00..u39` do dump, não ids).
+`kmSetSystemConfiguration` agora soma as listas dimensionadas e reparte o resto do anel de 0x100000 palavras igualmente entre as sem tamanho. Medido: sem overflow e `ta unknown 0`
+em todos os dumps (antes 48) — correlação entre execuções, sem rastreio da escrita. `hello.c` guarda o estado GL e só chama quando muda, e funde lotes vizinhos contíguos de mesmo estado:
+`TexEnvx` 1,82 M → 3,3 mil, `DepthFunc/Mask` 1,85 M → 3,3 mil, `Enable` 2,0 M → 37 mil, `DrawArrays` 1,85 M → 1,63 M; `TexParameterx` ainda 1,79 M e `BindTexture` 1,49 M (mesma textura com tsp diferente).
+Identidade da imagem: teste em processo (removido), mesmo quadro TA com e sem cache/fusão, `glReadPixels` em 8 quadros: 0 bytes diferentes. Tempo por quadro não medido.

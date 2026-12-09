@@ -57,6 +57,8 @@ static unsigned char texbuf[1024 * 1024 * 4];
 static unsigned texclock;
 static unsigned drawframe; /* the draws so far: a texture checked in this one has not changed (the video memory is written by the game's step, not between draws) */
 
+static GLuint sa2z_bound; /* the texture the batch loop has bound; an upload gives the binding back */
+
 static GLuint sa2z_texture(unsigned tex, unsigned tsp)
 {
     unsigned key = (tex & 0xFFFFFFFFu) ^ ((tsp & 0x3Fu) << 26) ^ 0x5A5A0000u * 0;
@@ -99,6 +101,7 @@ static GLuint sa2z_texture(unsigned tex, unsigned tsp)
     texcache[slot].sum = sum;
     texcache[slot].used = texclock;
     texcache[slot].stamp = drawframe;
+    glBindTexture(GL_TEXTURE_2D, sa2z_bound);
     return texcache[slot].id;
 }
 
@@ -256,45 +259,123 @@ static int sa2z_draw_game(void)
         }
     }
     (void)oj;
-    for (oi = 0; oi < m; oi++) {
-        unsigned isp, tsp, tex, list_no, first, count;
-        GLuint id = 0;
+    {
+        /* GL state is set only when it changes (the batches are many and most share the previous one's state), and adjacent batches
+         * whose state is equal and whose vertices are contiguous go out as one draw. Texture parameters live in the texture object,
+         * so they are remembered per texture id. */
+        static unsigned short tpar[4096]; /* by texture id: 1 | filter << 1 | wrapS << 2 | wrapT << 3; 0 unknown */
+        int c_tex = -1, c_env = -1, c_depthfn = -1, c_mask = -1, c_blend = -1;
+        GLuint c_bound = 0;
 
-        k = order[oi];
-        zeebo_ta_batch(k, &isp, &tsp, &tex, &list_no, &first, &count);
-        if (count == 0 || first + count > n) {
-            continue;
-        }
-        if (tex) {
-            id = sa2z_texture(tex, tsp);
-        }
-        if (id) {
-            glEnable(GL_TEXTURE_2D);
-            glBindTexture(GL_TEXTURE_2D, id);
-            glEnableClientState(GL_TEXTURE_COORD_ARRAY);
-            glTexEnvx(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, (((tsp >> 6) & 3) & 1) ? GL_MODULATE : GL_REPLACE);
-            glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, ((tsp >> 13) & 3) ? GL_LINEAR : GL_NEAREST);
-            glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, ((tsp >> 13) & 3) ? GL_LINEAR : GL_NEAREST);
-            glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, ((tsp >> 15) & 1) ? GL_CLAMP_TO_EDGE : GL_REPEAT);
-            glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, ((tsp >> 16) & 1) ? GL_CLAMP_TO_EDGE : GL_REPEAT);
-        } else {
-            glDisable(GL_TEXTURE_2D);
-            glDisableClientState(GL_TEXTURE_COORD_ARRAY);
-        }
-        {
-            /* the ISP word: bits 31 to 29 the depth compare (the TA's 1/w, larger is nearer; ours is -1/w), bit 26 no depth write */
-            static const GLenum cmp[8] = {GL_NEVER, GL_GREATER, GL_EQUAL, GL_GEQUAL, GL_LESS, GL_NOTEQUAL, GL_LEQUAL, GL_ALWAYS};
+        sa2z_bound = 0;
+        GLenum c_src = 0, c_dst = 0;
+        unsigned pfirst = 0, pcount = 0;
+        int flush_tex_on = -1;
 
-            glDepthFunc(cmp[(isp >> 29) & 7]);
-            glDepthMask((isp & (1u << 26)) ? GL_FALSE : GL_TRUE);
+        (void)flush_tex_on;
+        for (oi = 0; oi <= m; oi++) {
+            unsigned isp, tsp, tex, list_no, first, count;
+            GLuint id = 0;
+            int want_tex, env = 0, depthfn, mask, blend;
+            GLenum src = 0, dst = 0;
+            unsigned par = 0;
+
+            if (oi < m) {
+                k = order[oi];
+                zeebo_ta_batch(k, &isp, &tsp, &tex, &list_no, &first, &count);
+                if (count == 0 || first + count > n) {
+                    continue;
+                }
+                if (tex) {
+                    id = sa2z_texture(tex, tsp);
+                }
+                want_tex = id != 0;
+                depthfn = (int)((isp >> 29) & 7);
+                mask = (isp & (1u << 26)) ? 0 : 1;
+                blend = list_no != 0;
+                if (want_tex) {
+                    env = (((tsp >> 6) & 3) & 1) ? 1 : 0;
+                    par = 1u | (((tsp >> 13) & 3) ? 2u : 0u) | (((tsp >> 15) & 1) ? 4u : 0u) | (((tsp >> 16) & 1) ? 8u : 0u);
+                }
+                if (blend) {
+                    src = sa2z_blend(tsp >> 29, 0);
+                    dst = sa2z_blend(tsp >> 26, 1);
+                }
+                /* same state as the pending draw and the next vertices? then extend it */
+                if (pcount && first == pfirst + pcount && want_tex == (c_tex == 1) && (int)id == (int)c_bound * want_tex &&
+                    (!want_tex || env == c_env) && depthfn == c_depthfn && mask == c_mask && blend == c_blend &&
+                    (!blend || (src == c_src && dst == c_dst)) &&
+                    (!want_tex || (id < 4096 && tpar[id] == par))) {
+                    pcount += count;
+                    continue;
+                }
+            }
+            if (pcount) {
+                glDrawArrays(GL_TRIANGLES, (GLint)pfirst, (GLsizei)pcount);
+                pcount = 0;
+            }
+            if (oi == m) {
+                break;
+            }
+            if (want_tex) {
+                if (c_tex != 1) {
+                    glEnable(GL_TEXTURE_2D);
+                    glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+                    c_tex = 1;
+                }
+                if (c_bound != id) {
+                    glBindTexture(GL_TEXTURE_2D, id);
+                    c_bound = id;
+                    sa2z_bound = id;
+                }
+                if (env != c_env) {
+                    glTexEnvx(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, env ? GL_MODULATE : GL_REPLACE);
+                    c_env = env;
+                }
+                if (id >= 4096 || tpar[id] != par) {
+                    glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, (par & 2) ? GL_LINEAR : GL_NEAREST);
+                    glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, (par & 2) ? GL_LINEAR : GL_NEAREST);
+                    glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, (par & 4) ? GL_CLAMP_TO_EDGE : GL_REPEAT);
+                    glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, (par & 8) ? GL_CLAMP_TO_EDGE : GL_REPEAT);
+                    if (id < 4096) {
+                        tpar[id] = (unsigned short)par;
+                    }
+                }
+            } else if (c_tex != 0) {
+                glDisable(GL_TEXTURE_2D);
+                glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+                c_tex = 0;
+            }
+            if (depthfn != c_depthfn) {
+                static const GLenum cmp[8] = {GL_NEVER, GL_GREATER, GL_EQUAL, GL_GEQUAL, GL_LESS, GL_NOTEQUAL, GL_LEQUAL, GL_ALWAYS};
+
+                glDepthFunc(cmp[depthfn]);
+                c_depthfn = depthfn;
+            }
+            if (mask != c_mask) {
+                glDepthMask(mask ? GL_TRUE : GL_FALSE);
+                c_mask = mask;
+            }
+            if (!blend) {
+                if (c_blend != 0) {
+                    glDisable(GL_BLEND);
+                    c_blend = 0;
+                }
+            } else {
+                if (c_blend != 1) {
+                    glEnable(GL_BLEND);
+                    c_blend = 1;
+                    c_src = c_dst = 0;
+                }
+                if (src != c_src || dst != c_dst) {
+                    glBlendFunc(src, dst);
+                    c_src = src;
+                    c_dst = dst;
+                }
+            }
+            pfirst = first;
+            pcount = count;
         }
-        if (list_no == 0) {
-            glDisable(GL_BLEND);
-        } else {
-            glEnable(GL_BLEND);
-            glBlendFunc(sa2z_blend(tsp >> 29, 0), sa2z_blend(tsp >> 26, 1));
-        }
-        glDrawArrays(GL_TRIANGLES, (GLint)first, (GLsizei)count);
     }
     glDisableClientState(GL_TEXTURE_COORD_ARRAY);
     glDisableClientState(GL_COLOR_ARRAY);

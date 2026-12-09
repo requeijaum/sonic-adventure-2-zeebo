@@ -189,17 +189,32 @@ KMSTATUS kmSetSystemConfiguration(PKMSYSTEMCONFIGSTRUCT setup)
     unsigned words = setup->nVertexBufferSize;
     unsigned used = 0x400; /* the ring's first words stay free */
     int i;
+    unsigned sz[TA_LISTS], fixed = 0, nobuf = 0, share;
 
     if (words > TA_RING_WORDS - used) {
         words = TA_RING_WORDS - used;
     }
     for (i = 0; i < TA_LISTS; i++) {
-        unsigned n = (unsigned)(setup->fBufferSize[i] * (float)words / 100.0F);
+        sz[i] = (unsigned)(setup->fBufferSize[i] * (float)words / 100.0F);
+        if (sz[i] > 0 && sz[i] < 0x1000) {
+            nobuf++; /* a list given only njSystem's NOBUF_WORDS (100) has no buffer on the Dreamcast: its polygons go straight into
+                      * the TA, whose FIFO takes any amount. Here it gets a share of what the other lists leave of the ring */
+        } else {
+            fixed += sz[i];
+        }
+    }
+    share = 0;
+    if (nobuf > 0 && used + fixed < TA_RING_WORDS) {
+        share = (TA_RING_WORDS - used - fixed) / nobuf;
+    }
+    for (i = 0; i < TA_LISTS; i++) {
+        unsigned n = sz[i];
 
-        /* a list the game gave only njSystem's NOBUF_WORDS (100) has no buffer on the Dreamcast: its polygons go straight into
-         * the TA, whose FIFO takes any amount. Here that list is a stretch of the ring big enough for a frame of them */
-        if (n > 0 && n < 0x1000 && used + 0x40000 <= TA_RING_WORDS) {
-            n = 0x40000;
+        if (n > 0 && n < 0x1000 && share > 0) {
+            n = share;
+        }
+        if (used + n > TA_RING_WORDS) {
+            n = TA_RING_WORDS - used;
         }
 
         ta_base[i] = (KMDWORD *)(TA_FAKE_BASE + used * 4u);
