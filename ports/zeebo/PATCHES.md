@@ -397,3 +397,12 @@ nunca chegavam ao buffer real e os triângulos liam coordenadas de modelo (vért
 Medido (subagente + minha reconstrução): a faixa azul/vermelha sumiu e o Sonic aparece no centro da pista. Não verificado: as variantes ponderadas/indexadas (VNNF, VI).
 Restam: bolhas translúcidas azuis grandes, e "Press Start Button" por cima (modo demo?). Oráculo SH-4: qemu corrigido para a ordem natural do FMOV,
 11 casos, 0 diferenças (ryzen; o qemu antigo não foi reexecutado, então não há número "antes").
+
+**Correção: o "gameplay" anterior era o demo do título; agora há gameplay real.** Os modos de jogo (hex) 9/a são DEMO/DEMO_RUN (o "Press Start Button" por cima é do demo), e Start no estágio
+voltava ao menu. A história real passava pelo modo 7/8 (EVENT) e caía de volta no menu: os arquivos de evento guardam **endereços absolutos do Dreamcast** como
+ponteiros (texlist e mensagens na faixa `0x0cbc…/0x0cbd…`, cena em `0x0c60…`), que não apontam para a RAM do port. `modules/event/loader.c`, sob `#ifdef ZEEBO`:
+`zeebo_rebase_texlist()` (cabeça, `->textures` e `filename` via `ZA()`) e `zeebo_rebase_words()` (toda palavra alinhada dentro do vão do próprio arquivo; roda na cena,
+base `0x0c600000`, e no banco de mensagens, `0x0cbd0000`); `read_scene()` agora é chamado antes de `scene_directory()`. Heurística conferida no host só para e0350 e `evmesH1` (466 e 472
+acertos, sem falso positivo evidente); outros eventos podem ter falso positivo. O evento 350 é o do menu (`MENU_EVENT`) e voltar ao menu depois dele é normal.
+Medido (reconstrução limpa, chaves alternadas Start/A a cada 1,5 s): modos c, 7, 8, e, **4 e 5 (STAGE)**; quadro: City Escape com HUD, Sonic no trilho, "Brake" no canto
+(prompt de contexto), sem "Press Start". Não verificado: quanto tempo a fase roda, jogabilidade, outros eventos, filmes `.sfd` e áudio.

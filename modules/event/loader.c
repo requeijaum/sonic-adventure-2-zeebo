@@ -259,6 +259,64 @@ static Bool leave_event_directory(void)
     return FALSE;
 }
 
+#ifdef ZEEBO
+/* the texlist file holds the DC's addresses (0x0cbc....): rebase them into the
+ * port's RAM array, as the SH4 reads them */
+static void *zeebo_fix_ptr(void *p)
+{
+    uintptr_t v = (uintptr_t)p;
+    if ((v & 0x7f000000u) == 0x0c000000u) {
+        return (void *)ZA(v);
+    }
+    return p;
+}
+
+static void zeebo_rebase_texlist(Sint32 bytes)
+{
+    NJS_TEXLIST **head = EVENT_TEXLIST_AREA;
+    NJS_TEXLIST *list;
+    Uint32 i;
+
+    *head = zeebo_fix_ptr(*head);
+    list = *head;
+    if (!event_file_records(head, bytes, list, 1, sizeof(*list))) {
+        return;
+    }
+    list->textures = zeebo_fix_ptr(list->textures);
+    if (!event_file_records(head, bytes, list->textures, list->nbTexture,
+                            sizeof(*list->textures))) {
+        return;
+    }
+    for (i = 0; i < list->nbTexture; i++) {
+        list->textures[i].filename = zeebo_fix_ptr(list->textures[i].filename);
+    }
+}
+#endif
+
+#ifdef ZEEBO
+/* the scene file's pointers are the DC's absolute addresses inside the file
+ * (0x0c60xxxx, as it sits at 0x8c600000). rebase every aligned word that lies
+ * inside the file's own span, as the file is laid out for the SH4. checked on
+ * e0350: 466 such words, no colour or float falls in the range */
+static void zeebo_rebase_words(void *area, Sint32 bytes, Uint32 lo)
+{
+    Uint32 *w = (Uint32 *)area;
+    Uint32 n = (Uint32)bytes / 4;
+    Uint32 hi = lo + (Uint32)bytes;
+    Uint32 i;
+
+    if (bytes <= 0) {
+        return;
+    }
+    for (i = 0; i < n; i++) {
+        if (w[i] >= lo && w[i] < hi) {
+            w[i] = (Uint32)ZA(w[i]);
+        }
+    }
+}
+#define zeebo_rebase_scene_file(b) zeebo_rebase_words(EVENT_SCENE_AREA, (b), 0x0c600000u)
+#endif
+
 /* load the event's files from EVENT, then leave EVENT. it returns FALSE
  * where a file fails, having released the textures it loaded */
 static Bool load_event(int event)
@@ -276,6 +334,9 @@ static Bool load_event(int event)
     sprintf(name, "evmes%c%1d.prs", bank, game_state.text_language);
     bytes =
         loader_read_prs_checked(name, EVENT_MESSAGE_AREA, EVENT_MESSAGE_BYTES);
+#ifdef ZEEBO
+    zeebo_rebase_words(EVENT_MESSAGE_AREA, bytes, 0x0cbd0000u);
+#endif
     if (bytes <= 0 ||
         !event_message_list(EVENT_MESSAGE_AREA, (Uint32)bytes, event,
                             EVENT_LINES, &messages) ||
@@ -285,6 +346,9 @@ static Bool load_event(int event)
     sprintf(name, "e%04dtexlist.prs", event);
     bytes =
         loader_read_prs_checked(name, EVENT_TEXLIST_AREA, EVENT_TEXLIST_BYTES);
+#ifdef ZEEBO
+    zeebo_rebase_texlist(bytes);
+#endif
     if (bytes < (Sint32)sizeof(*EVENT_TEXLIST_AREA) ||
         !event_file_texlist(EVENT_TEXLIST_AREA, bytes, *EVENT_TEXLIST_AREA)) {
         goto fail;
@@ -295,8 +359,11 @@ static Bool load_event(int event)
         goto fail;
     }
     list = *EVENT_TEXLIST_AREA;
-    if (!scene_directory(event_scene_file, read_scene(event),
-                         list->nbTexture)) {
+    bytes = read_scene(event);
+#ifdef ZEEBO
+    zeebo_rebase_scene_file(bytes);
+#endif
+    if (!scene_directory(event_scene_file, bytes, list->nbTexture)) {
         goto fail;
     }
     bytes = loader_read_file_checked("eveff.pvm", WORK_AREA,
