@@ -165,7 +165,7 @@ static KMDWORD *ta_end[TA_LISTS];
 static KMCURRENTLISTSTATE ta_state;
 static KMDWORD ta_global[16];
 
-extern void zeebo_ta_submit(KMDWORD *const *base, KMDWORD *const *cursor, int lists) __attribute__((weak));
+extern void zeebo_ta_submit(KMDWORD *const *base, KMDWORD *const *cursor, int lists);
 
 static void ta_rewind(void)
 {
@@ -214,9 +214,7 @@ KMSTATUS kmRender(void)
     static int frames;
 
     frames++;
-    if (zeebo_ta_submit) {
-        zeebo_ta_submit(ta_base, ta_cursor, TA_LISTS);
-    }
+    zeebo_ta_submit(ta_base, ta_cursor, TA_LISTS);
     return 0;
 }
 

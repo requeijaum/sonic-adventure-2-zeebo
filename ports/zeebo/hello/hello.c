@@ -38,8 +38,46 @@ void zeebo_egl_resized(int w, int h)
 }
 
 /* a Gouraud triangle that turns, and a textured quad: the two things a Chunk model's vertices become */
+unsigned zeebo_ta_triangles(const float **xy, const unsigned char **rgba);
+extern unsigned zeebo_ta_frames;
+
+/* what the game drew: the triangles zeebo_ta_submit read from the TA's lists, in screen coordinates (640x480, y down) */
+static int sa2z_draw_game(void)
+{
+    const float *xy;
+    const unsigned char *rgba;
+    unsigned n = zeebo_ta_triangles(&xy, &rgba);
+
+    if (zeebo_ta_frames == 0) {
+        return 0;
+    }
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    glOrthof(0.0f, 640.0f, 480.0f, 0.0f, -1.0f, 1.0f);
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+    glDisable(GL_TEXTURE_2D);
+    glDisable(GL_DEPTH_TEST);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    if (n > 0) {
+        glEnableClientState(GL_VERTEX_ARRAY);
+        glEnableClientState(GL_COLOR_ARRAY);
+        glVertexPointer(2, GL_FLOAT, 0, xy);
+        glColorPointer(4, GL_UNSIGNED_BYTE, 0, rgba);
+        glDrawArrays(GL_TRIANGLES, 0, (GLsizei)n);
+        glDisableClientState(GL_COLOR_ARRAY);
+    }
+    return 1;
+}
+
 static void sa2z_draw(TSa2Z *me)
 {
+    if (sa2z_draw_game()) {
+        return;
+    }
     static const GLfloat tri[] = {-0.5f, -0.4f, 0.5f, -0.4f, 0.0f, 0.5f};
     static const GLubyte col[] = {255, 0, 0, 255, 0, 255, 0, 255, 0, 0, 255, 255};
     static const GLfloat quad[] = {-1.0f, -1.0f, -0.6f, -1.0f, -1.0f, -0.6f, -0.6f, -0.6f};

@@ -267,3 +267,9 @@ dependem dos endereços do residente:** o alvo `ovl` do Makefile os gera de novo
 erradas (travamentos que mudam com o layout).
 **Medido:** com listas sãs, a OTHERPRINT escreve ~40 palavras por quadro na lista translúcida (parâmetros do TA: fim de lista, vértices
 com fim de strip). Nada os lê ainda.
+**Primeira imagem do jogo.** `ta_zeebo.c` lê as listas do TA no `kmRender` (cabeçalhos de polígono 0/1/2 de cor, vértices com cor
+empacotada, em floats ou por intensidade, tiras e sprites) e entrega triângulos em coordenadas de tela; `hello.c` os desenha em GLES com
+projeção ortográfica 640x480 (`sa2z_draw_game`; o triângulo de demonstração só aparece antes do primeiro `kmRender`). Texturas ainda não são
+lidas: um vértice texturizado usa a cor de base. Verificado no zeebx: o quadro da OTHERPRINT sai como um retângulo 511x480 de cor (30,0,0) entre
+duas faixas pretas de ~65 px (`sa2g.gl.bmp`). Não validado: modificadores de volume, sombra, user clip, UV 16 bits, modo de cor
+intensidade 2.
