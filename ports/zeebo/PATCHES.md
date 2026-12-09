@@ -71,3 +71,7 @@ qemu não modela (cache, store queue).
 | `.src` | corpo | verificação |
 |---|---|---|
 | `src/collision/mesh.src` | `mesh_zeebo.c` (pools, buckets, distâncias, `matrix_calc_point`) e `mesh_search_zeebo.c` (buscas). Desvios: malha sem polígono retorna logo e um salto que passa do fim da lista encerra a busca (o original lê RAM baixa) | oráculo `meshpool`; as distâncias (`vector_length2`, `mesh_point_distance2(_across)`) usam FIPR e ainda não têm caso próprio |
+
+| origem | corpo | verificação |
+|---|---|---|
+| `syCache*`, `kmiPurgeCache`, `ADXF_Ocbi`, `syIntInit`, `syIntBrkRteRte`, `kmiMemCopy4/8`, `kmiExCallBackFunc`, `present_step`, `readout_*`, `rom_system_reload`, `wide_*`, `zam_xmtrx_transform_points` | `ports/zeebo/src/sdk_shims_zeebo.c`: no-ops (cache, interrupções, readout) e cópias por `memcpy` | só compila para ARM; sem teste. `rom_system_reload` trava em laço: o applet deve fechar em vez disso. Ainda faltam os serviços com comportamento: GD-ROM (`gdGdc*`), flash (`syBtFl*`), fibers (`syFbr*`), Sofdec/MPVA, `pdVmsLcdBlt*`, `sinf/cosf/sqrtf` |
