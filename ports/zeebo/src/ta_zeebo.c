@@ -557,21 +557,43 @@ extern void zeebo_note(const char *what, unsigned value);
 
 unsigned zeebo_vq_variant;
 
+static unsigned spread_bits(unsigned v)
+{
+    v = (v | (v << 8)) & 0x00FF00FFu;
+    v = (v | (v << 4)) & 0x0F0F0F0Fu;
+    v = (v | (v << 2)) & 0x33333333u;
+    v = (v | (v << 1)) & 0x55555555u;
+    return v;
+}
+
 static unsigned tw_index(unsigned x, unsigned y, unsigned w, unsigned h)
 {
     unsigned m = w < h ? w : h;
-    unsigned idx = 0, bit, i;
+    unsigned idx = spread_bits(y & (m - 1)) | (spread_bits(x & (m - 1)) << 1);
 
-    for (i = 0, bit = 1; bit < m; i++, bit <<= 1) {
-        idx |= ((y >> i) & 1u) << (2 * i);
-        idx |= ((x >> i) & 1u) << (2 * i + 1);
-    }
+    /* m is a power of two: the strips of m*m texels are indexed by the shift */
     if (w > h) {
-        idx += (x / m) * m * m;
+        idx += (x & ~(m - 1)) * m;
     } else if (h > w) {
-        idx += (y / m) * m * m;
+        idx += (y & ~(m - 1)) * m;
     }
     return idx;
+}
+
+/* FNV over the bytes, a word at a time when the data is aligned (the hash only has to change when the data does) */
+static unsigned hash_bytes(unsigned hash, const unsigned char *p, unsigned n)
+{
+    unsigned i = 0;
+
+    if (!((uintptr_t)p & 3)) {
+        for (; i + 4 <= n; i += 4) {
+            hash = (hash ^ *(const unsigned *)(p + i)) * 16777619u;
+        }
+    }
+    for (; i < n; i++) {
+        hash = (hash ^ p[i]) * 16777619u;
+    }
+    return hash;
 }
 
 static unsigned texel16(const unsigned char *p, unsigned fmt)
@@ -662,9 +684,7 @@ int zeebo_ta_decode(unsigned tex, unsigned tsp, unsigned char *out, int *w_out, 
                 out[(y * w + x) * 4 + 3] = (unsigned char)(px >> 24);
             }
         }
-        for (i = 0; i < 2048 + (w * h) / 4 && i < 4096; i++) {
-            hash = (hash ^ src[i]) * 16777619u;
-        }
+        { unsigned n = 2048 + (w * h) / 4; hash = hash_bytes(hash, src, n < 4096 ? n : 4096); }
     } else if (fmt <= 2) {
         const unsigned char *base = src;
 
@@ -682,9 +702,7 @@ int zeebo_ta_decode(unsigned tex, unsigned tsp, unsigned char *out, int *w_out, 
                 out[(y * w + x) * 4 + 3] = (unsigned char)(px >> 24);
             }
         }
-        for (i = 0; i < w * h * 2 && i < 4096; i++) {
-            hash = (hash ^ base[i]) * 16777619u;
-        }
+        { unsigned n = w * h * 2; hash = hash_bytes(hash, base, n < 4096 ? n : 4096); }
     } else if (fmt == 5 || fmt == 6) {
         /* 4 and 8 bit palettized: the texel is an index into zeebo_palette (njPalette.c) in the mode njSetPaletteMode set. The
          * selector (texture word bits 26 to 21) picks 16 colors for 4 bit; for 8 bit its top two bits pick 256 */
@@ -717,9 +735,7 @@ int zeebo_ta_decode(unsigned tex, unsigned tsp, unsigned char *out, int *w_out, 
                 out[(y * w + x) * 4 + 3] = (unsigned char)(px >> 24);
             }
         }
-        for (i = 0; i < w * h / (fmt == 5 ? 2 : 1) && i < 4096; i++) {
-            hash = (hash ^ base[i]) * 16777619u;
-        }
+        { unsigned n = w * h / (fmt == 5 ? 2 : 1); hash = hash_bytes(hash, base, n < 4096 ? n : 4096); }
         for (i = 0; i < 256; i++) {
             hash = (hash ^ zeebo_palette[(pbase + i) & 1023]) * 16777619u;
         }

@@ -449,3 +449,11 @@ Pendente do mesmo perfil: corpos `njDirectDraw*`, `zeebo_ta_decode` (9%), `list`
 (resultado por 2^24); `sqrtf` com a mesma escala, três passos e uma correção de Heron sem divisão. Medido (gcc -O2 x86 SSE, 20 M amostras aleatórias): `sqrtf` máx 0,76 ulp, 0 quadrados exatos falhando (k<5e6), `libm_test` 1 ulp;
 `zasm_rsqrt` erro relativo máx 1,48e-7 (2^-22,7); casos 0, ±0, denormais, inf, nan, -1 corretos. Oráculo SH-4 `insn` (regerado: o FSRRA estava velho como `1.0f/zasm_sqrt`): 8569 valores, 0 diferenças.
 Não verificado: o FSRRA isolado (o oráculo só usa entradas positivas em grade de 1/64), os outros casos com sqrt (meshsearch etc.), FMA em outros alvos, e uma reconstrução ARM com a versão corrigida.
+
+**Segunda rodada de otimização: 3862 → 4433 disparos (+14,8%).** Reperfil (soft-float ainda 52%: `__aeabi_fadd` 21,6%, `__mulsf3` 21,3%; chamadores `njCnkSimpleVertexVN` 16,0 M,
+`njDirectDrawD8` 14,5 M, `njCnkSimpleTexture` 10,0 M, `njCnkSimpleVertexVNNF` 8,3 M; `zeebo_ta_decode` 10,7%, `tw_index` 7,5%). As decodificações completas de textura acabam por volta do quadro 1670 (250 no total):
+`tw_index`/`texel16` são custo de carga; o custo contínuo é o hash de detecção de mudança. Mantido: `tw_index` por espalhamento de bits (sem laço por bit), hash lido em palavras de 32 bits quando alinhado, e cada entrada do cache de textura guarda
+`zeebo_vram_serial` (já incrementado por `kmiCopyToFrameBuffer`): textura não paletizada não é re-hasheada enquanto o serial não mudar (reconferência forçada a cada 120 desenhos); paletizadas (formatos 5 e 6) sempre re-hasheadas
+(`njPalette.c` escreve a paleta fora do serial). Verificação: o hash do fluxo de vértices do TA nos primeiros 68 de 164 quadros é idêntico ao da base (depois diverge por dependência de tempo do jogo); quadro final correto por visão.
+Rejeitado: trocar `__mulsf3/__addsf3/__divsf3` e conversões da libgcc por C inteiro (igual ao hardware bit a bit em 20 M casos de host, mas a fase rodou mais devagar: 3546 contra 3994). Não feito: `njDirectDraw*` (o D8 gerado já está enxuto: ~15 multiplicações e 11 somas por vértice),
+`put`/`list`. Próxima alavanca: portar à mão `njCnkSimpleVertexVN`, `VNNF` e `njCnkSimpleTexture`. Não testado: outra fase com streaming de textura (o serial supõe que só `kmiCopyToFrameBuffer` escreve textura não paletizada).

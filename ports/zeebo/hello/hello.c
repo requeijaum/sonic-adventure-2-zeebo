@@ -51,10 +51,11 @@ extern unsigned zeebo_ta_frames;
 static struct {
     unsigned key, sum;
     GLuint id;
-    unsigned used, stamp;
+    unsigned used, stamp, serial;
 } texcache[TEXCACHE];
 static unsigned char texbuf[1024 * 1024 * 4];
 static unsigned texclock;
+extern unsigned zeebo_vram_serial; /* kmiCopyToFrameBuffer's writes into the video memory */
 static unsigned drawframe; /* the draws so far: a texture checked in this one has not changed (the video memory is written by the game's step, not between draws) */
 
 static GLuint sa2z_bound; /* the texture the batch loop has bound; an upload gives the binding back */
@@ -74,6 +75,12 @@ static GLuint sa2z_texture(unsigned tex, unsigned tsp)
                 texcache[i].used = texclock;
                 return texcache[i].id;
             }
+            /* a texture that is not palettized reads only the video memory, which changes through kmiCopyToFrameBuffer alone: with no
+             * such write since the last check (and a recheck every 120 draws anyway) it has not changed */
+            if (((tex >> 27) & 7u) != 5u && ((tex >> 27) & 7u) != 6u && texcache[i].serial == zeebo_vram_serial && drawframe - texcache[i].stamp < 120u) {
+                texcache[i].used = texclock;
+                return texcache[i].id;
+            }
             break;
         }
         if (texcache[i].used < texcache[oldest].used) {
@@ -86,6 +93,7 @@ static GLuint sa2z_texture(unsigned tex, unsigned tsp)
     if (slot >= 0 && texcache[slot].sum == sum) {
         texcache[slot].used = texclock;
         texcache[slot].stamp = drawframe;
+        texcache[slot].serial = zeebo_vram_serial;
         return texcache[slot].id;
     }
     zeebo_ta_decode(tex, tsp, texbuf, &w, &h, &sum);
@@ -101,6 +109,7 @@ static GLuint sa2z_texture(unsigned tex, unsigned tsp)
     texcache[slot].sum = sum;
     texcache[slot].used = texclock;
     texcache[slot].stamp = drawframe;
+    texcache[slot].serial = zeebo_vram_serial;
     glBindTexture(GL_TEXTURE_2D, sa2z_bound);
     return texcache[slot].id;
 }
