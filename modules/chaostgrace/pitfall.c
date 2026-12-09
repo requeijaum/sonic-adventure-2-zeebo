@@ -42,7 +42,11 @@ static Sint8 pitfall_used[PITFALLS];
 #define TEXLIST_OFFSET 0x0b7c
 #define FIRST_COVER 0x2da88
 #define COVER_STRIDE 0xccU
+#ifdef ZEEBO /* one view of RAM, and the arena's address is no 0x8cXXXXXX to mask */
+#define PITFALL_LAND_ADDRESS ((uintptr_t)CHAO_RACE_LAND_AREA)
+#else
 #define PITFALL_LAND_ADDRESS ((uintptr_t)CHAO_RACE_LAND_AREA & TOP_BITS_CLEAR)
+#endif
 #define PITFALL_TEXLIST ((NJS_TEXLIST *)(PITFALL_LAND_ADDRESS + TEXLIST_OFFSET))
 #define PITFALL_LAND_COVER(lane)                                               \
     (*(NJS_CNK_OBJECT *)(PITFALL_LAND_ADDRESS + FIRST_COVER +                  \

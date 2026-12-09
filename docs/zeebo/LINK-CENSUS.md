@@ -3,7 +3,7 @@
 Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm`, sem link). Fontes: os `.c` de
 `config/1st_read/splits.txt` mais `ports/zeebo/src`.
 
-849 fontes `.c` (869 com objeto, 109 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
+849 fontes `.c` (865 com objeto, 110 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
 **29 nomes sem definição.**
 
 | grupo | nomes |

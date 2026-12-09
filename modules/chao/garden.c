@@ -1,3 +1,6 @@
+#ifndef ZA
+#define ZA(a) (a) /* the Zeebo build maps the DC's fixed RAM addresses into an arena (ports/zeebo/include/zeebo_prelude.h) */
+#endif
 /* the Chao world's stage, which reads and writes the garden file and plays
  * one area at a time */
 #include <ninja.h>
@@ -52,12 +55,12 @@
  * objects don't define chao_area_slot, which only symbols.txt places.
  * loader_prepare_stage loads the two archives before chao_init runs, so this
  * side names neither */
-#define CHAO_AREA_SLOT ((struct chao_area_head *)0x8c9c0000)
+#define CHAO_AREA_SLOT ((struct chao_area_head *)ZA(0x8c9c0000))
 #else
 /* where chao_init loads the two archives, also through 0x8c000000. the
  * pointers inside them address the same bytes through 0x0c000000 */
-#define CHAO_MODEL_ARCHIVE ((void *)0x8c698700)
-#define CHAO_MOTION_ARCHIVE ((void *)0x8c8ba800)
+#define CHAO_MODEL_ARCHIVE ((void *)ZA(0x8c698700))
+#define CHAO_MOTION_ARCHIVE ((void *)ZA(0x8c8ba800))
 /* @hack type: the slot as an external object, where its address cast to
  * struct chao_area_head * would do */
 extern struct chao_area_head chao_area_slot;
@@ -386,7 +389,7 @@ static void garden_load_area(struct task *task, struct chao_area_head *area)
         /* MESSAGE_AREA is addressed through 0x0c000000. bit 31 puts the
          * limit in the slot's view, through 0x8c000000 */
         capacity =
-            (Uint32)((file->limit | 0x80000000U) - (uintptr_t)CHAO_AREA_SLOT);
+            (Uint32)((file->limit | ZEEBO_P1_BIT) - (uintptr_t)CHAO_AREA_SLOT);
         installed_area = CHAO_AREA_NONE;
         if (!loader_install_chao_area(file->name, file->tag, area, capacity)) {
             return;

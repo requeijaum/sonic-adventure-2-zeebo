@@ -16,8 +16,10 @@ static Uint32 event_file_remaining(const void *bank, Uint32 bytes,
     uintptr_t base = (uintptr_t)bank;
     uintptr_t at = (uintptr_t)field;
 
+#ifndef ZEEBO /* one view of RAM here: ZA() maps P0 and P1 to the same bytes */
     base &= ~(uintptr_t)0x80000000U;
     at &= ~(uintptr_t)0x80000000U;
+#endif
     if (at < base || at - base >= bytes) {
         return 0;
     }

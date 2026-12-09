@@ -165,3 +165,21 @@ a mesma). Fora: `kmasm_kamui_lib.src` (callback de FPSCR do Kamui), `njMem.src` 
 Com isso o censo de link do residente não tem mais símbolo do jogo faltando: sobram só os 26 de libgcc (resolvidos no link final)
 e os 3 de `zeebo_file_*` (em `platform/zfile_zeebo.c`, que o censo não linka). Censo de ARM: 7 falhas (`engine/dc/crash.c`,
 `engine/dc/xmtrx.c`, `kmcopy_kamui_lib.c` e quatro arquivos de SDK de cache/interrupção/Sofdec).
+
+**RAM fixa do DC e o primeiro link do residente.** Os endereços fixos de RAM do jogo (`0x8c...`/`0x0c...`) são só ~80 no código
+(o resto está em comentários): `src/system/areas.h`, `modules/event/areas.h` e seis `#define` isolados (`garden.c`,
+`movie_scene.c`, `track.c`, `card_warning.c`, `app_root.h`, `sg_sycf.c`). Passam por `ZA(a)` (`zeebo_prelude.h`): o endereço em
+`zeebo_ram[16 MB]` (`.bss`, `heap_zeebo.c`), constante de link, então vale em inicializadores estáticos; as duas visões (P0 `0x0c`
+e P1 `0x8c`) dão no mesmo byte. Onde o jogo converte entre as visões por máscara (`file_span.h`, `areas.h` `DEMO_AREA_BYTES`,
+`loader.c` `overlay_callback`, `garden.c`, `pitfall.c`) o `ZEEBO` vira identidade. `ZA` é identidade no build do DC.
+O .mod leva os 16 MB como zeros (o .mod de 24 MB do SA1 mostra que o carregador aguenta); um mapa menor fica para depois.
+**Não resolvido:** `loader.c`/`garden.c` carregam *overlays* de código SH-4 do disco (`overlay_callback`): no port os módulos
+estão compilados no residente e a instalação de overlay precisa de um substituto.
+
+Duplicatas achadas por `ld -r` (o `nm` não vê): `njLine3DKernels.src` e `njDirectPointLoops.src` saem (o `engine/dc/line.c` e
+`direct_points.c` da árvore são o C desses kernels), `sdk/runtime/modff.c` sai (fica o de `libm_zeebo.c`), funções `static` do
+asm no Ninja mantêm o `static` no C gerado.
+
+**Link do residente (`tools/zeebo/link_resident.sh`)**: os 865 objetos ARM + libgcc ligam sem símbolo indefinido (com 3 stubs
+de `zeebo_file_*`): `.text` 6,3 MB, `.data` 228 KB, `.bss` 22,3 MB (16 MB de arena, 4 MB de heap), 0 instruções VFP. É um link
+de verificação, sem ponto de entrada nem .mod: nada foi executado.

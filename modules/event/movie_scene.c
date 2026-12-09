@@ -1,3 +1,6 @@
+#ifndef ZA
+#define ZA(a) (a) /* the Zeebo build maps the DC's fixed RAM addresses into an arena (ports/zeebo/include/zeebo_prelude.h) */
+#endif
 #include <ninja.h>
 #include <sfdfx_mw.h>
 #include <sg_mwply.h>
@@ -7,8 +10,8 @@
 #include "event/movie.h"
 #include "event/script.h"
 
-#define LARGE_MOVIE_WORK ((Sint8 *)0x8c880000)
-#define SMALL_MOVIE_WORK ((Sint8 *)0x8c9c0000)
+#define LARGE_MOVIE_WORK ((Sint8 *)ZA(0x8c880000))
+#define SMALL_MOVIE_WORK ((Sint8 *)ZA(0x8c9c0000))
 #define MOVIE_ALPHAS 256
 /* each frame lasts FRAME_BLANKS vertical blanks */
 #define FRAME_BLANKS 1

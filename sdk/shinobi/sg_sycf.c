@@ -1,3 +1,6 @@
+#ifndef ZA
+#define ZA(a) (a) /* the Zeebo build maps the DC's fixed RAM addresses into an arena (ports/zeebo/include/zeebo_prelude.h) */
+#endif
 /* the console's settings. the sound mode and the language come from the
  * copy in low memory that syBtCfgSet reads and writes. the rest come from
  * kbCfgGetId's record */
@@ -7,8 +10,8 @@
 
 /* the language and the sound mode in the settings' copy in low memory */
 /* @hack type: the bytes as volatile, where plain char would do */
-#define CFG_LANGUAGE (*(volatile char *)0x8c00007d)
-#define CFG_SOUND_MODE (*(volatile char *)0x8c00007e)
+#define CFG_LANGUAGE (*(volatile char *)ZA(0x8c00007d))
+#define CFG_SOUND_MODE (*(volatile char *)ZA(0x8c00007e))
 /* CFG_LANGUAGE's value while the console has no language set */
 #define CFG_LANGUAGE_UNSET (-1)
 /* the default language syCfgGetLanguage takes for none, and replaces with

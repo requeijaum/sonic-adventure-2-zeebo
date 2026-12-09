@@ -20,7 +20,7 @@ extern char zsym__nj_near_clip_[] __asm__("_nj_near_clip_");
 extern char zsym__nj_scr_aspect_x_[] __asm__("_nj_scr_aspect_x_");
 extern char zsym__nj_scr_aspect_y_[] __asm__("_nj_scr_aspect_y_");
 extern char zsym__nj_screen_[] __asm__("_nj_screen_");
-Bool clip_sphere(const NJS_POINT3 *center)
+static Bool clip_sphere(const NJS_POINT3 *center)
 {
     uintptr_t _zr[16] = {0};
     float _zf0[16] = {0}, _zf1[16];

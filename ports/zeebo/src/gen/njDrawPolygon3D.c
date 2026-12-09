@@ -99,7 +99,7 @@ void njDrawPolygon3D(NJS_POINT3COL *p, Int n, Uint32 attr)
 extern char zsym__nj_far_clip_[] __asm__("_nj_far_clip_");
 extern char zsym__nj_near_clip_[] __asm__("_nj_near_clip_");
 static const uint32_t D_t_uv_scale[] = {0x3B800000U};
-Sint32 project_textured(NJS_POINT3COL *p, Int count, void *buf,
+static Sint32 project_textured(NJS_POINT3COL *p, Int count, void *buf,
                        Float sx, Float sy, Float cx, Float cy)
 {
     uintptr_t _zr[16] = {0};
@@ -250,7 +250,7 @@ Sint32 njDCalcPoint3DT(NJS_POINT3COL *p, Int count, void *buf, Float sx,
 extern char zsym__nj_far_clip_[] __asm__("_nj_far_clip_");
 extern char zsym__nj_near_clip_[] __asm__("_nj_near_clip_");
 static const uint32_t D_p_white[] = {0xFFFFFFFFU};
-Sint32 project_plain(NJS_POINT3COL *p, Int count, void *buf,
+static Sint32 project_plain(NJS_POINT3COL *p, Int count, void *buf,
                        Float sx, Float sy, Float cx, Float cy)
 {
     uintptr_t _zr[16] = {0};

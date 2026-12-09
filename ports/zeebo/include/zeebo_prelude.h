@@ -14,3 +14,12 @@ float cbrtf(float), atanf(float), asinf(float), acosf(float), atan2f(float, floa
 float powf(float, float), hypotf(float, float), fmodf(float, float), copysignf(float, float);
 
 #endif
+
+/* the DC's main RAM (16 MB at 0x8c000000, seen again at 0x0c000000) is an array in .bss (heap_zeebo.c): ZA() turns a fixed
+ * address of the game into an address in it, and stays a link-time constant, so static initializers can use it. the
+ * .mod carries the 16 MB as zeros (the SA1 port's 24 MB .mod shows the loader copes); a smaller map can come later */
+#ifndef __ASSEMBLER__
+#include <stdint.h>
+extern unsigned char zeebo_ram[0x1000000];
+#define ZA(a) ((uintptr_t)&zeebo_ram[(uintptr_t)(a) & 0x00FFFFFFu])
+#endif

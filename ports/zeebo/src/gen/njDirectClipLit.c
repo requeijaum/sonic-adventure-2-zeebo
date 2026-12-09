@@ -40,7 +40,7 @@
 /* clang-format off */
 /* @asm epilogue: dead-return, SHC's RTS at 0x8c1272d8 follows the body's own
  * at 0x8c1272d2 */
-void clip_edge(const struct direct_lit_corner *first,
+static void clip_edge(const struct direct_lit_corner *first,
                         const struct direct_lit_corner *second,
                         struct direct_lit_screen_vertex *out, const Float *screen)
 {
@@ -134,7 +134,7 @@ void njDirectClipAdjust(const struct direct_lit_corner *first,
 /* clang-format off */
 /* @asm epilogue: dead-return, SHC's RTS at 0x8c12730c follows the body's own
  * at 0x8c127308 */
-void project_corner(const struct direct_lit_corner *corner,
+static void project_corner(const struct direct_lit_corner *corner,
                          struct direct_lit_screen_vertex *out, const Float *screen)
 {
     uintptr_t _zr[16] = {0};
@@ -202,7 +202,7 @@ void njDirectClipAdjust2(const struct direct_lit_corner *corner,
 /* clang-format off */
 /* @asm operand: fipr-registers, FIPR FV0,FV4 at 0x8c127326 takes the
  * normal's inner product with the current light */
-void light_corners(const Float *light, const NJS_DIRECT_VERTEX *source,
+static void light_corners(const Float *light, const NJS_DIRECT_VERTEX *source,
                        struct direct_lit_corner *corners)
 {
     uintptr_t _zr[16] = {0};
@@ -356,7 +356,7 @@ Uint32 *njDirectClipStore(const Float *vertices, Uint32 *queue, Int count)
 /* clang-format off */
 /* @asm operand: fipr-registers, FIPR FV0,FV4 at 0x8c1275f0 takes the
  * normal's inner product with the light */
-void light_environment(const Float *light, const NJS_DIRECT_VERTEX *source,
+static void light_environment(const Float *light, const NJS_DIRECT_VERTEX *source,
                   struct direct_lit_corner *corners, Float half)
 {
     uintptr_t _zr[16] = {0};

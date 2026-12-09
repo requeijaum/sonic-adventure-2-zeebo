@@ -1,3 +1,6 @@
+#ifndef ZA
+#define ZA(a) (a) /* the Zeebo build maps the DC's fixed RAM addresses into an arena (ports/zeebo/include/zeebo_prelude.h) */
+#endif
 /* cart_build_course, which lays a layout's pieces end to end as sections,
  * with their gates and signs */
 #include <ninja.h>
@@ -16,7 +19,7 @@
 /* where cart_build_course compiles the pieces' direct models, up to
  * DEMO_AREA. the first piece that would pass DEMO_AREA ends the compile. it
  * and the pieces after it keep the compiled model they had */
-#define BUILD_AREA ((Uint8 *)0x8c980000)
+#define BUILD_AREA ((Uint8 *)ZA(0x8c980000))
 /* the pieces compile under these bits, so that modifier volumes change their
  * polygons, opaque and translucent alike */
 #define SHADOW_CONTROL (NJD_CONTROL_3D_SHADOW | NJD_CONTROL_3D_TRANS_MODIFIER)

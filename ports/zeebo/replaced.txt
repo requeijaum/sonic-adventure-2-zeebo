@@ -33,3 +33,4 @@ sdk/sofdec/mpvadec.c
 sdk/ninja/njCnkSimpleVertexV.c
 sdk/ninja/njCnkSimpleVertexV1.c
 sdk/ninja/njCnkSimpleVertexSHV.c
+sdk/runtime/modff.c

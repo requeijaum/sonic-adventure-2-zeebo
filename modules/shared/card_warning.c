@@ -1,3 +1,6 @@
+#ifndef ZA
+#define ZA(a) (a) /* the Zeebo build maps the DC's fixed RAM addresses into an arena (ports/zeebo/include/zeebo_prelude.h) */
+#endif
 /* the memory card warnings that MCWARN.PRS and ADVERTISE.PRS show at the
  * screen's center. their texts come from the mcwarn file */
 #include <ninja.h>
@@ -18,7 +21,7 @@
 
 /* the mcwarn file starts with a long for each text. a long below RAM is its
  * text's offset in the file. one at RAM or above is the text's address */
-#define RAM ((char *)0x8c000000)
+#define RAM ((char *)ZA(0x8c000000))
 
 /* values of game_state.card_warning that neither save/save.h nor
  * system/game_state.h names, named for the texts card_text_get gives them */

@@ -3,6 +3,9 @@
  * syBtExit read the record */
 #ifndef APP_ROOT_H
 #define APP_ROOT_H
+#ifndef ZA
+#define ZA(a) (a) /* the Zeebo build maps the DC's fixed RAM addresses into an arena (ports/zeebo/include/zeebo_prelude.h) */
+#endif
 #include <sg_xpt.h>
 
 /* the bytes of the record's name */
@@ -17,7 +20,7 @@ struct app_root_info {
      * 0x8c008300, not the boot ROM */
     Sint8 unk_e;
 };
-#define APP_ROOT_INFO ((struct app_root_info *)0x8c0080f0)
+#define APP_ROOT_INFO ((struct app_root_info *)ZA(0x8c0080f0))
 #define APP_ROOT_SET 1
 #define APP_TRACK_BASE 4
 

@@ -778,6 +778,7 @@ def split_sig(sig):
     if not m:
         raise Skip("signature " + sig)
     ret, name, params = m.groups()
+    is_static = bool(re.search(r"\bstatic\b", ret))
     ret = ret.replace("static", "").strip()
     if "*" in ret:
         rk = "uintptr_t"
@@ -793,7 +794,7 @@ def split_sig(sig):
             p = p.strip()
             isf = ("*" not in p) and any(re.match(r"^(const\s+)?%s\b" % t, p) for t in FLOAT_TYPES)
             ps.append(("f" if isf else "i", p))
-    return {"ret": rk, "ret_text": ret, "name": name, "params": ps, "params_text": params}
+    return {"ret": rk, "ret_text": ret, "name": name, "params": ps, "params_text": params, "static": is_static}
 
 
 
@@ -1385,7 +1386,7 @@ def gen_function(fn_name, sig_text, asm_lines):
             else:
                 raise Skip("data kind " + op)
         out.append("static const uint32_t %s[] = {%s};" % (f.dname(lab), ", ".join(words)))
-    out.append("%s %s(%s)" % (sig["ret_text"], sig["name"], sig["params_text"]))
+    out.append("%s%s %s(%s)" % ("static " if sig.get("static") else "", sig["ret_text"], sig["name"], sig["params_text"]))
     out.append("{")
     out.append("    uintptr_t _zr[16] = {0};")
     out.append("    float _zf0[16] = {0}, _zf1[16];")
@@ -1475,8 +1476,9 @@ if __name__ == "__main__":
         import glob
         args = [f for f in sorted(glob.glob("sdk/ninja/*.c"))
                 if not os.path.exists(os.path.join("ports/zeebo/src", os.path.basename(f)))]
-        args += [f for f in sorted(glob.glob("sdk/ninja/*.src")) if not any(x in f for x in ("kmasm", "njMem.src", "njTexMemCopy"))]
-        # kmasm: Kamui's FPSCR callback. njMem (njMemCopy8/16/32 are memcpy shims in sdk_shims_zeebo.c; njMemCopySQ and
+        args += [f for f in sorted(glob.glob("sdk/ninja/*.src")) if not any(x in f for x in ("kmasm", "njMem.src", "njTexMemCopy", "njLine3DKernels", "njDirectPointLoops"))]
+        # kmasm: Kamui's FPSCR callback. njLine3DKernels and njDirectPointLoops: engine/dc/line.c and direct_points.c are the
+        # tree's own C for those kernels (they define the same names). njMem (njMemCopy8/16/32 are memcpy shims in sdk_shims_zeebo.c; njMemCopySQ and
         # njTexMemCopy move data through the SH-4's store queues to the PVR's memory: the port's textures go through GL)
     if outdir == "ports/zeebo/src/gen" and os.path.isdir(outdir):
         for f in os.listdir(outdir):   # a file that no longer translates must not stay behind

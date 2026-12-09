@@ -5,3 +5,6 @@
 #define HEAP_SIZE 0x400000
 
 Uint8 zeebo_heap[HEAP_SIZE] __attribute__((aligned(32)));
+
+/* the DC's 16 MB of main RAM, where the game's fixed areas live (ZA() in zeebo_prelude.h) */
+unsigned char zeebo_ram[0x1000000] __attribute__((aligned(32)));

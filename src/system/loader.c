@@ -360,9 +360,11 @@ static Bool overlay_callback(const void *slot, Uint32 size, Uint32 header_size,
     uintptr_t base = (uintptr_t)slot;
 
     /* The garden writes its area through P1 and calls the P0 entry. */
+#ifndef ZEEBO /* one view of RAM here */
     if (callback < 0x20000000U && base >= 0x80000000U && base < 0xa0000000U) {
         callback |= (uintptr_t)0x80000000U;
     }
+#endif
     /* below 2, size - 2U would wrap, and pass a callback past the image */
     return !(callback & 1U) && callback >= base && size >= 2U &&
            callback - base >= header_size && callback - base <= size - 2U;

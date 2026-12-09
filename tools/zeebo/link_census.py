@@ -73,6 +73,8 @@ def main(argv):
                 subprocess.run(["arm-none-eabi-gcc", "-mcpu=arm1136j-s", "-mfloat-abi=soft", "-c", "-o", o, os.path.join(d, f)],
                                check=True)
                 objs.append(o)
+    objs = list(dict.fromkeys(objs))   # a .S and a .c of one name map to one .o
+    open(os.path.join(objdir, "resident_objs.txt"), "w").write("\n".join(objs) + "\n")
     out = subprocess.run(["arm-none-eabi-nm", "-A"] + objs, capture_output=True, text=True).stdout
     defined, undef = set(), collections.defaultdict(set)
     for line in out.splitlines():
@@ -84,6 +86,10 @@ def main(argv):
             undef[n].add(f)
         elif t.isupper() or t in "tdbrw":
             defined.add(n)
+    # a real partial link finds what nm cannot: a name defined twice
+    ld = subprocess.run(["arm-none-eabi-ld", "-r", "-o", "/dev/null"] + objs, capture_output=True, text=True)
+    dup = sorted(set(re.findall(r"multiple definition of `([^']+)'", ld.stderr)))
+    print("defined twice: %d%s" % (len(dup), (" (" + ", ".join(dup[:25]) + (", ..." if len(dup) > 25 else "") + ")") if dup else ""))
     miss = sorted(n for n in undef if n not in defined)
     by = collections.defaultdict(list)
     for n in miss:

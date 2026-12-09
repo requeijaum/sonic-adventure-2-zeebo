@@ -133,7 +133,7 @@ extern char zsym__nj_calc_polygon_[] __asm__("_nj_calc_polygon_");
 extern char zsym__nj_control_3d_flag_[] __asm__("_nj_control_3d_flag_");
 extern char zsym__nj_draw_polygon_[] __asm__("_nj_draw_polygon_");
 static const uint32_t D_half[] = {0x3F000000U};
-Uint32 * send_simple_unscrolled(Sint16 *strips, NJS_CNK_SIMPLE_BUF *buf,
+static Uint32 * send_simple_unscrolled(Sint16 *strips, NJS_CNK_SIMPLE_BUF *buf,
                                       Uint32 nbstrip, Uint32 *sq,
                                       Float ambient)
 {
