@@ -38,15 +38,91 @@ void zeebo_egl_resized(int w, int h)
 }
 
 /* a Gouraud triangle that turns, and a textured quad: the two things a Chunk model's vertices become */
-unsigned zeebo_ta_triangles(const float **xy, const unsigned char **rgba);
+unsigned zeebo_ta_vertices(const float **pos, const unsigned char **rgba);
+unsigned zeebo_ta_batch_count(void);
+void zeebo_ta_batch(unsigned i, unsigned *isp, unsigned *tsp, unsigned *tex, unsigned *list_no, unsigned *first, unsigned *count);
+int zeebo_ta_decode(unsigned tex, unsigned tsp, unsigned char *out, int *w, int *h, unsigned *sum);
 extern unsigned zeebo_ta_frames;
 
-/* what the game drew: the triangles zeebo_ta_submit read from the TA's lists, in screen coordinates (640x480, y down) */
+/* the textures the game's polygons name, decoded from the video memory into GL textures. The key is the texture control word and
+ * the size bits of the TSP; a hash of the texels read says when the video memory changed under it */
+#define TEXCACHE 192
+static struct {
+    unsigned key, sum;
+    GLuint id;
+    unsigned used;
+} texcache[TEXCACHE];
+static unsigned char texbuf[1024 * 1024 * 4];
+static unsigned texclock;
+
+static GLuint sa2z_texture(unsigned tex, unsigned tsp)
+{
+    unsigned key = (tex & 0xFFFFFFFFu) ^ ((tsp & 0x3Fu) << 26) ^ 0x5A5A0000u * 0;
+    unsigned sum;
+    int w, h, i, slot = -1, oldest = 0;
+
+    key = tex * 31u + (tsp & 0x3Fu);
+    texclock++;
+    for (i = 0; i < TEXCACHE; i++) {
+        if (texcache[i].id && texcache[i].key == key) {
+            slot = i;
+            break;
+        }
+        if (texcache[i].used < texcache[oldest].used) {
+            oldest = i;
+        }
+    }
+    if (!zeebo_ta_decode(tex, tsp, 0, &w, &h, &sum)) {
+        return 0;
+    }
+    if (slot >= 0 && texcache[slot].sum == sum) {
+        texcache[slot].used = texclock;
+        return texcache[slot].id;
+    }
+    zeebo_ta_decode(tex, tsp, texbuf, &w, &h, &sum);
+    if (slot < 0) {
+        slot = oldest;
+        if (!texcache[slot].id) {
+            glGenTextures(1, &texcache[slot].id);
+        }
+    }
+    glBindTexture(GL_TEXTURE_2D, texcache[slot].id);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, texbuf);
+    texcache[slot].key = key;
+    texcache[slot].sum = sum;
+    texcache[slot].used = texclock;
+    return texcache[slot].id;
+}
+
+static GLenum sa2z_blend(unsigned v, int dst)
+{
+    switch (v & 7) {
+    case 0:
+        return GL_ZERO;
+    case 1:
+        return GL_ONE;
+    case 2:
+        return dst ? GL_SRC_COLOR : GL_DST_COLOR;
+    case 3:
+        return dst ? GL_ONE_MINUS_SRC_COLOR : GL_ONE_MINUS_DST_COLOR;
+    case 4:
+        return GL_SRC_ALPHA;
+    case 5:
+        return GL_ONE_MINUS_SRC_ALPHA;
+    case 6:
+        return GL_DST_ALPHA;
+    default:
+        return GL_ONE_MINUS_DST_ALPHA;
+    }
+}
+
+/* what the game drew: the batches zeebo_ta_submit read from the TA's lists, in screen coordinates (640x480, y down) */
 static int sa2z_draw_game(void)
 {
-    const float *xy;
+    const float *pos;
     const unsigned char *rgba;
-    unsigned n = zeebo_ta_triangles(&xy, &rgba);
+    unsigned n = zeebo_ta_vertices(&pos, &rgba);
+    unsigned nb = zeebo_ta_batch_count(), k;
 
     if (zeebo_ta_frames == 0) {
         return 0;
@@ -58,18 +134,47 @@ static int sa2z_draw_game(void)
     glOrthof(0.0f, 640.0f, 480.0f, 0.0f, -1.0f, 1.0f);
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
-    glDisable(GL_TEXTURE_2D);
     glDisable(GL_DEPTH_TEST);
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    if (n > 0) {
-        glEnableClientState(GL_VERTEX_ARRAY);
-        glEnableClientState(GL_COLOR_ARRAY);
-        glVertexPointer(2, GL_FLOAT, 0, xy);
-        glColorPointer(4, GL_UNSIGNED_BYTE, 0, rgba);
-        glDrawArrays(GL_TRIANGLES, 0, (GLsizei)n);
-        glDisableClientState(GL_COLOR_ARRAY);
+    glDisable(GL_CULL_FACE);
+    glEnableClientState(GL_VERTEX_ARRAY);
+    glEnableClientState(GL_COLOR_ARRAY);
+    glVertexPointer(2, GL_FLOAT, 4 * sizeof(float), pos);
+    glColorPointer(4, GL_UNSIGNED_BYTE, 0, rgba);
+    glTexCoordPointer(2, GL_FLOAT, 4 * sizeof(float), pos + 2);
+    for (k = 0; k < nb; k++) {
+        unsigned isp, tsp, tex, list_no, first, count;
+        GLuint id = 0;
+
+        zeebo_ta_batch(k, &isp, &tsp, &tex, &list_no, &first, &count);
+        if (count == 0 || first + count > n) {
+            continue;
+        }
+        if (tex) {
+            id = sa2z_texture(tex, tsp);
+        }
+        if (id) {
+            glEnable(GL_TEXTURE_2D);
+            glBindTexture(GL_TEXTURE_2D, id);
+            glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+            glTexEnvx(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, (((tsp >> 6) & 3) & 1) ? GL_MODULATE : GL_REPLACE);
+            glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, ((tsp >> 13) & 3) ? GL_LINEAR : GL_NEAREST);
+            glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, ((tsp >> 13) & 3) ? GL_LINEAR : GL_NEAREST);
+            glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, ((tsp >> 15) & 1) ? GL_CLAMP_TO_EDGE : GL_REPEAT);
+            glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, ((tsp >> 16) & 1) ? GL_CLAMP_TO_EDGE : GL_REPEAT);
+        } else {
+            glDisable(GL_TEXTURE_2D);
+            glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+        }
+        if (list_no == 0) {
+            glDisable(GL_BLEND);
+        } else {
+            glEnable(GL_BLEND);
+            glBlendFunc(sa2z_blend(tsp >> 29, 0), sa2z_blend(tsp >> 26, 1));
+        }
+        glDrawArrays(GL_TRIANGLES, (GLint)first, (GLsizei)count);
     }
+    glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+    glDisableClientState(GL_COLOR_ARRAY);
     return 1;
 }
 

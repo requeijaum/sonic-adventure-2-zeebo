@@ -223,3 +223,191 @@ KMSTATUS kmFlipFrameBuffer(void)
     ta_rewind();
     return 0;
 }
+
+/* Kamui's video memory, as the texture library meets it (kmtex_kamui_lib.c): 8 MB of RAM, a first-fit allocator over it, and the
+ * registers as plain words. A surface's pSurface is its offset; the renderer (ta_zeebo.c) reads the texels from zeebo_vram by
+ * the offset the polygon's texture word names. */
+#include <kamui_internal.h>
+#include <string.h>
+
+#define VRAM_BYTES 0x800000u
+#define VRAM_BLOCKS 3000
+#define VRAM_ALIGN 32u
+
+unsigned char zeebo_vram[VRAM_BYTES] __attribute__((aligned(32)));
+unsigned zeebo_vram_serial; /* counts the writes into it, for the renderer's texture cache */
+
+static struct vblock {
+    unsigned off, size;
+    int used;
+} vblock[VRAM_BLOCKS];
+static int vblocks;
+static unsigned vregs[0x4000];
+
+static void vram_init(void)
+{
+    if (vblocks == 0) {
+        vblock[0].off = 0x1000; /* the first page stays free: offset 0 means no texture */
+        vblock[0].size = VRAM_BYTES - 0x1000;
+        vblock[0].used = 0;
+        vblocks = 1;
+    }
+}
+
+KMSTATUS kmiTXalloc(KMINT32 bytes, PKMSURFACEDESC surface)
+{
+    unsigned want = ((unsigned)bytes + VRAM_ALIGN - 1) & ~(VRAM_ALIGN - 1);
+    int i, j;
+
+    vram_init();
+    for (i = 0; i < vblocks; i++) {
+        if (!vblock[i].used && vblock[i].size >= want) {
+            if (vblock[i].size > want && vblocks < VRAM_BLOCKS) {
+                for (j = vblocks; j > i + 1; j--) {
+                    vblock[j] = vblock[j - 1];
+                }
+                vblock[i + 1].off = vblock[i].off + want;
+                vblock[i + 1].size = vblock[i].size - want;
+                vblock[i + 1].used = 0;
+                vblock[i].size = want;
+                vblocks++;
+            }
+            vblock[i].used = 1;
+            surface->pSurface = (KMDWORD *)vblock[i].off;
+            return 0;
+        }
+    }
+    return 3; /* KMSTATUS_NOT_ENOUGH_MEMORY */
+}
+
+KMSTATUS kmiVQalloc(PKMSURFACEDESC surface)
+{
+    return kmiTXalloc((KMINT32)surface->uSize.dwTextureSize, surface);
+}
+
+KMSTATUS kmiABSalloc(KMINT32 bytes, PKMSURFACEDESC surface)
+{
+    return kmiTXalloc(bytes, surface);
+}
+
+KMSTATUS kmiFBfree(KMINT32 offset)
+{
+    int i;
+
+    for (i = 0; i < vblocks; i++) {
+        if (vblock[i].used && vblock[i].off == (unsigned)offset) {
+            vblock[i].used = 0;
+            if (i + 1 < vblocks && !vblock[i + 1].used) {
+                vblock[i].size += vblock[i + 1].size;
+                memmove(&vblock[i + 1], &vblock[i + 2], (size_t)(vblocks - i - 2) * sizeof vblock[0]);
+                vblocks--;
+            }
+            if (i > 0 && !vblock[i - 1].used) {
+                vblock[i - 1].size += vblock[i].size;
+                memmove(&vblock[i], &vblock[i + 1], (size_t)(vblocks - i - 1) * sizeof vblock[0]);
+                vblocks--;
+            }
+            return 0;
+        }
+    }
+    return 0;
+}
+
+KMSTATUS kmiVQFBfree(PKMSURFACEDESC surface)
+{
+    return kmiFBfree((KMINT32)surface->pSurface);
+}
+
+KMSTATUS kmiFBgetfreemem(KMINT32 *first, KMINT32 *second, KMINT32 *vq, KMINT32 *total)
+{
+    unsigned free_bytes = 0, biggest = 0;
+    int i;
+
+    vram_init();
+    for (i = 0; i < vblocks; i++) {
+        if (!vblock[i].used) {
+            free_bytes += vblock[i].size;
+            if (vblock[i].size > biggest) {
+                biggest = vblock[i].size;
+            }
+        }
+    }
+    if (first) {
+        *first = (KMINT32)biggest;
+    }
+    if (second) {
+        *second = (KMINT32)biggest;
+    }
+    if (vq) {
+        *vq = (KMINT32)biggest;
+    }
+    if (total) {
+        *total = (KMINT32)free_bytes;
+    }
+    return 0;
+}
+
+KMSTATUS kmiFBGarbageCollect(void)
+{
+    return 0;
+}
+
+KMSTATUS kmiFBSortQueue(void)
+{
+    return 0;
+}
+
+KMINT32 kmiCopyToFrameBuffer(KMDWORD offset, KMDWORD *source, KMDWORD size)
+{
+    if (offset < VRAM_BYTES && size <= VRAM_BYTES - offset) {
+        memcpy(&zeebo_vram[offset], source, size);
+        zeebo_vram_serial++;
+    }
+    return 0;
+}
+
+KMINT32 kmiCopyFromFrameBuffer(KMDWORD *destination, KMDWORD offset, KMDWORD size)
+{
+    if (offset < VRAM_BYTES && size <= VRAM_BYTES - offset) {
+        memcpy(destination, &zeebo_vram[offset], size);
+    }
+    return 0;
+}
+
+KMINT32 kmiCopyFromPVRMemory(void *destination, void *source, KMDWORD size)
+{
+    memcpy(destination, source, size);
+    return 0;
+}
+
+void kmiDefaultInterruptHandler(KMINT32 slot)
+{
+    (void)slot;
+}
+
+KMINT32 kmiWaitForFinishDMA(KMI_DMA_HANDLE handle)
+{
+    (void)handle;
+    return 0;
+}
+
+KMUINT32 kmiDMAtoTARequest(KMDWORD target, const KMDWORD *source, KMUINT32 size, KMDWORD flags, KMI_DMA_HANDLE **handle)
+{
+    (void)target;
+    (void)source;
+    (void)size;
+    (void)flags;
+    (void)handle;
+    return 0;
+}
+
+KMINT32 kmiWriteRegister(KMDWORD reg, KMDWORD value)
+{
+    vregs[(reg >> 2) & 0x3fff] = value;
+    return 0;
+}
+
+KMDWORD kmiReadRegister(KMDWORD reg)
+{
+    return vregs[(reg >> 2) & 0x3fff];
+}

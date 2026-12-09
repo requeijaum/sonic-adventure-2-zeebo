@@ -273,3 +273,10 @@ projeção ortográfica 640x480 (`sa2z_draw_game`; o triângulo de demonstraçã
 lidas: um vértice texturizado usa a cor de base. Verificado no zeebx: o quadro da OTHERPRINT sai como um retângulo 511x480 de cor (30,0,0) entre
 duas faixas pretas de ~65 px (`sa2g.gl.bmp`). Não validado: modificadores de volume, sombra, user clip, UV 16 bits, modo de cor
 intensidade 2.
+**Texturas.** `kmtex_kamui_lib.c` e `kmvertex_kamui_lib.c` (o contexto vira as palavras ISP/TSP/textura do polígono) rodam como estão; o que
+elas pedem ao hardware está à mão em `shinobi_zeebo.c`: a memória de vídeo (`zeebo_vram`, 8 MB, alocador first-fit, `pSurface` é o
+deslocamento), as cópias para ela e os registradores como palavras. `ta_zeebo.c` entrega lotes (estado do polígono + triângulos com UV);
+`zeebo_ta_decode` lê a textura que o lote nomeia (ARGB1555/RGB565/ARGB4444, twiddled ou linear, com ou sem mipmap, VQ) para RGBA, e o
+`hello.c` guarda GL textures numa cache por (palavra de textura, tamanho do TSP) validada por um hash dos texels. Fora ainda: YUV, bump e
+paletas (cinza), UV de 16 bits em sprites só pelo caminho empacotado, blend por lista só aproximado. Verificado: o quadro da segalogo no zeebx
+mostra "PRESENTED BY" e o logotipo SEGA texturizados (`sa2g.gl.bmp`).

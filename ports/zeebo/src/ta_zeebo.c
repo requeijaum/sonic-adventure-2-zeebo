@@ -1,20 +1,32 @@
-/* The TA's parameter stream as the game wrote it (the store queue ring, sq_zeebo.c), read at kmRender into triangles for the
- * applet to draw: screen-space positions, a color per vertex. Textures are not read yet: a textured vertex takes its base color.
+/* The TA's parameter stream as the game wrote it (the store queue ring, sq_zeebo.c), read at kmRender into batches of triangles
+ * for the applet to draw: screen-space positions, a color and UVs per vertex, and each batch's polygon state (texture, TSP, ISP).
+ * zeeboa_ta_decode turns the texture a batch names into RGBA from the video memory (zeebo_vram, shinobi_zeebo.c).
  *
  * Parameter layout (the PowerVR TA's): word 0 is the control word: bits 31-29 the type (0 end of list, 1 user clip, 2 object
  * list set, 4 polygon or modifier header, 5 sprite header, 7 vertex), bit 28 the end of a strip, bits 5-4 the color type (0
  * packed, 1 floats, 2 and 3 intensity), bit 3 texture, bit 2 offset color, bit 0 16-bit UVs. Parameters are 32 bytes, or 64 for
- * a header with an offset or volume color and for float colors with texture or sprites. */
+ * a header with an offset or volume color and for float colors with texture or sprites. A polygon header's words 1 to 3 are the
+ * ISP/TSP instruction, the TSP instruction and the texture control word. */
 #include <stddef.h>
 
 extern unsigned zeebo_sq_ring[];
+extern unsigned char zeebo_vram[];
 
 #define TA_RING_MASK 0xFFFFF
-#define TA_MAX_VERTS 60000
+#define TA_MAX_VERTS 90000
+#define TA_MAX_BATCHES 4096
 
-static float ta_xy[TA_MAX_VERTS][2];
+struct ta_batch {
+    unsigned isp, tsp, tex;
+    unsigned list;
+    unsigned first, count;
+};
+
+static float ta_pos[TA_MAX_VERTS][4]; /* x, y, u, v */
 static unsigned char ta_rgba[TA_MAX_VERTS][4];
 static unsigned ta_count;
+static struct ta_batch ta_batches[TA_MAX_BATCHES];
+static unsigned ta_nbatches;
 unsigned zeebo_ta_frames;
 unsigned zeebo_ta_unknown;
 
@@ -40,21 +52,8 @@ static unsigned char byte01(float v)
     return (unsigned char)(v * 255.0F);
 }
 
-static void put(float x, float y, const unsigned char *c)
-{
-    if (ta_count < TA_MAX_VERTS) {
-        ta_xy[ta_count][0] = x;
-        ta_xy[ta_count][1] = y;
-        ta_rgba[ta_count][0] = c[0];
-        ta_rgba[ta_count][1] = c[1];
-        ta_rgba[ta_count][2] = c[2];
-        ta_rgba[ta_count][3] = c[3];
-        ta_count++;
-    }
-}
-
 struct sv {
-    float x, y;
+    float x, y, u, v;
     unsigned char c[4];
 };
 
@@ -66,21 +65,59 @@ static void packed(unsigned argb, unsigned char *c)
     c[3] = (unsigned char)(argb >> 24);
 }
 
+static void put(const struct sv *s)
+{
+    if (ta_count < TA_MAX_VERTS) {
+        ta_pos[ta_count][0] = s->x;
+        ta_pos[ta_count][1] = s->y;
+        ta_pos[ta_count][2] = s->u;
+        ta_pos[ta_count][3] = s->v;
+        ta_rgba[ta_count][0] = s->c[0];
+        ta_rgba[ta_count][1] = s->c[1];
+        ta_rgba[ta_count][2] = s->c[2];
+        ta_rgba[ta_count][3] = s->c[3];
+        ta_count++;
+        ta_batches[ta_nbatches - 1].count++;
+    }
+}
+
+static void begin_batch(unsigned isp, unsigned tsp, unsigned tex, unsigned list)
+{
+    if (ta_nbatches < TA_MAX_BATCHES) {
+        struct ta_batch *b = &ta_batches[ta_nbatches++];
+
+        b->isp = isp;
+        b->tsp = tsp;
+        b->tex = tex;
+        b->list = list;
+        b->first = ta_count;
+        b->count = 0;
+    }
+}
+
 static void flush_strip(const struct sv *s, unsigned n)
 {
     unsigned i;
 
     for (i = 2; i < n; i++) {
-        const struct sv *a = (i & 1) ? &s[i - 1] : &s[i - 2];
-        const struct sv *b = (i & 1) ? &s[i - 2] : &s[i - 1];
-
-        put(a->x, a->y, a->c);
-        put(b->x, b->y, b->c);
-        put(s[i].x, s[i].y, s[i].c);
+        put((i & 1) ? &s[i - 1] : &s[i - 2]);
+        put((i & 1) ? &s[i - 2] : &s[i - 1]);
+        put(&s[i]);
     }
 }
 
-static void list(const unsigned *w, unsigned n)
+static void uv_of(const unsigned *w, int uv16, float *u, float *v)
+{
+    if (uv16) {
+        *u = f(w[4] & 0xFFFF0000u);
+        *v = f(w[4] << 16);
+    } else {
+        *u = f(w[4]);
+        *v = f(w[5]);
+    }
+}
+
+static void list(const unsigned *w, unsigned n, unsigned list_no)
 {
     unsigned pos = 0;
     unsigned hdr = 0;           /* the last polygon header's control word */
@@ -89,6 +126,8 @@ static void list(const unsigned *w, unsigned n)
     struct sv strip[256];
     unsigned ns = 0;
 
+    ta_nbatches += 0;
+    begin_batch(0, 0, 0, list_no);
     while (pos < n) {
         unsigned ctl = w[pos];
         unsigned type = ctl >> 29;
@@ -107,7 +146,16 @@ static void list(const unsigned *w, unsigned n)
             hdr = ctl;
             sprite = (type == 5);
             ns = 0;
-            if (ct >= 2 && type == 4) {
+            begin_batch(w[pos + 1], w[pos + 2], (ctl & 8) ? w[pos + 3] : 0, list_no);
+            if (type == 5) {
+                unsigned char c[4];
+
+                packed(w[pos + 4], c);
+                face[0] = c[0];
+                face[1] = c[1];
+                face[2] = c[2];
+                face[3] = c[3];
+            } else if (ct >= 2) {
                 face[3] = byte01(f(w[pos + 4]));
                 face[0] = byte01(f(w[pos + 5]));
                 face[1] = byte01(f(w[pos + 6]));
@@ -122,53 +170,68 @@ static void list(const unsigned *w, unsigned n)
             unsigned ct = (hdr >> 4) & 3;
             int tex = (hdr >> 3) & 1;
             unsigned size = 8;
-            unsigned char c[4];
+            struct sv a, b, c, d;
+            struct sv s;
 
             if (sprite) {
-                const unsigned char white[4] = {255, 255, 255, 255};
-                float ax = f(w[pos + 1]), ay = f(w[pos + 2]);
-                float bx = f(w[pos + 4]), by = f(w[pos + 5]);
-                float cx = f(w[pos + 7]), cy = f(w[pos + 8]);
-                float dx = f(w[pos + 10]), dy = f(w[pos + 11]);
-
-                (void)white;
-                put(ax, ay, face);
-                put(bx, by, face);
-                put(cx, cy, face);
-                put(ax, ay, face);
-                put(cx, cy, face);
-                put(dx, dy, face);
+                a.c[0] = b.c[0] = c.c[0] = d.c[0] = face[0];
+                a.c[1] = b.c[1] = c.c[1] = d.c[1] = face[1];
+                a.c[2] = b.c[2] = c.c[2] = d.c[2] = face[2];
+                a.c[3] = b.c[3] = c.c[3] = d.c[3] = face[3];
+                a.x = f(w[pos + 1]);
+                a.y = f(w[pos + 2]);
+                b.x = f(w[pos + 4]);
+                b.y = f(w[pos + 5]);
+                c.x = f(w[pos + 7]);
+                c.y = f(w[pos + 8]);
+                d.x = f(w[pos + 10]);
+                d.y = f(w[pos + 11]);
+                /* the UVs, packed 16 bit: A's and B's words 13 and 14, C's 15 (the sprite's fourth is derived) */
+                a.u = f(w[pos + 13] & 0xFFFF0000u);
+                a.v = f(w[pos + 13] << 16);
+                b.u = f(w[pos + 14] & 0xFFFF0000u);
+                b.v = f(w[pos + 14] << 16);
+                c.u = f(w[pos + 15] & 0xFFFF0000u);
+                c.v = f(w[pos + 15] << 16);
+                d.u = a.u + c.u - b.u;
+                d.v = a.v + c.v - b.v;
+                put(&a);
+                put(&b);
+                put(&c);
+                put(&a);
+                put(&c);
+                put(&d);
                 pos += 16;
                 break;
             }
             if (ct == 1 && tex) {
                 size = 16;
             }
+            s.u = s.v = 0.0F;
+            if (tex) {
+                uv_of(&w[pos], (int)(hdr & 1), &s.u, &s.v);
+            }
             if (ct == 0) {
-                packed(w[pos + (tex ? 6 : 6)], c);
+                packed(w[pos + 6], s.c);
             } else if (ct == 1) {
                 unsigned o = tex ? 8 : 4;
 
-                c[3] = byte01(f(w[pos + o]));
-                c[0] = byte01(f(w[pos + o + 1]));
-                c[1] = byte01(f(w[pos + o + 2]));
-                c[2] = byte01(f(w[pos + o + 3]));
+                s.c[3] = byte01(f(w[pos + o]));
+                s.c[0] = byte01(f(w[pos + o + 1]));
+                s.c[1] = byte01(f(w[pos + o + 2]));
+                s.c[2] = byte01(f(w[pos + o + 3]));
             } else {
                 float in = f(w[pos + 6]);
 
-                c[0] = byte01(f(w[pos + 6]) * (face[0] / 255.0F));
-                c[1] = byte01(in * (face[1] / 255.0F));
-                c[2] = byte01(in * (face[2] / 255.0F));
-                c[3] = face[3];
+                s.c[0] = byte01(in * (face[0] / 255.0F));
+                s.c[1] = byte01(in * (face[1] / 255.0F));
+                s.c[2] = byte01(in * (face[2] / 255.0F));
+                s.c[3] = face[3];
             }
             if (ns < 256) {
-                strip[ns].x = f(w[pos + 1]);
-                strip[ns].y = f(w[pos + 2]);
-                strip[ns].c[0] = c[0];
-                strip[ns].c[1] = c[1];
-                strip[ns].c[2] = c[2];
-                strip[ns].c[3] = c[3];
-                ns++;
+                s.x = f(w[pos + 1]);
+                s.y = f(w[pos + 2]);
+                strip[ns++] = s;
             }
             if (ctl & 0x10000000) {
                 flush_strip(strip, ns);
@@ -194,20 +257,170 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
 
     (void)lists;
     ta_count = 0;
+    ta_nbatches = 0;
     for (k = 0; k < 3; k++) {
         unsigned b = (unsigned)base[order[k]];
         unsigned n = (unsigned)(cursor[order[k]] - base[order[k]]);
 
         if (n > 0 && n < 0x100000) {
-            list(&zeebo_sq_ring[((b & 0x3FFFFFF) >> 2) & TA_RING_MASK], n);
+            list(&zeebo_sq_ring[((b & 0x3FFFFFF) >> 2) & TA_RING_MASK], n, (unsigned)order[k]);
         }
     }
     zeebo_ta_frames++;
 }
 
-unsigned zeebo_ta_triangles(const float **xy, const unsigned char **rgba)
+unsigned zeebo_ta_vertices(const float **pos, const unsigned char **rgba)
 {
-    *xy = &ta_xy[0][0];
+    *pos = &ta_pos[0][0];
     *rgba = &ta_rgba[0][0];
     return ta_count;
+}
+
+unsigned zeebo_ta_batch_count(void)
+{
+    return ta_nbatches;
+}
+
+void zeebo_ta_batch(unsigned i, unsigned *isp, unsigned *tsp, unsigned *tex, unsigned *list_no, unsigned *first, unsigned *count)
+{
+    *isp = ta_batches[i].isp;
+    *tsp = ta_batches[i].tsp;
+    *tex = ta_batches[i].tex;
+    *list_no = ta_batches[i].list;
+    *first = ta_batches[i].first;
+    *count = ta_batches[i].count;
+}
+
+/* ---- textures ---- */
+
+#define TEX_MAX 1024
+
+static unsigned tw_index(unsigned x, unsigned y, unsigned w, unsigned h)
+{
+    unsigned m = w < h ? w : h;
+    unsigned idx = 0, bit, i;
+
+    for (i = 0, bit = 1; bit < m; i++, bit <<= 1) {
+        idx |= ((y >> i) & 1u) << (2 * i);
+        idx |= ((x >> i) & 1u) << (2 * i + 1);
+    }
+    if (w > h) {
+        idx += (x / m) * m * m;
+    } else if (h > w) {
+        idx += (y / m) * m * m;
+    }
+    return idx;
+}
+
+static unsigned texel16(const unsigned char *p, unsigned fmt)
+{
+    unsigned v = (unsigned)p[0] | ((unsigned)p[1] << 8);
+    unsigned r, g, b, a;
+
+    if (fmt == 0) {
+        a = (v & 0x8000) ? 255 : 0;
+        r = ((v >> 10) & 31) * 255 / 31;
+        g = ((v >> 5) & 31) * 255 / 31;
+        b = (v & 31) * 255 / 31;
+    } else if (fmt == 1) {
+        a = 255;
+        r = ((v >> 11) & 31) * 255 / 31;
+        g = ((v >> 5) & 63) * 255 / 63;
+        b = (v & 31) * 255 / 31;
+    } else {
+        a = ((v >> 12) & 15) * 17;
+        r = ((v >> 8) & 15) * 17;
+        g = ((v >> 4) & 15) * 17;
+        b = (v & 15) * 17;
+    }
+    return r | (g << 8) | (b << 16) | (a << 24);
+}
+
+static unsigned ilog2(unsigned v)
+{
+    unsigned n = 0;
+
+    while (v > 1) {
+        v >>= 1;
+        n++;
+    }
+    return n;
+}
+
+/* the offsets of the mipmap chains' largest level, from the start of the surface (Kamui's tables, kmtex_kamui_lib.c) */
+static const unsigned texel16_off[11] = {6, 8, 16, 48, 176, 688, 2736, 10928, 43696, 174768, 699056};
+static const unsigned vq_index_off[11] = {1, 2, 6, 22, 86, 342, 1366, 5462, 21846, 87382, 349526};
+static const unsigned vq_index_bytes[11] = {0, 1, 4, 16, 64, 256, 1024, 4096, 16384, 65536, 262144};
+
+/* out: RGBA bytes, w*h of them (NULL: only the hash and the size). Returns 0 when the texture cannot be read. *sum is a hash of what was read, for the caller's cache */
+int zeebo_ta_decode(unsigned tex, unsigned tsp, unsigned char *out, int *w_out, int *h_out, unsigned *sum)
+{
+    unsigned w = 8u << ((tsp >> 3) & 7);
+    unsigned h = 8u << (tsp & 7);
+    unsigned addr = (tex & 0x1FFFFF) << 3;
+    unsigned fmt = (tex >> 27) & 7;
+    int twiddled = !((tex >> 26) & 1);
+    int vq = (int)((tex >> 30) & 1);
+    int mip = (int)((tex >> 31) & 1);
+    unsigned x, y, hash = 2166136261u, i;
+    const unsigned char *src;
+    unsigned lw = ilog2(w);
+
+    if (w > TEX_MAX || h > TEX_MAX || addr >= 0x800000u) {
+        return 0;
+    }
+    src = &zeebo_vram[addr];
+    if (vq) {
+        const unsigned char *idx = src + 2048;
+
+        if (mip) {
+            idx += vq_index_off[lw] - vq_index_bytes[lw];
+        }
+        for (y = 0; out && y < h; y++) {
+            for (x = 0; x < w; x++) {
+                unsigned blk = idx[tw_index(x >> 1, y >> 1, w >> 1, h >> 1)];
+                unsigned t = ((x & 1) << 1) | (y & 1);
+                unsigned px = texel16(&src[blk * 8 + t * 2], fmt);
+
+                out[(y * w + x) * 4] = (unsigned char)px;
+                out[(y * w + x) * 4 + 1] = (unsigned char)(px >> 8);
+                out[(y * w + x) * 4 + 2] = (unsigned char)(px >> 16);
+                out[(y * w + x) * 4 + 3] = (unsigned char)(px >> 24);
+            }
+        }
+        for (i = 0; i < 2048 + (w * h) / 4 && i < 4096; i++) {
+            hash = (hash ^ src[i]) * 16777619u;
+        }
+    } else if (fmt <= 2) {
+        const unsigned char *base = src;
+
+        if (mip && twiddled) {
+            base += texel16_off[lw];
+        }
+        for (y = 0; out && y < h; y++) {
+            for (x = 0; x < w; x++) {
+                unsigned o = twiddled ? tw_index(x, y, w, h) : y * w + x;
+                unsigned px = texel16(&base[o * 2], fmt);
+
+                out[(y * w + x) * 4] = (unsigned char)px;
+                out[(y * w + x) * 4 + 1] = (unsigned char)(px >> 8);
+                out[(y * w + x) * 4 + 2] = (unsigned char)(px >> 16);
+                out[(y * w + x) * 4 + 3] = (unsigned char)(px >> 24);
+            }
+        }
+        for (i = 0; i < w * h * 2 && i < 4096; i++) {
+            hash = (hash ^ base[i]) * 16777619u;
+        }
+    } else {
+        /* YUV, bump and palette formats: a flat gray until they are read */
+        for (i = 0; out && i < w * h; i++) {
+            out[i * 4] = out[i * 4 + 1] = out[i * 4 + 2] = 160;
+            out[i * 4 + 3] = 255;
+        }
+        hash ^= fmt;
+    }
+    *w_out = (int)w;
+    *h_out = (int)h;
+    *sum = hash;
+    return 1;
 }

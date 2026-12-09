@@ -30,8 +30,6 @@ sdk/ninja/kmglobal_kamui_lib.c
 sdk/ninja/kmimem_kamui_lib.c
 sdk/ninja/kmsrvice_kamui_lib.c
 sdk/ninja/kmsurfac_kamui_lib.c
-sdk/ninja/kmtex_kamui_lib.c
-sdk/ninja/kmvertex_kamui_lib.c
 sdk/ninja/kmvtxbuf_kamui_lib.c
 sdk/ninja/kmvtxlst_kamui_lib.c
 sdk/ninja/tactrl_kamui_lib.c
