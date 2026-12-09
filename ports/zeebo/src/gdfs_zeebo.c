@@ -27,6 +27,12 @@ struct zfile_handle {
 
 static struct zfile_handle handles[HANDLES];
 static char cwd[PATH_BYTES];
+/* the directory the game changed to ("sonic2"): the audio side builds its file names from it */
+const char *zeebo_gdfs_cwd(void)
+{
+    return cwd;
+}
+
 static GDFS_ERRFUNC global_err_func;
 static void *global_err_obj;
 

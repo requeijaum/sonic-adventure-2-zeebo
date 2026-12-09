@@ -14,6 +14,7 @@ int selftest_jump(void);
 int selftest_vms(void);
 int selftest_fibers(void);
 int zfile_init(IShell *shell);
+void zaudio_init(IShell *shell);
 int zfile_selftest(void);
 int sa2g_start(void) __attribute__((weak));
 void sa2g_step(void) __attribute__((weak));
@@ -706,6 +707,7 @@ static boolean sa2z_event(IApplet *pi, AEEEvent ev, uint16 w, uint32 dw)
             sa2z_make_texture(me);
         }
         DBGPRINTF("SA2Z zfile init=%d selftest=%d", zfile_init(me->a.m_pIShell), zfile_selftest());
+        zaudio_init(me->a.m_pIShell);
         if (sa2g_start) {
             DBGPRINTF("SA2Z game start=%d", sa2g_start());
         }

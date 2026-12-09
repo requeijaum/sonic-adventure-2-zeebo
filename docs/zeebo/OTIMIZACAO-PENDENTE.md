@@ -177,3 +177,18 @@ do SA1 fica em `ports/zeebo/check.sh`, não em `tools/`):
 - Faltava o estado real do P3 (já feito em parte) e as flags de compilação reais do SA2 (`-O2` no jogo).
 - Itens do SA1 não conferidos no SA2: `-ffp-contract=off`, `-O3` por arquivo, `GL_FIXED`/`SMLAD` (hipóteses do SA1, sem medida).
 - Fora deste documento, de propósito: áudio e FMV (marco Z5 do plano) e o fato de o SA2 ainda não ter `roadmap.md`/`todo.md`.
+
+---
+
+## Áudio: itens pendentes (09/12/2026)
+
+Feito: BGM por `ADXT_*` -> IMedia/MP3 (`PATCHES.md`, "Áudio, primeiro caminho"). Falta, em ordem de impacto no que se ouve:
+1. **Todos os MP3 do disco**: só `title`, `c_escap1`(+`_lp`), `item_get` foram convertidos. Sem MP3 a faixa fica muda (STOP). Converter as 137 (~165 MiB estimados) e checar o `_lp` de cada uma das 88 com laço; o laço é emendado só pelo aviso `DONE` (vão de emenda não medido).
+2. **SFX (`sd*`, ~30 funções; 149 arquivos de stub)**: nada toca. Opção recomendada no relatório de áudio: amostras em tempo de execução num mixer (`IMediaPCM`), bancos SMLT v2 (SMPB de estágio com offset 0xFFFFFFFF ainda sem origem). Limite do aparelho: 4 objetos codificados + 4 MIDI ao mesmo tempo.
+3. **Vozes** (`ADXT_StartAfs`, `event_adx*.afs`, 2678 clipes): hoje PLAYEND imediato. Converter para IMA ADPCM e tocar de buffer (pool ≤4 objetos, um deles é o MP3 da música).
+4. **FMV** (`mw*`/`SFD_*`, 10 .SFD, 159 MiB): sem som nem imagem.
+5. **`ADXT_GetTime`** vem do relógio da plataforma, não do DSP: pode divergir da posição real após pausa/stall (usado por `music_time`).
+6. **`IMEDIA_EnableChannelShare(TRUE)`** não é chamado; necessário (hipótese, não testada) para mais de uma mídia ao mesmo tempo.
+7. **Sem medida no aparelho**: latência, custo de CPU do IMedia/arquivo, comportamento de Pause/Resume e do `DONE` no DSP real.
+8. **Clipping**: pico 32767 nas janelas de música; separar se vem do MP3 (normalização do conversor) ou do mixer do zeebx.
+9. **Funções `ADXT_*` restantes ainda stub** (GetNumSmpl, GetSfreq, SetOutPan, ...): hoje não chamadas pelo jogo nesses caminhos; revisar se um caminho novo as chamar (`zeebo_stub_hit` mostra).

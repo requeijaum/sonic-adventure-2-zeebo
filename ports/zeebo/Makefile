@@ -32,7 +32,7 @@ BREW := $(COMMON) -DDYNAMIC_APP -DBREW_STATIC_APP -DAEE_SIMULATOR=0 -D'__declspe
 TREE := $(COMMON) -DNONMATCHING -DZEEBO -DNDEBUG -I$(SRC)/include -isystem $(ROOT)/tools/sh4zam/include -include $(SRC)/include/zeebo_prelude.h \
        -I$(ROOT)/sdk/include -I$(ROOT)/src
 
-OBJS := $(BUILD)/hello.o $(BUILD)/selftest.o $(BUILD)/prs_zeebo.o $(BUILD)/setjmp_zeebo.o $(BUILD)/vmsasm_zeebo.o $(BUILD)/fiber_zeebo_s.o $(BUILD)/fiber_zeebo.o $(BUILD)/sg_syfb.o $(BUILD)/memset.o $(BUILD)/memcpy.o $(BUILD)/zfile_zeebo.o $(BUILD)/zeebo_egl.o $(BUILD)/sdk-egl-1x.o $(BUILD)/sdk-gles-1x.o $(BUILD)/sdk-gles-ext.o $(BUILD)/AEEModGen.o $(BUILD)/AEEAppGen.o
+OBJS := $(BUILD)/hello.o $(BUILD)/selftest.o $(BUILD)/prs_zeebo.o $(BUILD)/setjmp_zeebo.o $(BUILD)/vmsasm_zeebo.o $(BUILD)/fiber_zeebo_s.o $(BUILD)/fiber_zeebo.o $(BUILD)/sg_syfb.o $(BUILD)/memset.o $(BUILD)/memcpy.o $(BUILD)/zfile_zeebo.o $(BUILD)/zaudio_zeebo.o $(BUILD)/zeebo_egl.o $(BUILD)/sdk-egl-1x.o $(BUILD)/sdk-gles-1x.o $(BUILD)/sdk-gles-ext.o $(BUILD)/AEEModGen.o $(BUILD)/AEEAppGen.o
 
 LIBGCC := $(dir $(shell $(CC) $(ARCH) -print-libgcc-file-name))
 LDLIBS := -L$(LIBGCC) -lgcc
@@ -80,6 +80,9 @@ $(BUILD)/memcpy.o: $(ROOT)/sdk/runtime/memcpy.c | $(BUILD)
 $(BUILD)/vmsasm_zeebo.o: $(SRC)/src/vmsasm_zeebo.c | $(BUILD)
 	@echo "  CC   vmsasm_zeebo.c"
 	@$(CC) $(TREE) -o $@ $<
+$(BUILD)/zaudio_zeebo.o: $(SRC)/platform/zaudio_zeebo.c | $(BUILD)
+	@echo "  CC   zaudio_zeebo.c"
+	@$(CC) $(BREW) -I$(SRC)/include -o $@ $<
 $(BUILD)/zeebo_egl.o: $(SRC)/platform/zeebo_egl.c | $(BUILD)
 	@echo "  CC   zeebo_egl.c"
 	@$(CC) $(BREW) -I$(SRC)/platform -o $@ $<
@@ -124,7 +127,7 @@ limpar:
 #   SA2_OBJ=build/zeebo/res SA2_OPT="-O2 ..." python3 tools/zeebo/arm_census.py ...; python3 tools/zeebo/link_census.py build/zeebo/res
 #   make game          build/zeebo/sa2g.mod
 RES        := $(BUILD)/res
-APPLET_O   := $(addprefix $(BUILD)/,hello.o selftest.o zfile_zeebo.o zeebo_egl.o sdk-egl-1x.o sdk-gles-1x.o sdk-gles-ext.o AEEModGen.o AEEAppGen.o game_entry.o)
+APPLET_O   := $(addprefix $(BUILD)/,hello.o selftest.o zfile_zeebo.o zaudio_zeebo.o zeebo_egl.o sdk-egl-1x.o sdk-gles-1x.o sdk-gles-ext.o AEEModGen.o AEEAppGen.o game_entry.o)
 GAME_O     := $(APPLET_O) $(shell cat $(RES)/resident_objs.txt 2>/dev/null)
 # what the programs take from the resident (kept against --gc-sections) and the sizes of their regions: tools/zeebo/link_programs.py
 ZOVL_U     := $(addprefix -u ,$(shell cat $(BUILD)/progs/needed_symbols.txt 2>/dev/null))
