@@ -79,3 +79,62 @@ upload só por carimbo da VRAM e decodificação preguiçosa.
 
 Não feito neste documento: áudio (ADX→MP3/ADPCM) e FMV (10 `.sfd` via `pl_mpeg`), que são o marco Z5 do plano
 (`PLANO-PORT-SA2-ZEEBO.md`).
+
+---
+
+# Dicas do SA1 Zeebo para acelerar o SA2
+
+Levantadas em 09/12/2026 da história do SA1 (391 commits, 20/11 a 08/12/2026, branch `zeebo-port` de
+`~/projects/sonic-adventure-zeebo`) e dos docs dele em `ports/zeebo/docs/` (`otimizacoes-propostas.md`, `pdca-build.md`,
+`licoes-sonic-mania-dreamcast.md`, `qwen-cpu-zeebo-uteis.md`, `relatorio-oportunidades-otimizacao-2026-12-03.md`).
+Os docs de Mania, GTA3, RE4DC e Qwen são estudo de técnica: nada copiado; manter assim (licenças diferentes).
+
+## Cronologia resumida do SA1 (referência de ritmo)
+- 20–21/11: port BREW/ARM11/GLES1.1 nasce; `zkamui` (stubs de Kamui), bench float soft x ponto fixo, texturas no GLES, logo SEGA no zeebx.
+- 22/11: filmes Sofdec tocando com `pl_mpeg` (vídeo 00:30, som pelo `IMedia` 00:35, leitura de bits mais rápida, pulo de quadros B); kernels do `njModel` e luz em C.
+- 23/11: lote de strips opacos, perfil por task (`PROF=1`), PRS, overlays para os 204 eventos, matriz de fases no ryzen, build 453 s -> 41 s.
+- 24/11: áudio completo (MP3 pelo DSP, vozes IMA ADPCM, mixer por software, SFX renderizados no host).
+- 25–26/11: Z-Pad, menu de debug, cortes de RAM, distância de desenho configurável (padrão 50%), NN10 fechado.
+- 01/12: filmes 448p, HUD de profiler em tela, 3D em sub-resolução com HUD nativa 480p, censo de 15.955 texturas.
+- 02–03/12: 18 + 40 wrappers `f__*` de `asm.o` trocados por C/ASM ARM1136, `sqrtf`/`sa_fsrra` em inteiro (`UMULL`), culling e LOD de animação/IA, ZPAK v1 + ZSF2 (eNAND 1,52 GB -> 418 MB).
+- 04/12: PT-BR (menus e texturas em pak próprio, com gate de desenho). 08/12: gates de áudio e release.
+Do primeiro quadro ao jogo completo (áudio, FMV, PT-BR): ~18 dias de calendário.
+
+## Otimização (onde está o ganho)
+1. **Trocar os `f__*` por C e ASM ARM1136** (`SMULL`/`SMLAL`/`CLZ`/`LDMIA`/`STMIA`, `UXTB16`). Foi o grande ganho do SA1.
+   Referência: `ports/zeebo/zarm11_asm.h` (212 linhas) e `zfpu.c` (44 entradas nativas). Funções quentes que o SA1 listou:
+   `sa_ftrv`, `vector_inner_product*`, `matrix_calc_point`, `polygon_find_*`, `njProjectScreen`, `njClipZ`.
+   Validar com paridade no host (`host-selftest`) + fuzz + `novfp.sh` + `instr.sh` + `hash_ref`.
+2. **Culling/LOD antes de transformar** rendeu mais que micro-otimização: distância de desenho 50%, corte de animação
+   distante, LOD de IA (Tails), poda de `polygon_sweep`. No SA2: descartar entradas de `world_land_draw_entries` fora do
+   frustum antes do drawer direto.
+3. **Cache de matriz:** cache da modelview cortou 34% das `LoadMatrixx`; inversa de matriz nos welds com cache por
+   comparação (até ~4%); identidade empilhada deve virar cópia no lugar de `mul4x4`; não recalcular `njDetMatrix` sem mudança.
+4. **Estado GL:** o batching opaco do SA1 já funcionava (6 draws/quadro); 155 de 161 draws eram translúcidos, um por strip, e a
+   ordem por z impede agrupar. Juntar strips sem vértices degenerados desenha geometria espúria (10.659 pixels diferentes):
+   só unir com degenerados.
+5. **Texturas:** 16 bpp (`TEX16`), modo PS1 PALETTE4/8 + Fast-Alpha, ATITC (sem encoder ainda); upload só no começo do quadro
+   (GPU Adreno com binning não gosta de alterar textura já usada no quadro).
+6. **Resolução dinâmica:** 3D em sub-resolução + HUD 2D nativa via `glCopyTexSubImage2D`. Só ajuda fill; o gargalo é CPU.
+7. **Compilação:** `-O3` só nos arquivos quentes e `-Os` no resto; sem `-ffast-math`; manter `-ffp-contract=off`,
+   `-fno-strict-aliasing`, `-fwrapv`, `-mfloat-abi=soft`.
+
+## Processo (como acelerar o desenvolvimento)
+8. **Build 453 s -> 41 s:** `gen_traps` lê o ELF direto, `gen_ovl` com dicionário e cache por conteúdo (inclui o hash do
+   compressor), `flock`, `-MMD`. Ciclo 2 do PDCA (`pdca-build.md`): `make all` como pré-requisito, cortar cópias de 100 MB,
+   cache por hash de `full.o`, variantes como alvos que compartilham objetos, `lld` no lugar do `ld`. O SA2 tem 865 objetos
+   e 68 overlays: o cache por conteúdo vale a pena.
+9. **Gate de regressão por hash de quadro** (`hash_ref.sh`, `frame_hash.sh`, `check.sh`, `hash_gate.sh`): toda otimização do
+   SA1 foi provada com "hash IGUAL". No SA2 hoje é `glReadPixels` em ~8 quadros; vale padronizar em script.
+10. **Instrumentação por função antes de mexer:** histograma por endereço de retorno (`tools/instr.sh`), `prof_report.py`, HUD de
+    profiler em tela (CPU/GPU/tasks/timeline 64F), contadores `vprof`. Perdeu-se ~1,5 h no SA2 com kernels Chunk que valiam 0,13%.
+11. **Matriz de fases no ryzen** (`remote_matrix.sh` no SA1; `tools/zeebo/ryzen.sh` no SA2), julgando por contato-visão + ms/quadro.
+12. **Telemetria de softlock/eventos** junto com `check.sh` (sequência de teclas e conferência).
+13. **Documentação como trilho:** roadmap com estado real, handoff por dia, auditoria contra fonte primária (o SA1 corrigiu o
+    próprio relatório de áudio/SD depois da auditoria).
+
+## Ressalvas herdadas do SA1
+- O zeebx não cobra o custo de GL nem de pixels: decidir ganho real com `FPSHUD=1` no Zeebo físico.
+- Hipóteses não medidas no SA1: `SMLAD`/`SMUAD` (risco de overflow em Q15 sem normalizar) e faixa do `GL_FIXED` (Q16.16, ±32767,99998).
+- `aee_GetUpTimeMS` chamado 396 vezes por quadro: cachear por tique derruba a resolução do timer do engine (60 Hz); investigar o uso antes.
+- O SA1 não tinha a exigência de bit-compatibilidade com o SH-4 que o SA2 tem (oráculo): ponto fixo muda arredondamento.
