@@ -1,0 +1,84 @@
+# SA2 port, Z1: the bring-up applet (ports/zeebo/hello). Same pipeline as the SA1 port:
+# arm-none-eabi-gcc -> ld (elf2mod.x) -> elf2mod.exe under wine -> .mod, run on zeebx.
+#
+#   make            build/zeebo/sa2z.mod + sa2z.mif
+#   make run        zeebx run, 12 s, the game log grepped for SA2Z lines
+#   make novfp      no VFP instruction in the objects
+#   make limpar
+ROOT    := $(abspath $(CURDIR)/../..)
+-include $(CURDIR)/local.mk
+VENDOR  ?= $(abspath $(ROOT)/../zeebo_demoscene/vendor)
+BUILD   := $(ROOT)/build/zeebo
+SRC     := $(CURDIR)
+CC      := arm-none-eabi-gcc
+LD      := arm-none-eabi-ld
+OBJDUMP := arm-none-eabi-objdump
+APP     := sa2z
+
+GEN_DIR  := $(VENDOR)/zeebo/samples/samples/conftest_source/conftest
+LDSCRIPT := $(VENDOR)/toolset/bin/elf2mod/src/gnu/elf2mod.x
+ELF2MOD  := $(VENDOR)/toolset/bin/elf2mod.exe
+
+ARCH := -march=armv6 -mcpu=arm1136j-s -mfloat-abi=soft -mapcs-frame -mno-thumb-interwork
+COMMON := -c -Os -fno-builtin -ffreestanding -nostdinc -fno-common -ffunction-sections \
+          -fno-unwind-tables -fno-asynchronous-unwind-tables $(ARCH) -Wall -Wno-unused-function \
+          -ffile-prefix-map=$(ROOT)=. -ffile-prefix-map=$(VENDOR)=vendor \
+          -I$(shell $(CC) -print-file-name=include)
+# BREW's applet files: the SDK's headers
+BREW := $(COMMON) -DDYNAMIC_APP -DBREW_STATIC_APP -DAEE_SIMULATOR=0 -D'__declspec(x)=' \
+        -I$(SRC)/hello -I$(VENDOR)/shadow40/inc -I$(VENDOR)/inc -I$(VENDOR)/brew40/sdk/inc \
+        -I$(VENDOR)/brew40/sdk/inc/gles/gles_1_1
+# the tree's own sources (ported code): the tree's headers, none of BREW's
+TREE := $(COMMON) -DNONMATCHING -DZEEBO -DNDEBUG -I$(ROOT)/sdk/include -I$(ROOT)/src
+
+OBJS := $(BUILD)/hello.o $(BUILD)/selftest.o $(BUILD)/prs_zeebo.o $(BUILD)/AEEModGen.o $(BUILD)/AEEAppGen.o
+
+LIBGCC := $(dir $(shell $(CC) $(ARCH) -print-libgcc-file-name))
+LDLIBS := -L$(LIBGCC) -lgcc
+TARGET := $(BUILD)/$(APP).mod
+MIF    := $(BUILD)/$(APP).mif
+
+.SECONDARY:
+.DEFAULT_GOAL := tudo
+.PHONY: tudo run novfp limpar
+tudo: $(TARGET) $(MIF)
+
+$(BUILD):
+	@mkdir -p $(BUILD)
+
+$(BUILD)/hello.o: $(SRC)/hello/hello.c | $(BUILD)
+	@echo "  CC   hello.c"
+	@$(CC) $(BREW) -o $@ $<
+$(BUILD)/selftest.o: $(SRC)/hello/selftest.c $(SRC)/hello/selftest_data.h | $(BUILD)
+	@echo "  CC   selftest.c"
+	@$(CC) $(COMMON) -I$(SRC)/hello -o $@ $<
+$(BUILD)/prs_zeebo.o: $(SRC)/src/prs_zeebo.c | $(BUILD)
+	@echo "  CC   prs_zeebo.c"
+	@$(CC) $(TREE) -o $@ $<
+$(BUILD)/AEEModGen.o: $(GEN_DIR)/AEEModGen.c | $(BUILD)
+	@echo "  CC   AEEModGen.c (SDK)"
+	@$(CC) $(BREW) -o $@ $<
+$(BUILD)/AEEAppGen.o: $(GEN_DIR)/AEEAppGen.c | $(BUILD)
+	@echo "  CC   AEEAppGen.c (SDK)"
+	@$(CC) $(BREW) -o $@ $<
+
+$(BUILD)/$(APP).elf: $(OBJS) $(LDSCRIPT)
+	@echo "  LD   $@"
+	@$(LD) --emit-relocs -T $(LDSCRIPT) -o $@ $(OBJS) $(LDLIBS)
+
+$(TARGET): $(BUILD)/$(APP).elf $(ELF2MOD)
+	@echo "  MOD  $@"
+	@WINEDEBUG=-all wine $(ELF2MOD) -output $@ $<
+
+$(MIF): $(SRC)/tools/gen_mif.py | $(BUILD)
+	@python3 $(SRC)/tools/gen_mif.py $@ 0x0BE07101
+
+run: $(TARGET) $(MIF)
+	@ZEEBX_GPU=0 zeebx run $(TARGET) --seconds=12 2>&1 | grep -E "SA2Z|erro|fault|panic" || true
+
+novfp: $(OBJS)
+	@n=$$($(OBJDUMP) -d $(OBJS) | grep -cE "[[:space:]](vldr|vstr|vmov|vadd|vsub|vmul|vdiv|vcvt|vcmp|vsqrt|vpush|vpop|vmrs|vmsr)[[:space:]]"); \
+	echo "VFP instructions: $$n"; test $$n -eq 0
+
+limpar:
+	@rm -rf $(BUILD)

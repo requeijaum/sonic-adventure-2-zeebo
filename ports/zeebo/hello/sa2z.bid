@@ -1,0 +1,8 @@
+#ifndef SA2Z_BID
+#define SA2Z_BID
+
+/* Class ID of the SA2 Zeebo port's bring-up applet. Private space 0x0BE070xx (GINGA 0x01, sa1hello 0x02,
+ * sa1z 0x03): this one is 0x0BE07101. */
+#define AEECLSID_SA2Z 0x0BE07101
+
+#endif /* SA2Z_BID */
