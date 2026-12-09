@@ -374,3 +374,10 @@ e índices plausíveis em +2048, e a decodificação sai com blocos de 2x2 repet
 (x/y no texel do codebook e no índice) não ficam legíveis. Como o texto do jogo é gerado em memória (`NJD_TEXATTR_TYPE_MEMORY`) e recomprimido por `reload_vq` /
 `quantize_channel` em `kmtex_kamui_lib.c` (o codebook e os índices são calculados pelo C do jogo), o defeito provável está nessa recompressão
 (`NONMATCHING` guardado), não no leitor do TA. Próximo: reduzir `reload_vq` a um caso (um texel branco) e comparar a VRAM.
+
+**HUD: `kmiVQalloc`.** Os dígitos do HUD vêm de `CONSOLE.PRS` (índices 5000-5010 de `console_texlist`), 11 PVRT 32x32 ARGB4444 *small VQ* prontos (nada de
+`reload_vq`). `njConvertSmallVQToMem` escreve o codebook em +0 e os índices em +0x800, e o alocador original empacota 8 texturas por página de 0x1000 para
+dividir o vão. O `kmiVQalloc` do port dava só `dwTextureSize` (512), então cada textura vizinha sobrescrevia o codebook/índices da outra. Agora reserva +0x800.
+Medido: score, tempo e vidas legíveis no quadro da fase. (Diagnóstico por subagente; simulação com os dados reais do PVM: 0 de 11 dígitos diferem do isolado.)
+Notas dos estudos: o run NÃO termina em ~121 s (era o `--seconds` da execução); o jogo segue na fase até o limite. Faltam 59 `SONIC2/EVENT/e00xx.prs`.
+Backlog: fog, sombras (volumes modificadores), render-to-texture, YUV/bump e som são zero-stubs (relatório em docs a atualizar).

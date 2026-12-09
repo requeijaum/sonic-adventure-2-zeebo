@@ -313,7 +313,10 @@ KMSTATUS kmiTXalloc(KMINT32 bytes, PKMSURFACEDESC surface)
 
 KMSTATUS kmiVQalloc(PKMSURFACEDESC surface)
 {
-    return kmiTXalloc((KMINT32)surface->uSize.dwTextureSize, surface);
+    /* Small VQ: the SDK writes the codebook at +0 and the indices at +0x800 whatever the codebook's size, and the original
+     * allocator packs 8 small textures per 0x1000 page to share that gap. A plain dwTextureSize block (512 for 32x32) makes
+     * neighbours overwrite each other's codebook and indices, so the gap is reserved here too */
+    return kmiTXalloc((KMINT32)surface->uSize.dwTextureSize + 0x800, surface);
 }
 
 KMSTATUS kmiABSalloc(KMINT32 bytes, PKMSURFACEDESC surface)
