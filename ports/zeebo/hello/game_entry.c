@@ -4,9 +4,7 @@
 #include "AEEStdLib.h"
 
 typedef struct { void *sp; void *data; } fbr_rec;
-extern unsigned char *zeebo_ram;
 void zeebo_rebase_all(void);
-#define RAM_BYTES 0x1000000
 int syFbrInit(void *work, int n);
 fbr_rec *syFbrConvertThreadToFiber(void *data);
 fbr_rec *syFbrCreateFiber(void *stack, unsigned size, void (*func)(void *), void *arg);
@@ -32,14 +30,6 @@ static void game_body(void *arg)
 
 int sa2g_start(void)
 {
-    /* the DC's 16 MB of RAM: from BREW's heap, so that its addresses sit above 0x0c000000 as the game expects (zeebo_prelude.h) */
-    unsigned char *raw = (unsigned char *)MALLOC(RAM_BYTES + 32);
-
-    if (!raw) {
-        return 3;
-    }
-    MEMSET(raw, 0, RAM_BYTES + 32);
-    zeebo_ram = (unsigned char *)(((unsigned long)raw + 31) & ~31ul);
     zeebo_rebase_all();
     if (syFbrInit(fbr_table, 4) != 0) {
         return 1;
@@ -86,4 +76,10 @@ void zeebo_log_stop(const char *what, const char *name, unsigned number)
     DBGPRINTF("SA2G STOP %s", what ? what : "?");
     DBGPRINTF("SA2G STOP name %s", name ? name : "?");
     DBGPRINTF("SA2G STOP number %x", (int)number);
+}
+
+/* BREW's heap for what the game's own (4 MB) does not hold: the programs' data snapshots */
+void *zeebo_malloc(unsigned bytes)
+{
+    return MALLOC(bytes);
 }

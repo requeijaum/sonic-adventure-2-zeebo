@@ -126,12 +126,15 @@ limpar:
 RES        := $(BUILD)/res
 APPLET_O   := $(addprefix $(BUILD)/,hello.o selftest.o zfile_zeebo.o zeebo_egl.o sdk-egl-1x.o sdk-gles-1x.o sdk-gles-ext.o AEEModGen.o AEEAppGen.o game_entry.o)
 GAME_O     := $(APPLET_O) $(shell cat $(RES)/resident_objs.txt 2>/dev/null)
+# what the programs take from the resident (kept against --gc-sections) and the sizes of their regions: tools/zeebo/link_programs.py
+ZOVL_U     := $(addprefix -u ,$(shell cat $(BUILD)/progs/needed_symbols.txt 2>/dev/null))
+ZOVL_DEFS  := $(addprefix --defsym ,$(shell cat $(BUILD)/progs/regions.txt 2>/dev/null))
 $(BUILD)/game_entry.o: $(SRC)/hello/game_entry.c | $(BUILD)
 	@echo "  CC   game_entry.c"
 	@$(CC) $(BREW) -o $@ $<
-$(BUILD)/sa2g.elf: $(GAME_O) $(LDSCRIPT)
+$(BUILD)/sa2g.elf: $(GAME_O) $(SRC)/elf2mod_sa2.x
 	@echo "  LD   $@"
-	@$(LD) --emit-relocs --gc-sections -u AEEMod_Load -u AEEClsCreateInstance -T $(LDSCRIPT) -o $@ $(GAME_O) $(LDLIBS)
+	@$(LD) --emit-relocs --gc-sections -u AEEMod_Load -u AEEClsCreateInstance $(ZOVL_U) $(ZOVL_DEFS) -T $(SRC)/elf2mod_sa2.x -o $@ $(GAME_O) $(LDLIBS)
 $(BUILD)/sa2g.mod: $(BUILD)/sa2g.elf $(ELF2MOD)
 	@echo "  MOD  $@"
 	@WINEDEBUG=-all wine $(ELF2MOD) -output $@ $<

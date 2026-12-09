@@ -341,8 +341,11 @@ int game_mode_step(void)
      * declaration would set it */
     switch ((state = &game_state)->mode) {
     case GAME_MODE_BOOT:
+        ZEEBO_BOOT_NOTE(0x1000);
         stage_boot();
+        ZEEBO_BOOT_NOTE(0x1001);
         cards = card_check();
+        ZEEBO_BOOT_NOTE(0x1002);
         if (cards != CARD_CHECK_OK) {
             if (cards == CARD_CHECK_NO_CARD) {
                 state->card_warning = CARD_WARNING_NO_CARD;
@@ -953,8 +956,10 @@ void system_boot_init(void)
     njSetBorderColor(0);
     ZEEBO_BOOT_NOTE(4);
     texture_buffer = syMalloc(TEXTURE_BUFFER_SIZE);
+    ZEEBO_BOOT_NOTE((unsigned)texture_buffer);
     ZEEBO_BOOT_NOTE(5);
     shape_buffer = syMalloc(SHAPE_BUFFER_SIZE);
+    ZEEBO_BOOT_NOTE((unsigned)shape_buffer);
     ZEEBO_BOOT_NOTE(6);
     frame_pacing_init(FRAME_BLANKS, FRAME_STEPS);
     ZEEBO_BOOT_NOTE(7);

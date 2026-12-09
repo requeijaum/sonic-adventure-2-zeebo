@@ -389,7 +389,7 @@ void zeebo_rebase_garden(void)
     unsigned i;
 
     for (i = 0; i < sizeof area_files / sizeof area_files[0]; i++) {
-        area_files[i].limit += (uintptr_t)zeebo_ram;
+        (void)i; /* ZA() is a constant here: nothing to add */
     }
 }
 #endif

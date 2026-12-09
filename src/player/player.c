@@ -51,7 +51,11 @@
 
 /* below this, a pointer in a model or motion file is still an offset from
  * the file's start */
+#ifdef ZEEBO
+#define FILE_OFFSET_LIMIT ZEEBO_FILE_OFFSET_LIMIT
+#else
 #define FILE_OFFSET_LIMIT 0x0c000000
+#endif
 
 /* a character past the mechs. character_constants holds its row, but no
  * source makes a player of it */

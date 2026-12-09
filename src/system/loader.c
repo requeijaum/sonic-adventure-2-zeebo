@@ -20,6 +20,9 @@
 #include "system/areas.h"
 #include "system/game_state.h"
 #include "system/loader.h"
+#ifdef ZEEBO
+#include "../../ports/zeebo/src/programs_zeebo.h"
+#endif
 #include "system/prs.h"
 #include "system/sbinit.h"
 
@@ -359,6 +362,15 @@ static Bool overlay_callback(const void *slot, Uint32 size, Uint32 header_size,
 {
     uintptr_t base = (uintptr_t)slot;
 
+#ifdef ZEEBO
+    /* the programs are linked into the resident: their callbacks are the module's own functions, not addresses in the image */
+    (void)base;
+    (void)size;
+    (void)header_size;
+    (void)callback;
+    return TRUE;
+#endif
+
     /* The garden writes its area through P1 and calls the P0 entry. */
 #ifndef ZEEBO /* one view of RAM here */
     if (callback < 0x20000000U && base >= 0x80000000U && base < 0xa0000000U) {
@@ -389,6 +401,20 @@ static Bool read_overlay(const char *name, const char *tag, Uint32 capacity,
     if (size < 0) {
         return FALSE;
     }
+#ifdef ZEEBO
+    /* the file's image is read as on the Dreamcast (what no C names lies in it, at the addresses symbols.txt gives), but its
+     * head holds SH-4 addresses: the linked program's head replaces it, and its statics start over */
+    {
+        const struct zeebo_program *zp = zeebo_program_find(name);
+        const void *head = zp ? zeebo_program_load(zp) : NULL;
+
+        if (head == NULL) {
+            record_failure("NO PROGRAM", 0);
+            return FALSE;
+        }
+        memcpy(STAGE_SLOT, head, sizeof(struct program_overlay));
+    }
+#endif
     if (size < (Sint32)header_size || memcmp(head->name, tag, 8) != 0 ||
         (head->unk_08 != 0) != program) {
         record_failure("HEAD", 0);
@@ -450,6 +476,17 @@ Bool loader_install_chao_area(const char *name, const char *tag, void *slot,
     Sint32 size;
 
     size = loader_read_prs_checked(name, slot, capacity);
+#ifdef ZEEBO
+    /* as read_overlay: the area's step is the linked program's */
+    if (size >= (Sint32)sizeof(*head)) {
+        const struct zeebo_program *zp = zeebo_program_find(name);
+        const struct chao_area_head *own = zp ? zeebo_program_load(zp) : NULL;
+
+        if (own != NULL) {
+            head->step = own->step;
+        }
+    }
+#endif
     if (size < (Sint32)sizeof(*head) || memcmp(head->name, tag, 8) != 0 ||
         !overlay_callback(slot, size, sizeof(*head), (uintptr_t)head->step)) {
         return FALSE;
@@ -630,6 +667,10 @@ static Sint32 read_sectors(const char *name, GDFS file, Uint8 *buffer,
             *tail = buffer;
         }
         if (sectors != 0) {
+#ifdef ZEEBO
+            zeebo_note(name, ((unsigned)buffer & 0xffffff) | ((unsigned)sectors << 24 & 0));
+            zeebo_note("  sectors", (unsigned)sectors);
+#endif
             error = gdFsRead(file, sectors, buffer);
             if (error != GDD_ERR_OK) {
                 settle(file, name, error);

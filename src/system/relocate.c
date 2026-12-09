@@ -5,7 +5,11 @@
 #include "system/relocate.h"
 
 /* the address relocate.h's rule tests: a pointer below it is an offset */
+#ifdef ZEEBO
+#define MEMORY_FIRST ZEEBO_FILE_OFFSET_LIMIT /* offsets lie below the RAM block, pointers in it */
+#else
 #define MEMORY_FIRST 0x0c000000
+#endif
 
 /* the factor count in a motion's inp_fn */
 #define FACTORS_MASK 0xf
