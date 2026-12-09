@@ -28,3 +28,13 @@ instruções SH-4, em 200000 pares: 0 divergências. Os demais corpos não têm 
 Ficam de fora desta etapa, por serem camada de SDK (cache, interrupções, divisão de 64 bits do Sofdec) e não lógica de jogo:
 `sdk/shinobi/syCache.c`, `syIntCtrl.c`, `sdk/sofdec/adx_fcch.c`, `sh_dmul.c`, `sdk/ninja/kmcopy_kamui_lib.c`. Vão para a camada de
 shims do SDK (equivalente ao `zshinobi` do SA1), onde o BREW assume cache e interrupções.
+
+## Arquivos `.src` (assembler SHC) e o engine do Dreamcast
+Um `.src` nunca é montado no ARM: seus símbolos exportados precisam existir em C. `config/dreamcast.mk` já troca alguns por C do
+`engine/dc` (`DC_REPLACED`: `njDirectPointLoops`, `njLine3DKernels`, `__strcmp`, `njTexMemCopy`) e adiciona outros (`DC_ADDED`); o que compila
+para ARM está em `ports/zeebo/engine_dc.txt` (10 arquivos). O resto de `engine/dc` (port, pace, readout, wide, crash, xmtrx) é hardware SH-4,
+o chord de 16:9 e a tela de falha: `ports/zeebo/src/port_zeebo.c` faz o papel deles.
+
+| `.src` | corpo | verificação |
+|---|---|---|
+| `src/system/prs.src` | `ports/zeebo/src/prs_zeebo.c` (da especificação no topo do asm) | `ports/zeebo/tests/prs_test.c`: 67 arquivos PRS do disco (81.053.030 bytes) idênticos ao decodificador validador do próprio `engine/dc/prs_checked.c` e ao `prs.c` do port SA1, 0 divergências |

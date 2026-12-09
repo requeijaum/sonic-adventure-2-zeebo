@@ -1,0 +1,14 @@
+# engine/dc sources the Zeebo build takes from the Dreamcast engine as they are (they compile for ARM).
+# config/dreamcast.mk's DC_REPLACED / DC_ADDED name them; the rest of engine/dc (port.c, pace.c, readout.c,
+# wide.c, crash*.c, xmtrx.c) is SH-4 hardware, the 16:9 chord and the crash screen: ports/zeebo/src/port_zeebo.c
+# stands in for them
+engine/dc/direct_points.c
+engine/dc/line.c
+engine/dc/strcmp.c
+engine/dc/texture_copy.c
+engine/dc/turn.c
+engine/dc/prs_checked.c
+engine/dc/pvm.c
+engine/dc/unfused.c
+engine/dc/cart_chunk.c
+engine/dc/sh4zam_splash.c

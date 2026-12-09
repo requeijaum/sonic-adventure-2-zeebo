@@ -46,9 +46,14 @@ def flags(defs, nonmatching):
 
 def sources():
     out = []
-    for top in ("src", "modules", "sdk"):
+    for top in ("src", "modules", "sdk", "engine/dc"):
         for d, _, fs in os.walk(os.path.join(ROOT, top)):
             out += [os.path.relpath(os.path.join(d, x), ROOT) for x in fs if x.endswith(".c")]
+    if os.environ.get("SA2_PRELUDE"):  # SH4ZAM's software back end, the library the ARM link needs
+        for sub in ("tools/sh4zam/source", "tools/sh4zam/source/sw"):
+            d = os.path.join(ROOT, sub)
+            if os.path.isdir(d):
+                out += [os.path.join(sub, x) for x in sorted(os.listdir(d)) if x.endswith(".c") and not x.endswith(".inc.c")]
     rep = os.path.join(ROOT, "ports/zeebo/replaced.txt")
     skip = set()
     if os.path.exists(rep):

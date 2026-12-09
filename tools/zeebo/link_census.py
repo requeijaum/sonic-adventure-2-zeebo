@@ -4,7 +4,8 @@
     SA2_OBJ=<dir> python3 tools/zeebo/link_census.py OBJ_DIR [OUT.md]
 
 OBJ_DIR is the object directory arm_census.py wrote (SA2_OBJ). The resident's sources are the .c
-files config/1st_read/splits.txt names, plus ports/zeebo/src. Prints the unresolved names by group
+files config/1st_read/splits.txt names, plus ports/zeebo/src, the engine/dc files of ports/zeebo/engine_dc.txt and
+SH4ZAM's software back end (tools/sh4zam/source, not the sh4 directory). Prints the unresolved names by group
 and, with OUT.md, writes docs/zeebo/LINK-CENSUS.md-style tables. nm over the objects only: no
 link happens, and a name defined twice is not detected.
 """
@@ -56,6 +57,14 @@ def main(argv):
             o = os.path.join(objdir, os.path.relpath(os.path.join(d, f), ROOT)[:-2] + ".o")
             if os.path.exists(o):
                 objs.append(o)
+    eng = os.path.join(ROOT, "ports/zeebo/engine_dc.txt")
+    extra = [l.strip() for l in open(eng) if l.strip() and not l.startswith("#")] if os.path.exists(eng) else []
+    for rel in extra + [os.path.relpath(os.path.join(d, f), ROOT)
+                        for d, _, fs in os.walk(os.path.join(ROOT, "tools/sh4zam/source")) for f in fs
+                        if f.endswith(".c") and not f.endswith(".inc.c") and not d.endswith("/source/sh4")]:
+        o = os.path.join(objdir, rel[:-2] + ".o")
+        if os.path.exists(o):
+            objs.append(o)
     out = subprocess.run(["arm-none-eabi-nm", "-A"] + objs, capture_output=True, text=True).stdout
     defined, undef = set(), collections.defaultdict(set)
     for line in out.splitlines():
