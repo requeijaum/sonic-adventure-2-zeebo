@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Which symbols the resident program (1ST_READ.BIN) still lacks for an ARM link.
+
+    SA2_OBJ=<dir> python3 tools/zeebo/link_census.py OBJ_DIR [OUT.md]
+
+OBJ_DIR is the object directory arm_census.py wrote (SA2_OBJ). The resident's sources are the .c
+files config/1st_read/splits.txt names, plus ports/zeebo/src. Prints the unresolved names by group
+and, with OUT.md, writes docs/zeebo/LINK-CENSUS.md-style tables. nm over the objects only: no
+link happens, and a name defined twice is not detected.
+"""
+import collections
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+GROUPS = [
+    ("libgcc (soft-float)", r"__aeabi"),
+    ("linker script", r"_[A-Z0-9_]+_(BGN|END|ROM)$|_(START|END|SIZE)_"),
+    ("Kamui", r"(km|kmi)[A-Z]"),
+    ("Ninja (asm de desenho/luz)", r"nj"),
+    ("SDK sistema/som/video", r"(sy|bu|gd|pd|mw|sj|SFD|sd|ADXT|ADXF|MPVA|DCTAFZ|UTY|MWD|kb)"),
+    ("libc/libm", r"(memcpy|memset|memmove|memcmp|strlen|strcpy|strcmp|setjmp|longjmp|sqrtf|sinf|cosf|tanf|fabsf|floorf|ceilf|atan|acos|asin|pow|exp|log|fmod|modf|abs|labs|malloc|free|printf|sprintf)"),
+]
+
+
+def group(name):
+    for g, rx in GROUPS:
+        if re.match(rx, name):
+            return g
+    return "jogo (asm .src e dados do tree)"
+
+
+def resident_sources():
+    out = set()
+    for line in open(os.path.join(ROOT, "config/1st_read/splits.txt")):
+        f = line.split()
+        if len(f) == 4 and not line.lstrip().startswith("#"):
+            out.add(f[0])
+    return sorted(out)
+
+
+def main(argv):
+    objdir = argv[0]
+    srcs = resident_sources()
+    objs, noobj = [], []
+    for s in srcs:
+        if not s.endswith(".c"):
+            continue
+        o = os.path.join(objdir, s[:-2] + ".o")
+        (objs if os.path.exists(o) else noobj).append(o if os.path.exists(o) else s)
+    for d, _, fs in os.walk(os.path.join(ROOT, "ports/zeebo/src")):
+        for f in fs:
+            o = os.path.join(objdir, os.path.relpath(os.path.join(d, f), ROOT)[:-2] + ".o")
+            if os.path.exists(o):
+                objs.append(o)
+    out = subprocess.run(["arm-none-eabi-nm", "-A"] + objs, capture_output=True, text=True).stdout
+    defined, undef = set(), collections.defaultdict(set)
+    for line in out.splitlines():
+        m = re.match(r"(.*?\.o):(?:[0-9a-f]{8} )?(.) (\S+)$", line) or re.match(r"(.*?\.o):\s+(U) (\S+)$", line)
+        if not m:
+            continue
+        f, t, n = m.groups()
+        if t == "U":
+            undef[n].add(f)
+        elif t.isupper() or t in "tdbrw":
+            defined.add(n)
+    miss = sorted(n for n in undef if n not in defined)
+    by = collections.defaultdict(list)
+    for n in miss:
+        by[group(n)].append(n)
+    nc = sum(1 for s in srcs if s.endswith(".c"))
+    print("resident: %d .c sources, %d objects, %d without object, %d other sources (.src)" % (
+        nc, len(objs), len(noobj), len(srcs) - nc))
+    print("defined %d, unresolved %d" % (len(defined), len(miss)))
+    for g, v in sorted(by.items(), key=lambda kv: -len(kv[1])):
+        print("  %-34s %d" % (g, len(v)))
+    if len(argv) > 1:
+        md = ["# Censo de símbolos do residente (1ST_READ) para ARM", "",
+              "Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm`, sem link). Fontes: os `.c` de",
+              "`config/1st_read/splits.txt` mais `ports/zeebo/src`.", "",
+              "%d fontes `.c` (%d com objeto, %d sem: falham ou foram substituídas), %d fontes que não são `.c` (`.src`)." % (
+                  nc, len(objs), len(noobj), len(srcs) - nc),
+              "**%d nomes sem definição.**" % len(miss), "", "| grupo | nomes |", "|---|---:|"]
+        for g, v in sorted(by.items(), key=lambda kv: -len(kv[1])):
+            md.append("| %s | %d |" % (g, len(v)))
+        for g, v in sorted(by.items(), key=lambda kv: -len(kv[1])):
+            md += ["", "## " + g, "", ", ".join("`%s`" % n for n in v)]
+        open(argv[1], "w", encoding="utf-8").write("\n".join(md) + "\n")
+    json.dump(miss, open(os.path.join(objdir, "resident_unresolved.json"), "w"))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
