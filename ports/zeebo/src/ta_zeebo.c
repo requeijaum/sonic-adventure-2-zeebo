@@ -12,6 +12,8 @@
 extern unsigned zeebo_sq_ring[];
 extern void zeebo_note(const char *what, unsigned value);
 extern unsigned char zeebo_vram[];
+extern unsigned zeebo_palette[1024];
+extern int zeebo_palette_mode;
 
 #define TA_RING_MASK 0xFFFFF
 #define TA_MAX_VERTS 90000
@@ -378,6 +380,8 @@ static unsigned ilog2(unsigned v)
 
 /* the offsets of the mipmap chains' largest level, from the start of the surface (Kamui's tables, kmtex_kamui_lib.c) */
 static const unsigned texel16_off[11] = {6, 8, 16, 48, 176, 688, 2736, 10928, 43696, 174768, 699056};
+static const unsigned palette4_off[11] = {1, 2, 4, 12, 44, 172, 684, 2732, 10924, 43692, 174764};
+static const unsigned palette8_off[11] = {3, 4, 8, 24, 88, 344, 1368, 5464, 21848, 87384, 349528};
 static const unsigned vq_index_off[11] = {1, 2, 6, 22, 86, 342, 1366, 5462, 21846, 87382, 349526};
 static const unsigned vq_index_bytes[11] = {0, 1, 4, 16, 64, 256, 1024, 4096, 16384, 65536, 262144};
 
@@ -400,7 +404,14 @@ int zeebo_ta_decode(unsigned tex, unsigned tsp, unsigned char *out, int *w_out, 
     }
     src = &zeebo_vram[addr];
     if (out) {
+        static unsigned logged;
+
         fmt_seen[fmt][twiddled][vq]++;
+        if (logged < 70) {
+            logged++;
+            zeebo_note("SA2G tex word", tex);
+            zeebo_note("  tsp", tsp);
+        }
     }
     if (vq) {
         const unsigned char *idx = src + 2048;
@@ -443,8 +454,46 @@ int zeebo_ta_decode(unsigned tex, unsigned tsp, unsigned char *out, int *w_out, 
         for (i = 0; i < w * h * 2 && i < 4096; i++) {
             hash = (hash ^ base[i]) * 16777619u;
         }
+    } else if (fmt == 5 || fmt == 6) {
+        /* 4 and 8 bit palettized: the texel is an index into zeebo_palette (njPalette.c) in the mode njSetPaletteMode set. The
+         * selector (texture word bits 26 to 21) picks 16 colors for 4 bit; for 8 bit its top two bits pick 256 */
+        const unsigned sel = (tex >> 21) & 0x3F;
+        const unsigned pbase = fmt == 5 ? sel * 16 : ((sel >> 4) & 3) * 256;
+        const unsigned char *base = src;
+
+        if (mip && twiddled) {
+            base += fmt == 5 ? palette4_off[lw] : palette8_off[lw];
+        }
+        for (y = 0; out && y < h; y++) {
+            for (x = 0; x < w; x++) {
+                unsigned o = twiddled ? tw_index(x, y, w, h) : y * w + x;
+                unsigned idx = fmt == 5 ? ((base[o >> 1] >> ((o & 1) * 4)) & 15) : base[o];
+                unsigned c = zeebo_palette[(pbase + idx) & 1023];
+                unsigned px;
+
+                if (zeebo_palette_mode == 3) {
+                    px = ((c >> 16) & 255) | (c & 0xFF00) | ((c & 255) << 16) | (c & 0xFF000000u);
+                } else {
+                    unsigned char b2[2];
+
+                    b2[0] = (unsigned char)c;
+                    b2[1] = (unsigned char)(c >> 8);
+                    px = texel16(b2, (unsigned)zeebo_palette_mode);
+                }
+                out[(y * w + x) * 4] = (unsigned char)px;
+                out[(y * w + x) * 4 + 1] = (unsigned char)(px >> 8);
+                out[(y * w + x) * 4 + 2] = (unsigned char)(px >> 16);
+                out[(y * w + x) * 4 + 3] = (unsigned char)(px >> 24);
+            }
+        }
+        for (i = 0; i < w * h / (fmt == 5 ? 2 : 1) && i < 4096; i++) {
+            hash = (hash ^ base[i]) * 16777619u;
+        }
+        for (i = 0; i < 256; i++) {
+            hash = (hash ^ zeebo_palette[(pbase + i) & 1023]) * 16777619u;
+        }
     } else {
-        /* YUV, bump and palette formats: a flat gray until they are read */
+        /* YUV and bump formats: a flat gray until they are read */
         for (i = 0; out && i < w * h; i++) {
             out[i * 4] = out[i * 4 + 1] = out[i * 4 + 2] = 160;
             out[i * 4 + 3] = 255;

@@ -299,3 +299,9 @@ Dentro delas há coordenadas fora da tela (x = -13776) e o resultado é uma laje
 melhorou, então a hipótese de "só a ordem" está descartada; a causa provável é a matemática dos corpos Chunk (FTRV/FIPR com o XMTRX do SH4ZAM
 em software, ou o par de registradores do FMOV com SZ=1). Próximo passo: rodar esses corpos no oráculo SH-4 contra o C gerado, com o vértice de
 uma linha ruim como entrada. Também aberto: paletas e YUV (os dígitos do HUD saem ruído).
+
+**Paleta.** `njPalette.c` escrevia a paleta em 0x005F9000|P2_BASE, que no Zeebo cai dentro do módulo (corrompe estáticos); sob `ZEEBO` ela é o
+array `zeebo_palette[1024]` e o modo (`KM_PALETTE_*`) fica em `zeebo_palette_mode`. `ta_zeebo.c` decodifica as texturas de 4 e 8 bits por ela
+(seletor nos bits 26-21 da palavra de textura). Compila e roda, mas **não** mudou os dígitos do HUD: as texturas que o primeiro quadro de
+gameplay usa são RGB565/ARGB1555/ARGB4444 (inclusive uma 256x64 ARGB4444 linear, `14014500`), nenhuma com paleta; a causa dos dígitos em ruído
+segue aberta (UV de sprite ou stride da textura linear são os suspeitos).

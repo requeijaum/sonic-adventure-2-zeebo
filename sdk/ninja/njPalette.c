@@ -9,6 +9,14 @@
 /* the address of the palette's 1024 colors, a word each, in the video chip's
  * register space */
 #define PALETTE 0x005f9000
+#ifdef ZEEBO
+/* the Zeebo has no video chip: the palette is an array (ta_zeebo.c reads it) and its mode a number (KM_PALETTE_*) */
+Uint32 zeebo_palette[1024];
+Int zeebo_palette_mode;
+#define PALETTE_WORD(i) (zeebo_palette[(i) & 1023])
+#else
+#define PALETTE_WORD(i) (*(Uint32 *)((PALETTE + ((i) * sizeof(Uint32))) | P2_BASE))
+#endif
 
 /* the member exports this function, though no header of the SDK declares
  * it */
@@ -98,6 +106,9 @@ void njSetPaletteMode(Uint32 mode)
         _nj_palette_bpp_ = NJD_TEXPALETTE_16BPP;
         break;
     }
+#ifdef ZEEBO
+    zeebo_palette_mode = km_mode;
+#endif
     kmSetPaletteMode(km_mode);
 }
 
@@ -114,11 +125,14 @@ void njSetPaletteData(Sint32 offset, Sint32 count, void *data)
     if (_nj_palette_bpp_ == NJD_TEXPALETTE_16BPP) {
         color = data;
         for (i = offset; i < offset + count; i++) {
-            *(Uint32 *)((PALETTE + (i * sizeof(Uint32))) | P2_BASE) = *color++;
+            PALETTE_WORD(i) = *color++;
         }
     } else {
-        njMemCopy4((void *)((PALETTE + (offset * sizeof(Uint32))) | P2_BASE),
-                   data, count);
+        Uint32 *src = data;
+
+        for (i = 0; i < count; i++) {
+            PALETTE_WORD(offset + i) = src[i];
+        }
     }
 }
 
@@ -130,10 +144,14 @@ void njGetPaletteData(Sint32 offset, Sint32 count, void *data)
     if (_nj_palette_bpp_ == NJD_TEXPALETTE_16BPP) {
         color = data;
         for (i = offset; i < offset + count; i++) {
-            *color++ = *(Uint32 *)(PALETTE + (i * sizeof(Uint32)));
+            *color++ = (Uint16)PALETTE_WORD(i);
         }
     } else {
-        njMemCopy4(data, (void *)(PALETTE + (offset * sizeof(Uint32))), count);
+        Uint32 *dst = data;
+
+        for (i = 0; i < count; i++) {
+            dst[i] = PALETTE_WORD(offset + i);
+        }
     }
 }
 
