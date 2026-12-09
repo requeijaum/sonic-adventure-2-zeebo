@@ -1,0 +1,4052 @@
+[
+ {
+  "source": "A_MINE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 4214125,
+  "adx_duration_s": 131.69140625,
+  "mp3": "a_mine.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 796512,
+    "end": 4210264
+   },
+   "mp3_samples_44k": {
+    "start": 1097693,
+    "end": 5802270
+   },
+   "mp3_frames_approx": {
+    "start": 952.8585069444445,
+    "end": 5036.692708333333
+   }
+  },
+  "loop_only_mp3": "a_mine_lp.mp3",
+  "mp3_size": 1581183,
+  "mp3_sha1": "52d73d73adf00e7f23f9dcae05a449ee98db46db",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 131.692018,
+  "lp_size": 1280879,
+  "lp_sha1": "69153124e16a2c9c67aa15559d1731383a9b65a1",
+  "lp_decode_ok": true,
+  "lp_duration_s": 106.679751
+ },
+ {
+  "source": "ADVSNG_1.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 208912,
+  "adx_duration_s": 6.5285,
+  "mp3": "advsng_1.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 31072,
+    "end": 206575
+   },
+   "mp3_samples_44k": {
+    "start": 42821,
+    "end": 284686
+   },
+   "mp3_frames_approx": {
+    "start": 37.17100694444444,
+    "end": 247.12326388888889
+   }
+  },
+  "loop_only_mp3": "advsng_1_lp.mp3",
+  "mp3_size": 79038,
+  "mp3_sha1": "1905d62aebbb71386350e48d81e5a1427d49f257",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 6.529002,
+  "lp_size": 66499,
+  "lp_sha1": "e9dbc1b2fd3b5548a62b33ac9551d47750bae3f0",
+  "lp_decode_ok": true,
+  "lp_duration_s": 5.484467
+ },
+ {
+  "source": "ADVSNG_2.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2176677,
+  "adx_duration_s": 68.02115625,
+  "mp3": "advsng_2.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 638208,
+    "end": 2174112
+   },
+   "mp3_samples_44k": {
+    "start": 879530,
+    "end": 2996198
+   },
+   "mp3_frames_approx": {
+    "start": 763.4809027777778,
+    "end": 2600.8663194444443
+   }
+  },
+  "loop_only_mp3": "advsng_2_lp.mp3",
+  "mp3_size": 816945,
+  "mp3_sha1": "c4f9d95cd8a8c542ade6ce7f8b3627eac5717e84",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 68.022018,
+  "lp_size": 576827,
+  "lp_sha1": "e7650bc76ea4d26e54a8c92aae6d060caeda7564",
+  "lp_decode_ok": true,
+  "lp_duration_s": 47.997007
+ },
+ {
+  "source": "ADVSNG_3.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2037381,
+  "adx_duration_s": 63.66815625,
+  "mp3": "advsng_3.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 3264,
+    "end": 2036973
+   },
+   "mp3_samples_44k": {
+    "start": 4498,
+    "end": 2807203
+   },
+   "mp3_frames_approx": {
+    "start": 3.904513888888889,
+    "end": 2436.808159722222
+   }
+  },
+  "loop_only_mp3": "advsng_3_lp.mp3",
+  "mp3_size": 764909,
+  "mp3_sha1": "6313b3d0ebff6a5a59a8c40c576a2732e79415bd",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 63.669002,
+  "lp_size": 763342,
+  "lp_sha1": "26a090203014b0d54075f6fcd0abb671ba5e0324",
+  "lp_decode_ok": true,
+  "lp_duration_s": 63.553401
+ },
+ {
+  "source": "ADVSNG_4.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 383061,
+  "adx_duration_s": 11.97065625,
+  "mp3": "advsng_4.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 31136,
+    "end": 382094
+   },
+   "mp3_samples_44k": {
+    "start": 42909,
+    "end": 526573
+   },
+   "mp3_frames_approx": {
+    "start": 37.247395833333336,
+    "end": 457.09461805555554
+   }
+  },
+  "loop_only_mp3": "advsng_4_lp.mp3",
+  "mp3_size": 144553,
+  "mp3_sha1": "90160a2eef8dad6b8e6ced1ccb0aa61db0d8f4e7",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 11.97102,
+  "lp_size": 132328,
+  "lp_sha1": "f43a3e050e0034e9d1b89db0d5452a358865166c",
+  "lp_decode_ok": true,
+  "lp_duration_s": 10.967438
+ },
+ {
+  "source": "ADVSNG_5.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2316019,
+  "adx_duration_s": 72.37559375,
+  "mp3": "advsng_5.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 314848,
+    "end": 2312902
+   },
+   "mp3_samples_44k": {
+    "start": 433900,
+    "end": 3187468
+   },
+   "mp3_frames_approx": {
+    "start": 376.64930555555554,
+    "end": 2766.8993055555557
+   }
+  },
+  "loop_only_mp3": "advsng_5_lp.mp3",
+  "mp3_size": 869294,
+  "mp3_sha1": "487e24e578966285f265c550943dac529d22a2c9",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 72.376009,
+  "lp_size": 750176,
+  "lp_sha1": "67ded12147dd48632aae2ee4a70df03f3f15a928",
+  "lp_decode_ok": true,
+  "lp_duration_s": 62.439184
+ },
+ {
+  "source": "BOSS_01.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2969021,
+  "adx_duration_s": 92.78190625,
+  "mp3": "boss_01.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 314752,
+    "end": 2963089
+   },
+   "mp3_samples_44k": {
+    "start": 433768,
+    "end": 4083507
+   },
+   "mp3_frames_approx": {
+    "start": 376.53472222222223,
+    "end": 3544.7109375
+   }
+  },
+  "loop_only_mp3": "boss_01_lp.mp3",
+  "mp3_size": 1114114,
+  "mp3_sha1": "b4bf903d2d09767133c461bd2636c2df33b344d8",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 92.782018,
+  "lp_size": 994055,
+  "lp_sha1": "e4379857f6f01e058d5424e5e0ed58241fd3d6df",
+  "lp_decode_ok": true,
+  "lp_duration_s": 82.760522
+ },
+ {
+  "source": "BOSS_02A.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2411787,
+  "adx_duration_s": 75.36834375,
+  "mp3": "boss_02a.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 61280,
+    "end": 2411320
+   },
+   "mp3_samples_44k": {
+    "start": 84452,
+    "end": 3323100
+   },
+   "mp3_frames_approx": {
+    "start": 73.30902777777777,
+    "end": 2884.6354166666665
+   }
+  },
+  "loop_only_mp3": "boss_02a_lp.mp3",
+  "mp3_size": 905343,
+  "mp3_sha1": "e2755f8aa421feb0339c1d5732235b8a56758af5",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 75.369002,
+  "lp_size": 882146,
+  "lp_sha1": "cce9d09309a21b34830695735b0d13182076f9fb",
+  "lp_decode_ok": true,
+  "lp_duration_s": 73.43873
+ },
+ {
+  "source": "BOSS_02B.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2411787,
+  "adx_duration_s": 75.36834375,
+  "mp3": "boss_02b.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 61280,
+    "end": 2411320
+   },
+   "mp3_samples_44k": {
+    "start": 84452,
+    "end": 3323100
+   },
+   "mp3_frames_approx": {
+    "start": 73.30902777777777,
+    "end": 2884.6354166666665
+   }
+  },
+  "loop_only_mp3": "boss_02b_lp.mp3",
+  "mp3_size": 905343,
+  "mp3_sha1": "9b5d7a7c4a5816768739f684d5a93dd73ebb3cfe",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 75.369002,
+  "lp_size": 882146,
+  "lp_sha1": "bcc409e7a0e8cff86143994e856e657757dddf49",
+  "lp_decode_ok": true,
+  "lp_duration_s": 73.43873
+ },
+ {
+  "source": "BOSS_03.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3317314,
+  "adx_duration_s": 103.6660625,
+  "mp3": "boss_03.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 125536,
+    "end": 3315758
+   },
+   "mp3_samples_44k": {
+    "start": 173004,
+    "end": 4569529
+   },
+   "mp3_frames_approx": {
+    "start": 150.17708333333334,
+    "end": 3966.605034722222
+   }
+  },
+  "loop_only_mp3": "boss_03_lp.mp3",
+  "mp3_size": 1244830,
+  "mp3_sha1": "4aaf33a29d0cbb3827aa90c5ab44bd5f9aa9f8eb",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 103.667007,
+  "lp_size": 1197183,
+  "lp_sha1": "5033a59fde0933f034a86e57f701508b130b0b1e",
+  "lp_decode_ok": true,
+  "lp_duration_s": 99.694444
+ },
+ {
+  "source": "BOSS_04.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2533675,
+  "adx_duration_s": 79.17734375,
+  "mp3": "boss_04.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 410976,
+    "end": 2529806
+   },
+   "mp3_samples_44k": {
+    "start": 566376,
+    "end": 3486389
+   },
+   "mp3_frames_approx": {
+    "start": 491.6458333333333,
+    "end": 3026.379340277778
+   }
+  },
+  "loop_only_mp3": "boss_04_lp.mp3",
+  "mp3_size": 951110,
+  "mp3_sha1": "b0c293807c6acb0655c4081c7899b1777af4e728",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 79.178209,
+  "lp_size": 795315,
+  "lp_sha1": "1741e16272e79e7be96aa314f2cc9881eba9f372",
+  "lp_decode_ok": true,
+  "lp_duration_s": 66.213447
+ },
+ {
+  "source": "BOSS_05.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3445966,
+  "adx_duration_s": 107.6864375,
+  "mp3": "boss_05.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 409600,
+    "end": 3445964
+   },
+   "mp3_samples_44k": {
+    "start": 564480,
+    "end": 4748969
+   },
+   "mp3_frames_approx": {
+    "start": 490.0,
+    "end": 4122.368923611111
+   }
+  },
+  "loop_only_mp3": "boss_05_lp.mp3",
+  "mp3_size": 1293105,
+  "mp3_sha1": "112ed312dd90760616da51f6334f13132c8b3f23",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 107.687007,
+  "lp_size": 1139505,
+  "lp_sha1": "d93cad190423afaa079623fcde68c08f931680fd",
+  "lp_decode_ok": true,
+  "lp_duration_s": 94.886372
+ },
+ {
+  "source": "BOSS_06.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 5601145,
+  "adx_duration_s": 175.03578125,
+  "mp3": "boss_06.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 553632,
+    "end": 5601143
+   },
+   "mp3_samples_44k": {
+    "start": 762974,
+    "end": 7719075
+   },
+   "mp3_frames_approx": {
+    "start": 662.3038194444445,
+    "end": 6700.5859375
+   }
+  },
+  "loop_only_mp3": "boss_06_lp.mp3",
+  "mp3_size": 2101229,
+  "mp3_sha1": "9d5d3b596c94e5aa25b0d829611499830e8a5abc",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 175.036009,
+  "lp_size": 1893712,
+  "lp_sha1": "94dad77b2f11c7df6bdfcae694e4aa8fc95a6557",
+  "lp_decode_ok": true,
+  "lp_duration_s": 157.734717
+ },
+ {
+  "source": "BOSS_07.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 7966844,
+  "adx_duration_s": 248.963875,
+  "mp3": "boss_07.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 211232,
+    "end": 7959088
+   },
+   "mp3_samples_44k": {
+    "start": 291104,
+    "end": 10968618
+   },
+   "mp3_frames_approx": {
+    "start": 252.69444444444446,
+    "end": 9521.369791666666
+   }
+  },
+  "loop_only_mp3": "boss_07_lp.mp3",
+  "mp3_size": 2988347,
+  "mp3_sha1": "bae4ea919f2b16ae079982a4e63b30612da3056a",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 248.964014,
+  "lp_size": 2906218,
+  "lp_sha1": "75775d16f7279f1a5ed8119cf688bc422decb60d",
+  "lp_decode_ok": true,
+  "lp_duration_s": 242.120499
+ },
+ {
+  "source": "C_CORE_1.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2046094,
+  "adx_duration_s": 63.9404375,
+  "mp3": "c_core_1.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 271424,
+    "end": 2040446
+   },
+   "mp3_samples_44k": {
+    "start": 374056,
+    "end": 2811990
+   },
+   "mp3_frames_approx": {
+    "start": 324.7013888888889,
+    "end": 2440.9635416666665
+   }
+  },
+  "loop_only_mp3": "c_core_1_lp.mp3",
+  "mp3_size": 768044,
+  "mp3_sha1": "c69c2cf6c2ce4d7f6f3131177fdc403402dae25e",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 63.94102,
+  "lp_size": 664285,
+  "lp_sha1": "d3d055053a6e7a5ba9a93214b8bf74be2036954e",
+  "lp_decode_ok": true,
+  "lp_duration_s": 55.28195
+ },
+ {
+  "source": "C_CORE_2.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3413097,
+  "adx_duration_s": 106.65928125,
+  "mp3": "c_core_2.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 187072,
+    "end": 3407756
+   },
+   "mp3_samples_44k": {
+    "start": 257809,
+    "end": 4696314
+   },
+   "mp3_frames_approx": {
+    "start": 223.79253472222223,
+    "end": 4076.6614583333335
+   }
+  },
+  "loop_only_mp3": "c_core_2_lp.mp3",
+  "mp3_size": 1280879,
+  "mp3_sha1": "7dea1953ee7032cb000bb5dd7678523c0b0162ee",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 106.66,
+  "lp_size": 1208468,
+  "lp_sha1": "1b47975f1f158c19b2f61440858cd50a1f51e865",
+  "lp_decode_ok": true,
+  "lp_duration_s": 100.646372
+ },
+ {
+  "source": "C_CORE_5.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3569812,
+  "adx_duration_s": 111.556625,
+  "mp3": "c_core_5.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 428544,
+    "end": 3566149
+   },
+   "mp3_samples_44k": {
+    "start": 590587,
+    "end": 4914599
+   },
+   "mp3_frames_approx": {
+    "start": 512.6623263888889,
+    "end": 4266.144965277777
+   }
+  },
+  "loop_only_mp3": "c_core_5_lp.mp3",
+  "mp3_size": 1339498,
+  "mp3_sha1": "c173a040aab9f9b2806ec1c6bdd833f9cb772c74",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 111.557007,
+  "lp_size": 1177435,
+  "lp_sha1": "ec83c0d7d9624828ac0505f96e65d95f0f077604",
+  "lp_decode_ok": true,
+  "lp_duration_s": 98.050159
+ },
+ {
+  "source": "C_CORE_6.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 583315,
+  "adx_duration_s": 18.22859375,
+  "mp3": "c_core_6.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 116352,
+    "end": 578369
+   },
+   "mp3_samples_44k": {
+    "start": 160348,
+    "end": 797065
+   },
+   "mp3_frames_approx": {
+    "start": 139.19097222222223,
+    "end": 691.8967013888889
+   }
+  },
+  "loop_only_mp3": "c_core_6_lp.mp3",
+  "mp3_size": 219472,
+  "mp3_sha1": "69380bd8f756325ebade0f9aa207c951a642bd20",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 18.229002,
+  "lp_size": 174019,
+  "lp_sha1": "8d08cee03c0d489c9a0ed2c9d546ed6adcde15ab",
+  "lp_decode_ok": true,
+  "lp_duration_s": 14.438027
+ },
+ {
+  "source": "C_ESCAP1.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 4153172,
+  "adx_duration_s": 129.786625,
+  "mp3": "c_escap1.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 248544,
+    "end": 4149477
+   },
+   "mp3_samples_44k": {
+    "start": 342525,
+    "end": 5718498
+   },
+   "mp3_frames_approx": {
+    "start": 297.3307291666667,
+    "end": 4963.973958333333
+   }
+  },
+  "loop_only_mp3": "c_escap1_lp.mp3",
+  "mp3_size": 1558300,
+  "mp3_sha1": "100558af274a07899c30d9b71c39bb6bb6ebae50",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 129.787007,
+  "lp_size": 1463632,
+  "lp_sha1": "a75191126b153b36710da7ff6dae8e3e39ffeaca",
+  "lp_decode_ok": true,
+  "lp_duration_s": 121.90415
+ },
+ {
+  "source": "C_ESCAP2.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1142639,
+  "adx_duration_s": 35.70746875,
+  "mp3": "c_escap2.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 121088,
+    "end": 1142636
+   },
+   "mp3_samples_44k": {
+    "start": 166874,
+    "end": 1574695
+   },
+   "mp3_frames_approx": {
+    "start": 144.85590277777777,
+    "end": 1366.9227430555557
+   }
+  },
+  "loop_only_mp3": "c_escap2_lp.mp3",
+  "mp3_size": 429183,
+  "mp3_sha1": "bf19dbf7562586424cce98344723ff5d5c49970e",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 35.708005,
+  "lp_size": 384044,
+  "lp_sha1": "090cd78995f32233a246fed63829899cd8495239",
+  "lp_decode_ok": true,
+  "lp_duration_s": 31.923379
+ },
+ {
+  "source": "C_ESCAP3.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 4092242,
+  "adx_duration_s": 127.8825625,
+  "mp3": "c_escap3.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 190464,
+    "end": 4091439
+   },
+   "mp3_samples_44k": {
+    "start": 262483,
+    "end": 5638514
+   },
+   "mp3_frames_approx": {
+    "start": 227.84982638888889,
+    "end": 4894.543402777777
+   }
+  },
+  "loop_only_mp3": "c_escap3_lp.mp3",
+  "mp3_size": 1535417,
+  "mp3_sha1": "c44bb2f6a951aad97b3ae48ba0ba3873190199db",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 127.883016,
+  "lp_size": 1463632,
+  "lp_sha1": "05b1381d927b355981f9ffe0173bbe7886aa0d1b",
+  "lp_decode_ok": true,
+  "lp_duration_s": 121.905465
+ },
+ {
+  "source": "C_GADGET.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3369556,
+  "adx_duration_s": 105.298625,
+  "mp3": "c_gadget.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 175360,
+    "end": 3362188
+   },
+   "mp3_samples_44k": {
+    "start": 241668,
+    "end": 4633515
+   },
+   "mp3_frames_approx": {
+    "start": 209.78125,
+    "end": 4022.1484375
+   }
+  },
+  "loop_only_mp3": "c_gadget_lp.mp3",
+  "mp3_size": 1264266,
+  "mp3_sha1": "5b1b287cc79572e7a5963ae267c35e791af0a942",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 105.299002,
+  "lp_size": 1195929,
+  "lp_sha1": "ae6d921463e99b539f01748435b42242f1750fc2",
+  "lp_decode_ok": true,
+  "lp_duration_s": 99.588367
+ },
+ {
+  "source": "C_WALL.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3256360,
+  "adx_duration_s": 101.76125,
+  "mp3": "c_wall.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 180640,
+    "end": 3252736
+   },
+   "mp3_samples_44k": {
+    "start": 248944,
+    "end": 4482677
+   },
+   "mp3_frames_approx": {
+    "start": 216.09722222222223,
+    "end": 3891.2126736111113
+   }
+  },
+  "loop_only_mp3": "c_wall_lp.mp3",
+  "mp3_size": 1221947,
+  "mp3_sha1": "86b110bf01fbd80abddd5b900c76ff6407f0cf25",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 101.762018,
+  "lp_size": 1152984,
+  "lp_sha1": "c55296276e41dc15e85eb360248ed8302b47808c",
+  "lp_decode_ok": true,
+  "lp_duration_s": 96.003016
+ },
+ {
+  "source": "CHAO_G_BGM_D.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3291182,
+  "adx_duration_s": 102.8494375,
+  "mp3": "chao_g_bgm_d.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 340992,
+    "end": 3285292
+   },
+   "mp3_samples_44k": {
+    "start": 469930,
+    "end": 4527543
+   },
+   "mp3_frames_approx": {
+    "start": 407.92534722222223,
+    "end": 3930.1588541666665
+   }
+  },
+  "loop_only_mp3": "chao_g_bgm_d_lp.mp3",
+  "mp3_size": 1235113,
+  "mp3_sha1": "9d7deaba4473659fe1a36391e0e70470e5d7abc8",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 102.85,
+  "lp_size": 1105023,
+  "lp_sha1": "9b2eff9a6d6da4fae26883592f35f8edeb84b195",
+  "lp_decode_ok": true,
+  "lp_duration_s": 92.009365
+ },
+ {
+  "source": "CHAO_G_BGM_H.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3734235,
+  "adx_duration_s": 116.69484375,
+  "mp3": "chao_g_bgm_h.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 304288,
+    "end": 3734233
+   },
+   "mp3_samples_44k": {
+    "start": 419347,
+    "end": 5146240
+   },
+   "mp3_frames_approx": {
+    "start": 364.01649305555554,
+    "end": 4467.222222222223
+   }
+  },
+  "loop_only_mp3": "chao_g_bgm_h_lp.mp3",
+  "mp3_size": 1401252,
+  "mp3_sha1": "12f665bbef6ce33d5c1943dd73fa0e387da7e99e",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 116.695011,
+  "lp_size": 1287149,
+  "lp_sha1": "d7468d182e96f696bbe5d9bcb591d00db2158aa0",
+  "lp_decode_ok": true,
+  "lp_duration_s": 107.185782
+ },
+ {
+  "source": "CHAO_G_BGM_N.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3439210,
+  "adx_duration_s": 107.4753125,
+  "mp3": "chao_g_bgm_n.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 605088,
+    "end": 3432908
+   },
+   "mp3_samples_44k": {
+    "start": 833887,
+    "end": 4730976
+   },
+   "mp3_frames_approx": {
+    "start": 723.8602430555555,
+    "end": 4106.75
+   }
+  },
+  "loop_only_mp3": "chao_g_bgm_n_lp.mp3",
+  "mp3_size": 1290597,
+  "mp3_sha1": "18c0e46cec76992a8a629ca0738c0b9ef86cd4fc",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 107.476009,
+  "lp_size": 1061137,
+  "lp_sha1": "7ba6db6ef9416c32b4e269c90aad927acc22f42b",
+  "lp_decode_ok": true,
+  "lp_duration_s": 88.369365
+ },
+ {
+  "source": "CHAO_G_BORN_C.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 261137,
+  "adx_duration_s": 8.16053125,
+  "mp3": "chao_g_born_c.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 98786,
+  "mp3_sha1": "6846dccd579bd4bb01a7863f2d6625263a52ae54",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 8.16102
+ },
+ {
+  "source": "CHAO_G_BORN_D.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 226309,
+  "adx_duration_s": 7.07215625,
+  "mp3": "chao_g_born_d.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 85621,
+  "mp3_sha1": "15ffca4ee166faef3dd5cb9ff5d58cc74833b985",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 7.073016
+ },
+ {
+  "source": "CHAO_G_BORN_D2.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 113118,
+  "adx_duration_s": 3.5349375,
+  "mp3": "chao_g_born_d2.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 43302,
+  "mp3_sha1": "34f0b008d909396da35c693f3fd1d969b616445a",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 3.535011
+ },
+ {
+  "source": "CHAO_G_BORN_H.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 226309,
+  "adx_duration_s": 7.07215625,
+  "mp3": "chao_g_born_h.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 85621,
+  "mp3_sha1": "a83916f2990102ceb00750bc1005f325b8b8fdd8",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 7.073016
+ },
+ {
+  "source": "CHAO_G_BORN_H2.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 113118,
+  "adx_duration_s": 3.5349375,
+  "mp3": "chao_g_born_h2.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 43302,
+  "mp3_sha1": "f773fec4ad4891db8f5f417367bb944544b7a1f1",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 3.535011
+ },
+ {
+  "source": "CHAO_G_BORN_HC.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 330793,
+  "adx_duration_s": 10.33728125,
+  "mp3": "chao_g_born_hc.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 124804,
+  "mp3_sha1": "96dcbc150445e0669b6dad7688c6d6f3652a07c9",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 10.338005
+ },
+ {
+  "source": "CHAO_G_DANCE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 295965,
+  "adx_duration_s": 9.24890625,
+  "mp3": "chao_g_dance.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 111952,
+  "mp3_sha1": "37e3d3f17177c33a92615d8bd5dd54690b6d23cd",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 9.249002
+ },
+ {
+  "source": "CHAO_G_DEAD.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 139239,
+  "adx_duration_s": 4.35121875,
+  "mp3": "chao_g_dead.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 53020,
+  "mp3_sha1": "e5b4066221269e6cf09900a4b2c53e83fb6c2a23",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 4.352018
+ },
+ {
+  "source": "CHAO_G_GATE_OPEN.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 191481,
+  "adx_duration_s": 5.98378125,
+  "mp3": "chao_g_gate_open.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 72768,
+  "mp3_sha1": "d0f68ca54c72c8635012bec487acb6030267862e",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 5.984014
+ },
+ {
+  "source": "CHAO_G_NEW_GARDEN.ADX",
+  "adx_rate": 44100,
+  "adx_channels": 2,
+  "adx_total_samples": 355846,
+  "adx_duration_s": 8.06907029478458,
+  "mp3": "chao_g_new_garden.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 97533,
+  "mp3_sha1": "5a0bfeff693927d45437fe77d20f11a00c2d1c80",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 8.06966
+ },
+ {
+  "source": "CHAO_G_RADICASE1.ADX",
+  "adx_rate": 22050,
+  "adx_channels": 1,
+  "adx_total_samples": 582149,
+  "adx_duration_s": 26.401315192743763,
+  "mp3": "chao_g_radicase1.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 17600,
+    "end": 582114
+   },
+   "mp3_samples_44k": {
+    "start": 35200,
+    "end": 1164228
+   },
+   "mp3_frames_approx": {
+    "start": 30.555555555555557,
+    "end": 1010.6145833333334
+   }
+  },
+  "loop_only_mp3": "chao_g_radicase1_lp.mp3",
+  "mp3_size": 317588,
+  "mp3_sha1": "3d5a156c49d8a82da2f63bbcc790d58e4ac68fb3",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 26.40254,
+  "lp_size": 308184,
+  "lp_sha1": "2c5b7204e295eb3a1841b405f98dc27a69257389",
+  "lp_decode_ok": true,
+  "lp_duration_s": 25.601542
+ },
+ {
+  "source": "CHAO_G_RADICASE2.ADX",
+  "adx_rate": 22050,
+  "adx_channels": 1,
+  "adx_total_samples": 570941,
+  "adx_duration_s": 25.893015873015873,
+  "mp3": "chao_g_radicase2.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 41536,
+    "end": 570932
+   },
+   "mp3_samples_44k": {
+    "start": 83072,
+    "end": 1141864
+   },
+   "mp3_frames_approx": {
+    "start": 72.11111111111111,
+    "end": 991.2013888888889
+   }
+  },
+  "loop_only_mp3": "chao_g_radicase2_lp.mp3",
+  "mp3_size": 311632,
+  "mp3_sha1": "194ef3acd7095481320836c1ef53c7346081b763",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 25.893152,
+  "lp_size": 289062,
+  "lp_sha1": "85fe269b509a6b41219ec7a167874a075b627cd5",
+  "lp_decode_ok": true,
+  "lp_duration_s": 24.008889
+ },
+ {
+  "source": "CHAO_G_RADICASE3.ADX",
+  "adx_rate": 22050,
+  "adx_channels": 1,
+  "adx_total_samples": 770774,
+  "adx_duration_s": 34.955736961451244,
+  "mp3": "chao_g_radicase3.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 65216,
+    "end": 770768
+   },
+   "mp3_samples_44k": {
+    "start": 130432,
+    "end": 1541536
+   },
+   "mp3_frames_approx": {
+    "start": 113.22222222222223,
+    "end": 1338.138888888889
+   }
+  },
+  "loop_only_mp3": "chao_g_radicase3_lp.mp3",
+  "mp3_size": 420406,
+  "mp3_sha1": "39ba1780291854f075deb27764ee641db3492276",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 34.95619,
+  "lp_size": 384670,
+  "lp_sha1": "02a0519a0e9a198eb657d12d0454a34213e7238e",
+  "lp_decode_ok": true,
+  "lp_duration_s": 31.997823
+ },
+ {
+  "source": "CHAO_G_RADICASE4.ADX",
+  "adx_rate": 22050,
+  "adx_channels": 1,
+  "adx_total_samples": 521578,
+  "adx_duration_s": 23.65433106575964,
+  "mp3": "chao_g_radicase4.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 192,
+    "end": 457849
+   },
+   "mp3_samples_44k": {
+    "start": 384,
+    "end": 915698
+   },
+   "mp3_frames_approx": {
+    "start": 0.3333333333333333,
+    "end": 794.8767361111111
+   }
+  },
+  "loop_only_mp3": "chao_g_radicase4_lp.mp3",
+  "mp3_size": 284674,
+  "mp3_sha1": "b792c325067e59e001709390988cf05e5b0c4bfa",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 23.655329,
+  "lp_size": 249879,
+  "lp_sha1": "b08474e5c31bbede5a5cd6173ba9d838f53b297c",
+  "lp_decode_ok": true,
+  "lp_duration_s": 20.75542
+ },
+ {
+  "source": "CHAO_G_TV_CARTOON.ADX",
+  "adx_rate": 22050,
+  "adx_channels": 1,
+  "adx_total_samples": 641280,
+  "adx_duration_s": 29.082993197278913,
+  "mp3": "chao_g_tv_cartoon.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 128,
+    "end": 639488
+   },
+   "mp3_samples_44k": {
+    "start": 256,
+    "end": 1278976
+   },
+   "mp3_frames_approx": {
+    "start": 0.2222222222222222,
+    "end": 1110.2222222222222
+   }
+  },
+  "loop_only_mp3": "chao_g_tv_cartoon_lp.mp3",
+  "mp3_size": 349875,
+  "mp3_sha1": "fc10dd2ca383235f41c9dc1df5af5bcb607290b0",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 29.082993,
+  "lp_size": 348622,
+  "lp_sha1": "b48039fb5d28acd75a40754b41a3e23aedf594bd",
+  "lp_decode_ok": true,
+  "lp_duration_s": 28.995918
+ },
+ {
+  "source": "CHAO_G_TV_DRAMA.ADX",
+  "adx_rate": 22050,
+  "adx_channels": 1,
+  "adx_total_samples": 899072,
+  "adx_duration_s": 40.77424036281179,
+  "mp3": "chao_g_tv_drama.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 38912,
+    "end": 890542
+   },
+   "mp3_samples_44k": {
+    "start": 77824,
+    "end": 1781084
+   },
+   "mp3_frames_approx": {
+    "start": 67.55555555555556,
+    "end": 1546.079861111111
+   }
+  },
+  "loop_only_mp3": "chao_g_tv_drama_lp.mp3",
+  "mp3_size": 489996,
+  "mp3_sha1": "3ae0a374539499349123a9d72998d5eba4717489",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 40.77424,
+  "lp_size": 464292,
+  "lp_sha1": "4fdf18b2cf487b0aadac6e1e5931e7470a2890a7",
+  "lp_decode_ok": true,
+  "lp_duration_s": 38.622676
+ },
+ {
+  "source": "CHAO_G_TV_SPORTS.ADX",
+  "adx_rate": 22050,
+  "adx_channels": 1,
+  "adx_total_samples": 2418432,
+  "adx_duration_s": 109.67945578231293,
+  "mp3": "chao_g_tv_sports.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 57472,
+    "end": 2408320
+   },
+   "mp3_samples_44k": {
+    "start": 114944,
+    "end": 4816640
+   },
+   "mp3_frames_approx": {
+    "start": 99.77777777777777,
+    "end": 4181.111111111111
+   }
+  },
+  "loop_only_mp3": "chao_g_tv_sports_lp.mp3",
+  "mp3_size": 1316928,
+  "mp3_sha1": "bdcd1165841992cd86766158c743845e0677f74d",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 109.679456,
+  "lp_size": 1280253,
+  "lp_sha1": "ce67ee8670dd72c637ad50e5bdf1fbc1b8e7034c",
+  "lp_decode_ok": true,
+  "lp_duration_s": 106.614422
+ },
+ {
+  "source": "CHAO_K_M.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2728953,
+  "adx_duration_s": 85.27978125,
+  "mp3": "chao_k_m.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 251328,
+    "end": 2728951
+   },
+   "mp3_samples_44k": {
+    "start": 346361,
+    "end": 3760836
+   },
+   "mp3_frames_approx": {
+    "start": 300.66059027777777,
+    "end": 3264.6145833333335
+   }
+  },
+  "loop_only_mp3": "chao_k_m_lp.mp3",
+  "mp3_size": 1024148,
+  "mp3_sha1": "8628d84e720a94bd66087bf19e291d9bd2ec1ec0",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 85.28,
+  "lp_size": 929794,
+  "lp_sha1": "6aa2e4822a99bbc3ada63fbc6fcf7fe7846a5585",
+  "lp_decode_ok": true,
+  "lp_duration_s": 77.425737
+ },
+ {
+  "source": "CHAO_K_M2.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 949002,
+  "adx_duration_s": 29.6563125,
+  "mp3": "chao_k_m2.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 128416,
+    "end": 947563
+   },
+   "mp3_samples_44k": {
+    "start": 176973,
+    "end": 1305860
+   },
+   "mp3_frames_approx": {
+    "start": 153.62239583333334,
+    "end": 1133.5590277777778
+   }
+  },
+  "loop_only_mp3": "chao_k_m2_lp.mp3",
+  "mp3_size": 356772,
+  "mp3_sha1": "ab7af2fae27a5cf46aec77162e9bead1273a2235",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 29.657007,
+  "lp_size": 307870,
+  "lp_sha1": "7a1b7656465d5747cacf84eca814290a437675d4",
+  "lp_decode_ok": true,
+  "lp_duration_s": 25.598345
+ },
+ {
+  "source": "CHAO_K_NET_CONNECT.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 339517,
+  "adx_duration_s": 10.60990625,
+  "mp3": "chao_k_net_connect.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 128512,
+    "end": 333258
+   },
+   "mp3_samples_44k": {
+    "start": 177106,
+    "end": 459271
+   },
+   "mp3_frames_approx": {
+    "start": 153.73784722222223,
+    "end": 398.67274305555554
+   }
+  },
+  "loop_only_mp3": "chao_k_net_connect_lp.mp3",
+  "mp3_size": 128253,
+  "mp3_sha1": "f923e6a50de3321c9cf711c249dcc458c04dccf4",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 10.61,
+  "lp_size": 77470,
+  "lp_sha1": "a91570f90dce3dd339373e8efd2c557de0d47c53",
+  "lp_decode_ok": true,
+  "lp_duration_s": 6.398299
+ },
+ {
+  "source": "CHAO_K_NET_FAULT.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 121825,
+  "adx_duration_s": 3.80703125,
+  "mp3": "chao_k_net_fault.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 46437,
+  "mp3_sha1": "bf5acce214e3dc3dd03cdcd278770429751dafb6",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 3.808005
+ },
+ {
+  "source": "CHAO_K_NET_FINE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 69583,
+  "adx_duration_s": 2.17446875,
+  "mp3": "chao_k_net_fine.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 27002,
+  "mp3_sha1": "f0ef6ebb9b12622b65f4f25ab96d5b23282f4ee0",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 2.175011
+ },
+ {
+  "source": "CHAO_K_SING_DARK1.ADX",
+  "adx_rate": 22050,
+  "adx_channels": 1,
+  "adx_total_samples": 564344,
+  "adx_duration_s": 25.593832199546487,
+  "mp3": "chao_k_sing_dark1.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 307870,
+  "mp3_sha1": "4f74e3144328e775b9497ec631ba651f92ab7643",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 25.594195
+ },
+ {
+  "source": "CHAO_K_SING_DARK2.ADX",
+  "adx_rate": 22050,
+  "adx_channels": 1,
+  "adx_total_samples": 492705,
+  "adx_duration_s": 22.344897959183672,
+  "mp3": "chao_k_sing_dark2.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 269000,
+  "mp3_sha1": "a368ca31f44c1e22c8b9703c272ce5351bcfde6b",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 22.346304
+ },
+ {
+  "source": "CHAO_K_SING_DARK3.ADX",
+  "adx_rate": 22050,
+  "adx_channels": 1,
+  "adx_total_samples": 413123,
+  "adx_duration_s": 18.73573696145125,
+  "mp3": "chao_k_sing_dark3.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 225742,
+  "mp3_sha1": "a2d5b9ecf19d756534d031eea02ecdc68dee0b21",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 18.737052
+ },
+ {
+  "source": "CHAO_K_SING_HERO1.ADX",
+  "adx_rate": 22050,
+  "adx_channels": 1,
+  "adx_total_samples": 401701,
+  "adx_duration_s": 18.217732426303854,
+  "mp3": "chao_k_sing_hero1.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 219472,
+  "mp3_sha1": "0c0bd1cea8db3efd221c2b1f8e5a3a4568854441",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 18.218957
+ },
+ {
+  "source": "CHAO_K_SING_HERO2.ADX",
+  "adx_rate": 22050,
+  "adx_channels": 1,
+  "adx_total_samples": 670660,
+  "adx_duration_s": 30.415419501133787,
+  "mp3": "chao_k_sing_hero2.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 365862,
+  "mp3_sha1": "aa97368d1b4f31486f1f2414dec4ee95d79810e9",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 30.416689
+ },
+ {
+  "source": "CHAO_K_SING_HERO3.ADX",
+  "adx_rate": 22050,
+  "adx_channels": 1,
+  "adx_total_samples": 438925,
+  "adx_duration_s": 19.905895691609977,
+  "mp3": "chao_k_sing_hero3.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 239848,
+  "mp3_sha1": "ea9bb0753cf469aaf4ffa67ffedd85b7e4f0739a",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 19.906757
+ },
+ {
+  "source": "CHAO_L_M.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2163333,
+  "adx_duration_s": 67.60415625,
+  "mp3": "chao_l_m.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 243136,
+    "end": 2163330
+   },
+   "mp3_samples_44k": {
+    "start": 335072,
+    "end": 2981339
+   },
+   "mp3_frames_approx": {
+    "start": 290.8611111111111,
+    "end": 2587.9678819444443
+   }
+  },
+  "loop_only_mp3": "chao_l_m_lp.mp3",
+  "mp3_size": 812243,
+  "mp3_sha1": "4391760b45a9c646966396904d6f2a5e48b908fb",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 67.605964,
+  "lp_size": 721023,
+  "lp_sha1": "86815bf443f65f993b14a0bf45801a5370d907f1",
+  "lp_decode_ok": true,
+  "lp_duration_s": 60.006054
+ },
+ {
+  "source": "CHAO_NEW_GARDEN.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 104411,
+  "adx_duration_s": 3.26284375,
+  "mp3": "chao_new_garden.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 39854,
+  "mp3_sha1": "bd3448c2e909fafc7571a3663965a1157ff018ab",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 3.263016
+ },
+ {
+  "source": "CHAO_R_A.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 470105,
+  "adx_duration_s": 14.69078125,
+  "mp3": "chao_r_a.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 177154,
+  "mp3_sha1": "04dfe950ce62c347d4abab529703e77c08d6ee30",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 14.69102
+ },
+ {
+  "source": "CHAO_R_B.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1480128,
+  "adx_duration_s": 46.254,
+  "mp3": "chao_r_b.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 963488,
+    "end": 1475626
+   },
+   "mp3_samples_44k": {
+    "start": 1327807,
+    "end": 2033597
+   },
+   "mp3_frames_approx": {
+    "start": 1152.6102430555557,
+    "end": 1765.275173611111
+   }
+  },
+  "loop_only_mp3": "chao_r_b_lp.mp3",
+  "mp3_size": 555825,
+  "mp3_sha1": "106673da0b6415d4c9e2ada139303a1fb206fbeb",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 46.254014,
+  "lp_size": 192827,
+  "lp_sha1": "0981cf6d6e9d357dc793f5af4cd33139418fa05b",
+  "lp_decode_ok": true,
+  "lp_duration_s": 16.004308
+ },
+ {
+  "source": "CHAO_R_C.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3143179,
+  "adx_duration_s": 98.22434375,
+  "mp3": "chao_r_c.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 718816,
+    "end": 3141183
+   },
+   "mp3_samples_44k": {
+    "start": 990618,
+    "end": 4328943
+   },
+   "mp3_frames_approx": {
+    "start": 859.9114583333334,
+    "end": 3757.7630208333335
+   }
+  },
+  "loop_only_mp3": "chao_r_c_lp.mp3",
+  "mp3_size": 1179629,
+  "mp3_sha1": "08bf33aa54c89943be38089efc0b7e0e330374ba",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 98.225011,
+  "lp_size": 909105,
+  "lp_sha1": "a271ba9ac2672c1148abf9cfba0c1144f8914425",
+  "lp_decode_ok": true,
+  "lp_duration_s": 75.69898
+ },
+ {
+  "source": "CHAO_R_D.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2899364,
+  "adx_duration_s": 90.605125,
+  "mp3": "chao_r_d.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 744352,
+    "end": 2895295
+   },
+   "mp3_samples_44k": {
+    "start": 1025810,
+    "end": 3990078
+   },
+   "mp3_frames_approx": {
+    "start": 890.4600694444445,
+    "end": 3463.609375
+   }
+  },
+  "loop_only_mp3": "chao_r_d_lp.mp3",
+  "mp3_size": 1088096,
+  "mp3_sha1": "2edad47689738156af8c57c3712c7d0031f21c3e",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 90.606009,
+  "lp_size": 807541,
+  "lp_sha1": "4126ed743808ed197ee02975a1ce9be434696edd",
+  "lp_decode_ok": true,
+  "lp_duration_s": 67.216961
+ },
+ {
+  "source": "CHAO_R_E.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1393077,
+  "adx_duration_s": 43.53365625,
+  "mp3": "chao_r_e.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 158720,
+    "end": 1387618
+   },
+   "mp3_samples_44k": {
+    "start": 218736,
+    "end": 1912311
+   },
+   "mp3_frames_approx": {
+    "start": 189.875,
+    "end": 1659.9921875
+   }
+  },
+  "loop_only_mp3": "chao_r_e_lp.mp3",
+  "mp3_size": 523224,
+  "mp3_sha1": "b0f785a13eb06c5d77b8acd6435159d7c21f740f",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 43.534014,
+  "lp_size": 461784,
+  "lp_sha1": "78a7915d032ede8c7fe3675d92dfe3734eaf5341",
+  "lp_decode_ok": true,
+  "lp_duration_s": 38.403061
+ },
+ {
+  "source": "CHAO_R_GATE_OPEN.ADX",
+  "adx_rate": 44100,
+  "adx_channels": 2,
+  "adx_total_samples": 259328,
+  "adx_duration_s": 5.880453514739229,
+  "mp3": "chao_r_gate_open.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 71515,
+  "mp3_sha1": "4b5042bf8944b09975d3f3c01da9d5a63bb06447",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 5.880454
+ },
+ {
+  "source": "CHAO_R_H.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3134364,
+  "adx_duration_s": 97.948875,
+  "mp3": "chao_r_h.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 712288,
+    "end": 3134361
+   },
+   "mp3_samples_44k": {
+    "start": 981622,
+    "end": 4319541
+   },
+   "mp3_frames_approx": {
+    "start": 852.1024305555555,
+    "end": 3749.6015625
+   }
+  },
+  "loop_only_mp3": "chao_r_h_lp.mp3",
+  "mp3_size": 1176181,
+  "mp3_sha1": "d67c9d5d873437ee239916d1d7fb5906ade55ca2",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 97.949002,
+  "lp_size": 909105,
+  "lp_sha1": "7cdeb5a5aa540dc8fa28beb14799007904b18af9",
+  "lp_decode_ok": true,
+  "lp_duration_s": 75.689773
+ },
+ {
+  "source": "CHAO_R_ITEM_GET.ADX",
+  "adx_rate": 44100,
+  "adx_channels": 2,
+  "adx_total_samples": 307456,
+  "adx_duration_s": 6.971791383219955,
+  "mp3": "chao_r_item_get.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 84367,
+  "mp3_sha1": "8909b6eafe8983030b7a355ecd32d0870feb6443",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 6.971791
+ },
+ {
+  "source": "CHAO_R_J.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2899358,
+  "adx_duration_s": 90.6049375,
+  "mp3": "chao_r_j.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 844768,
+    "end": 2892942
+   },
+   "mp3_samples_44k": {
+    "start": 1164196,
+    "end": 3986836
+   },
+   "mp3_frames_approx": {
+    "start": 1010.5868055555555,
+    "end": 3460.7951388888887
+   }
+  },
+  "loop_only_mp3": "chao_r_j_lp.mp3",
+  "mp3_size": 1088096,
+  "mp3_sha1": "8dc3201b6277bce3093dffff73c44a843ce60899",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 90.605011,
+  "lp_size": 768984,
+  "lp_sha1": "748f3b8eb2dfb150f2c76e29855328bf62c6c91d",
+  "lp_decode_ok": true,
+  "lp_duration_s": 64.005442
+ },
+ {
+  "source": "CONTINUE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 966404,
+  "adx_duration_s": 30.200125,
+  "mp3": "continue.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 363355,
+  "mp3_sha1": "62bda816bbaed11c0a18291a860755a1f4f89c9c",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 30.20102
+ },
+ {
+  "source": "D_CHAMBR.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 4623367,
+  "adx_duration_s": 144.48021875,
+  "mp3": "d_chambr.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 774848,
+    "end": 4615223
+   },
+   "mp3_samples_44k": {
+    "start": 1067837,
+    "end": 6360354
+   },
+   "mp3_frames_approx": {
+    "start": 926.9418402777778,
+    "end": 5521.140625
+   }
+  },
+  "loop_only_mp3": "d_chambr_lp.mp3",
+  "mp3_size": 1734470,
+  "mp3_sha1": "ee3562f01e7aebebbc525b4d0406654f0658665e",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 144.48102,
+  "lp_size": 1441062,
+  "lp_sha1": "d98ca33e40411f12ae05d542f5e5d205045dbc7d",
+  "lp_decode_ok": true,
+  "lp_duration_s": 120.011723
+ },
+ {
+  "source": "D_LAGOON.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3812620,
+  "adx_duration_s": 119.144375,
+  "mp3": "d_lagoon.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 549632,
+    "end": 3812617
+   },
+   "mp3_samples_44k": {
+    "start": 757462,
+    "end": 5254263
+   },
+   "mp3_frames_approx": {
+    "start": 657.5190972222222,
+    "end": 4560.9921875
+   }
+  },
+  "loop_only_mp3": "d_lagoon_lp.mp3",
+  "mp3_size": 1430718,
+  "mp3_sha1": "6befd006ba86f917784f9946a36801ae3e1834c5",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 119.145556,
+  "lp_size": 1224455,
+  "lp_sha1": "7e87f93c8f4b17efe6b7d71407fcbbf087eb86fc",
+  "lp_decode_ok": true,
+  "lp_duration_s": 101.968277
+ },
+ {
+  "source": "E000_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1471410,
+  "adx_duration_s": 45.9815625,
+  "mp3": "e000_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 552690,
+  "mp3_sha1": "5baf4ddc658d9eccf5b8770675c17e54a27b27b6",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 45.982018
+ },
+ {
+  "source": "E006_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3622051,
+  "adx_duration_s": 113.18909375,
+  "mp3": "e006_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 72864,
+    "end": 3620182
+   },
+   "mp3_samples_44k": {
+    "start": 100416,
+    "end": 4989063
+   },
+   "mp3_frames_approx": {
+    "start": 87.16666666666667,
+    "end": 4330.783854166667
+   }
+  },
+  "loop_only_mp3": "e006_sng_lp.mp3",
+  "mp3_size": 1359247,
+  "mp3_sha1": "c3f7d5f91e794d8699f06dc788c59daeaf80fa48",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 113.19,
+  "lp_size": 1331035,
+  "lp_sha1": "baf765244fabd975c9ba7aaad6e6047ac63a9794",
+  "lp_decode_ok": true,
+  "lp_duration_s": 110.853673
+ },
+ {
+  "source": "E019_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1146829,
+  "adx_duration_s": 35.83840625,
+  "mp3": "e019_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 430750,
+  "mp3_sha1": "d88fbb60a3ad50f11b87c3cb83eb63aac56fc20a",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 35.839002
+ },
+ {
+  "source": "E021_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2324714,
+  "adx_duration_s": 72.6473125,
+  "mp3": "e021_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 24416,
+    "end": 2323057
+   },
+   "mp3_samples_44k": {
+    "start": 33648,
+    "end": 3201463
+   },
+   "mp3_frames_approx": {
+    "start": 29.208333333333332,
+    "end": 2779.0477430555557
+   }
+  },
+  "loop_only_mp3": "e021_sng_lp.mp3",
+  "mp3_size": 872742,
+  "mp3_sha1": "54479a987945dd5ec774c20ec128196705db3213",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 72.648005,
+  "lp_size": 862711,
+  "lp_sha1": "fb07cc9888bdf4b557338ad14ca04c4e87a17736",
+  "lp_decode_ok": true,
+  "lp_duration_s": 71.83254
+ },
+ {
+  "source": "E027_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1810983,
+  "adx_duration_s": 56.59321875,
+  "mp3": "e027_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 679959,
+  "mp3_sha1": "aee06c8e92975cbb7f2665675b386334fd193620",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 56.594014
+ },
+ {
+  "source": "E028_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1393047,
+  "adx_duration_s": 43.53271875,
+  "mp3": "e028_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 523224,
+  "mp3_sha1": "6291dac2a962f6088eae17d8ad0bb2fc5fcec9b9",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 43.533016
+ },
+ {
+  "source": "E101_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3413092,
+  "adx_duration_s": 106.659125,
+  "mp3": "e101_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 1280879,
+  "mp3_sha1": "d7a45d31d5501818c7146c57b607c047b95185a6",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 106.66
+ },
+ {
+  "source": "E106_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1985123,
+  "adx_duration_s": 62.03509375,
+  "mp3": "e106_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 745160,
+  "mp3_sha1": "31e116873ae2494c0fb11491717c225ad53731bc",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 62.036009
+ },
+ {
+  "source": "E111_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 5275764,
+  "adx_duration_s": 164.867625,
+  "mp3": "e111_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 1979289,
+  "mp3_sha1": "c74063a46c7ad58c676279d4cfb85010d32baf01",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 164.868005
+ },
+ {
+  "source": "E112_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2794874,
+  "adx_duration_s": 87.3398125,
+  "mp3": "e112_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 292448,
+    "end": 2794873
+   },
+   "mp3_samples_44k": {
+    "start": 403030,
+    "end": 3851684
+   },
+   "mp3_frames_approx": {
+    "start": 349.85243055555554,
+    "end": 3343.4756944444443
+   }
+  },
+  "loop_only_mp3": "e112_sng_lp.mp3",
+  "mp3_size": 1048912,
+  "mp3_sha1": "aacb83a199cebe58c89b19f9ad4d7b7d8cfec8cb",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 87.34,
+  "lp_size": 939198,
+  "lp_sha1": "8e3e08579e4e7eb7e69cd6956f5ca47f69886fe2",
+  "lp_decode_ok": true,
+  "lp_duration_s": 78.200771
+ },
+ {
+  "source": "E119_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1418880,
+  "adx_duration_s": 44.34,
+  "mp3": "e119_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 532942,
+  "mp3_sha1": "262541761fc8e8f7c6b71a4e20c83277eb222cd1",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 44.34
+ },
+ {
+  "source": "E127_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 655796,
+  "adx_duration_s": 20.493625,
+  "mp3": "e127_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 246744,
+  "mp3_sha1": "f94e3ff279d6986c97d85d82ac3e54f19df87087",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 20.494014
+ },
+ {
+  "source": "E130_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1419168,
+  "adx_duration_s": 44.349,
+  "mp3": "e130_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 532942,
+  "mp3_sha1": "a4500f179b8773d6b065cbbbf22eb88857cea019",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 44.349002
+ },
+ {
+  "source": "E205_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2534776,
+  "adx_duration_s": 79.21175,
+  "mp3": "e205_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 951423,
+  "mp3_sha1": "55929823b721e12a30172914616b491fd9739015",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 79.212018
+ },
+ {
+  "source": "E207_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1201493,
+  "adx_duration_s": 37.54665625,
+  "mp3": "e207_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 451439,
+  "mp3_sha1": "4b094fd2a2e8aba81663c6100c63df744356cef6",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 37.547007
+ },
+ {
+  "source": "E208_SNG.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1812791,
+  "adx_duration_s": 56.64971875,
+  "mp3": "e208_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 680586,
+  "mp3_sha1": "9f03283355f11649a0e9061b503cf3566f9abeb4",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 56.65
+ },
+ {
+  "source": "E210_SN1.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 8027781,
+  "adx_duration_s": 250.86815625,
+  "mp3": "e210_sn1.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 3011230,
+  "mp3_sha1": "80a402aa9df69645b1410638b1c72debbc1e68be",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 250.869002
+ },
+ {
+  "source": "E210_SN2.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 5859738,
+  "adx_duration_s": 183.1168125,
+  "mp3": "e210_sn2.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 2198091,
+  "mp3_sha1": "27afd4c8d0dc6e2b3c31bfdf756bd72e17e4f3f8",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 183.117007
+ },
+ {
+  "source": "E350_SNG.ADX",
+  "adx_rate": 44100,
+  "adx_channels": 2,
+  "adx_total_samples": 467360,
+  "adx_duration_s": 10.597732426303855,
+  "mp3": "e350_sng.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 127939,
+  "mp3_sha1": "cf149743bc74d14bf0fcf012406604290be1b424",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 10.597732
+ },
+ {
+  "source": "E_ENGINE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 4022582,
+  "adx_duration_s": 125.7056875,
+  "mp3": "e_engine.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 1426848,
+    "end": 4016582
+   },
+   "mp3_samples_44k": {
+    "start": 1966375,
+    "end": 5535352
+   },
+   "mp3_frames_approx": {
+    "start": 1706.9227430555557,
+    "end": 4804.993055555556
+   }
+  },
+  "loop_only_mp3": "e_engine_lp.mp3",
+  "mp3_size": 1509399,
+  "mp3_sha1": "8b701e919268889c940ab6c930e8faae82fdd4e2",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 125.706009,
+  "lp_size": 972112,
+  "lp_sha1": "cfee2128dd39d553dfc04b2fdcba3af9f122a460",
+  "lp_decode_ok": true,
+  "lp_duration_s": 80.929184
+ },
+ {
+  "source": "E_QUART.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3265059,
+  "adx_duration_s": 102.03309375,
+  "mp3": "e_quart.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 135424,
+    "end": 3256786
+   },
+   "mp3_samples_44k": {
+    "start": 186631,
+    "end": 4488258
+   },
+   "mp3_frames_approx": {
+    "start": 162.00607638888889,
+    "end": 3896.0572916666665
+   }
+  },
+  "loop_only_mp3": "e_quart_lp.mp3",
+  "mp3_size": 1225082,
+  "mp3_sha1": "d4c6a5a1f641138d01caf0b7d30e04bf805696c3",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 102.034014,
+  "lp_size": 1171479,
+  "lp_sha1": "cb19479f3ea55f7458056ec7b742f968eb204d8c",
+  "lp_decode_ok": true,
+  "lp_duration_s": 97.542562
+ },
+ {
+  "source": "F_CHASE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 4195845,
+  "adx_duration_s": 131.12015625,
+  "mp3": "f_chase.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 433856,
+    "end": 4195843
+   },
+   "mp3_samples_44k": {
+    "start": 597908,
+    "end": 5782396
+   },
+   "mp3_frames_approx": {
+    "start": 519.0173611111111,
+    "end": 5019.440972222223
+   }
+  },
+  "loop_only_mp3": "f_chase_lp.mp3",
+  "mp3_size": 1574287,
+  "mp3_sha1": "8c56f5b1a39be3f20035e5ba10df5e8bf02cada3",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 131.12102,
+  "lp_size": 1411596,
+  "lp_sha1": "591192830cf3b18a043dc645dd17ea6985fee4bf",
+  "lp_decode_ok": true,
+  "lp_duration_s": 117.562086
+ },
+ {
+  "source": "F_RUSH.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 5041299,
+  "adx_duration_s": 157.54059375,
+  "mp3": "f_rush.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 270016,
+    "end": 5033568
+   },
+   "mp3_samples_44k": {
+    "start": 372116,
+    "end": 6936886
+   },
+   "mp3_frames_approx": {
+    "start": 323.0173611111111,
+    "end": 6021.602430555556
+   }
+  },
+  "loop_only_mp3": "f_rush_lp.mp3",
+  "mp3_size": 1891204,
+  "mp3_sha1": "af0352512e0cf2de141c39175748fb6e67bc75c0",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 157.54102,
+  "lp_size": 1787133,
+  "lp_sha1": "8dbfb3551a8244b945ec9d40ad7cfcdc9efe11d0",
+  "lp_decode_ok": true,
+  "lp_duration_s": 148.860998
+ },
+ {
+  "source": "G_FORES.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 4515440,
+  "adx_duration_s": 141.1075,
+  "mp3": "g_fores.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 475520,
+    "end": 4515438
+   },
+   "mp3_samples_44k": {
+    "start": 655326,
+    "end": 6222838
+   },
+   "mp3_frames_approx": {
+    "start": 568.859375,
+    "end": 5401.769097222223
+   }
+  },
+  "loop_only_mp3": "g_fores_lp.mp3",
+  "mp3_size": 1694032,
+  "mp3_sha1": "563a150883da15960cedca1fae7536fdfe9abf09",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 141.108005,
+  "lp_size": 1515668,
+  "lp_sha1": "79a16257c94d553bab7a8b2d175ef9a8a7398f79",
+  "lp_decode_ok": true,
+  "lp_duration_s": 126.247438
+ },
+ {
+  "source": "G_HILL.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1689109,
+  "adx_duration_s": 52.78465625,
+  "mp3": "g_hill.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 471104,
+    "end": 1683817
+   },
+   "mp3_samples_44k": {
+    "start": 649240,
+    "end": 2320510
+   },
+   "mp3_frames_approx": {
+    "start": 563.5763888888889,
+    "end": 2014.3315972222222
+   }
+  },
+  "loop_only_mp3": "g_hill_lp.mp3",
+  "mp3_size": 634192,
+  "mp3_sha1": "595d20345cbd77ecd5e30ed26607ba97d0e34a76",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 52.785011,
+  "lp_size": 455515,
+  "lp_sha1": "3ef658111883870a068ba53663874d4351eacbab",
+  "lp_decode_ok": true,
+  "lp_duration_s": 37.897279
+ },
+ {
+  "source": "H_BASE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3247667,
+  "adx_duration_s": 101.48959375,
+  "mp3": "h_base.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 62752,
+    "end": 3240642
+   },
+   "mp3_samples_44k": {
+    "start": 86480,
+    "end": 4466010
+   },
+   "mp3_frames_approx": {
+    "start": 75.06944444444444,
+    "end": 3876.7447916666665
+   }
+  },
+  "loop_only_mp3": "h_base_lp.mp3",
+  "mp3_size": 1218813,
+  "mp3_sha1": "c48fe0933a4f6336c011b8e0d0db27da32653052",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 101.49,
+  "lp_size": 1192481,
+  "lp_sha1": "912be00c6a8a6e8ae576d2b05f370eaa863d3123",
+  "lp_decode_ok": true,
+  "lp_duration_s": 99.30907
+ },
+ {
+  "source": "I_GATE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2725241,
+  "adx_duration_s": 85.16378125,
+  "mp3": "i_gate.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 50432,
+    "end": 2723916
+   },
+   "mp3_samples_44k": {
+    "start": 69502,
+    "end": 3753897
+   },
+   "mp3_frames_approx": {
+    "start": 60.33159722222222,
+    "end": 3258.5911458333335
+   }
+  },
+  "loop_only_mp3": "i_gate_lp.mp3",
+  "mp3_size": 1022894,
+  "mp3_sha1": "da994f8b1bb61b1aef18e73d7d3be9fa920442f4",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 85.164014,
+  "lp_size": 1003459,
+  "lp_sha1": "3a164ddcf9d28521d862b4651f3df0b3dcb75159",
+  "lp_decode_ok": true,
+  "lp_duration_s": 83.546372
+ },
+ {
+  "source": "INVNCIBL.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 722608,
+  "adx_duration_s": 22.5815,
+  "mp3": "invncibl.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 271822,
+  "mp3_sha1": "67e9a43ab0b4b5549558c88666c3f8cfbbbb6b3b",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 22.582018
+ },
+ {
+  "source": "ITEM_GET.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 165360,
+  "adx_duration_s": 5.1675,
+  "mp3": "item_get.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 62737,
+  "mp3_sha1": "9d788d40881ecf0548c82173d79add6a2b130ece",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 5.168005
+ },
+ {
+  "source": "KART.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 4222827,
+  "adx_duration_s": 131.96334375,
+  "mp3": "kart.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 80768,
+    "end": 4221572
+   },
+   "mp3_samples_44k": {
+    "start": 111308,
+    "end": 5817854
+   },
+   "mp3_frames_approx": {
+    "start": 96.62152777777777,
+    "end": 5050.220486111111
+   }
+  },
+  "loop_only_mp3": "kart_lp.mp3",
+  "mp3_size": 1584318,
+  "mp3_sha1": "b4adadebbea48f4fc8d1fab265a98ce60b3c143d",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 131.964014,
+  "lp_size": 1553598,
+  "lp_sha1": "ff7ff52ef7750b236f940ac91694d852eb2b46c0",
+  "lp_decode_ok": true,
+  "lp_duration_s": 129.400136
+ },
+ {
+  "source": "L_COLONY.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3865840,
+  "adx_duration_s": 120.8075,
+  "mp3": "l_colony.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 365120,
+    "end": 3858008
+   },
+   "mp3_samples_44k": {
+    "start": 503181,
+    "end": 5316817
+   },
+   "mp3_frames_approx": {
+    "start": 436.7890625,
+    "end": 4615.292534722223
+   }
+  },
+  "loop_only_mp3": "l_colony_lp.mp3",
+  "mp3_size": 1450466,
+  "mp3_sha1": "35aef393e73603a3b32a4ef68a06f7bc0d026b3c",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 120.808005,
+  "lp_size": 1310659,
+  "lp_sha1": "3ae11689c5840d045ca73ae7a66f26dfada4e925",
+  "lp_decode_ok": true,
+  "lp_duration_s": 109.152744
+ },
+ {
+  "source": "M_HARB1.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2107032,
+  "adx_duration_s": 65.84475,
+  "mp3": "m_harb1.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 57472,
+    "end": 2106367
+   },
+   "mp3_samples_44k": {
+    "start": 79204,
+    "end": 2902837
+   },
+   "mp3_frames_approx": {
+    "start": 68.75347222222223,
+    "end": 2519.823784722222
+   }
+  },
+  "loop_only_mp3": "m_harb1_lp.mp3",
+  "mp3_size": 790927,
+  "mp3_sha1": "e893d1eba32593fac9fdd0a6dd5182d8f411e8f9",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 65.845011,
+  "lp_size": 769297,
+  "lp_sha1": "2d70c9d22852e83d1045fe4a71b7287982a7bcbc",
+  "lp_decode_ok": true,
+  "lp_duration_s": 64.027959
+ },
+ {
+  "source": "M_HARB2.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1262459,
+  "adx_duration_s": 39.45184375,
+  "mp3": "m_harb2.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 57920,
+    "end": 1258066
+   },
+   "mp3_samples_44k": {
+    "start": 79821,
+    "end": 1733772
+   },
+   "mp3_frames_approx": {
+    "start": 69.2890625,
+    "end": 1505.0104166666667
+   }
+  },
+  "loop_only_mp3": "m_harb2_lp.mp3",
+  "mp3_size": 474323,
+  "mp3_sha1": "2a8c01ab579adc52037fe0193537701130e26ffa",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 39.452018,
+  "lp_size": 450813,
+  "lp_sha1": "3b3bd949819029a3fc1c068ab6204b0f73370691",
+  "lp_decode_ok": true,
+  "lp_duration_s": 37.504558
+ },
+ {
+  "source": "M_HERD.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 4327333,
+  "adx_duration_s": 135.22915625,
+  "mp3": "m_herd.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 1017184,
+    "end": 4325800
+   },
+   "mp3_samples_44k": {
+    "start": 1401807,
+    "end": 5961493
+   },
+   "mp3_frames_approx": {
+    "start": 1216.8463541666667,
+    "end": 5174.907118055556
+   }
+  },
+  "loop_only_mp3": "m_herd_lp.mp3",
+  "mp3_size": 1623502,
+  "mp3_sha1": "4136896b472fdb4d9119242198c68e3dd60f46e3",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 135.23,
+  "lp_size": 1241696,
+  "lp_sha1": "8bc7595f706d7274083405e5084f8009a0fa4185",
+  "lp_decode_ok": true,
+  "lp_duration_s": 103.39424
+ },
+ {
+  "source": "M_SPACE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3683741,
+  "adx_duration_s": 115.11690625,
+  "mp3": "m_space.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 338048,
+    "end": 3683738
+   },
+   "mp3_samples_44k": {
+    "start": 465872,
+    "end": 5076651
+   },
+   "mp3_frames_approx": {
+    "start": 404.40277777777777,
+    "end": 4406.815104166667
+   }
+  },
+  "loop_only_mp3": "m_space_lp.mp3",
+  "mp3_size": 1382130,
+  "mp3_sha1": "d4de8e3e01dbcf3bc790d185776a18f5f7b0fa5d",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 115.117007,
+  "lp_size": 1255488,
+  "lp_sha1": "eb5b9acea1903680a0da2ae27b501684134081f1",
+  "lp_decode_ok": true,
+  "lp_duration_s": 104.552812
+ },
+ {
+  "source": "M_STREET.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 4736549,
+  "adx_duration_s": 148.01715625,
+  "mp3": "m_street.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 163552,
+    "end": 4729086
+   },
+   "mp3_samples_44k": {
+    "start": 225395,
+    "end": 6517272
+   },
+   "mp3_frames_approx": {
+    "start": 195.65538194444446,
+    "end": 5657.354166666667
+   }
+  },
+  "loop_only_mp3": "m_street_lp.mp3",
+  "mp3_size": 1777102,
+  "mp3_sha1": "e2c1b4e7554d22ea8b0dab0ed8e01ebe7b2c4fe9",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 148.018005,
+  "lp_size": 1712840,
+  "lp_sha1": "45451e15fedd146c3bd09d91b5b0d9f671da4142",
+  "lp_decode_ok": true,
+  "lp_duration_s": 142.672948
+ },
+ {
+  "source": "ONE_UP.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 181224,
+  "adx_duration_s": 5.66325,
+  "mp3": "one_up.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 68693,
+  "mp3_sha1": "319d2df2c90bf763dc2ae79d7fa9b0799bfd7cdf",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 5.664014
+ },
+ {
+  "source": "P_CAVE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3090943,
+  "adx_duration_s": 96.59196875,
+  "mp3": "p_cave.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 64032,
+    "end": 3089561
+   },
+   "mp3_samples_44k": {
+    "start": 88244,
+    "end": 4257801
+   },
+   "mp3_frames_approx": {
+    "start": 76.60069444444444,
+    "end": 3696.0078125
+   }
+  },
+  "loop_only_mp3": "p_cave_lp.mp3",
+  "mp3_size": 1159880,
+  "mp3_sha1": "656ef43b56be187aceac6029c5f46e3ee1269a44",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 96.592018,
+  "lp_size": 1135430,
+  "lp_sha1": "8024e9e0e6c10cccb1ff7c96da80a661caef1269",
+  "lp_decode_ok": true,
+  "lp_duration_s": 94.547778
+ },
+ {
+  "source": "P_HILL.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3447903,
+  "adx_duration_s": 107.74696875,
+  "mp3": "p_hill.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 367424,
+    "end": 3439629
+   },
+   "mp3_samples_44k": {
+    "start": 506356,
+    "end": 4740239
+   },
+   "mp3_frames_approx": {
+    "start": 439.5451388888889,
+    "end": 4114.790798611111
+   }
+  },
+  "loop_only_mp3": "p_hill_lp.mp3",
+  "mp3_size": 1293732,
+  "mp3_sha1": "0c04aa58b30c7157ddbed82e06f910822075562d",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 107.747007,
+  "lp_size": 1152984,
+  "lp_sha1": "f94241d1095e0497e6e710d58dc036ac7059db2e",
+  "lp_decode_ok": true,
+  "lp_duration_s": 96.006417
+ },
+ {
+  "source": "P_LANE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2925481,
+  "adx_duration_s": 91.42128125,
+  "mp3": "p_lane.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 93088,
+    "end": 2918273
+   },
+   "mp3_samples_44k": {
+    "start": 128287,
+    "end": 4021745
+   },
+   "mp3_frames_approx": {
+    "start": 111.36024305555556,
+    "end": 3491.098090277778
+   }
+  },
+  "loop_only_mp3": "p_lane_lp.mp3",
+  "mp3_size": 1097813,
+  "mp3_sha1": "9649968901f6d528139b0c294b90242517fe05b3",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 91.422018,
+  "lp_size": 1060197,
+  "lp_sha1": "6442b5f6f043fd8b7ee1281fd42cbedd28ef9d3b",
+  "lp_decode_ok": true,
+  "lp_duration_s": 88.287029
+ },
+ {
+  "source": "R_HWY.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 4544995,
+  "adx_duration_s": 142.03109375,
+  "mp3": "r_hwy.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 62240,
+    "end": 3422658
+   },
+   "mp3_samples_44k": {
+    "start": 85774,
+    "end": 4716851
+   },
+   "mp3_frames_approx": {
+    "start": 74.45659722222223,
+    "end": 4094.488715277778
+   }
+  },
+  "loop_only_mp3": "r_hwy_lp.mp3",
+  "mp3_size": 1705317,
+  "mp3_sha1": "92b71696096129be796904223a19c314e65ac3fa",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 142.032018,
+  "lp_size": 1261131,
+  "lp_sha1": "ae94ef46c996f2e112591af9bf976b07373025c7",
+  "lp_decode_ok": true,
+  "lp_duration_s": 105.013311
+ },
+ {
+  "source": "RNDCLEAR.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 243723,
+  "adx_duration_s": 7.61634375,
+  "mp3": "rndclear.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 92204,
+  "mp3_sha1": "41f556094f1b943d7cb617e61fde7fe751518c62",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 7.617007
+ },
+ {
+  "source": "S_HALL.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3983182,
+  "adx_duration_s": 124.4744375,
+  "mp3": "s_hall.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 668384,
+    "end": 3983180
+   },
+   "mp3_samples_44k": {
+    "start": 921117,
+    "end": 5489320
+   },
+   "mp3_frames_approx": {
+    "start": 799.5807291666666,
+    "end": 4765.034722222223
+   }
+  },
+  "loop_only_mp3": "s_hall_lp.mp3",
+  "mp3_size": 1494666,
+  "mp3_sha1": "e5b40602758117972f72f396577661b975e481fd",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 124.475011,
+  "lp_size": 1243890,
+  "lp_sha1": "36d4b8f278a32da15614c8c9bcda0bc67f7d3d3d",
+  "lp_decode_ok": true,
+  "lp_duration_s": 103.58737
+ },
+ {
+  "source": "S_OCEAN.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3761359,
+  "adx_duration_s": 117.54246875,
+  "mp3": "s_ocean.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 281408,
+    "end": 3753863
+   },
+   "mp3_samples_44k": {
+    "start": 387815,
+    "end": 5173292
+   },
+   "mp3_frames_approx": {
+    "start": 336.64496527777777,
+    "end": 4490.704861111111
+   }
+  },
+  "loop_only_mp3": "s_ocean_lp.mp3",
+  "mp3_size": 1411283,
+  "mp3_sha1": "d607d7cb7c5d4ab643e1eba142fa33fda24a769a",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 117.543016,
+  "lp_size": 1303136,
+  "lp_sha1": "8b588579224a7dbe1f5a1f5615eced5b822b4ae4",
+  "lp_decode_ok": true,
+  "lp_duration_s": 108.514218
+ },
+ {
+  "source": "S_RAIL.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3064820,
+  "adx_duration_s": 95.775625,
+  "mp3": "s_rail.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 133888,
+    "end": 3058943
+   },
+   "mp3_samples_44k": {
+    "start": 184514,
+    "end": 4215606
+   },
+   "mp3_frames_approx": {
+    "start": 160.16840277777777,
+    "end": 3659.3802083333335
+   }
+  },
+  "loop_only_mp3": "s_rail_lp.mp3",
+  "mp3_size": 1150163,
+  "mp3_sha1": "07252a57a570532b92bf28a9e357d7c352411388",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 95.776009,
+  "lp_size": 1097813,
+  "lp_sha1": "7fc6dbdbf672520b70eff51bd33151b36262a5ef",
+  "lp_decode_ok": true,
+  "lp_duration_s": 91.407982
+ },
+ {
+  "source": "SPEEDUP.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 478812,
+  "adx_duration_s": 14.962875,
+  "mp3": "speedup.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 180288,
+  "mp3_sha1": "f987491f9428ab1ba5909c98cad158cc909c6332",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 14.963016
+ },
+ {
+  "source": "T1_SHADO.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 5554993,
+  "adx_duration_s": 173.59353125,
+  "mp3": "t1_shado.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 2083988,
+  "mp3_sha1": "383c1a4683902d67ffa1438428a09ac6bf74c975",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 173.594014
+ },
+ {
+  "source": "T1_SONIC.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 5250248,
+  "adx_duration_s": 164.07025,
+  "mp3": "t1_sonic.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 1969572,
+  "mp3_sha1": "dc5b2034e3dbac94543ee19eea39f047a8d3ba08",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 164.07102
+ },
+ {
+  "source": "T2_MILES.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2228926,
+  "adx_duration_s": 69.6539375,
+  "mp3": "t2_miles.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 83712,
+    "end": 2227556
+   },
+   "mp3_samples_44k": {
+    "start": 115366,
+    "end": 3069851
+   },
+   "mp3_frames_approx": {
+    "start": 100.14409722222223,
+    "end": 2664.801215277778
+   }
+  },
+  "loop_only_mp3": "t2_miles_lp.mp3",
+  "mp3_size": 836693,
+  "mp3_sha1": "293f5da3a6003ee79d7801a913e94994ab8ce5b3",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 69.654014,
+  "lp_size": 804719,
+  "lp_sha1": "21f1100ef0e11230e790f8e1f77531d398ba06ce",
+  "lp_decode_ok": true,
+  "lp_duration_s": 66.995125
+ },
+ {
+  "source": "T2_ROUGE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3874542,
+  "adx_duration_s": 121.0794375,
+  "mp3": "t2_rouge.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 63808,
+    "end": 3870933
+   },
+   "mp3_samples_44k": {
+    "start": 87935,
+    "end": 5334630
+   },
+   "mp3_frames_approx": {
+    "start": 76.33246527777777,
+    "end": 4630.755208333333
+   }
+  },
+  "loop_only_mp3": "t2_rouge_lp.mp3",
+  "mp3_size": 1453915,
+  "mp3_sha1": "087a117a71293b325c9cf18dc571d62f00da0fd6",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 121.08,
+  "lp_size": 1428524,
+  "lp_sha1": "8444918cb9f315493101681fd3c089a39c24a6ff",
+  "lp_decode_ok": true,
+  "lp_duration_s": 118.972676
+ },
+ {
+  "source": "T3_EGGMA.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 552587,
+  "adx_duration_s": 17.26834375,
+  "mp3": "t3_eggma.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 119680,
+    "end": 552584
+   },
+   "mp3_samples_44k": {
+    "start": 164934,
+    "end": 761530
+   },
+   "mp3_frames_approx": {
+    "start": 143.171875,
+    "end": 661.0503472222222
+   }
+  },
+  "loop_only_mp3": "t3_eggma_lp.mp3",
+  "mp3_size": 208187,
+  "mp3_sha1": "087f42e923147adb3c52d5def08d6f12851dd20a",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 17.269002,
+  "lp_size": 163048,
+  "lp_sha1": "d801e5e553b2df3a1c153adcc54239be005d6cd3",
+  "lp_decode_ok": true,
+  "lp_duration_s": 13.528254
+ },
+ {
+  "source": "T3_KNUCK.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3231700,
+  "adx_duration_s": 100.990625,
+  "mp3": "t3_knuck.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 269408,
+    "end": 3231694
+   },
+   "mp3_samples_44k": {
+    "start": 371278,
+    "end": 4453678
+   },
+   "mp3_frames_approx": {
+    "start": 322.28993055555554,
+    "end": 3866.0399305555557
+   }
+  },
+  "loop_only_mp3": "t3_knuck_lp.mp3",
+  "mp3_size": 1212857,
+  "mp3_sha1": "244847485674e149b1ea1d5de04d0c6f2af4bdab",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 100.99102,
+  "lp_size": 1111606,
+  "lp_sha1": "4e1b9dda7148c7e8949743bc4cd21134ef700d31",
+  "lp_decode_ok": true,
+  "lp_duration_s": 92.571429
+ },
+ {
+  "source": "T3_MILES.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1157965,
+  "adx_duration_s": 36.18640625,
+  "mp3": "t3_miles.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 83712,
+    "end": 1155585
+   },
+   "mp3_samples_44k": {
+    "start": 115366,
+    "end": 1592541
+   },
+   "mp3_frames_approx": {
+    "start": 100.14409722222223,
+    "end": 1382.4140625
+   }
+  },
+  "loop_only_mp3": "t3_miles_lp.mp3",
+  "mp3_size": 435139,
+  "mp3_sha1": "e63d7830e608e621b6c85737364dc54e766974c4",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 36.187007,
+  "lp_size": 402852,
+  "lp_sha1": "69f1d0eb56c69ae2b5e7f92bd1db243ce2f7114e",
+  "lp_decode_ok": true,
+  "lp_duration_s": 33.496032
+ },
+ {
+  "source": "T3_SHADO.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3360854,
+  "adx_duration_s": 105.0266875,
+  "mp3": "t3_shado.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 324544,
+    "end": 3352840
+   },
+   "mp3_samples_44k": {
+    "start": 447262,
+    "end": 4620633
+   },
+   "mp3_frames_approx": {
+    "start": 388.2482638888889,
+    "end": 4010.9661458333335
+   }
+  },
+  "loop_only_mp3": "t3_shado_lp.mp3",
+  "mp3_size": 1261131,
+  "mp3_sha1": "5a6986ba85069f2cd0f84f2fd210e31b00e57b27",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 105.027007,
+  "lp_size": 1136370,
+  "lp_sha1": "028a4844f457dc1fa24cf971393f811bceed38f8",
+  "lp_decode_ok": true,
+  "lp_duration_s": 94.634263
+ },
+ {
+  "source": "T4_KNUCK.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2209283,
+  "adx_duration_s": 69.04009375,
+  "mp3": "t4_knuck.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 161280,
+    "end": 2209280
+   },
+   "mp3_samples_44k": {
+    "start": 222264,
+    "end": 3044664
+   },
+   "mp3_frames_approx": {
+    "start": 192.9375,
+    "end": 2642.9375
+   }
+  },
+  "loop_only_mp3": "t4_knuck_lp.mp3",
+  "mp3_size": 829170,
+  "mp3_sha1": "3fa045e52f0d1148e549efca6c112fde2cf8eb13",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 69.04102,
+  "lp_size": 768670,
+  "lp_sha1": "b6d3f00b5ab6b28adfd644728363b4990b036146",
+  "lp_decode_ok": true,
+  "lp_duration_s": 64.0
+ },
+ {
+  "source": "T4_ROUGE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3813605,
+  "adx_duration_s": 119.17515625,
+  "mp3": "t4_rouge.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 380768,
+    "end": 3805527
+   },
+   "mp3_samples_44k": {
+    "start": 524746,
+    "end": 5244492
+   },
+   "mp3_frames_approx": {
+    "start": 455.50868055555554,
+    "end": 4552.510416666667
+   }
+  },
+  "loop_only_mp3": "t4_rouge_lp.mp3",
+  "mp3_size": 1431031,
+  "mp3_sha1": "e5866b65b069d865405fb2eaadabf9fbbb91a560",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 119.176009,
+  "lp_size": 1285268,
+  "lp_sha1": "5d189e20b0805f565eba94144a8f87040fa1bcad",
+  "lp_decode_ok": true,
+  "lp_duration_s": 107.024739
+ },
+ {
+  "source": "T4_SONIC.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1218907,
+  "adx_duration_s": 38.09084375,
+  "mp3": "t4_sonic.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 458022,
+  "mp3_sha1": "8aa1d67f28bebe34090de433e4441c51e8bcd9bf",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 38.09102
+ },
+ {
+  "source": "T9_AMY.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2864549,
+  "adx_duration_s": 89.51715625,
+  "mp3": "t9_amy.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 574720,
+    "end": 2858678
+   },
+   "mp3_samples_44k": {
+    "start": 792036,
+    "end": 3939616
+   },
+   "mp3_frames_approx": {
+    "start": 687.53125,
+    "end": 3419.8055555555557
+   }
+  },
+  "loop_only_mp3": "t9_amy_lp.mp3",
+  "mp3_size": 1074930,
+  "mp3_sha1": "8a0c98faeb10b0ed7ce3a707c0b14c0afa8dabc5",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 89.518005,
+  "lp_size": 857382,
+  "lp_sha1": "9567a25b3577fd074a9ea84d4b90e8bcb76af385",
+  "lp_decode_ok": true,
+  "lp_duration_s": 71.373696
+ },
+ {
+  "source": "T9_EGGMA.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 1541080,
+  "adx_duration_s": 48.15875,
+  "mp3": "t9_eggma.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 120576,
+    "end": 1535140
+   },
+   "mp3_samples_44k": {
+    "start": 166169,
+    "end": 2115615
+   },
+   "mp3_frames_approx": {
+    "start": 144.24392361111111,
+    "end": 1836.4713541666667
+   }
+  },
+  "loop_only_mp3": "t9_eggma_lp.mp3",
+  "mp3_size": 578708,
+  "mp3_sha1": "f8fb4653c91a607353a851d4542913fb8929d629",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 48.159002,
+  "lp_size": 531374,
+  "lp_sha1": "7a4d79ead1e325aae32aa7636b96fa3c32f5ba18",
+  "lp_decode_ok": true,
+  "lp_duration_s": 44.205125
+ },
+ {
+  "source": "T9_KNUCK.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2121152,
+  "adx_duration_s": 66.286,
+  "mp3": "t9_knuck.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 36576,
+    "end": 2121147
+   },
+   "mp3_samples_44k": {
+    "start": 50406,
+    "end": 2923206
+   },
+   "mp3_frames_approx": {
+    "start": 43.755208333333336,
+    "end": 2537.5052083333335
+   }
+  },
+  "loop_only_mp3": "t9_knuck_lp.mp3",
+  "mp3_size": 796256,
+  "mp3_sha1": "e15af6645d8e97675753d79824e1dd3716becda1",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 66.286009,
+  "lp_size": 782463,
+  "lp_sha1": "a39656beca6437575f4bb34fa52666c6b47d5cdb",
+  "lp_decode_ok": true,
+  "lp_duration_s": 65.142857
+ },
+ {
+  "source": "T9_MILES.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2777468,
+  "adx_duration_s": 86.795875,
+  "mp3": "t9_miles.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 137216,
+    "end": 2771847
+   },
+   "mp3_samples_44k": {
+    "start": 189101,
+    "end": 3819952
+   },
+   "mp3_frames_approx": {
+    "start": 164.15017361111111,
+    "end": 3315.9305555555557
+   }
+  },
+  "loop_only_mp3": "t9_miles_lp.mp3",
+  "mp3_size": 1042329,
+  "mp3_sha1": "7a88ee8df8757094e974dbab719c1fd794a431cc",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 86.796009,
+  "lp_size": 988726,
+  "lp_sha1": "0ff3d4c7e47c2865e1ab4f0f57a04e7a70303180",
+  "lp_decode_ok": true,
+  "lp_duration_s": 82.332222
+ },
+ {
+  "source": "T9_ROUGE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3238954,
+  "adx_duration_s": 101.2173125,
+  "mp3": "t9_rouge.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 826304,
+    "end": 3229932
+   },
+   "mp3_samples_44k": {
+    "start": 1138750,
+    "end": 4451250
+   },
+   "mp3_frames_approx": {
+    "start": 988.4982638888889,
+    "end": 3863.9322916666665
+   }
+  },
+  "loop_only_mp3": "t9_rouge_lp.mp3",
+  "mp3_size": 1215364,
+  "mp3_sha1": "2411aeeb921094ae27774c8482f41762e3da39a0",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 101.218005,
+  "lp_size": 902208,
+  "lp_sha1": "5be0b3f64c68c45078a57b1ddeb3977d061e3d6b",
+  "lp_decode_ok": true,
+  "lp_duration_s": 75.113379
+ },
+ {
+  "source": "T9_SHADO.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 4222853,
+  "adx_duration_s": 131.96415625,
+  "mp3": "t9_shado.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 754048,
+    "end": 4215257
+   },
+   "mp3_samples_44k": {
+    "start": 1039172,
+    "end": 5809151
+   },
+   "mp3_frames_approx": {
+    "start": 902.0590277777778,
+    "end": 5042.665798611111
+   }
+  },
+  "loop_only_mp3": "t9_shado_lp.mp3",
+  "mp3_size": 1584318,
+  "mp3_sha1": "7d514276280bc6d1912073a26e85033ebf66e77e",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 131.965011,
+  "lp_size": 1298747,
+  "lp_sha1": "a1acf549a6e0371943aa6a688bb9e0130af1ce84",
+  "lp_decode_ok": true,
+  "lp_duration_s": 108.162789
+ },
+ {
+  "source": "T9_SONIC.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2533670,
+  "adx_duration_s": 79.1771875,
+  "mp3": "t9_sonic.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 675552,
+    "end": 2530812
+   },
+   "mp3_samples_44k": {
+    "start": 930995,
+    "end": 3487775
+   },
+   "mp3_frames_approx": {
+    "start": 808.1553819444445,
+    "end": 3027.582465277778
+   }
+  },
+  "loop_only_mp3": "t9_sonic_lp.mp3",
+  "mp3_size": 951110,
+  "mp3_sha1": "ec5c7d18422097b16cd16cd81537ee7c3c2e043e",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 79.178209,
+  "lp_size": 696573,
+  "lp_sha1": "d8cf907664b0a790d8db0f48fa6556a32d35e465",
+  "lp_decode_ok": true,
+  "lp_duration_s": 57.976871
+ },
+ {
+  "source": "TIMER.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 426570,
+  "adx_duration_s": 13.3303125,
+  "mp3": "timer.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 160853,
+  "mp3_sha1": "43520eca2d97318b74c6efc99e06de553ad66004",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 13.33102
+ },
+ {
+  "source": "TITLE.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 670366,
+  "adx_duration_s": 20.9489375,
+  "mp3": "title.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": null,
+  "mp3_size": 252073,
+  "mp3_sha1": "ad53979076465b55fb2ef71ff60417b0484bc40a",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 20.949002
+ },
+ {
+  "source": "W_BED.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 2672988,
+  "adx_duration_s": 83.530875,
+  "mp3": "w_bed.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 1568,
+    "end": 2670643
+   },
+   "mp3_samples_44k": {
+    "start": 2161,
+    "end": 3680480
+   },
+   "mp3_frames_approx": {
+    "start": 1.8758680555555556,
+    "end": 3194.8611111111113
+   }
+  },
+  "loop_only_mp3": "w_bed_lp.mp3",
+  "mp3_size": 1003146,
+  "mp3_sha1": "09c0134d74fdc5867df2b7cddce230008dd2e92e",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 83.53102,
+  "lp_size": 1001578,
+  "lp_sha1": "0c7adcc22681957d321c200bca669b4c667ff5ff",
+  "lp_decode_ok": true,
+  "lp_duration_s": 83.408594
+ },
+ {
+  "source": "W_CANYON.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3543702,
+  "adx_duration_s": 110.7406875,
+  "mp3": "w_canyon.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 774688,
+    "end": 3539646
+   },
+   "mp3_samples_44k": {
+    "start": 1067617,
+    "end": 4878075
+   },
+   "mp3_frames_approx": {
+    "start": 926.7508680555555,
+    "end": 4234.440104166667
+   }
+  },
+  "loop_only_mp3": "w_canyon_lp.mp3",
+  "mp3_size": 1329781,
+  "mp3_sha1": "d540de647ad6db823c7c1ee29b86c569d37f37ec",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 110.74102,
+  "lp_size": 1037627,
+  "lp_sha1": "3045573d1f0c0ba7d749d4afb9f3de132d26ef0d",
+  "lp_decode_ok": true,
+  "lp_duration_s": 86.404943
+ },
+ {
+  "source": "W_JUNGL.ADX",
+  "adx_rate": 32000,
+  "adx_channels": 2,
+  "adx_total_samples": 3442419,
+  "adx_duration_s": 107.57559375,
+  "mp3": "w_jungl.mp3",
+  "mp3_rate": 44100,
+  "mp3_ch": 2,
+  "bitrate": "96k",
+  "frame_samples": 1152,
+  "encoder_delay_samples": 1105,
+  "loop": {
+   "adx_samples": {
+    "start": 208448,
+    "end": 3442416
+   },
+   "mp3_samples_44k": {
+    "start": 287267,
+    "end": 4744080
+   },
+   "mp3_frames_approx": {
+    "start": 249.36371527777777,
+    "end": 4118.125
+   }
+  },
+  "loop_only_mp3": "w_jungl_lp.mp3",
+  "mp3_size": 1291851,
+  "mp3_sha1": "deefdc2c6c24e42f3f9901c5ecc59d359238cd7e",
+  "mp3_decode_ok": true,
+  "mp3_duration_s": 107.576009,
+  "lp_size": 1213484,
+  "lp_sha1": "2192388a37a93f8f19f7aa0b508ceb6e4e104e0d",
+  "lp_decode_ok": true,
+  "lp_duration_s": 101.061519
+ }
+]

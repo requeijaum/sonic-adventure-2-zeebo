@@ -196,3 +196,138 @@ unsigned zmedia_time_ms(int n)
     s = &slot[n];
     return (s->paused ? s->tpause : GETUPTIMEMS()) - s->t0;
 }
+
+/* ---- sound effects: one short mono 16-bit WAV in memory per sound, played by its own IMedia (MMD_BUFFER), as the SA1 port did.
+ * The game side (src/zsd_zeebo.c) decodes a bank's sample into the slot's buffer at the moment the game starts the note; this side
+ * only owns the buffers and the IMedia objects. A pool: a new sound takes a slot whose clip has ended, else the oldest. */
+#define SFX_SLOTS 6
+#define SFX_RATE 22050
+#define SFX_MAXFRAMES (SFX_RATE * 3 / 2)
+
+typedef struct {
+    IMedia *m;
+    unsigned char *buf;
+    uint32 t0, dur_ms;
+    uint32 serial;
+    int used;
+} Sfx;
+
+static Sfx sfx[SFX_SLOTS];
+static uint32 sfx_serial;
+
+static void put16le(unsigned char *p, unsigned v)
+{
+    p[0] = (unsigned char)v;
+    p[1] = (unsigned char)(v >> 8);
+}
+
+static void put32le(unsigned char *p, unsigned v)
+{
+    put16le(p, v & 0xffff);
+    put16le(p + 2, v >> 16);
+}
+
+static void sfx_release(Sfx *s)
+{
+    if (s->m != NULL) {
+        IMEDIA_Stop(s->m);
+        IMEDIA_Release(s->m);
+        s->m = NULL;
+    }
+    s->used = 0;
+}
+
+int zsfx_rate(void)
+{
+    return SFX_RATE;
+}
+
+/* a slot and its PCM area (SFX_MAXFRAMES 16-bit samples at most); NULL where the heap has none */
+short *zsfx_buffer(int *slot_out, int *max_frames)
+{
+    int i, pick = -1;
+    uint32 now = GETUPTIMEMS();
+    Sfx *s;
+
+    for (i = 0; i < SFX_SLOTS; i++) {
+        if (!sfx[i].used || now - sfx[i].t0 >= sfx[i].dur_ms) {
+            pick = i;
+            break;
+        }
+    }
+    if (pick < 0) {
+        pick = 0;
+        for (i = 1; i < SFX_SLOTS; i++) {
+            if (sfx[i].serial < sfx[pick].serial) {
+                pick = i;
+            }
+        }
+    }
+    s = &sfx[pick];
+    sfx_release(s);
+    if (s->buf == NULL) {
+        s->buf = (unsigned char *)MALLOC(44 + SFX_MAXFRAMES * 2);
+        if (s->buf == NULL) {
+            return NULL;
+        }
+    }
+    *slot_out = pick;
+    *max_frames = SFX_MAXFRAMES;
+    return (short *)(void *)(s->buf + 44);
+}
+
+/* play the frames in the slot's PCM area, volume 0..100; 0 on success */
+int zsfx_start(int slot, int frames, int volume)
+{
+    Sfx *s;
+    AEEMediaData md;
+    unsigned bytes = (unsigned)frames * 2u;
+
+    if (shell == NULL || slot < 0 || slot >= SFX_SLOTS || frames <= 0 || sfx[slot].buf == NULL) {
+        return -1;
+    }
+    s = &sfx[slot];
+    MEMCPY(s->buf, "RIFF", 4);
+    put32le(s->buf + 4, 36 + bytes);
+    MEMCPY(s->buf + 8, "WAVEfmt ", 8);
+    put32le(s->buf + 16, 16);
+    put16le(s->buf + 20, 1);
+    put16le(s->buf + 22, 1);
+    put32le(s->buf + 24, SFX_RATE);
+    put32le(s->buf + 28, SFX_RATE * 2);
+    put16le(s->buf + 32, 2);
+    put16le(s->buf + 34, 16);
+    MEMCPY(s->buf + 36, "data", 4);
+    put32le(s->buf + 40, bytes);
+    if (ISHELL_CreateInstance(shell, AEECLSID_MEDIA, (void **)&s->m) != SUCCESS || s->m == NULL) {
+        s->m = NULL;
+        return -1;
+    }
+    md.clsData = MMD_BUFFER;
+    md.pData = s->buf;
+    md.dwSize = 44 + bytes;
+    IMEDIA_SetVolume(s->m, (uint16)volume);
+    if (IMEDIA_SetMediaData(s->m, &md) != SUCCESS || IMEDIA_Play(s->m) != SUCCESS) {
+        sfx_release(s);
+        return -1;
+    }
+    s->used = 1;
+    s->t0 = GETUPTIMEMS();
+    s->dur_ms = (uint32)frames * 1000u / SFX_RATE + 50u;
+    s->serial = ++sfx_serial;
+    return 0;
+}
+
+void zsfx_stop(int slot)
+{
+    if (slot >= 0 && slot < SFX_SLOTS) {
+        sfx_release(&sfx[slot]);
+    }
+}
+
+void zsfx_volume(int slot, int volume)
+{
+    if (slot >= 0 && slot < SFX_SLOTS && sfx[slot].m != NULL) {
+        IMEDIA_SetVolume(sfx[slot].m, (uint16)volume);
+    }
+}
