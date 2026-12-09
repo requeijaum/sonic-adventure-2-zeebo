@@ -193,6 +193,25 @@ Bool new_menu_screen_step(void)
     } else {
         menu_works.work_05->top.refused[NEW_MENU_TOP_VERSUS] = TRUE;
     }
+#ifdef ZEEBO
+    {
+        extern void zeebo_note(const char *what, unsigned value);
+
+        static int last = -1;
+        static unsigned calls;
+
+        if (menu_control.step != last || ++calls % 300 == 0) {
+            last = menu_control.step;
+            zeebo_note("SA2G new menu step", (unsigned)menu_control.step);
+            zeebo_note("  pad press_repeat", pad_press_repeat[0]);
+        }
+        if (pad_press_repeat[0]) {
+            zeebo_note("SA2G new menu press", pad_press_repeat[0]);
+            zeebo_note("  choose buttons", pad_choose_buttons);
+            zeebo_note("  step", (unsigned)menu_control.step);
+        }
+    }
+#endif
     switch (menu_control.step) {
     case STEP_OPEN:
         menu_works.work_05->shown = TRUE;

@@ -491,7 +491,6 @@ static void sa2z_hid_poll(void)
     for (events = 0; events < 64 && IHIDDevice_GetNextButtonEvent(sa2z_dev, &b, &ts, &lost) == SUCCESS; events++) {
         unsigned bit = sa2z_uid_bits(b.nButtonUID);
 
-        DBGPRINTF("SA2Z hid event uid=%x state=%d bit=%x", (unsigned)b.nButtonUID, (int)b.nState, bit);
 
         if (b.nState) {
             sa2z_hid_bits |= bit;

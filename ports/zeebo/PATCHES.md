@@ -359,3 +359,8 @@ com `SA2Z_DEBUG_TEX`), mas o jogo conta com a **ordenação automática da lista
 de envio, de modo que os painéis grandes cobriam os rótulos. Agora cada lote guarda o maior 1/w e o desenho põe os lotes opacos/punch como vieram e os
 translúcidos do mais longe ao mais perto (empate: ordem de envio). Resultado medido por visão: "1P PLAY", "EXTRA", "OPTIONS", "HOME PAGE" e a legenda "Single player mode"
 legíveis. Provável efeito também nos dígitos do HUD. Falta: teste de profundidade para o opaco (3D), que usa o Z-buffer do TA.
+
+**Teclas AVK sem soltura.** O zeebx (e o shell) mandam `EVT_KEY_PRESS` (0x100) e `EVT_KEY` (0x101) e **nenhum** `EVT_KEY_RELEASE`: a tecla ficava "apertada" para sempre
+e o jogo só via a primeira borda (o Start do título e o A que dispensa o aviso; depois, nada). `zpad_key` agora segura a tecla 4 chamadas do servidor do pad (um
+toque) e solta; a borda `press`/`release` dura até o próximo quadro renderizado. Medido: `SA2G new menu press 4` e o menu abre a sinopse
+(`arasujiSonic.PRS`). Também entrou o teste de profundidade (1/w do TA, bits de comparação e de escrita do ISP) e z nos vértices (`ta_pos` com 5 floats: x y z u v).

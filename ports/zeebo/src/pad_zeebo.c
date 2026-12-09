@@ -5,7 +5,7 @@
 
 static PDS_PERIPHERAL pad;
 static PDS_PERIPHERAL empty[4];
-static unsigned held, latched;
+static unsigned held, latched, tap, tap_ttl;
 static unsigned hid_bits;
 static int hid_axes[4];
 
@@ -28,6 +28,9 @@ void zpad_hid(unsigned bits, int lx, int ly, int rx, int ry)
 void zpad_key(int down, unsigned bits)
 {
     if (down) {
+        /* zeebx (and the Zeebo's shell) send EVT_KEY and no EVT_KEY_RELEASE for a key: the press is held a few frames, as a tap is */
+        tap |= bits;
+        tap_ttl = 4;
         held |= bits;
         latched |= bits;
     } else {
@@ -57,12 +60,19 @@ void pdExecPeripheralServer(void)
 {
     static unsigned calls;
 
-    if (++calls == 1 || calls == 500) {
+    if (++calls == 1 || calls % 500 == 0) {
         extern void zeebo_note(const char *, unsigned);
 
         zeebo_note("SA2G pdExecPeripheralServer call", calls);
     }
-    unsigned now = held | latched | hid_bits;
+    unsigned now;
+
+    if (tap_ttl && --tap_ttl == 0) {
+        held &= ~tap;
+        tap = 0;
+    }
+    now = held | latched | hid_bits;
+
 
     latched = 0;
     pad.l = (hid_bits & (1u << 17)) ? 255 : 0;
@@ -71,8 +81,24 @@ void pdExecPeripheralServer(void)
     pad.y1 = (Sint16)hid_axes[1];
     pad.x2 = (Sint16)hid_axes[2];
     pad.y2 = (Sint16)hid_axes[3];
-    pad.press = now & ~pad.old;
-    pad.release = pad.old & ~now;
+    /* The game calls this more than once a frame (frame_wait, frame_wait_step) and reads the pad after the last: an edge seen by the
+     * first call would be gone by then. So a press stays until the next frame is rendered (zeebo_ta_frames moves), and so does a release */
+    {
+        extern unsigned zeebo_ta_frames;
+        static unsigned edge_frame, edge_press, edge_release;
+        unsigned edge = now & ~pad.old, gone = pad.old & ~now;
+
+        if (zeebo_ta_frames != edge_frame) {
+            edge_press = edge_release = 0;
+        }
+        if (edge || gone) {
+            edge_frame = zeebo_ta_frames;
+        }
+        edge_press |= edge;
+        edge_release |= gone;
+        pad.press = edge_press;
+        pad.release = edge_release;
+    }
     if (pad.press) {
         extern void zeebo_note(const char *, unsigned);
 
