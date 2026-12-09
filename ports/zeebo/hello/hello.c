@@ -135,7 +135,9 @@ static int sa2z_draw_game(void)
     glOrthof(0.0f, 640.0f, 480.0f, 0.0f, -1.0f, 1.0f);
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
-    glDisable(GL_DEPTH_TEST);
+    glClearDepthf(1.0f);
+    glClear(GL_DEPTH_BUFFER_BIT);
+    glEnable(GL_DEPTH_TEST);
     glDisable(GL_CULL_FACE);
     glEnableClientState(GL_VERTEX_ARRAY);
     glEnableClientState(GL_COLOR_ARRAY);
@@ -146,7 +148,7 @@ static int sa2z_draw_game(void)
 
         zeebo_ta_batch(k, &isp, &tsp, &tex, &list_no, &first, &count);
         if (tex == (unsigned)SA2Z_DEBUG_TEX) {
-            static const GLfloat q[] = {0, 0, 0, 0, 640, 0, 1, 0, 0, 480, 0, 1, 640, 480, 1, 1};
+            static const GLfloat q[] = {0, 0, 0, 0, 0, 640, 0, 0, 1, 0, 0, 480, 0, 0, 1, 640, 480, 0, 1, 1};
             GLuint id = sa2z_texture(tex, tsp);
 
             glDisable(GL_BLEND);
@@ -156,16 +158,16 @@ static int sa2z_draw_game(void)
             glBindTexture(GL_TEXTURE_2D, id);
             glTexEnvx(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
             glEnableClientState(GL_TEXTURE_COORD_ARRAY);
-            glVertexPointer(2, GL_FLOAT, 4 * sizeof(float), q);
-            glTexCoordPointer(2, GL_FLOAT, 4 * sizeof(float), q + 2);
+            glVertexPointer(3, GL_FLOAT, 5 * sizeof(float), q);
+            glTexCoordPointer(2, GL_FLOAT, 5 * sizeof(float), q + 3);
             glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
             return 1;
         }
     }
 #endif
-    glVertexPointer(2, GL_FLOAT, 4 * sizeof(float), pos);
+    glVertexPointer(3, GL_FLOAT, 5 * sizeof(float), pos);
     glColorPointer(4, GL_UNSIGNED_BYTE, 0, rgba);
-    glTexCoordPointer(2, GL_FLOAT, 4 * sizeof(float), pos + 2);
+    glTexCoordPointer(2, GL_FLOAT, 5 * sizeof(float), pos + 3);
     /* the order: opaque and punch-through batches as submitted, then the translucent ones far to near (the TA sorts them), ties in
      * submission order */
     static unsigned short order[4096];
@@ -223,6 +225,13 @@ static int sa2z_draw_game(void)
         } else {
             glDisable(GL_TEXTURE_2D);
             glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+        }
+        {
+            /* the ISP word: bits 31 to 29 the depth compare (the TA's 1/w, larger is nearer; ours is -1/w), bit 26 no depth write */
+            static const GLenum cmp[8] = {GL_NEVER, GL_GREATER, GL_EQUAL, GL_GEQUAL, GL_LESS, GL_NOTEQUAL, GL_LEQUAL, GL_ALWAYS};
+
+            glDepthFunc(cmp[(isp >> 29) & 7]);
+            glDepthMask((isp & (1u << 26)) ? GL_FALSE : GL_TRUE);
         }
         if (list_no == 0) {
             glDisable(GL_BLEND);

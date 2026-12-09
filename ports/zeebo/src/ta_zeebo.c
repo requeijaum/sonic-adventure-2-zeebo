@@ -27,7 +27,7 @@ struct ta_batch {
     float zmax; /* the nearest vertex (1/w, larger is nearer): translucent batches draw far to near, as the TA's auto-sort does */
 };
 
-static float ta_pos[TA_MAX_VERTS][4]; /* x, y, u, v */
+static float ta_pos[TA_MAX_VERTS][5]; /* x, y, z (1/w), u, v */
 static unsigned char ta_rgba[TA_MAX_VERTS][4];
 static unsigned ta_count;
 static struct ta_batch ta_batches[TA_MAX_BATCHES];
@@ -76,8 +76,9 @@ static void put(const struct sv *s)
     if (ta_count < TA_MAX_VERTS) {
         ta_pos[ta_count][0] = s->x;
         ta_pos[ta_count][1] = s->y;
-        ta_pos[ta_count][2] = s->u;
-        ta_pos[ta_count][3] = s->v;
+        ta_pos[ta_count][2] = s->z < 0.0F ? 0.0F : (s->z > 0.999F ? 0.999F : s->z); /* ortho(-1, 1) makes the depth -z: larger 1/w is nearer */
+        ta_pos[ta_count][3] = s->u;
+        ta_pos[ta_count][4] = s->v;
         ta_rgba[ta_count][0] = s->c[0];
         ta_rgba[ta_count][1] = s->c[1];
         ta_rgba[ta_count][2] = s->c[2];
@@ -405,8 +406,8 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
                     for (vv = 0; vv < 6; vv++) {
                         zeebo_note("   x*16", (unsigned)(int)(ta_pos[fv + vv][0] * 16.0f));
                         zeebo_note("   y*16", (unsigned)(int)(ta_pos[fv + vv][1] * 16.0f));
-                        zeebo_note("   u*256", (unsigned)(int)(ta_pos[fv + vv][2] * 256.0f));
-                        zeebo_note("   v*256", (unsigned)(int)(ta_pos[fv + vv][3] * 256.0f));
+                        zeebo_note("   u*256", (unsigned)(int)(ta_pos[fv + vv][3] * 256.0f));
+                        zeebo_note("   v*256", (unsigned)(int)(ta_pos[fv + vv][4] * 256.0f));
                         zeebo_note("   rgba", (unsigned)ta_rgba[fv + vv][0] << 24 | (unsigned)ta_rgba[fv + vv][1] << 16 | (unsigned)ta_rgba[fv + vv][2] << 8 | ta_rgba[fv + vv][3]);
                     }
                 }
