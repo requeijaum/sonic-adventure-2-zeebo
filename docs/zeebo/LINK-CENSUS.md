@@ -3,16 +3,16 @@
 Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm`, sem link). Fontes: os `.c` de
 `config/1st_read/splits.txt` mais `ports/zeebo/src`.
 
-849 fontes `.c` (797 com objeto, 93 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
-**196 nomes sem definição.**
+849 fontes `.c` (795 com objeto, 95 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
+**175 nomes sem definição.**
 
 | grupo | nomes |
 |---|---:|
 | Ninja (asm de desenho/luz) | 92 |
-| SDK sistema/som/video | 38 |
+| SDK sistema/som/video | 37 |
 | libgcc (soft-float) | 26 |
-| linker script | 22 |
-| jogo (asm .src e dados do tree) | 18 |
+| jogo (asm .src e dados do tree) | 19 |
+| linker script | 1 |
 
 ## Ninja (asm de desenho/luz)
 
@@ -20,16 +20,16 @@ Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm
 
 ## SDK sistema/som/video
 
-`DCTAFZ_DenseCbp`, `DCTAFZ_SparseDc`, `MPVABDEC_EraseBlock6`, `MPVABDEC_IntraBlock`, `MPVABDEC_NintraBlock`, `MPVACMC_BiMakeMbTaSub`, `MPVACMC_OneMakeMbTaSub`, `MPVACMC_OutputIntra6blk`, `MPVACMC_OutputMbRfb`, `MPVACMC_PpicSkipBlk`, `MPVAMC_OneRef1`, `MPVAMC_OneRef1Byte`, `MPVAMC_OneRef1Long`, `MPVAMC_OneRef1Word`, `MPVAMC_OneRef4`, `MPVAMC_OneRefH2`, `MPVAMC_OneRefV2`, `MPVASEC_CheckSectionSeq`, `gdGdcCheckDmaTrans`, `gdGdcExecServer`, `gdGdcG1DmaEnd`, `gdGdcGetCmdStat`, `gdGdcGetDrvStat`, `gdGdcInitSystem`, `gdGdcReadAbort`, `gdGdcReqCmd`, `gdGdcReqDmaTrans`, `gdGdcReset`, `pdVmsLcdBltAsm`, `pdVmsLcdBltAsmFlipH`, `pdVmsLcdBltAsmFlipHV`, `pdVmsLcdBltAsmFlipV`, `syBtFlDeleteSct`, `syBtFlGetInfo`, `syBtFlRead`, `syBtFlWrite`, `syFbrCreateFiberMain`, `syFbrDelayedSwitchToFiber`
+`DCTAFZ_DenseCbp`, `DCTAFZ_SparseDc`, `MPVABDEC_EraseBlock6`, `MPVABDEC_IntraBlock`, `MPVABDEC_NintraBlock`, `MPVACMC_BiMakeMbTaSub`, `MPVACMC_OneMakeMbTaSub`, `MPVACMC_OutputIntra6blk`, `MPVACMC_OutputMbRfb`, `MPVACMC_PpicSkipBlk`, `MPVAMC_OneRef1`, `MPVAMC_OneRef1Byte`, `MPVAMC_OneRef1Long`, `MPVAMC_OneRef1Word`, `MPVAMC_OneRef4`, `MPVAMC_OneRefH2`, `MPVAMC_OneRefV2`, `gdGdcCheckDmaTrans`, `gdGdcExecServer`, `gdGdcG1DmaEnd`, `gdGdcGetCmdStat`, `gdGdcGetDrvStat`, `gdGdcInitSystem`, `gdGdcReadAbort`, `gdGdcReqCmd`, `gdGdcReqDmaTrans`, `gdGdcReset`, `pdVmsLcdBltAsm`, `pdVmsLcdBltAsmFlipH`, `pdVmsLcdBltAsmFlipHV`, `pdVmsLcdBltAsmFlipV`, `syBtFlDeleteSct`, `syBtFlGetInfo`, `syBtFlRead`, `syBtFlWrite`, `syFbrCreateFiberMain`, `syFbrDelayedSwitchToFiber`
 
 ## libgcc (soft-float)
 
 `__aeabi_d2f`, `__aeabi_d2iz`, `__aeabi_dcmpeq`, `__aeabi_dcmplt`, `__aeabi_ddiv`, `__aeabi_dmul`, `__aeabi_dsub`, `__aeabi_f2d`, `__aeabi_f2iz`, `__aeabi_f2uiz`, `__aeabi_fadd`, `__aeabi_fcmpeq`, `__aeabi_fcmpge`, `__aeabi_fcmpgt`, `__aeabi_fcmple`, `__aeabi_fcmplt`, `__aeabi_fdiv`, `__aeabi_fmul`, `__aeabi_fsub`, `__aeabi_i2d`, `__aeabi_i2f`, `__aeabi_idiv`, `__aeabi_idivmod`, `__aeabi_ui2f`, `__aeabi_uidiv`, `__aeabi_uidivmod`
 
-## linker script
-
-`_BSG_BGN`, `_BSG_END`, `_B_BGN`, `_B_END`, `_DSGLH_BGN`, `_DSG_BGN`, `_DSG_END`, `_DSG_ROM`, `_D_BGN`, `_D_END`, `_D_ROM`, `_END_PSGSFD00`, `_POSTSG_BGN`, `_POSTSG_END`, `_POST_BGN`, `_POST_END`, `_PRESG_BGN`, `_PRESG_END`, `_PRE_BGN`, `_PRE_END`, `_SIZE_PSGSFD00`, `_START_PSGSFD00`
-
 ## jogo (asm .src e dados do tree)
 
-`_mp_SemaphoreAddress`, `mpeg_matrix`, `mpeg_window_0`, `mpeg_window_1`, `mpeg_window_10`, `mpeg_window_11`, `mpeg_window_12`, `mpeg_window_13`, `mpeg_window_14`, `mpeg_window_15`, `mpeg_window_2`, `mpeg_window_3`, `mpeg_window_4`, `mpeg_window_5`, `mpeg_window_6`, `mpeg_window_7`, `mpeg_window_8`, `mpeg_window_9`
+`MPVLIB_CheckHn`, `_mp_SemaphoreAddress`, `mpeg_matrix`, `mpeg_window_0`, `mpeg_window_1`, `mpeg_window_10`, `mpeg_window_11`, `mpeg_window_12`, `mpeg_window_13`, `mpeg_window_14`, `mpeg_window_15`, `mpeg_window_2`, `mpeg_window_3`, `mpeg_window_4`, `mpeg_window_5`, `mpeg_window_6`, `mpeg_window_7`, `mpeg_window_8`, `mpeg_window_9`
+
+## linker script
+
+`_BSG_END`

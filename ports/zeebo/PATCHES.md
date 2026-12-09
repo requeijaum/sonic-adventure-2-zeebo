@@ -83,3 +83,5 @@ qemu não modela (cache, store queue).
 | `.src` | corpo | verificação |
 |---|---|---|
 | `sdk/shinobi/sg_syf2.src` (fibers) | `fiber_zeebo.S` (troca cooperativa: r4-r12 e lr, 10 palavras) e `fiber_zeebo.c` (primeiro quadro, variantes, `isr_pc/isr_sr`). As trocas "adiadas" de interrupção são imediatas: o Zeebo não tem essa interrupção | autoteste `fibers` no zeebx: dois fibers em pilhas próprias alternam 3 vezes, locais preservados, e devolvem ao principal (`fibers=0`). `sg_syfb.c` da árvore linka sem mudança |
+
+`replaced.txt` também deixa de fora `sdk/shinobi/strt2.c` (a partida do Dreamcast: limpa seções e configura o SH-4; no Zeebo a entrada é o applet) e `sdk/sofdec/mpv_lib.c` (decodificador MPEG do Sofdec: o vídeo do port o substitui). Sobra do linker script só `_BSG_END`, que `src/system/sbinit.c` usa para achar o fim da memória e pôr o heap nos últimos 4 MB: no Zeebo o heap vem do BREW, então `sbinit` precisa de um corpo próprio (pendência de projeto, não um símbolo a inventar).

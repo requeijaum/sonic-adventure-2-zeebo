@@ -9,3 +9,7 @@ sdk/ninja/njRoundOff.c
 sdk/ninja/njDetMatrix.c
 sdk/ninja/njRollCameraInterest.c
 sdk/ninja/njProjectScreen.c
+# not replaced by a body but left out: the Dreamcast's boot (clears sections, sets the SH-4 up) and Sofdec's MPEG decoder
+# (the port's video path takes its place). the Zeebo boot is the applet's entry
+sdk/shinobi/strt2.c
+sdk/sofdec/mpv_lib.c
