@@ -101,13 +101,50 @@ void syChainDeleteHandler(void *handle)
     }
 }
 
+extern void zeebo_note(const char *what, unsigned value);
+
 void zchain_run(void)
 {
     int i;
+    static int logged;
 
     for (i = 0; i < CHAIN_MAX; i++) {
         if (chain[i].used && chain[i].func != 0) {
+            if (logged < 12) {
+                logged++;
+                zeebo_note("SA2G chain handler", (unsigned)chain[i].func);
+            }
             chain[i].func(chain[i].arg);
         }
     }
+}
+
+/* The backup library (VMU saves), not there yet: every drive answers "no file, plenty of room" so that card_check passes, and the
+ * rest of the buXxx calls are zero stubs (zstubs_hw.c). A Zeebo save goes to the file system in its own pass. */
+long buInit(int capacity, int drives, void *work, void *cb)
+{
+    (void)capacity;
+    (void)drives;
+    (void)work;
+    (void)cb;
+    return 0;
+}
+
+long buFindFirstFile(int drive, char *name)
+{
+    (void)drive;
+    (void)name;
+    return (long)0xffffff05; /* BUD_ERR_FILE_NOT_FOUND */
+}
+
+long buFindNextFile(int drive, char *name)
+{
+    return buFindFirstFile(drive, name);
+}
+
+long buGetDiskFree(int drive, int type)
+{
+    (void)drive;
+    (void)type;
+    return 0x7fff;
 }

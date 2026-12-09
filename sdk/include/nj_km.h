@@ -13,12 +13,26 @@
 #define SQ_OFFSET 0x03ffffff
 /* @hack type: QACR0 and QACR1 as plain Uint32s, where volatile ones would
  * do */
+#ifdef ZEEBO
+/* no on-chip registers and no store queues: the registers are words, and the queue's addresses fall in a ring the port's
+ * renderer reads (ports/zeebo, the TA's parameter stream) */
+extern Uint32 zeebo_qacr[2];
+#define QACR0 (zeebo_qacr[0])
+#define QACR1 (zeebo_qacr[1])
+extern Uint32 zeebo_sq_ring[];
+#define ZEEBO_SQ_RING_WORDS 0x10000
+#else
 #define QACR0 (*(Uint32 *)0xff000038)
 #define QACR1 (*(Uint32 *)0xff00003c)
+#endif
 #define QACR_AREA 0x1c
 #define QACR_AREA_SHIFT 24
 /* the store queue address that writes to address */
+#ifdef ZEEBO
+#define SQ_ADDRESS(address) (&zeebo_sq_ring[(((address) & SQ_OFFSET) >> 2) & (ZEEBO_SQ_RING_WORDS - 1)])
+#else
 #define SQ_ADDRESS(address) ((Uint32 *)(((address) & SQ_OFFSET) | SQ_AREA))
+#endif
 /* have both store queues write to the 64 MB area that holds address */
 /* @hack spelling: both registers set in one chained assignment, where a
  * statement for each would do */

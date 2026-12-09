@@ -185,3 +185,11 @@ sdk/sound/sd_sys_vsync_server.c
 sdk/sound/sd_sys_wrk_init.c
 sdk/sound/sd_util_calculation_fade.c
 sdk/sound/sd_version.c
+sdk/backup/rfiber.c
+sdk/backup/vms_rw.c
+sdk/backup/vmsapi.c
+sdk/backup/vmscmd.c
+sdk/backup/vmsfib.c
+sdk/backup/vmsio.c
+sdk/backup/vmsphys.c
+sdk/backup/vmsutil.c

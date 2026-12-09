@@ -1,5 +1,8 @@
 /* frame pacing: the vertical blanks and steps of a frame, its render, and the
  * vertical blank callback */
+#ifndef ZEEBO
+#define ZEEBO_BOOT_NOTE(n) ((void)0)
+#endif
 #include <kamui.h>
 #include <ninja.h>
 #include <sg_bup.h>
@@ -122,12 +125,17 @@ static void frame_vsync(void)
     /* this side counts the blank for the port's readout */
     port_blank();
 #endif
+    ZEEBO_BOOT_NOTE(0x3000);
+    ZEEBO_BOOT_NOTE(0x3001);
     frame_countdown--;
     if (frame_countdown <= 0) {
         sdSysServer();
     }
+    ZEEBO_BOOT_NOTE(0x3002);
     buExecServer();
+    ZEEBO_BOOT_NOTE(0x3003);
     loader_poll_drive();
+    ZEEBO_BOOT_NOTE(0x3004);
 }
 
 void task_step_level_6(void)

@@ -1,5 +1,8 @@
 /* the memory cards: their drives, the commands that save and load files, and
  * their indicator */
+#ifndef ZEEBO
+#define ZEEBO_BOOT_NOTE(n) ((void)0)
+#endif
 #include <ninja.h>
 #include <sg_bup.h>
 #include <sg_syrtc.h>
@@ -1216,8 +1219,11 @@ Sint32 card_check(void)
     int i;
 
     work = syMalloc(BUM_WORK_SIZE(BUD_CAPACITY_1MB, CARD_DRIVES));
+    ZEEBO_BOOT_NOTE(0x2001);
     buInit(BUD_CAPACITY_1MB, BUD_USE_DRIVE_ALL, work, NULL);
+    ZEEBO_BOOT_NOTE(0x2002);
     frame_wait();
+    ZEEBO_BOOT_NOTE(0x2003);
     next = drives;
     prefix = &main_name;
     while (next < &drives[CARD_DRIVES]) {
@@ -1252,8 +1258,11 @@ Sint32 card_check(void)
         }
     }
 done:
+    ZEEBO_BOOT_NOTE(0x2004);
     frame_wait();
+    ZEEBO_BOOT_NOTE(0x2005);
     buExit();
+    ZEEBO_BOOT_NOTE(0x2006);
     syFree(work);
     return result;
 }

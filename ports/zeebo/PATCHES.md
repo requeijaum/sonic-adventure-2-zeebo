@@ -231,3 +231,18 @@ infinito/recursão; `libc_zeebo.c` traz `memcpy/memmove/memset` simples, `machin
 **Estado no zeebx:** `system_boot_init` inteiro roda (20 passos, `sbInitSystem`, `njInitSystem`, som, texturas); `game_init` segue para
 `text_fonts_load` e pede `SONIC2/efmsgfont_ascii24E.bin` e `SONIC2/b03_sne.mpb`: **faltam os dados do disco** no diretório do app.
 Nada é desenhado ainda (`kmRender`/`kmFlipFrameBuffer` são stubs zero).
+
+**Arena estática e programas em overlay.** `zeebo_ram` (16 MB) é o último `.bss` do módulo (`elf2mod_sa2.x`, seção `.zram`) e `ZA()`
+é constante de link: os nomes que o jogo guarda em endereços fixos (`config/PROGRAMA/symbols.txt`) viram `zeebo_ram + offset` por
+`--defsym`. O módulo não carrega em múltiplo de 32 (medido: o delta dos dados fica em 0x10 mod 32): os testes de alinhamento de 32
+(`njInitMatrix`, `gdFsReqRd32`) não valem sob `ZEEBO`. Os 67 programas (`config/*/splits.txt`) não cabem no módulo (132 MB): cada um
+é uma imagem `build/zeebo/ovl/<nome>.ovl` (`tools/zeebo/gen_ovl.py`), ligada para uma de duas regiões do residente (`zovl_prog`,
+`zovl_area`, para as áreas Chao que rodam ao lado de CHAO) contra os símbolos do ELF do residente; `program_loader_zeebo.c` a lê,
+soma o deslocamento do módulo às palavras absolutas (R_ARM_ABS32) e zera o bss. `loader.c` troca o head lido do disco pelo do
+programa ligado. Imagens: 119 MB sem compressão (falta PRS). `tools/zeebo/build_game.sh` encadeia tudo (falta ele chamar gen_ovl).
+**Biblioteca de backup (VMU)** fora (`sdk/backup` em `hw_stubbed.txt`): `buInit` ok, `buFindFirstFile` "sem arquivo", `buGetDiskFree`
+grande, para `card_check` passar. **Store queues:** `SQ_ADDRESS` cai num anel (`sq_zeebo.c`), `QACR0/1` são palavras: o fluxo de
+parâmetros do TA fica ali para um renderizador ler.
+**Estado:** o boot passa por `card_check` e entra no desenho (`njDrawPolygon`, `njSetkmPointer`), que para em `_nj_listtype_` nulo: as
+listas do TA (Kamui: `kmStartFrame`, `kmiDeviceExtension`) são stubs zero. O próximo passo é o renderizador: dar às listas o anel do
+SQ e converter o fluxo do TA em GLES.

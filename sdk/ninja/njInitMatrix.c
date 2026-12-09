@@ -11,7 +11,11 @@
 /* Each 64-byte slot occupies two complete MOVCA.L cache lines. */
 void njInitMatrix(NJS_MATRIX *m, Sint32 n, Int flag)
 {
+#ifdef ZEEBO /* the module's data does not load at a multiple of 32: the unaligned loads of the port do not need it */
+    if (m == NULL || n < 1 ||
+#else
     if (m == NULL || n < 1 || ((uintptr_t)m & 31U) ||
+#endif
         (Uint32)n > (UINTPTR_MAX - (uintptr_t)m) / sizeof(*m)) {
         return;
     }

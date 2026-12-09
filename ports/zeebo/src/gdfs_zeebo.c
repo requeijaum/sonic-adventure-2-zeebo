@@ -365,9 +365,7 @@ Sint32 gdFsReqRd32(GDFS gdfs, Sint32 nsct, void *buf)
     if (h == NULL) {
         return GDD_ERR_ILLHNDL;
     }
-    if (((Uint32)buf & 31) != 0) {
-        return GDD_ERR_32ALIGN;
-    }
+    /* no 32-byte alignment asked: the module's data does not load at a multiple of 32 (see zeebo_prelude.h) */
     return transfer(h, nsct, buf);
 }
 

@@ -738,6 +738,10 @@ int sound_fx_on(void)
 
 int sound_load_file(const char *name)
 {
+#ifdef ZEEBO
+    (void)name; /* no AICA to download banks to */
+    return -1;
+#endif
     Sint32 size = loader_read_prs_or_file(name);
 
 #ifdef NONMATCHING
