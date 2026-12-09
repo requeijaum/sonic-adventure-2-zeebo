@@ -1217,7 +1217,7 @@ static NJS_OBJECT *mesh_add_tree(NJS_OBJECT *object, Uint32 flags,
 }
 
 /* clang-format off */
-#ifdef DREAMCAST
+#if defined(DREAMCAST) && !defined(ZEEBO) /* ZEEBO: ports/zeebo/src/polygon_zeebo.c */
 /* @asm operand: fipr-registers, FIPR FV4,FV4 at 0x8c0140b4 sums the squares
  * of the three differences and FLDI0's zero in FR7 */
 #pragma inline_asm(polygon_distance2_fipr)

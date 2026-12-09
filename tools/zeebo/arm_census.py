@@ -8,6 +8,7 @@ bodies there.
 SA2_PRELUDE=ports/zeebo/include/zeebo_prelude.h force-includes the ARM stand-ins for the SH-4
 intrinsics (and puts tools/sh4zam/include on the system path).
 SA2_OBJ=DIR compiles each source to DIR/<path>.o (-O0) for the symbol census (nm).
+ports/zeebo/replaced.txt names sources left out for a C body in ports/zeebo/src.
 Runs `arm-none-eabi-gcc -fsyntax-only` on every .c under src/, modules/ and sdk/ with the
 route's include directories (config/compilers.mk: sdk/include, src, modules, .) and records,
 for each file, whether it parses and its first error. Nothing is written into the tree.
@@ -47,6 +48,13 @@ def sources():
     out = []
     for top in ("src", "modules", "sdk"):
         for d, _, fs in os.walk(os.path.join(ROOT, top)):
+            out += [os.path.relpath(os.path.join(d, x), ROOT) for x in fs if x.endswith(".c")]
+    rep = os.path.join(ROOT, "ports/zeebo/replaced.txt")
+    skip = set()
+    if os.path.exists(rep):
+        skip = {l.strip() for l in open(rep) if l.strip() and not l.startswith("#")}
+        out = [o for o in out if o not in skip]
+        for d, _, fs in os.walk(os.path.join(ROOT, "ports/zeebo/src")):
             out += [os.path.relpath(os.path.join(d, x), ROOT) for x in fs if x.endswith(".c")]
     return sorted(out)
 

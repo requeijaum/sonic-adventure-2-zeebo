@@ -101,6 +101,7 @@ void vector_diff(const NJS_VECTOR *first, const NJS_VECTOR *second,
 /* clang-format off */
 /* @asm operand: fipr-unloaded, FIPR FV4,FV0 at 0x8c03305a reads FR3 and FR7,
  * which the function zeroes and never loads */
+#ifndef ZEEBO
 #pragma asm
         .SECTION    P,CODE,ALIGN=32
         .EXPORT     _vector_dot_from
@@ -131,6 +132,7 @@ _vector_dot_from:
         FMOV.S      FR3,FR0
 ; clang-format reads the block as C, and needs this line to end with a ;
 #pragma endasm
+#endif /* ZEEBO: ports/zeebo/src/vector_zeebo.c */
 /* clang-format on */
 
 Bool matrix_push_unit(void)
@@ -216,6 +218,7 @@ FALSE:          .EQU    0
 
 /* clang-format off */
 /* @asm open: every instruction is one SHC writes for C */
+#ifndef ZEEBO
 #pragma asm
         .SECTION    P,CODE,ALIGN=32
         .EXPORT     _vector_distance
@@ -248,5 +251,6 @@ _vector_distance:
 ; doesn't pad P past FSQRT
         .END
 #pragma endasm
+#endif /* ZEEBO: ports/zeebo/src/vector_zeebo.c */
 /* clang-format on */
 #endif

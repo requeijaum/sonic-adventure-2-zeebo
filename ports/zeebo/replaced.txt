@@ -1,0 +1,11 @@
+# sources the Zeebo build leaves out because ports/zeebo/src holds a C body for the SH-4
+# assembly they carry. one path per line; the replacement has the original's basename
+sdk/ninja/njClipZ.c
+sdk/ninja/njFraction.c
+sdk/ninja/njSetCameraAngle.c
+sdk/ninja/njSetPerspective.c
+sdk/ninja/njRoundUp.c
+sdk/ninja/njRoundOff.c
+sdk/ninja/njDetMatrix.c
+sdk/ninja/njRollCameraInterest.c
+sdk/ninja/njProjectScreen.c
