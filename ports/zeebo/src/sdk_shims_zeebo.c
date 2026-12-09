@@ -131,3 +131,20 @@ void zam_xmtrx_transform_points(const float *in, uint32_t in_stride, float *out,
         out = (float *)((char *)out + out_stride);
     }
 }
+
+/* njMemCopy8/16/32: num blocks of that many bytes (ninja.h); the SH-4 moves float pairs and takes cache lines, a
+ * memcpy does the same job */
+void njMemCopy8(void *dst, const void *src, Sint32 num)
+{
+    memcpy(dst, src, (size_t)num * 8);
+}
+
+void njMemCopy16(void *dst, const void *src, Sint32 num)
+{
+    memcpy(dst, src, (size_t)num * 16);
+}
+
+void njMemCopy32(void *dst, const void *src, Sint32 num)
+{
+    memcpy(dst, src, (size_t)num * 32);
+}

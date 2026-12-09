@@ -3,32 +3,27 @@
 Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm`, sem link). Fontes: os `.c` de
 `config/1st_read/splits.txt` mais `ports/zeebo/src`.
 
-849 fontes `.c` (790 com objeto, 101 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
-**166 nomes sem definição.**
+849 fontes `.c` (783 com objeto, 109 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
+**119 nomes sem definição.**
 
 | grupo | nomes |
 |---|---:|
-| Ninja (asm de desenho/luz) | 92 |
+| Ninja (asm de desenho/luz) | 89 |
 | libgcc (soft-float) | 26 |
-| SDK sistema/som/video | 25 |
-| jogo (asm .src e dados do tree) | 22 |
+| jogo (asm .src e dados do tree) | 3 |
 | linker script | 1 |
 
 ## Ninja (asm de desenho/luz)
 
-`njCnkEasyMultiPolygon`, `njCnkEasyMultiPolygonClip`, `njCnkEasyMultiTexture`, `njCnkEasyMultiTextureClip`, `njCnkEasyMultiVertexVN`, `njCnkEasyMultiVertexVND8`, `njCnkEasyMultiVertexVND8DepthQueue`, `njCnkEasyMultiVertexVNDepthQueue`, `njCnkEasyMultiVertexVNNF`, `njCnkEasyMultiVertexVNNFDepthQueue`, `njCnkEasyPolygon`, `njCnkEasyPolygonClip`, `njCnkEasyTexture`, `njCnkEasyTextureClip`, `njCnkEasyVertexSHV`, `njCnkEasyVertexSHVN`, `njCnkEasyVertexV`, `njCnkEasyVertexV1`, `njCnkEasyVertexVD8`, `njCnkEasyVertexVI`, `njCnkEasyVertexVN`, `njCnkEasyVertexVN1`, `njCnkEasyVertexVND8`, `njCnkEasyVertexVNNF`, `njCnkEasyVertexVNX`, `njCnkEasyVertexVNX1`, `njCnkModVertex`, `njCnkModelClip`, `njCnkSetAmbient`, `njCnkSimpleMultiPolygon`, `njCnkSimpleMultiPolygonEnv`, `njCnkSimpleMultiTexture`, `njCnkSimpleMultiTextureEnv`, `njCnkSimpleMultiVertexVN`, `njCnkSimpleMultiVertexVND8`, `njCnkSimpleMultiVertexVND8DepthQueue`, `njCnkSimpleMultiVertexVNDepthQueue`, `njCnkSimpleMultiVertexVNNF`, `njCnkSimpleMultiVertexVNNFDepthQueue`, `njCnkSimplePolygon`, `njCnkSimplePolygonClip`, `njCnkSimplePolygonDb`, `njCnkSimplePolygonDbClip`, `njCnkSimplePolygonEnv`, `njCnkSimplePolygonEnvClip`, `njCnkSimplePolygonEnvDb`, `njCnkSimplePolygonEnvDbClip`, `njCnkSimpleTexture`, `njCnkSimpleTextureClip`, `njCnkSimpleTextureD8`, `njCnkSimpleTextureD8Env`, `njCnkSimpleTextureDb`, `njCnkSimpleTextureDbClip`, `njCnkSimpleTextureEnv`, `njCnkSimpleTextureEnvClip`, `njCnkSimpleTextureEnvDb`, `njCnkSimpleTextureEnvDbClip`, `njCnkSimpleVertexSHV`, `njCnkSimpleVertexSHVN`, `njCnkSimpleVertexV`, `njCnkSimpleVertexV1`, `njCnkSimpleVertexVD8`, `njCnkSimpleVertexVI`, `njCnkSimpleVertexVN`, `njCnkSimpleVertexVN1`, `njCnkSimpleVertexVND8`, `njCnkSimpleVertexVNI`, `njCnkSimpleVertexVNNF`, `njCnkSimpleVertexVNS4`, `njCnkSimpleVertexVNS5`, `njCnkSimpleVertexVNX`, `njCnkSimpleVertexVNX1`, `njCnkSimpleVertexVNXD8`, `njCnkSimpleVertexVS4`, `njCnkSimpleVertexVS5`, `njDCalcPoint3DP2`, `njDCalcPoint3DT2`, `njDirectDrawObject`, `njDirectEnvNearClipSub`, `njDirectNearClipSub`, `njDrawPolygon3DEx`, `njDrawPolygon3DExEnd`, `njDrawPolygon3DExSetData`, `njDrawPolygon3DExStart`, `njDrawSprite3D`, `njDrawTexture3DEx`, `njDrawTexture3DExEnd`, `njDrawTexture3DExSetData`, `njDrawTexture3DExStart`, `njMemCopy16`, `njMemCopy32`, `njMemCopy8`
+`njCnkEasyMultiPolygon`, `njCnkEasyMultiPolygonClip`, `njCnkEasyMultiTexture`, `njCnkEasyMultiTextureClip`, `njCnkEasyMultiVertexVN`, `njCnkEasyMultiVertexVND8`, `njCnkEasyMultiVertexVND8DepthQueue`, `njCnkEasyMultiVertexVNDepthQueue`, `njCnkEasyMultiVertexVNNF`, `njCnkEasyMultiVertexVNNFDepthQueue`, `njCnkEasyPolygon`, `njCnkEasyPolygonClip`, `njCnkEasyTexture`, `njCnkEasyTextureClip`, `njCnkEasyVertexSHV`, `njCnkEasyVertexSHVN`, `njCnkEasyVertexV`, `njCnkEasyVertexV1`, `njCnkEasyVertexVD8`, `njCnkEasyVertexVI`, `njCnkEasyVertexVN`, `njCnkEasyVertexVN1`, `njCnkEasyVertexVND8`, `njCnkEasyVertexVNNF`, `njCnkEasyVertexVNX`, `njCnkEasyVertexVNX1`, `njCnkModVertex`, `njCnkModelClip`, `njCnkSetAmbient`, `njCnkSimpleMultiPolygon`, `njCnkSimpleMultiPolygonEnv`, `njCnkSimpleMultiTexture`, `njCnkSimpleMultiTextureEnv`, `njCnkSimpleMultiVertexVN`, `njCnkSimpleMultiVertexVND8`, `njCnkSimpleMultiVertexVND8DepthQueue`, `njCnkSimpleMultiVertexVNDepthQueue`, `njCnkSimpleMultiVertexVNNF`, `njCnkSimpleMultiVertexVNNFDepthQueue`, `njCnkSimplePolygon`, `njCnkSimplePolygonClip`, `njCnkSimplePolygonDb`, `njCnkSimplePolygonDbClip`, `njCnkSimplePolygonEnv`, `njCnkSimplePolygonEnvClip`, `njCnkSimplePolygonEnvDb`, `njCnkSimplePolygonEnvDbClip`, `njCnkSimpleTexture`, `njCnkSimpleTextureClip`, `njCnkSimpleTextureD8`, `njCnkSimpleTextureD8Env`, `njCnkSimpleTextureDb`, `njCnkSimpleTextureDbClip`, `njCnkSimpleTextureEnv`, `njCnkSimpleTextureEnvClip`, `njCnkSimpleTextureEnvDb`, `njCnkSimpleTextureEnvDbClip`, `njCnkSimpleVertexSHV`, `njCnkSimpleVertexSHVN`, `njCnkSimpleVertexV`, `njCnkSimpleVertexV1`, `njCnkSimpleVertexVD8`, `njCnkSimpleVertexVI`, `njCnkSimpleVertexVN`, `njCnkSimpleVertexVN1`, `njCnkSimpleVertexVND8`, `njCnkSimpleVertexVNI`, `njCnkSimpleVertexVNNF`, `njCnkSimpleVertexVNS4`, `njCnkSimpleVertexVNS5`, `njCnkSimpleVertexVNX`, `njCnkSimpleVertexVNX1`, `njCnkSimpleVertexVNXD8`, `njCnkSimpleVertexVS4`, `njCnkSimpleVertexVS5`, `njDCalcPoint3DP2`, `njDCalcPoint3DT2`, `njDirectDrawObject`, `njDirectEnvNearClipSub`, `njDirectNearClipSub`, `njDrawPolygon3DEx`, `njDrawPolygon3DExEnd`, `njDrawPolygon3DExSetData`, `njDrawPolygon3DExStart`, `njDrawSprite3D`, `njDrawTexture3DEx`, `njDrawTexture3DExEnd`, `njDrawTexture3DExSetData`, `njDrawTexture3DExStart`
 
 ## libgcc (soft-float)
 
 `__aeabi_d2f`, `__aeabi_d2iz`, `__aeabi_dcmpeq`, `__aeabi_dcmplt`, `__aeabi_ddiv`, `__aeabi_dmul`, `__aeabi_dsub`, `__aeabi_f2d`, `__aeabi_f2iz`, `__aeabi_f2uiz`, `__aeabi_fadd`, `__aeabi_fcmpeq`, `__aeabi_fcmpge`, `__aeabi_fcmpgt`, `__aeabi_fcmple`, `__aeabi_fcmplt`, `__aeabi_fdiv`, `__aeabi_fmul`, `__aeabi_fsub`, `__aeabi_i2d`, `__aeabi_i2f`, `__aeabi_idiv`, `__aeabi_idivmod`, `__aeabi_ui2f`, `__aeabi_uidiv`, `__aeabi_uidivmod`
 
-## SDK sistema/som/video
-
-`DCTAFZ_DenseCbp`, `DCTAFZ_SparseDc`, `MPVABDEC_EraseBlock6`, `MPVABDEC_IntraBlock`, `MPVABDEC_NintraBlock`, `MPVACMC_BiMakeMbTaSub`, `MPVACMC_OneMakeMbTaSub`, `MPVACMC_OutputIntra6blk`, `MPVACMC_OutputMbRfb`, `MPVACMC_PpicSkipBlk`, `MPVAMC_OneRef1`, `MPVAMC_OneRef1Byte`, `MPVAMC_OneRef1Long`, `MPVAMC_OneRef1Word`, `MPVAMC_OneRef4`, `MPVAMC_OneRefH2`, `MPVAMC_OneRefV2`, `pdVmsLcdBltAsm`, `pdVmsLcdBltAsmFlipH`, `pdVmsLcdBltAsmFlipHV`, `pdVmsLcdBltAsmFlipV`, `syBtFlDeleteSct`, `syBtFlGetInfo`, `syBtFlRead`, `syBtFlWrite`
-
 ## jogo (asm .src e dados do tree)
 
-`MPVLIB_CheckHn`, `_mp_SemaphoreAddress`, `mpeg_matrix`, `mpeg_window_0`, `mpeg_window_1`, `mpeg_window_10`, `mpeg_window_11`, `mpeg_window_12`, `mpeg_window_13`, `mpeg_window_14`, `mpeg_window_15`, `mpeg_window_2`, `mpeg_window_3`, `mpeg_window_4`, `mpeg_window_5`, `mpeg_window_6`, `mpeg_window_7`, `mpeg_window_8`, `mpeg_window_9`, `zeebo_file_close`, `zeebo_file_open`, `zeebo_file_read`
+`zeebo_file_close`, `zeebo_file_open`, `zeebo_file_read`
 
 ## linker script
 

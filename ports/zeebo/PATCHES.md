@@ -89,3 +89,9 @@ qemu não modela (cache, store queue).
 | origem | corpo | verificação |
 |---|---|---|
 | `sdk/shinobi/gdfs*.c`, `gdctl.c`, `gdDec.c` (o GD-ROM e o driver `gdGdc*`) | `ports/zeebo/src/gdfs_zeebo.c`: o `gdFs` que o jogo chama (open, close, size, seek, tell, eof, read, reqrd32, stop, stat, chdir, init, erro) sobre `include/zeebo_file.h`, um arquivo por vez, como o `zgdfs.c` do SA1. A leitura completa dentro da chamada; bandeja nunca abre; TOC zerado; sem CD audio nem DMA | `tests/gdfs_test.c` no host (backend stdio): caixa e `;1`, leitura cortada nos setores que restam, zero após o fim, seek (OFS/SEEK), EOF, handle fechado, `chdir` com `..` e `/`: 0 falhas. O backend do BREW (IFileMgr) ainda não existe |
+
+| origem | corpo | verificação |
+|---|---|---|
+| flash do boot ROM (`syBtFl*`), LCD da VMU (`pdVmsLcdBltAsm*`), semáforo do maple (`_mp_SemaphoreAddress`), filtro de áudio MPEG do Sofdec (`mpeg_synth_*`), `njMemCopy8/16/32` | `platform_stubs_zeebo.c` (o flash falha em toda chamada, o LCD e o semáforo não têm nada atrás, `mpeg_synth_create` devolve nulo, que `mpeg_audio.c` já trata) e `sdk_shims_zeebo.c` (`memcpy` por blocos) | só compila para ARM, sem teste |
+
+`replaced.txt` deixa de fora os blocos do decodificador MPEG do Sofdec (`dct_fz`, `mpeg_synth`, `mpv_cdec`, `mpv_cmc`, `mpv_err`, `mpv_frm`, `mpv_get`, `mpv_mc`, `mpvadec`): sem cutscenes na primeira versão. Falta saber se o player de filmes que sobra (`mw*`) linka sem eles; o censo não mostra símbolos faltando, mas o player não foi exercitado.

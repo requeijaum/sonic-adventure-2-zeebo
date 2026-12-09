@@ -20,3 +20,13 @@ sdk/shinobi/gdfsdir.c
 sdk/shinobi/gdfsif.c
 sdk/shinobi/gdctl.c
 sdk/shinobi/gdDec.c
+# Sofdec's MPEG decoder blocks: the port's video path (or, for now, no cutscenes) takes their place
+sdk/sofdec/dct_fz.c
+sdk/sofdec/mpeg_synth.c
+sdk/sofdec/mpv_cdec.c
+sdk/sofdec/mpv_cmc.c
+sdk/sofdec/mpv_err.c
+sdk/sofdec/mpv_frm.c
+sdk/sofdec/mpv_get.c
+sdk/sofdec/mpv_mc.c
+sdk/sofdec/mpvadec.c
