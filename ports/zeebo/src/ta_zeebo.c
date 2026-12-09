@@ -15,6 +15,9 @@ extern unsigned char zeebo_vram[];
 extern unsigned zeebo_palette[1024];
 extern int zeebo_palette_mode;
 
+extern unsigned zeebo_vq_variant;
+int zeebo_ta_decode(unsigned tex, unsigned tsp, unsigned char *out, int *w_out, int *h_out, unsigned *sum);
+
 #define TA_RING_MASK 0xFFFFF
 #define TA_MAX_VERTS 90000
 #define TA_MAX_BATCHES 4096
@@ -378,7 +381,7 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
         }
     }
     zeebo_ta_frames++;
-    if (zeebo_ta_frames == 2250) {
+    if (zeebo_ta_frames == 2801) {
         unsigned qi;
 
         zeebo_note("SA2G batch sequence, count", ta_nbatches);
@@ -390,16 +393,100 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
             zeebo_note("  rgba0", (unsigned)ta_rgba[ta_batches[qi].first][0] << 24 | (unsigned)ta_rgba[ta_batches[qi].first][1] << 16 | (unsigned)ta_rgba[ta_batches[qi].first][2] << 8 | ta_rgba[ta_batches[qi].first][3]);
         }
     }
-    if (zeebo_ta_frames == 2250) {
+    if (zeebo_ta_frames == 3150) {
+        static char hx[200];
+        unsigned at, ad = 0x2800, wi, nn;
+        static const unsigned offs[4] = {0, 256, 2048, 2048 + 128};
+
+        for (at = 0; at < 4; at++) {
+            nn = 0;
+            for (wi = 0; wi < 16; wi++) {
+                unsigned v = ((unsigned *)&zeebo_vram[ad + offs[at]])[wi], sh;
+
+                for (sh = 0; sh < 8; sh++) {
+                    hx[nn++] = "0123456789abcdef"[(v >> (28 - 4 * sh)) & 15];
+                }
+                hx[nn++] = ' ';
+            }
+            hx[nn] = 0;
+            zeebo_note(hx, offs[at]);
+        }
+    }
+    if (zeebo_ta_frames == 3150) {
+        static unsigned char pix[64 * 64 * 4];
+        static char row[2][80];
+        int dw = 0, dh = 0, yy, xx;
+        unsigned dsum;
+
+        unsigned var;
+
+        for (var = 0; var < 4; var++) {
+        zeebo_vq_variant = var;
+        if (zeebo_ta_decode(0x50000500u, 0x949184d2u, pix, &dw, &dh, &dsum) && dw <= 64 && dh <= 64) {
+            zeebo_note("GLYPH variant", var);
+            for (yy = 0; yy < dh; yy++) {
+                for (xx = 0; xx < dw; xx++) {
+                    const unsigned char *q = &pix[(yy * dw + xx) * 4];
+
+                    row[0][xx] = q[3] > 127 ? '#' : '.';
+                    row[1][xx] = (q[0] + q[1] + q[2]) > 380 ? '#' : '.';
+                }
+                row[0][dw] = row[1][dw] = 0;
+                zeebo_note(row[0], (unsigned)yy);
+                zeebo_note(row[1], (unsigned)yy + 100);
+            }
+        }
+        }
+        zeebo_vq_variant = 0;
+    }
+    if (zeebo_ta_frames == 3150) {
+        unsigned hb, hv, shown = 0;
+
+        for (hb = 0; hb < ta_nbatches && shown < 6; hb++) {
+            unsigned fv = ta_batches[hb].first;
+
+            if (ta_batches[hb].count == 6 && ta_pos[fv][0] < 260.0f && ta_pos[fv][1] < 120.0f) {
+                shown++;
+                zeebo_note("HUD batch tex", ta_batches[hb].tex);
+                zeebo_note("  tsp full", ta_batches[hb].tsp);
+                zeebo_note("  wlog", (ta_batches[hb].tsp >> 3) & 7);
+                zeebo_note("  hlog", ta_batches[hb].tsp & 7);
+                {
+                    unsigned ad = (ta_batches[hb].tex & 0x1FFFFF) << 3, di;
+
+                    zeebo_note("  vram addr", ad);
+                    for (di = 0; di < 8; di++) {
+                        zeebo_note("  vram word", ((unsigned *)&zeebo_vram[ad])[di]);
+                    }
+                    for (di = 0; di < 4; di++) {
+                        zeebo_note("  vram word @2048", ((unsigned *)&zeebo_vram[ad + 2048])[di]);
+                    }
+                }
+                for (hv = 0; hv < 6; hv++) {
+                    zeebo_note("   x*16", (unsigned)(int)(ta_pos[fv + hv][0] * 16.0f));
+                    zeebo_note("   y*16", (unsigned)(int)(ta_pos[fv + hv][1] * 16.0f));
+                    zeebo_note("   u*1024", (unsigned)(int)(ta_pos[fv + hv][3] * 1024.0f));
+                    zeebo_note("   v*1024", (unsigned)(int)(ta_pos[fv + hv][4] * 1024.0f));
+                }
+            }
+        }
+    }
+    if (zeebo_ta_frames == 3150) {
         unsigned bi, bj;
 
         for (bi = 0; bi < ta_nbatches; bi++) {
             for (bj = 0; bj < bi && ta_batches[bj].tex != ta_batches[bi].tex; bj++) {
             }
-            if (bj == bi && ta_batches[bi].tex) {
-                zeebo_note("SA2G used tex", ta_batches[bi].tex);
-                zeebo_note("  tsp", ta_batches[bi].tsp);
-                zeebo_note("  verts", ta_batches[bi].count);
+            if (bj == bi && ta_batches[bi].tex && ta_batches[bi].count <= 12) {
+                {
+                    unsigned tx = ta_batches[bi].tex, ts = ta_batches[bi].tsp;
+                    unsigned info = ((tx >> 27) & 7) | (((tx >> 30) & 1) << 4) | (((tx >> 31) & 1) << 5) | (((tx >> 26) & 1) << 6) |
+                                    (((ts >> 3) & 7) << 8) | ((ts & 7) << 12) | (ta_batches[bi].list << 16);
+
+                    zeebo_note("SA2G used tex", tx);
+                    zeebo_note("  info fmt|vq<<4|mip<<5|linear<<6 |wlog<<8|hlog<<12|list<<16", info);
+                    zeebo_note("  verts", ta_batches[bi].count);
+                }
                 if (ta_batches[bi].tex == 0x4079100u) {
                     unsigned fv = ta_batches[bi].first, vv;
 
@@ -467,6 +554,8 @@ void zeebo_ta_batch(unsigned i, unsigned *isp, unsigned *tsp, unsigned *tex, uns
 /* how many textures of each pixel format (0 to 7), twiddled-or-not and VQ were decoded: reported by zeebo_ta_submit */
 static unsigned fmt_seen[8][2][2];
 extern void zeebo_note(const char *what, unsigned value);
+
+unsigned zeebo_vq_variant;
 
 static unsigned tw_index(unsigned x, unsigned y, unsigned w, unsigned h)
 {
@@ -563,8 +652,8 @@ int zeebo_ta_decode(unsigned tex, unsigned tsp, unsigned char *out, int *w_out, 
         }
         for (y = 0; out && y < h; y++) {
             for (x = 0; x < w; x++) {
-                unsigned blk = idx[tw_index(x >> 1, y >> 1, w >> 1, h >> 1)];
-                unsigned t = ((x & 1) << 1) | (y & 1);
+                unsigned blk = idx[(zeebo_vq_variant & 2) ? tw_index(y >> 1, x >> 1, h >> 1, w >> 1) : tw_index(x >> 1, y >> 1, w >> 1, h >> 1)];
+                unsigned t = (zeebo_vq_variant & 1) ? (((y & 1) << 1) | (x & 1)) : (((x & 1) << 1) | (y & 1));
                 unsigned px = texel16(&src[blk * 8 + t * 2], fmt);
 
                 out[(y * w + x) * 4] = (unsigned char)px;

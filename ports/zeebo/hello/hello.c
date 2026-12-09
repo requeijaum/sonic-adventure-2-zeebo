@@ -141,6 +141,52 @@ static int sa2z_draw_game(void)
     glDisable(GL_CULL_FACE);
     glEnableClientState(GL_VERTEX_ARRAY);
     glEnableClientState(GL_COLOR_ARRAY);
+#ifdef SA2Z_SHEET
+    /* debugging aid: every distinct texture of the frame, in a grid of 80x60 cells */
+    if (zeebo_ta_frames > 3160) {
+        unsigned cell = 0;
+
+        glDisable(GL_BLEND);
+        glDisable(GL_DEPTH_TEST);
+        glDisableClientState(GL_COLOR_ARRAY);
+        glColor4f(1, 1, 1, 1);
+        glEnable(GL_TEXTURE_2D);
+        glTexEnvx(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+        glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+        for (k = 0; k < nb && cell < 64; k++) {
+            unsigned isp, tsp, tex, list_no, first, count, j;
+            int seen = 0;
+
+            zeebo_ta_batch(k, &isp, &tsp, &tex, &list_no, &first, &count);
+            for (j = 0; j < k && !seen; j++) {
+                unsigned i2, t2, x2, l2, f2, c2;
+
+                zeebo_ta_batch(j, &i2, &t2, &x2, &l2, &f2, &c2);
+                seen = (x2 == tex);
+            }
+            if (tex && !seen) {
+                GLfloat x0 = (GLfloat)((cell % 8) * 80), y0 = (GLfloat)((cell / 8) * 60);
+                GLfloat q[20];
+                static const GLfloat tc[8] = {0, 0, 1, 0, 0, 1, 1, 1};
+                int e;
+
+                for (e = 0; e < 4; e++) {
+                    q[e * 5] = x0 + ((e & 1) ? 78.0f : 0.0f);
+                    q[e * 5 + 1] = y0 + ((e & 2) ? 58.0f : 0.0f);
+                    q[e * 5 + 2] = 0.0f;
+                    q[e * 5 + 3] = tc[e * 2];
+                    q[e * 5 + 4] = tc[e * 2 + 1];
+                }
+                glBindTexture(GL_TEXTURE_2D, sa2z_texture(tex, tsp));
+                glVertexPointer(3, GL_FLOAT, 5 * sizeof(float), q);
+                glTexCoordPointer(2, GL_FLOAT, 5 * sizeof(float), q + 3);
+                glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+                cell++;
+            }
+        }
+        return 1;
+    }
+#endif
 #ifdef SA2Z_DEBUG_TEX
     /* debugging aid: the texture word SA2Z_DEBUG_TEX, when a batch uses it, over the whole screen */
     for (k = 0; k < nb && zeebo_ta_frames > 2200; k++) {

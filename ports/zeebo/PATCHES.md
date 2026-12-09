@@ -364,3 +364,13 @@ legíveis. Provável efeito também nos dígitos do HUD. Falta: teste de profund
 e o jogo só via a primeira borda (o Start do título e o A que dispensa o aviso; depois, nada). `zpad_key` agora segura a tecla 4 chamadas do servidor do pad (um
 toque) e solta; a borda `press`/`release` dura até o próximo quadro renderizado. Medido: `SA2G new menu press 4` e o menu abre a sinopse
 (`arasujiSonic.PRS`). Também entrou o teste de profundidade (1/w do TA, bits de comparação e de escrita do ISP) e z nos vértices (`ta_pos` com 5 floats: x y z u v).
+
+**Fase real alcançada; HUD: textura dos dígitos.** Com `--teclas=16000:0xe036,22000:select,34000:select,46000:select` o jogo vai do título ao aviso de cartão, ao menu,
+ao "STORY SELECT" (HERO/DARK, legível) e ao primeiro estágio (`stg13`, cidade; os `e00xx.prs` de evento não estão no disco extraído e o jogo segue). Em
+jogo o 3D ainda sai errado (laje esticada) e os números do HUD em ruído. Uma folha de contato das 64 primeiras texturas do quadro (`SA2Z_SHEET`)
+mostra fachadas, tijolos e telhas **corretos**: a decodificação de textura mip/VQ está certa para o cenário. Os dígitos são lotes de 6 vértices, cada um de 16x16 px com uma textura própria de
+32x32 ARGB4444 **VQ** sem mip (`0x50000500`, `0x50000640`, 2560 bytes de passo na VRAM: codebook de 2048 mais 256 índices). O conteúdo da VRAM é de codebook de 4444 no começo
+e índices plausíveis em +2048, e a decodificação sai com blocos de 2x2 repetidos (linhas em pares) e quase tudo opaco: não é um glifo. Quatro variantes de ordem
+(x/y no texel do codebook e no índice) não ficam legíveis. Como o texto do jogo é gerado em memória (`NJD_TEXATTR_TYPE_MEMORY`) e recomprimido por `reload_vq` /
+`quantize_channel` em `kmtex_kamui_lib.c` (o codebook e os índices são calculados pelo C do jogo), o defeito provável está nessa recompressão
+(`NONMATCHING` guardado), não no leitor do TA. Próximo: reduzir `reload_vq` a um caso (um texel branco) e comparar a VRAM.
