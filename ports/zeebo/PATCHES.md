@@ -406,3 +406,13 @@ base `0x0c600000`, e no banco de mensagens, `0x0cbd0000`); `read_scene()` agora 
 acertos, sem falso positivo evidente); outros eventos podem ter falso positivo. O evento 350 é o do menu (`MENU_EVENT`) e voltar ao menu depois dele é normal.
 Medido (reconstrução limpa, chaves alternadas Start/A a cada 1,5 s): modos c, 7, 8, e, **4 e 5 (STAGE)**; quadro: City Escape com HUD, Sonic no trilho, "Brake" no canto
 (prompt de contexto), sem "Press Start". Não verificado: quanto tempo a fase roda, jogabilidade, outros eventos, filmes `.sfd` e áudio.
+
+**Fase real: estabilidade e perfil (subagentes, zeebx).** *Soak:* 600 s virtuais (3092 quadros, ~5,2 fps de média) em City Escape, sem trap, travamento nem esgotamento de heap
+(`parou: retornou 0` só no fim, 2216 bytes de heap em uso); modos 0,2,d,15,16,c,7,8,e,4,5 e fica em 5; Sonic anda e agarra o trilho, anéis/placar/tempo avançam
+(5→15 anéis, tempo 9→27 s no jogo). Anomalias: `TA list overflow, list 0` (6x, ~40,5 mil palavras contra 40000 reservadas), comandos TA desconhecidos
+(`0, 150, 152, 1f4, 2ee, 456, 4ce`), 392x arquivos de evento/filme ausentes (`e?.sfd`, `e?.prs`), muitas chamadas GL (`TexParameterx` 11,2 M).
+*Perfil:* o relógio do convidado é determinístico (instruções/528 por µs); sem profiler de função no zeebx, medi fases no applet com `GETUPTIMEMS` (1 ms = 528 mil instruções).
+Por quadro de fase: ~960 lotes, 30,7 mil vértices, ~58 M instruções; o passo do jogo gasta ~94 ms (~2,7 ms por mil vértices, ~1400 instruções por vértice: soft-float dos corpos
+Chunk gerados é o suspeito, não medido por função), `zeebo_ta_submit` 13 ms, desenho 77 ms. O hash FNV de texels por lote respondia por 73 ms; agora cada textura é
+conferida uma vez por desenho (`stamp`/`drawframe` em `hello.c`): total ~184 → ~117 ms por quadro (5,4 → 8,5 fps no zeebx, que não mede o custo GL no aparelho). Próximas, por valor:
+corpos de vértice Chunk à mão (25-40 ms), culling (8-10 ms por 10% de vértices), `put()` do TA (4-6 ms), hash→carimbo de upload (10 ms). Não validado no Zeebo real.

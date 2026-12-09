@@ -51,10 +51,11 @@ extern unsigned zeebo_ta_frames;
 static struct {
     unsigned key, sum;
     GLuint id;
-    unsigned used;
+    unsigned used, stamp;
 } texcache[TEXCACHE];
 static unsigned char texbuf[1024 * 1024 * 4];
 static unsigned texclock;
+static unsigned drawframe; /* the draws so far: a texture checked in this one has not changed (the video memory is written by the game's step, not between draws) */
 
 static GLuint sa2z_texture(unsigned tex, unsigned tsp)
 {
@@ -67,6 +68,10 @@ static GLuint sa2z_texture(unsigned tex, unsigned tsp)
     for (i = 0; i < TEXCACHE; i++) {
         if (texcache[i].id && texcache[i].key == key) {
             slot = i;
+            if (texcache[i].stamp == drawframe) {
+                texcache[i].used = texclock;
+                return texcache[i].id;
+            }
             break;
         }
         if (texcache[i].used < texcache[oldest].used) {
@@ -78,6 +83,7 @@ static GLuint sa2z_texture(unsigned tex, unsigned tsp)
     }
     if (slot >= 0 && texcache[slot].sum == sum) {
         texcache[slot].used = texclock;
+        texcache[slot].stamp = drawframe;
         return texcache[slot].id;
     }
     zeebo_ta_decode(tex, tsp, texbuf, &w, &h, &sum);
@@ -92,6 +98,7 @@ static GLuint sa2z_texture(unsigned tex, unsigned tsp)
     texcache[slot].key = key;
     texcache[slot].sum = sum;
     texcache[slot].used = texclock;
+    texcache[slot].stamp = drawframe;
     return texcache[slot].id;
 }
 
@@ -124,6 +131,8 @@ static int sa2z_draw_game(void)
     const unsigned char *rgba;
     unsigned n = zeebo_ta_vertices(&pos, &rgba);
     unsigned nb = zeebo_ta_batch_count(), k;
+
+    drawframe++;
 
     if (zeebo_ta_frames == 0) {
         return 0;
