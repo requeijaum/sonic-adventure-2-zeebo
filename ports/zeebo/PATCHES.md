@@ -291,3 +291,11 @@ faz o papel de `pdInitPeripheral`/`pdExecPeripheralServer`/`pdGetPeripheral` (on
 No zeebx: `--teclas=MS:start`. Com Start o jogo sai do título e carrega a primeira fase (`stg13*`, `MINIMAL_*`, `E_*TEX`) e desenha o HUD.
 `zasm_call` (zasm.h) deixou de travar em alvos que não são `modff`: chama o alvo como função (4 inteiros + 2 floats), o que destravou o
 `njCnkSimpleTextureClip` → `njCnkSimpleTextureNearClip`. Em 120 s virtuais não há mais exceção ARM; a cena sai com texturas erradas (ver abaixo).
+
+**3D: o que se sabe (aberto).** Na primeira fase o HUD e os ícones saem certos; o mundo 3D, não. Medido em `ta_zeebo.c` (a cada 50 quadros, `SA2G rows`): na lista
+opaca de um quadro, 2039 linhas de 8 palavras têm o controle do vértice na palavra 0 (como o TA pede) e 2620 o têm na palavra 4, no desenho
+`x, uv, y, z, controle, 0, cor, 0`. As duas formas vêm de escritores diferentes (a segunda não é o que o corpo `njCnkSimpleTextureD8` gera).
+Dentro delas há coordenadas fora da tela (x = -13776) e o resultado é uma laje esticada com textura borrada. Tentei reordenar as linhas ruins e não
+melhorou, então a hipótese de "só a ordem" está descartada; a causa provável é a matemática dos corpos Chunk (FTRV/FIPR com o XMTRX do SH4ZAM
+em software, ou o par de registradores do FMOV com SZ=1). Próximo passo: rodar esses corpos no oráculo SH-4 contra o C gerado, com o vértice de
+uma linha ruim como entrada. Também aberto: paletas e YUV (os dígitos do HUD saem ruído).

@@ -263,6 +263,24 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
         unsigned b = (unsigned)base[order[k]];
         unsigned n = (unsigned)(cursor[order[k]] - base[order[k]]);
 
+        if (n > 0 && n < 0x100000 && (zeebo_ta_frames % 50) == 0) {
+            const unsigned *r = &zeebo_sq_ring[((b & 0x3FFFFFF) >> 2) & TA_RING_MASK];
+            unsigned i, a0 = 0, a4 = 0, h = 0;
+
+            for (i = 0; i + 8 <= n; i += 8) {
+                if ((r[i] >> 29) == 7) {
+                    a0++;
+                } else if ((r[i + 4] >> 29) == 7) {
+                    a4++;
+                } else if ((r[i] >> 29) == 4 || (r[i] >> 29) == 5) {
+                    h++;
+                }
+            }
+            zeebo_note("SA2G rows list", (unsigned)order[k]);
+            zeebo_note("  ctl at 0", a0);
+            zeebo_note("  ctl at 4", a4);
+            zeebo_note("  headers at 0", h);
+        }
         if (n > 0 && n < 0x100000) {
             list(&zeebo_sq_ring[((b & 0x3FFFFFF) >> 2) & TA_RING_MASK], n, (unsigned)order[k]);
         }
@@ -301,6 +319,10 @@ void zeebo_ta_batch(unsigned i, unsigned *isp, unsigned *tsp, unsigned *tex, uns
 /* ---- textures ---- */
 
 #define TEX_MAX 1024
+
+/* how many textures of each pixel format (0 to 7), twiddled-or-not and VQ were decoded: reported by zeebo_ta_submit */
+static unsigned fmt_seen[8][2][2];
+extern void zeebo_note(const char *what, unsigned value);
 
 static unsigned tw_index(unsigned x, unsigned y, unsigned w, unsigned h)
 {
@@ -377,6 +399,9 @@ int zeebo_ta_decode(unsigned tex, unsigned tsp, unsigned char *out, int *w_out, 
         return 0;
     }
     src = &zeebo_vram[addr];
+    if (out) {
+        fmt_seen[fmt][twiddled][vq]++;
+    }
     if (vq) {
         const unsigned char *idx = src + 2048;
 
