@@ -212,3 +212,22 @@ das camadas de hardware do DC que o `main` toca. Também descobri que o `1ST_REA
 `sg_exchk`), `sdk/ninja/*_kamui_lib.c` e `njSystem.c`/`njTexLow.c`/`njPalette.c`, `engine/dc/crash*.c`, `sdk/modem`, `sdk/network`
 (`scif`, `uart`), `sdk/nexgen`. O SA1 as trata por inteiro (`zshinobi.c`, `zsys.c`, `zninjasys.c`, `zkamui.c`, `zthreads.c`, ~2600 linhas):
 é o modelo a seguir aqui.
+
+**Camada de plataforma, primeira passada (o boot chega aos arquivos).** `tools/zeebo/gen_hw_stubs.py` gera `src/zstubs_hw.c`: stubs
+zerados (`long long f(void){return 0;}`, dados como vetores zerados do tamanho original) para os símbolos dos arquivos de
+`ports/zeebo/hw_stubbed.txt` (os que tocam registradores do SH-4, do PVR, do Holly ou do AICA: 16 de `sdk/shinobi`, os 21
+`*_kamui_lib.c`, os 149 de `sdk/sound`); o que o jogo precisa de verdade está à mão em `shinobi_zeebo.c` (cabo composite, `syTmr*`
+sobre o relógio do BREW em contas de 1,28 us, `syChain*` com os tratadores de vblank rodados pelo tick do applet).
+`link_census.py`/`arm_census.py` pulam as fontes de `replaced*.txt` e `hw_stubbed.txt`. Os símbolos vêm dos objetos de
+`build/zeebo/hw` (compilados à parte: os stubs não se perdem ao apagar o objeto do residente).
+Em `njSystem.c` os registradores (`SPG_STATUS`, `INT_STATUS`, `BUS_REVISION`...) viram palavras comuns sob `ZEEBO` (a esperas terminam),
+`waitVsync` cede ao applet. `frame_wait`/`frame_wait_step` cedem a cada passada (`ZEEBO_YIELD`). `start_sound_driver` não baixa o
+`manatee.drv` do ARM7: só aloca o `sound_work`. `rom_system_reload` não faz nada.
+**Dois achados de GCC -O2:** `memcpy` de `sdk/runtime` (SH4ZAM para RAM do console) e `_builtin_strcpy`/`strcmp` viravam laço
+infinito/recursão; `libc_zeebo.c` traz `memcpy/memmove/memset` simples, `machine.h` as comparações/cópias em laço, e `SA2_OPT` leva
+`-fno-tree-loop-distribute-patterns`. Os `wide_*` do `sdk_shims` chamavam a si mesmos pelas macros de `engine/dc/port.h`.
+**Depuração:** o applet não enxerga dentro do fiber do jogo; `ZEEBO_BOOT_NOTE(n)` (prelude) escreve no log o passo de `system_boot_init`,
+`sbInitSystem` e `njInitSystem`, `zeebo_note` avisa laço de espera no relógio e `port_stop` registra o motivo (`SA2G STOP ...`).
+**Estado no zeebx:** `system_boot_init` inteiro roda (20 passos, `sbInitSystem`, `njInitSystem`, som, texturas); `game_init` segue para
+`text_fonts_load` e pede `SONIC2/efmsgfont_ascii24E.bin` e `SONIC2/b03_sne.mpb`: **faltam os dados do disco** no diretório do app.
+Nada é desenhado ainda (`kmRender`/`kmFlipFrameBuffer` são stubs zero).

@@ -61,7 +61,29 @@ void sa2g_step(void)
     }
 }
 
+extern unsigned zeebo_polls;
+
 void zeebo_game_yield(void)
 {
+    zeebo_polls = 0;
     syFbrSwitchToFiber(fbr_applet);
+}
+
+/* the clock shinobi_zeebo.c's syTmr counts from */
+unsigned zeebo_uptime_ms(void)
+{
+    return (unsigned)GETUPTIMEMS();
+}
+
+void zeebo_note(const char *what, unsigned value)
+{
+    DBGPRINTF("%s %x", what, (int)value);
+}
+
+/* the game's own stop (port_stop): where it can not go on, and why */
+void zeebo_log_stop(const char *what, const char *name, unsigned number)
+{
+    DBGPRINTF("SA2G STOP %s", what ? what : "?");
+    DBGPRINTF("SA2G STOP name %s", name ? name : "?");
+    DBGPRINTF("SA2G STOP number %x", (int)number);
 }

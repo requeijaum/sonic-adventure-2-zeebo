@@ -46,6 +46,12 @@ def resident_sources():
 def main(argv):
     objdir = argv[0]
     srcs = resident_sources()
+    skip = set()
+    for name in ("replaced.txt", "replaced_gen.txt", "hw_stubbed.txt"):
+        rep = os.path.join(ROOT, "ports/zeebo", name)
+        if os.path.exists(rep):
+            skip |= {l.strip() for l in open(rep) if l.strip() and not l.startswith("#")}
+    srcs = [x for x in srcs if x not in skip]
     objs, noobj = [], []
     for s in srcs:
         if not s.endswith(".c"):

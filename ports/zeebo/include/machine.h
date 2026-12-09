@@ -72,6 +72,26 @@ static inline void _builtin_prefetch(void *p) { (void)p; }
 
 #define _builtin_sqrtf __builtin_sqrtf
 #define _builtin_fabsf __builtin_fabsf
-#define _builtin_strcpy __builtin_strcpy
-#define _builtin_strcmp __builtin_strcmp
+/* not __builtin_strcpy/strcmp: sdk/runtime's strcpy and strcmp are made of them, and the compiler turns the call back into a
+ * call of the function itself */
+static inline char *_builtin_strcpy(char *d, const char *s)
+{
+    char *r = d;
+
+    while ((*d++ = *s++) != 0) {
+    }
+    return r;
+}
+
+static inline int _builtin_strcmp(const char *a, const char *b)
+{
+    const signed char *l = (const signed char *)a;
+    const signed char *r = (const signed char *)b;
+
+    while (*l && *l == *r) {
+        l++;
+        r++;
+    }
+    return *l - *r;
+}
 #endif

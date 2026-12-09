@@ -17,6 +17,7 @@ int zfile_init(IShell *shell);
 int zfile_selftest(void);
 int sa2g_start(void) __attribute__((weak));
 void sa2g_step(void) __attribute__((weak));
+void zchain_run(void) __attribute__((weak));
 
 #define FRAMES 600
 #define FRAME_MS 16
@@ -94,6 +95,9 @@ static void sa2z_tick(void *cx)
     TSa2Z *me = (TSa2Z *)cx;
 
     me->frame++;
+    if (zchain_run) {
+        zchain_run(); /* the vertical blank's handlers */
+    }
     if (sa2g_step) {
         sa2g_step();
     }

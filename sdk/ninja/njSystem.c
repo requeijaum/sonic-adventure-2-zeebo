@@ -162,10 +162,20 @@ void (*_NJ_GO_TO_LOOP)(void) = (void (*)(void))RAM_P1;
 #define G2_DMA_START 1
 #define G2_DMA_SUSPEND 1
 #define G2_DMA_RESUME 0
+#ifdef ZEEBO
+/* the registers this file touches, as plain words: the blank flag is always up (INT_STATUS) and the bus revision is new
+ * enough, so the waits end */
+static volatile Uint32 zeebo_regs[8] = {0, 0, 11, 0, 8, 0, 0, 0};
+static volatile struct sy_g2_dma_regs zeebo_dma[SY_G2_DMA_NUM];
+#endif
 /* the SY_G2_DMA_NUM channels' registers, the first at G2_DMA_ADDRESS */
 #define G2_DMA_ADDRESS 0xa05f7800
+#ifdef ZEEBO
+volatile struct sy_g2_dma_regs *_nj_img = zeebo_dma;
+#else
 volatile struct sy_g2_dma_regs *_nj_img =
     (volatile struct sy_g2_dma_regs *)G2_DMA_ADDRESS;
+#endif
 /* NOLINTEND(misc-use-internal-linkage) */
 
 /* the handle of njSetVSyncFunction's function on the vertical blank chain,
@@ -186,27 +196,51 @@ static NJS_POINT2 last_rect[2] = {
 };
 
 /* the video output's status. SPG_STATUS_LINE holds the scan line it draws */
+#ifdef ZEEBO
+#define SPG_STATUS zeebo_regs[0] /* the video chip's, the G2 bus's and the AICA's registers: plain words here */
+#else
 #define SPG_STATUS (*(volatile Uint32 *)0xa05f810c)
+#endif
 #define SPG_STATUS_LINE 0x3ff
 /* the system bus's FIFO status. FIFO_SH4 is the bit of the SH-4's FIFO onto
  * the bus, which G2FifoIsEmpty tests */
+#ifdef ZEEBO
+#define FIFO_STATUS zeebo_regs[1]
+#else
 #define FIFO_STATUS (*(volatile Uint32 *)0xa05f688c)
+#endif
 #define FIFO_SH4 0x20
 /* the system bus's revision, in BUS_REVISION_MASK. Ninja needs
  * BUS_REVISION_MIN or above */
+#ifdef ZEEBO
+#define BUS_REVISION zeebo_regs[2]
+#else
 #define BUS_REVISION (*(volatile Uint32 *)0xa05f689c)
+#endif
 #define BUS_REVISION_MASK 0xff
 #define BUS_REVISION_MIN 10
 /* the video output's control. setting KMI_VIDEO_BLANK blanks the picture */
+#ifdef ZEEBO
+#define VIDEO_CONTROL zeebo_regs[3]
+#else
 #define VIDEO_CONTROL (*(volatile Uint32 *)0xa05f80e8)
+#endif
 /* the system bus's normal interrupt status. INT_VBLANK_IN is set as a
  * vertical blank starts, and writing the bit clears it */
+#ifdef ZEEBO
+#define INT_STATUS zeebo_regs[4]
+#else
 #define INT_STATUS (*(volatile Uint32 *)0xa05f6900)
+#endif
 #define INT_VBLANK_IN 8
 /* an AICA register on the G2 bus whose AICA_VIDEO_CABLE bits hold the video
  * cable's type. CABLE_SHIFT moves a SYE_CBL_CABLE_ value into them */
 #define AICA_VIDEO_ADDRESS 0xa0702c00
+#ifdef ZEEBO
+#define AICA_VIDEO zeebo_regs[5]
+#else
 #define AICA_VIDEO (*(volatile Uint32 *)AICA_VIDEO_ADDRESS)
+#endif
 #define AICA_VIDEO_CABLE 0x300
 #define CABLE_SHIFT 8
 /* DSP_VIDEO holds a display mode's video signal, a KMVIDEOMODE. NJD_DSP_MASK
@@ -401,17 +435,28 @@ void njBlank(void *arg)
 
 void waitVsync(void)
 {
+#ifdef ZEEBO
+    /* no video chip: the wait is one tick of the applet, which brings the next blank */
+    void zeebo_game_yield(void);
+
+    zeebo_game_yield();
+#else
     while (!(SPG_STATUS & SPG_STATUS_LINE)) {
     }
     while (SPG_STATUS & SPG_STATUS_LINE) {
     }
+#endif
 }
 
 void G2FifoIsEmpty(Bool *empty)
 {
     /* @hack spelling: the test's result through ? FALSE : TRUE, where == 0
      * would do */
+#ifdef ZEEBO
+    *empty = TRUE; /* no G2 bus */
+#else
     *empty = (FIFO_STATUS & FIFO_SH4) ? FALSE : TRUE;
+#endif
 }
 
 void njSetVideoMode(Uint32 cable)
@@ -422,6 +467,10 @@ void njSetVideoMode(Uint32 cable)
     Bool running[SY_G2_DMA_NUM];
     Uint32 value;
 
+#ifdef ZEEBO
+    (void)cable; /* the video cable register is the AICA's: nothing to set */
+    return;
+#endif
     empty = FALSE;
     mask = get_imask();
     set_imask(IMASK_ALL);
@@ -459,6 +508,10 @@ void njSetVideoModeChange(Uint32 cable)
 {
     Uint32 value;
 
+#ifdef ZEEBO
+    (void)cable;
+    return;
+#endif
     syG2Read((void *)AICA_VIDEO_ADDRESS, &value, SYE_G2_DATA_WIDTH_32BIT, 1,
              SYE_G2_ADR_MODE_FIX, SYE_G2_ADR_MODE_FIX);
     value = (value & ~AICA_VIDEO_CABLE) | cable;
@@ -471,6 +524,9 @@ void njPalExtCallbackFunc(void *arg)
     ((PKMPALEXTINFO)arg)->nPALExtMode = _nj_palext_height_ratio_;
 }
 
+#ifndef ZEEBO
+#define ZEEBO_BOOT_NOTE(n) ((void)0)
+#endif
 void njInitSystem(Int mode, Int frame, Int count)
 {
     KMVIDEOMODE video;
@@ -546,6 +602,7 @@ void njInitSystem(Int mode, Int frame, Int count)
     while (!(INT_STATUS & INT_VBLANK_IN)) {
     }
     kmInitDevice(video);
+    ZEEBO_BOOT_NOTE(513);
     if (mode & NJD_DSP_HEIGHT_EXT) {
         _nj_palext_height_ratio_ = (mode & PALEXT_RATIO) >> PALEXT_RATIO_SHIFT;
         kmSetPALEXTCallback(njPalExtCallbackFunc, NULL);
@@ -553,7 +610,9 @@ void njInitSystem(Int mode, Int frame, Int count)
     }
     /* NOLINTNEXTLINE(clang-diagnostic-sometimes-uninitialized) */
     kmSetDisplayMode(display, bpp, TRUE, anti_alias);
+    ZEEBO_BOOT_NOTE(514);
     _nj_SystemConfigStruct_.dwSize = sizeof(KMSYSTEMCONFIGSTRUCT);
+    ZEEBO_BOOT_NOTE(515);
     _nj_SystemConfigStruct_.flags = KM_CONFIGFLAG_ENABLE_CLEAR_FRAMEBUFFER;
     _nj_ppSurfaceArray[0] = (PKMSURFACEDESC)&_nj_framebuffer_surface0_;
     _nj_ppSurfaceArray[1] = (PKMSURFACEDESC)&_nj_framebuffer_surface1_;
@@ -575,10 +634,15 @@ void njInitSystem(Int mode, Int frame, Int count)
     _nj_eov_flag_ = TRUE;
     _nj_fatal_err_callback_ = 0;
     kmSetEORCallback(njSetEORflag, NULL);
+    ZEEBO_BOOT_NOTE(516);
     kmSetEndOfVertexCallback(njSetEOVflag, NULL);
+    ZEEBO_BOOT_NOTE(517);
     kmfSetFatalErrorCallback(njSetERRflag);
+    ZEEBO_BOOT_NOTE(518);
     kmSetWaitVsyncCount(_nj_waitvsync_count);
+    ZEEBO_BOOT_NOTE(519);
     njInitGlobal();
+    ZEEBO_BOOT_NOTE(520);
     if ((BUS_REVISION & BUS_REVISION_MASK) < BUS_REVISION_MIN) {
         njSetBorderColor(BORDER_ORANGE);
         _NJ_GO_TO_LOOP();
@@ -701,26 +765,36 @@ void njInitGlobal(void)
     _nj_2d_clip_[0].y = clip[0].y;
     _nj_2d_clip_[1].x = clip[1].x;
     _nj_2d_clip_[1].y = clip[1].y;
+    ZEEBO_BOOT_NOTE(0x400);
     njLightSystemInit();
+    ZEEBO_BOOT_NOTE(1025);
     for (i = 0; i < CONTEXT_COUNT; i++) {
         njInitContext(&_nj_context_[i]);
         _nj_ctx_color_mode_[i] = NJD_COLOR_MODE_NORMAL;
     }
     njInitContext(&_nj_background_ctx_);
+    ZEEBO_BOOT_NOTE(1026);
     _nj_background_ctx_.RenderState = KM_SRCBLENDINGMODE | KM_DSTBLENDINGMODE;
     _nj_background_ctx_.SRCBlendingMode = KM_ONE;
     _nj_background_ctx_.DSTBlendingMode = KM_ZERO;
     kmProcessVertexRenderState(&_nj_background_ctx_);
+    ZEEBO_BOOT_NOTE(1027);
     kmSetBackGroundRenderState(&_nj_background_ctx_);
+    ZEEBO_BOOT_NOTE(1028);
     njInitSprite();
+    ZEEBO_BOOT_NOTE(1029);
     kmSetCullingRegister(CULLING_SIZE);
+    ZEEBO_BOOT_NOTE(1030);
     njSetCurrentContext(0);
+    ZEEBO_BOOT_NOTE(1031);
     COPY_LIGHT_DEFAULTS(_nj_cnk_easy_multilight_buffer_,
                         &_nj_cnk_easy_multilight_buffer_mdst_,
                         _nj_cnk_easy_multilight_buffer_dst_);
+    ZEEBO_BOOT_NOTE(0x408);
     COPY_LIGHT_DEFAULTS(_nj_cnk_simple_multilight_buffer_,
                         &_nj_cnk_simple_multilight_buffer_mdst_,
                         _nj_cnk_simple_multilight_buffer_dst_);
+    ZEEBO_BOOT_NOTE(0x409);
     vsync_handle = 0;
 }
 

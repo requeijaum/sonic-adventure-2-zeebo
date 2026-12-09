@@ -637,6 +637,15 @@ static SDE_ERR transfer_sound_file(const void *data, Sint32 size,
  * library's error */
 static void start_sound_driver(void)
 {
+#ifdef ZEEBO
+    /* no AICA, no ARM7 driver to download (manatee.drv): the sound calls reach the port's own audio (ports/zeebo) */
+    sound_work = syCalloc(1, sizeof(struct sound_work));
+    if (sound_work == NULL) {
+        port_stop("HEAP", DRIVER_FILE, 0);
+    }
+    return;
+}
+#else
     Sint32 size = loader_read_file_checked(DRIVER_FILE, WORK_AREA,
                                            WORK_AREA_END - WORK_AREA);
     SDE_ERR error;
@@ -662,6 +671,7 @@ static void start_sound_driver(void)
         port_stop("SOUND DRIVER", DRIVER_FILE, (Uint32)error);
     }
 }
+#endif /* ZEEBO */
 #endif
 
 static void sound_driver_init(void)

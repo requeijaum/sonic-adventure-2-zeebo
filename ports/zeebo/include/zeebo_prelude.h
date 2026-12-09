@@ -21,6 +21,9 @@ float powf(float, float), hypotf(float, float), fmodf(float, float), copysignf(f
  * (0x10000000 up) is above. so ZA() is no constant: static initializers that used it are set by ports/zeebo/src/areas_zeebo.c */
 #ifndef __ASSEMBLER__
 #include <stdint.h>
+/* bring-up: which step of a long routine the game reaches (the applet cannot see inside the game's fiber) */
+void zeebo_note(const char *what, unsigned value);
+#define ZEEBO_BOOT_NOTE(n) zeebo_note("SA2G boot step", (n))
 extern unsigned char *zeebo_ram;
 #define ZA_REAL(a) ((uintptr_t)zeebo_ram + ((uintptr_t)(a) & 0x00FFFFFFu))
 #define ZA(a) ZA_REAL(a)

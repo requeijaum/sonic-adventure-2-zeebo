@@ -100,13 +100,13 @@ void readout_task_time(void (*call)(struct task *task), const char *name, Uint32
     (void)draw;
 }
 
-/* the Dreamcast's soft reset into the boot ROM: the applet closes instead (the host decides) */
+/* the Dreamcast's call that has the boot ROM's system data ready again (sbInitSystem opens with it): nothing to ready */
 void rom_system_reload(void)
 {
-    for (;;) {
-    }
 }
 
+#undef njDrawSprite2D /* engine/dc/port.h maps it to the function below */
+#undef njProjectScreen
 void wide_draw_sprite_2d(NJS_SPRITE *sp, Int n, Float pri, Uint32 attr)
 {
     njDrawSprite2D(sp, n, pri, attr);

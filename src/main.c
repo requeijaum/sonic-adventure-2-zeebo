@@ -860,6 +860,9 @@ void display_reset_full(void)
     njPrintSize(PRINT_SIZE);
 }
 
+#ifndef ZEEBO
+#define ZEEBO_BOOT_NOTE(n) ((void)0)
+#endif
 void system_boot_init(void)
 {
     Uint32 display;
@@ -868,8 +871,11 @@ void system_boot_init(void)
     Sint32 voice;
 
     mwPlyPreInitSofdec();
+    ZEEBO_BOOT_NOTE(1);
     njSetTextureMemorySize(TEXTURE_MEMORY_SIZE);
+    ZEEBO_BOOT_NOTE(2);
     ntUtlInit();
+    ZEEBO_BOOT_NOTE(3);
     game_state.cable = syCblCheck();
     if (game_state.cable == SYE_CBL_VGA) {
         sbInitSystem(NJD_RESOLUTION_VGA, NJD_FRAMEBUFFER_MODE_RGB565,
@@ -945,28 +951,45 @@ void system_boot_init(void)
         syCfgExit();
     }
     njSetBorderColor(0);
+    ZEEBO_BOOT_NOTE(4);
     texture_buffer = syMalloc(TEXTURE_BUFFER_SIZE);
+    ZEEBO_BOOT_NOTE(5);
     shape_buffer = syMalloc(SHAPE_BUFFER_SIZE);
+    ZEEBO_BOOT_NOTE(6);
     frame_pacing_init(FRAME_BLANKS, FRAME_STEPS);
+    ZEEBO_BOOT_NOTE(7);
     snapshots_start();
+    ZEEBO_BOOT_NOTE(8);
     sound_system_init();
+    ZEEBO_BOOT_NOTE(9);
     sound_init();
+    ZEEBO_BOOT_NOTE(10);
     text_alloc();
+    ZEEBO_BOOT_NOTE(11);
     line_batches_alloc();
+    ZEEBO_BOOT_NOTE(12);
     play_reset();
+    ZEEBO_BOOT_NOTE(13);
     njInitTextureBuffer(texture_buffer, TEXTURE_BUFFER_SIZE);
+    ZEEBO_BOOT_NOTE(14);
     njInitVertexBuffer(OPAQUE_WORDS, OPAQUE_MODIFIER_WORDS, TRANSLUCENT_WORDS,
                        TRANSLUCENT_MODIFIER_WORDS, PUNCH_THROUGH_WORDS);
     njInitPrint(NULL, 0, 0);
+    ZEEBO_BOOT_NOTE(15);
     njInit3D(texture_buffer, VERTEX_COUNT);
+    ZEEBO_BOOT_NOTE(16);
     njInitShape(shape_buffer);
+    ZEEBO_BOOT_NOTE(17);
     texmemlist = syMalloc(TEXTURE_COUNT * sizeof(NJS_TEXMEMLIST));
+    ZEEBO_BOOT_NOTE(18);
     display_reset_full();
+    ZEEBO_BOOT_NOTE(19);
     player_pads[0] = njGetPeripheral(NJD_PORT_A0);
     player_pads[1] = njGetPeripheral(NJD_PORT_B0);
     player_pads[2] = njGetPeripheral(NJD_PORT_C0);
     player_pads[3] = njGetPeripheral(NJD_PORT_D0);
     curve_weights_init();
+    ZEEBO_BOOT_NOTE(20);
 }
 
 void system_shutdown(void)

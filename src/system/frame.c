@@ -17,6 +17,14 @@
 #include "engine/dc/port.h"
 #endif
 
+#ifdef ZEEBO
+/* the game runs in a fiber of the applet (ports/zeebo/hello/game_entry.c): a wait for a vertical blank gives the control
+ * back, and the applet's next tick brings the blank */
+void zeebo_game_yield(void);
+#define ZEEBO_YIELD() zeebo_game_yield()
+#else
+#define ZEEBO_YIELD() ((void)0)
+#endif
 int frame_interval;
 /* @hack type: frame_countdown left without volatile, where a volatile int
  * would do: frame_vsync counts it down while frame_wait and frame_wait_step
@@ -71,6 +79,7 @@ void frame_wait(void)
 
 #endif
     while (frame_countdown > 0) {
+        ZEEBO_YIELD();
     }
     frame_countdown = frame_interval;
 #ifdef NONMATCHING
@@ -97,6 +106,7 @@ void frame_wait(void)
 void frame_wait_step(int left)
 {
     while (frame_countdown > left) {
+        ZEEBO_YIELD();
     }
     pdExecPeripheralServer();
 #ifdef NONMATCHING

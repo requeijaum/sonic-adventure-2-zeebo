@@ -94,11 +94,17 @@ void crash_remove(void)
 /* where the game can't go on (a sound driver that won't start, a missing file): the Dreamcast
  * draws a screen and masks every interrupt. here it stops in place; the applet's log should
  * say what and name before this loops */
+extern void zeebo_log_stop(const char *what, const char *name, unsigned number) __attribute__((weak));
+extern void zeebo_game_yield(void) __attribute__((weak));
+
 void port_stop(const char *what, const char *name, Uint32 number)
 {
-    (void)what;
-    (void)name;
-    (void)number;
+    if (zeebo_log_stop) {
+        zeebo_log_stop(what, name, number);
+    }
     for (;;) {
+        if (zeebo_game_yield) {
+            zeebo_game_yield();
+        }
     }
 }

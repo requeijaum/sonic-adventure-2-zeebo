@@ -6,6 +6,9 @@
 #include <sg_syrtc.h>
 #include <sg_sysrt.h>
 #include <sg_xpt.h>
+#ifndef ZEEBO
+#define ZEEBO_BOOT_NOTE(n) ((void)0)
+#endif
 #include <shinobi.h>
 
 #include "system/rom_system.h"
@@ -68,20 +71,32 @@ void sbInitSystem(Int mode, Int frame, Int count)
     int tries;
 
     set_imask(IMASK_ALL);
+    ZEEBO_BOOT_NOTE(101);
     rom_system_reload();
+    ZEEBO_BOOT_NOTE(102);
     syHwInit();
+    ZEEBO_BOOT_NOTE(103);
     syMallocInit((void *)(MEMORY_END - HEAP_SIZE), HEAP_SIZE);
+    ZEEBO_BOOT_NOTE(104);
     njInitSystem(mode, frame, count);
+    ZEEBO_BOOT_NOTE(105);
     syHwInit2();
+    ZEEBO_BOOT_NOTE(106);
 #ifdef NONMATCHING
     /* the crash screen takes its exception codes once the system is up */
     crash_install();
+    ZEEBO_BOOT_NOTE(107);
 #endif
     pdInitPeripheral(PDD_PLOGIC_ACTIVE, pad_recv_buffer, pad_send_buffer);
+    ZEEBO_BOOT_NOTE(108);
     syRtcInit();
+    ZEEBO_BOOT_NOTE(109);
     set_imask(0);
+    ZEEBO_BOOT_NOTE(110);
     work = PAST_BOUNDARY(gd_work);
+    ZEEBO_BOOT_NOTE(111);
     directory = PAST_BOUNDARY(gd_directory);
+    ZEEBO_BOOT_NOTE(112);
     for (tries = GD_TRIES; tries > 0; tries--) {
         err = gdFsInit(GD_FILES, work, GD_ENTRIES, directory);
         if (err == GDD_ERR_TRAYOPEND || err == GDD_ERR_UNITATTENT) {
@@ -96,7 +111,9 @@ void sbInitSystem(Int mode, Int frame, Int count)
         syBtExit();
     }
     gdFsGetToc(GDFS_TOC_HD_AREA, gd_toc);
+    ZEEBO_BOOT_NOTE(113);
     gdFsChangeDir("SONIC2");
+    ZEEBO_BOOT_NOTE(114);
 }
 
 void sbExitSystem(void)
