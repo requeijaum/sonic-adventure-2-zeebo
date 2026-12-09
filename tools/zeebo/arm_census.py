@@ -98,7 +98,7 @@ def run(args):
     if obj:  # compile to objects (-O0) instead of only parsing, for the symbol census
         o = os.path.join(obj, path[:-2] + ".o")
         os.makedirs(os.path.dirname(o), exist_ok=True)
-        fl = [x for x in fl if x != "-fsyntax-only"] + ["-c", "-O0", "-o", o]
+        fl = [x for x in fl if x != "-fsyntax-only"] + ["-c"] + os.environ.get("SA2_OPT", "-O0").split() + ["-o", o]
     p = subprocess.run([CC] + fl + extra + [path], cwd=ROOT, capture_output=True, text=True)
     err = [l for l in p.stderr.splitlines() if "error" in l or "fatal" in l]
     first = err[0] if err else ""

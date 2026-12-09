@@ -116,8 +116,8 @@ fbr_rec *syFbrCreateFiber(void *stack, unsigned size, void (*func)(void *), void
 void syFbrSwitchToFiber(fbr_rec *fbr);
 
 /* what syFbrPreInit stores to: syhw.c's, not linked in here */
-int sygIntMode;
-void *sygIntStack;
+int sygIntMode __attribute__((weak)); /* weak: the game build links the tree's own */
+void *sygIntStack __attribute__((weak));
 
 static fbr_rec fib_table[4];
 static unsigned char fib_stack_a[2048] __attribute__((aligned(8)));

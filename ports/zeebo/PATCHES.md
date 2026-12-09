@@ -183,3 +183,11 @@ asm no Ninja mantêm o `static` no C gerado.
 **Link do residente (`tools/zeebo/link_resident.sh`)**: os 865 objetos ARM + libgcc ligam sem símbolo indefinido (com 3 stubs
 de `zeebo_file_*`): `.text` 6,3 MB, `.data` 228 KB, `.bss` 22,3 MB (16 MB de arena, 4 MB de heap), 0 instruções VFP. É um link
 de verificação, sem ponto de entrada nem .mod: nada foi executado.
+
+**O residente num .mod (`make game`, `build/zeebo/sa2g.mod`).** `arm_census.py` com `SA2_OPT="-O2 -ffunction-sections -fdata-sections
+-fno-tree-vectorize -march=armv6 -mno-thumb-interwork"` compila os 3203 objetos em `build/zeebo/res` (menos de 5 min, -j4); com
+`link_census.py` sai `resident_objs.txt`; o `Makefile` liga o applet (hello, EGL, zfile, AEE) com eles, `--gc-sections -u AEEMod_Load
+-u AEEClsCreateInstance` (sem o `-u AEEMod_Load` o gc joga fora o ponto de entrada do módulo e o zeebx para em PC 0), e o
+`elf2mod.exe` gera o .mod: **24,3 MB** (.text 1,87 MB depois do gc, .data 179 KB, .bss 22,2 MB). No zeebx o .mod carrega e o applet
+do hello roda dentro dele (EVT_APP_START, 359 quadros em 6 s virtuais). O `main` do jogo só está referenciado
+(`hello/game_entry.c`), **não é chamado**: o próximo passo é rodá-lo num fiber.

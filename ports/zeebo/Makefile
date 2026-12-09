@@ -41,7 +41,7 @@ MIF    := $(BUILD)/$(APP).mif
 
 .SECONDARY:
 .DEFAULT_GOAL := tudo
-.PHONY: tudo run novfp limpar
+.PHONY: tudo run novfp limpar game
 tudo: $(TARGET) $(MIF)
 
 $(BUILD):
@@ -119,3 +119,20 @@ novfp: $(OBJS)
 
 limpar:
 	@rm -rf $(BUILD)
+
+# ---- the applet that carries the resident program (the game's C, built by tools/zeebo/arm_census.py with SA2_OBJ=build/zeebo/res)
+#   SA2_OBJ=build/zeebo/res SA2_OPT="-O2 ..." python3 tools/zeebo/arm_census.py ...; python3 tools/zeebo/link_census.py build/zeebo/res
+#   make game          build/zeebo/sa2g.mod
+RES        := $(BUILD)/res
+APPLET_O   := $(addprefix $(BUILD)/,hello.o selftest.o zfile_zeebo.o zeebo_egl.o sdk-egl-1x.o sdk-gles-1x.o sdk-gles-ext.o AEEModGen.o AEEAppGen.o game_entry.o)
+GAME_O     := $(APPLET_O) $(shell cat $(RES)/resident_objs.txt 2>/dev/null)
+$(BUILD)/game_entry.o: $(SRC)/hello/game_entry.c | $(BUILD)
+	@echo "  CC   game_entry.c"
+	@$(CC) $(BREW) -o $@ $<
+$(BUILD)/sa2g.elf: $(GAME_O) $(LDSCRIPT)
+	@echo "  LD   $@"
+	@$(LD) --emit-relocs --gc-sections -u AEEMod_Load -u AEEClsCreateInstance -u sa2g_entry -T $(LDSCRIPT) -o $@ $(GAME_O) $(LDLIBS)
+$(BUILD)/sa2g.mod: $(BUILD)/sa2g.elf $(ELF2MOD)
+	@echo "  MOD  $@"
+	@WINEDEBUG=-all wine $(ELF2MOD) -output $@ $<
+game: $(BUILD)/sa2g.mod
