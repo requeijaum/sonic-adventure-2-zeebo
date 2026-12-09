@@ -3,13 +3,13 @@
 Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm`, sem link). Fontes: os `.c` de
 `config/1st_read/splits.txt` mais `ports/zeebo/src`.
 
-849 fontes `.c` (894 com objeto, 109 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
-**37 nomes sem definição.**
+849 fontes `.c` (864 com objeto, 109 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
+**35 nomes sem definição.**
 
 | grupo | nomes |
 |---|---:|
 | libgcc (soft-float) | 26 |
-| Ninja (asm de desenho/luz) | 8 |
+| Ninja (asm de desenho/luz) | 6 |
 | jogo (asm .src e dados do tree) | 3 |
 
 ## libgcc (soft-float)
@@ -18,7 +18,7 @@ Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm
 
 ## Ninja (asm de desenho/luz)
 
-`njCnkEasyMultiVertexVNDepthQueue`, `njCnkSetAmbient`, `njDCalcPoint3DP2`, `njDCalcPoint3DT2`, `njDirectDrawObject`, `njDirectEnvNearClipSub`, `njDirectNearClipSub`, `njDrawSprite3D`
+`njDirectClip`, `njDirectDraw`, `njDirectDrawClip`, `njDirectDrawD8`, `njDirectDrawD8Clip`, `njDrawSprite3D`
 
 ## jogo (asm .src e dados do tree)
 

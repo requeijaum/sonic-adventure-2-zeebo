@@ -100,7 +100,7 @@ class Fn:
                     for x in labs:
                         data[x] = data[cur]
                 if cur is None:
-                    raise Skip("data without a label")
+                    continue   # padding after a return or an .ALIGN
                 data[cur].append((op, args))
             else:
                 cur = None
@@ -231,16 +231,58 @@ class Fn:
                 i += 1
                 continue
             delay = None
+            if op == "MOVA" and self.jump_table(i):
+                i += 4
+                continue
             if op in ("BRA", "BF/S", "BT/S", "JSR", "RTS", "JMP", "BRAF"):
-                if i + 1 >= len(code) or code[i + 1][0]:
-                    raise Skip("delay slot with a label")
+                if i + 1 >= len(code):
+                    raise Skip("branch at the end")
                 delay = code[i + 1][1:]
-                i += 1
+                if code[i + 1][0]:
+                    # a label on the slot: the slot runs on the branch's path (a copy here) and again where the label is
+                    # reached; the original stays in the stream after the branch
+                    if op not in ("BRA", "BF/S", "BT/S"):
+                        raise Skip("labelled delay slot of " + op)
+                else:
+                    i += 1
             self.insn(op, args, delay)
             i += 1
         if self.live and not snippet:
-            raise Skip("falls off the end")
+            # SHC puts these bodies inline and adds the return: the function ends where the instructions do
+            self.epilogue()
+            self.live = False
         return self.out
+
+    def jump_table(self, i):
+        """MOVA ?table,R0 / MOV.W @(R0,Rn),R0 / BRAF R0 / NOP over a table of .DATA.W label differences: a switch"""
+        code = self.code
+        if i + 3 >= len(code):
+            return False
+        (_, op0, a0), (l1, op1, a1), (l2, op2, a2), (l3, op3, a3) = code[i:i + 4]
+        if not (op1 == "MOV.W" and op2 == "BRAF" and a2 == ["R0"] and op3 == "NOP" and a0[1] == "R0" and a0[0] in self.data):
+            return False
+        m = re.fullmatch(r"@\(R0,R(\d+)\)", a1[0])
+        if not m or a1[1] != "R0":
+            raise Skip("jump table form")
+        table = self.data[a0[0]]
+        labels = []
+        for op, args in table:
+            if op != ".DATA.W":
+                raise Skip("jump table entry " + op)
+            mm = re.fullmatch(r"(\?\w+)-(\?\w+)", args[0])
+            if not mm or mm.group(2) != a0[0]:
+                raise Skip("jump table entry " + args[0])
+            labels.append(mm.group(1))
+        reg = "r[%s]" % m.group(1)
+        # the index is the byte offset in Rn, two bytes an entry
+        self.e("switch ((uint32_t)%s / 2) {" % reg)
+        for k, lab in enumerate(labels):
+            self.note_target(lab)
+            self.e("case %d: goto %s;" % (k, self.cname(lab)))
+        self.e("default: __builtin_trap();")
+        self.e("}")
+        self.live = False
+        return True
 
     def slot(self, delay):
         if delay is not None:
@@ -685,6 +727,8 @@ class Fn:
 
 
 def split_sig(sig):
+    # a signature that differs with NONMATCHING: the port builds with it defined, so its first branch
+    sig = re.sub(r"#ifdef NONMATCHING\s*(.*?)\s*#else.*?#endif", r"\1", sig, flags=re.S)
     m = re.fullmatch(r"\s*(.*?)\s*(\w+)\s*\((.*)\)\s*", sig, re.S)
     if not m:
         raise Skip("signature " + sig)
@@ -786,9 +830,19 @@ def convert_file(path, outdir):
     result = []
     pos = 0
     done = 0
+    dead = 0
+    opened = False
     skipped = []
     for m in pat.finditer(text):
         name, sig, body = m.group(1), m.group(2).strip(), m.group(3)
+        # a body in the #else of an "#ifdef NONMATCHING" is dead when NONMATCHING is defined (the port's builds): nothing to do
+        before = text[:m.start()]
+        last_else = before.rfind("\n#else")
+        if last_else >= 0:
+            opener = before.rfind("\n#ifdef NONMATCHING", 0, last_else)
+            if opener >= 0 and "\n#endif" not in before[opener + 1:last_else] and "\n#if" not in before[opener + 20:last_else]:
+                dead += 1
+                continue
         try:
             c = gen_function(name, sig, body.splitlines())
         except Skip as e:
@@ -798,8 +852,17 @@ def convert_file(path, outdir):
         # builds whether or not DREAMCAST is defined (an #else that follows is then dead)
         start = text.rfind("#ifdef DREAMCAST", pos, m.start())
         if start < 0:
+            # a second body in a block this file already opened: no new #ifdef to rewrite
+            gap = text[pos:m.start()]
+            if opened and gap.count("\n#endif") == gap.count("\n#if"):
+                result.append(text[pos:m.start()])
+                result.append(c)
+                pos = m.end()
+                done += 1
+                continue
             skipped.append((name, "no #ifdef DREAMCAST before it"))
             continue
+        opened = True
         result.append(text[pos:start])
         result.append("#if 1 /* was DREAMCAST: the assembly below is C now (tools/zeebo/asm2c.py) */")
         result.append(text[start + len("#ifdef DREAMCAST"):m.start()])
@@ -807,6 +870,8 @@ def convert_file(path, outdir):
         result.append(c)
         pos = m.end()
         done += 1
+    if dead and not skipped and done == 0:
+        return -1, skipped   # every body is in a dead branch: the file builds as it is
     if done == 0 or skipped:
         return done if not skipped else 0, skipped   # a file with a body left over is not written: it would not build
     result.append(text[pos:])
@@ -827,14 +892,21 @@ if __name__ == "__main__":
         import glob
         args = [f for f in sorted(glob.glob("sdk/ninja/*.c"))
                 if not os.path.exists(os.path.join("ports/zeebo/src", os.path.basename(f)))]
+    if outdir == "ports/zeebo/src/gen" and os.path.isdir(outdir):
+        for f in os.listdir(outdir):   # a file that no longer translates must not stay behind
+            if f.endswith(".c"):
+                os.remove(os.path.join(outdir, f))
     ok = 0
     written = []
     for p in args:
         n, sk = convert_file(p, outdir)
-        if n and not sk:
+        if n > 0 and not sk:
             written.append(p)
         total_funcs = len(re.findall(r"(?m)^#pragma inline_asm", open(p).read()))
         if total_funcs == 0:
+            continue
+        if n == -1:
+            ok += 1
             continue
         if sk or n == 0:
             print("%-50s %d/%d  %s" % (p, n, total_funcs, "; ".join("%s: %s" % x for x in sk)))

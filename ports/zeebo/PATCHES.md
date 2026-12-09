@@ -142,3 +142,12 @@ acessos de 64 bits foram testados alinhados em 8 (o QEMU recusa o desalinhamento
 O QEMU 10.2.1 precisou de mais três correções para esse oráculo (`tests/sh4/qemu-sh4.patch`, que `build_qemu.sh` aplica e que
 substitui o `qemu-fipr.patch`): `FSCA` não existia (ilegal), `ROTR`/`ROTL` zeravam T em vez de pôr o bit que sai, e
 `FSRRA` caía em instrução ilegal.
+
+**Atualização (asm2c, todos os `#pragma inline_asm` de `sdk/ninja`):** a ferramenta agora trata slot de atraso com rótulo (o slot
+roda no caminho do desvio e de novo onde o rótulo é alcançado), tabela de saltos `MOVA/MOV.W/BRAF` (vira um `switch`),
+`JMP @Rn` como chamada de cauda, dados sem rótulo (enchimento) e corpos que terminam sem RTS (o SHC os põe em linha e acrescenta
+o retorno). Corpos no `#else` de um `#ifdef NONMATCHING` são código morto no build do port (a versão em C vale) e não são
+gerados. Resultado: 81 arquivos gerados em `src/gen` (mais 8 com corpo à mão); o censo de ARM tem 7 falhas (`engine/dc/crash.c`,
+`engine/dc/xmtrx.c`, `kmcopy_kamui_lib.c`, quatro arquivos de SDK de cache/interrupção/Sofdec), nenhuma de desenho. Faltam no link 6
+símbolos do Ninja que não são `#pragma inline_asm` e sim arquivos `.src` em assembler (`njDirectDraw*.src`, `njSprite.src`,
+`njDirectPointLoops.src`, `njLine3DKernels.src`, `njMem.src`, `njTexMemCopy.src`, `kmasm_kamui_lib.src`).
