@@ -105,3 +105,7 @@ qemu não modela (cache, store queue).
 | origem | corpo | verificação |
 |---|---|---|
 | contexto EGL/GLES 1.x do BREW | `ports/zeebo/platform/zeebo_egl.[ch]`, do `brew_egl` do SA1 (mesmo autor) com nomes `zeebo_egl_*`; `zfile_read` (arquivo pequeno inteiro) em `zfile_zeebo.c`; os objetos `EGL_1x`/`GLES_1x`/`GLES_ext` do SDK entram no applet | zeebx: `gl=1 size=640x480`, 600 quadros; `--dump-gl` mostra o fundo azul, um triângulo Gouraud girando (vértices R/G/B interpolados) e um quad xadrez texturizado (`glTexParameterx`: o GLES 1.1 não tem a versão `i`). 0 VFP. É a base do sink de vértices da rota B |
+
+| origem | corpo | verificação |
+|---|---|---|
+| `sdk/ninja/njCnkSimpleVertex{V,V1,SHV}.c` (kernels de vértice do desenhista simples, FTRV) | `ports/zeebo/src/njCnkVertex_zeebo.c`: um laço em C sobre `shz_xmtrx_transform_vec4`, na ordem das contas do asm, que escreve as entradas de 32 bytes do `NJS_CNK_SIMPLE_BUF` | oráculo SH-4 (`cases/cnkvertexv.c`, QEMU corrigido): 2484 valores, 0 diferenças, bit a bit (36 rodadas, com vértices atrás do olho). **Ressalva do SHV:** o asm lê 4 floats com `FMOV DRn`; num SH-4 little-endian esse movimento de 64 bits põe a 1ª palavra da memória em FR(n+1), então o vetor é (v1, v0, v3, v2). O QEMU faz assim e o corpo C o segue; não conferi num SH-4 real |

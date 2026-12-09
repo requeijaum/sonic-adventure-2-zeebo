@@ -30,3 +30,6 @@ sdk/sofdec/mpv_frm.c
 sdk/sofdec/mpv_get.c
 sdk/sofdec/mpv_mc.c
 sdk/sofdec/mpvadec.c
+sdk/ninja/njCnkSimpleVertexV.c
+sdk/ninja/njCnkSimpleVertexV1.c
+sdk/ninja/njCnkSimpleVertexSHV.c
