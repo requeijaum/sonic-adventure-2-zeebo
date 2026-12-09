@@ -62,6 +62,7 @@ FTRV sempre em FV0, e os dois ilegais com PR=0): `qemu-fipr.patch` conserta e `b
 | `vector` | `vector_distance` | 301 | 0 (maior diferença 1 ulp, da raiz quadrada) |
 | `colors` | `vlist_shade`, `vlist_copy_shaded`, `point_midpoint` | 1350 | 0, bit a bit |
 | `detmatrix` | `njDetMatrix` (caminho da matriz) | 101 | 0 até 256 ulps (maior 128: o corpo usa o determinante do SH4ZAM, a soma cancela e a ordem das parcelas muda os últimos dígitos) |
+| `meshsearch` | `polygon_find_floor`, `polygon_find_heights` e seus testes (normal, nível, ângulos, os dois bugs do original) de `mesh.src` | 83.600 (400 malhas × 8 sondas) | 0, bit a bit (seed fixa; o commit roda 40 malhas, 8.360 valores). atan2/asin iguais nos dois lados, definidos no caso; o FSRRA do qemu é exato, o do SH-4 aproxima |
 | `meshpool` | pools de polígonos e malhas, buckets por z, `polygon_alloc`, `take_buckets`, `collision_mesh_free`, `add_polygon` (de `mesh.src`) | 72 | 0 (o `prev` da primeira malha não se compara: o asm guarda o endereço negado da lista, o corpo Zeebo guarda nulo) |
 
 Sem oráculo: o caminho de `njDetMatrix`/`njProjectScreen` com matriz nula (lê XMTRX), as rotinas de `mesh.src` que ainda não existem em C e tudo que o
@@ -69,4 +70,4 @@ qemu não modela (cache, store queue).
 
 | `.src` | corpo | verificação |
 |---|---|---|
-| `src/collision/mesh.src` (parte 1) | `ports/zeebo/src/mesh_zeebo.c`: pools, buckets, distâncias, `matrix_calc_point`. As buscas `polygon_find_floor`/`find_heights` ainda faltam | oráculo `meshpool`; as distâncias (`vector_length2`, `mesh_point_distance2(_across)`) usam FIPR e ainda não têm caso próprio |
+| `src/collision/mesh.src` | `mesh_zeebo.c` (pools, buckets, distâncias, `matrix_calc_point`) e `mesh_search_zeebo.c` (buscas). Desvios: malha sem polígono retorna logo e um salto que passa do fim da lista encerra a busca (o original lê RAM baixa) | oráculo `meshpool`; as distâncias (`vector_length2`, `mesh_point_distance2(_across)`) usam FIPR e ainda não têm caso próprio |

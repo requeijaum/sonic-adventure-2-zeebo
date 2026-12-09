@@ -5,7 +5,7 @@
 
 CASE is cases/CASE.c. Its header comment names `sh4:` objects (the Dreamcast build's, from build/dc on the machine that
 built it), `zeebo:` sources (ports/zeebo/src), and `ulps:` (how far a float tag, one named f_*, may differ in units
-in the last place; other tags must match exactly). The SH-4 side runs on REMOTE (default the Ryzen, which has
+in the last place; a tag named a_* is an integer that may differ by `aunits:`; other tags must match exactly). The SH-4 side runs on REMOTE (default the Ryzen, which has
 tools/sh-elf, qemu-system-sh4 and build/dc); the host side builds and runs here. Exit 0 where every tag agrees.
 
 What this can and can't check. The distro's qemu runs SH-4 integer and FPU code well enough for most of the asm, but
@@ -30,10 +30,10 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 
 def header(path):
     text = open(path).read()
-    meta = {"sh4": [], "zeebo": [], "ulps": "0"}
+    meta = {"sh4": [], "zeebo": [], "ulps": "0", "aunits": "0"}
     for key in meta:
         for m in re.finditer(r"^ \* %s:\s*(.+?)\s*(?:\*/)?$" % key, text, re.M):
-            if key == "ulps":
+            if key in ("ulps", "aunits"):
                 meta[key] = m.group(1)
             else:
                 meta[key] += m.group(1).split()
@@ -66,6 +66,10 @@ def sh4_run(case, meta, remote, rroot):
     cmd = "cd %s && QEMU=${QEMU:-$HOME/projects/sa2-zeebo-stuff/qemu-src/qemu-10.2.1/build/qemu-system-sh4} sh ports/zeebo/tests/sh4/run.sh ports/zeebo/tests/sh4/platform_sh4.c %s -- %s" % (
         rroot, rel, " ".join(meta["sh4"]))
     return subprocess.run(["ssh", remote, cmd], capture_output=True, text=True, check=True).stdout
+
+
+def sx(u):
+    return u - (1 << 32) if u & 0x80000000 else u
 
 
 def ulps(a, b):
@@ -105,6 +109,8 @@ def main():
         ht, hv = h.split()
         st, sv = s.split()
         ok = ht == st and ht.startswith("f_") and ulps(int(hv, 16), int(sv, 16)) <= tol
+        if ht == st and ht.startswith("a_"):
+            ok = abs(sx(int(hv, 16)) - sx(int(sv, 16))) <= int(meta["aunits"].split()[0])
         if not ok:
             bad += 1
             if shown < 8:

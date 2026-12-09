@@ -3,15 +3,15 @@
 Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm`, sem link). Fontes: os `.c` de
 `config/1st_read/splits.txt` mais `ports/zeebo/src`.
 
-849 fontes `.c` (791 com objeto, 93 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
-**222 nomes sem definição.**
+849 fontes `.c` (792 com objeto, 93 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
+**220 nomes sem definição.**
 
 | grupo | nomes |
 |---|---:|
 | Ninja (asm de desenho/luz) | 92 |
 | SDK sistema/som/video | 48 |
-| jogo (asm .src e dados do tree) | 27 |
 | libgcc (soft-float) | 26 |
+| jogo (asm .src e dados do tree) | 25 |
 | linker script | 22 |
 | Kamui | 4 |
 | libc/libm | 3 |
@@ -24,13 +24,13 @@ Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm
 
 `ADXF_Ocbi`, `DCTAFZ_DenseCbp`, `DCTAFZ_SparseDc`, `MPVABDEC_EraseBlock6`, `MPVABDEC_IntraBlock`, `MPVABDEC_NintraBlock`, `MPVACMC_BiMakeMbTaSub`, `MPVACMC_OneMakeMbTaSub`, `MPVACMC_OutputIntra6blk`, `MPVACMC_OutputMbRfb`, `MPVACMC_PpicSkipBlk`, `MPVAMC_OneRef1`, `MPVAMC_OneRef1Byte`, `MPVAMC_OneRef1Long`, `MPVAMC_OneRef1Word`, `MPVAMC_OneRef4`, `MPVAMC_OneRefH2`, `MPVAMC_OneRefV2`, `MPVASEC_CheckSectionSeq`, `gdGdcCheckDmaTrans`, `gdGdcExecServer`, `gdGdcG1DmaEnd`, `gdGdcGetCmdStat`, `gdGdcGetDrvStat`, `gdGdcInitSystem`, `gdGdcReadAbort`, `gdGdcReqCmd`, `gdGdcReqDmaTrans`, `gdGdcReset`, `pdVmsLcdBltAsm`, `pdVmsLcdBltAsmFlipH`, `pdVmsLcdBltAsmFlipHV`, `pdVmsLcdBltAsmFlipV`, `syBtFlDeleteSct`, `syBtFlGetInfo`, `syBtFlRead`, `syBtFlWrite`, `syCacheICI_P2_`, `syCacheInit_P2_`, `syCacheOCBI`, `syCacheOCBP`, `syCacheOCWB`, `syCachePurgeAll`, `syFbrCreateFiberMain`, `syFbrDelayedSwitchToFiber`, `syFbrSwitchToFiber`, `syIntBrkRteRte`, `syIntInit`
 
-## jogo (asm .src e dados do tree)
-
-`_mp_SemaphoreAddress`, `mpeg_matrix`, `mpeg_window_0`, `mpeg_window_1`, `mpeg_window_10`, `mpeg_window_11`, `mpeg_window_12`, `mpeg_window_13`, `mpeg_window_14`, `mpeg_window_15`, `mpeg_window_2`, `mpeg_window_3`, `mpeg_window_4`, `mpeg_window_5`, `mpeg_window_6`, `mpeg_window_7`, `mpeg_window_8`, `mpeg_window_9`, `polygon_find_floor`, `polygon_find_heights`, `present_step`, `readout_task_time`, `readout_timing`, `rom_system_reload`, `wide_draw_sprite_2d`, `wide_project_screen`, `zam_xmtrx_transform_points`
-
 ## libgcc (soft-float)
 
 `__aeabi_d2f`, `__aeabi_d2iz`, `__aeabi_dcmpeq`, `__aeabi_dcmplt`, `__aeabi_ddiv`, `__aeabi_dmul`, `__aeabi_dsub`, `__aeabi_f2d`, `__aeabi_f2iz`, `__aeabi_f2uiz`, `__aeabi_fadd`, `__aeabi_fcmpeq`, `__aeabi_fcmpge`, `__aeabi_fcmpgt`, `__aeabi_fcmple`, `__aeabi_fcmplt`, `__aeabi_fdiv`, `__aeabi_fmul`, `__aeabi_fsub`, `__aeabi_i2d`, `__aeabi_i2f`, `__aeabi_idiv`, `__aeabi_idivmod`, `__aeabi_ui2f`, `__aeabi_uidiv`, `__aeabi_uidivmod`
+
+## jogo (asm .src e dados do tree)
+
+`_mp_SemaphoreAddress`, `mpeg_matrix`, `mpeg_window_0`, `mpeg_window_1`, `mpeg_window_10`, `mpeg_window_11`, `mpeg_window_12`, `mpeg_window_13`, `mpeg_window_14`, `mpeg_window_15`, `mpeg_window_2`, `mpeg_window_3`, `mpeg_window_4`, `mpeg_window_5`, `mpeg_window_6`, `mpeg_window_7`, `mpeg_window_8`, `mpeg_window_9`, `present_step`, `readout_task_time`, `readout_timing`, `rom_system_reload`, `wide_draw_sprite_2d`, `wide_project_screen`, `zam_xmtrx_transform_points`
 
 ## linker script
 

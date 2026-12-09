@@ -38,7 +38,16 @@
      for (i = 0 ; i < 4 ; i++) {
          r[i] = float32_zero;
 --- a/target/sh4/translate.c	2026-02-13 01:45:57.000000000 -0300
-+++ b/target/sh4/translate.c	2026-12-09 05:16:52.695173118 -0300
++++ b/target/sh4/translate.c	2026-12-09 05:33:01.438796411 -0300
+@@ -1711,7 +1711,7 @@
+         CHECK_FPU_ENABLED
+         CHECK_FPSCR_PR_0
+         gen_helper_fsrra_FT(FREG(B11_8), tcg_env, FREG(B11_8));
+-        break;
++        return; /* sa2-zeebo oracle patch: it was break, which fell through to illegal instruction */
+     case 0xf08d: /* fldi0 FRn - FPSCR: R[PR] */
+         CHECK_FPU_ENABLED
+         CHECK_FPSCR_PR_0
 @@ -1740,7 +1740,7 @@
          return;
      case 0xf0ed: /* fipr FVm,FVn */

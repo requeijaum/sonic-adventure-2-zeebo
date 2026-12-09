@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build qemu-system-sh4 with the two fixes the oracle needs (qemu-fipr.patch): FIPR and FTRV take FPSCR.PR=0 and
+# Build qemu-system-sh4 with the two fixes the oracle needs (qemu-fipr.patch): FIPR, FTRV and FSRRA work: FIPR and FTRV take FPSCR.PR=0 and
 # number their vectors, as the SH-4 manual says. Distro qemu 10.2.1 has FIPR summing fr[m+i]*fr[n+i], FTRV always on
 # FV0, and both illegal at PR=0. Prints the binary's path. About 10 minutes on 6 cores, 1 GB of disk.
 #   ports/zeebo/tests/sh4/build_qemu.sh [DIR]
