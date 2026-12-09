@@ -3,6 +3,12 @@
 #include "selftest_data.h"
 
 int prs_decompress(const void *from, void *to);
+int setjmp(int *env);
+void longjmp(int *env, int value);
+unsigned short vmsfs_getword_big(void *buffer, int offset);
+unsigned short vmsfs_getword_little(void *buffer, int offset);
+void vmsfs_setword_big(void *buffer, int offset, unsigned short value);
+void vmsfs_memcpyl(void *destination, const void *source, int bytes);
 
 static unsigned char selftest_out[SELFTEST_TEXT_LEN + 64];
 
@@ -53,4 +59,50 @@ int selftest_div(void)
         return 1;
     }
     return (x % y == 678ULL) ? 0 : 2;
+}
+
+/* setjmp/longjmp: the second return carries the value (0 becomes 1) and callee-saved locals survive */
+static int jump_env[38];
+
+static void jump_out(int v)
+{
+    longjmp(jump_env, v);
+}
+
+int selftest_jump(void)
+{
+    volatile int keep = 7;
+    int r = setjmp(jump_env);
+
+    if (r == 0) {
+        keep = 11;
+        jump_out(5);
+        return 1;
+    }
+    if (r != 5 || keep != 11) {
+        return 2;
+    }
+    r = setjmp(jump_env);
+    if (r == 0) {
+        jump_out(0);
+        return 3;
+    }
+    return r == 1 ? 0 : 4;
+}
+
+/* vmsfs: the card's 16-bit fields, little and big endian, and the long word copy */
+int selftest_vms(void)
+{
+    unsigned char buf[16] = {0x34, 0x12, 0xAB, 0xCD, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8};
+    unsigned char dst[8] = {0};
+
+    if (vmsfs_getword_little(buf, 0) != 0x1234 || vmsfs_getword_big(buf, 0) != 0x3412) {
+        return 1;
+    }
+    vmsfs_setword_big(buf, 4, 0xA1B2);
+    if (buf[4] != 0xA1 || buf[5] != 0xB2) {
+        return 2;
+    }
+    vmsfs_memcpyl(dst, buf + 8, 8);
+    return (dst[0] == 1 && dst[3] == 4 && dst[4] == 5 && dst[7] == 8) ? 0 : 3;
 }

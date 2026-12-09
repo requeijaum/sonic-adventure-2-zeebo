@@ -31,7 +31,7 @@ BREW := $(COMMON) -DDYNAMIC_APP -DBREW_STATIC_APP -DAEE_SIMULATOR=0 -D'__declspe
 # the tree's own sources (ported code): the tree's headers, none of BREW's
 TREE := $(COMMON) -DNONMATCHING -DZEEBO -DNDEBUG -I$(ROOT)/sdk/include -I$(ROOT)/src
 
-OBJS := $(BUILD)/hello.o $(BUILD)/selftest.o $(BUILD)/prs_zeebo.o $(BUILD)/AEEModGen.o $(BUILD)/AEEAppGen.o
+OBJS := $(BUILD)/hello.o $(BUILD)/selftest.o $(BUILD)/prs_zeebo.o $(BUILD)/setjmp_zeebo.o $(BUILD)/vmsasm_zeebo.o $(BUILD)/AEEModGen.o $(BUILD)/AEEAppGen.o
 
 LIBGCC := $(dir $(shell $(CC) $(ARCH) -print-libgcc-file-name))
 LDLIBS := -L$(LIBGCC) -lgcc
@@ -54,6 +54,12 @@ $(BUILD)/selftest.o: $(SRC)/hello/selftest.c $(SRC)/hello/selftest_data.h | $(BU
 	@$(CC) $(COMMON) -I$(SRC)/hello -o $@ $<
 $(BUILD)/prs_zeebo.o: $(SRC)/src/prs_zeebo.c | $(BUILD)
 	@echo "  CC   prs_zeebo.c"
+	@$(CC) $(TREE) -o $@ $<
+$(BUILD)/setjmp_zeebo.o: $(SRC)/src/setjmp_zeebo.S | $(BUILD)
+	@echo "  AS   setjmp_zeebo.S"
+	@$(CC) $(ARCH) -c -o $@ $<
+$(BUILD)/vmsasm_zeebo.o: $(SRC)/src/vmsasm_zeebo.c | $(BUILD)
+	@echo "  CC   vmsasm_zeebo.c"
 	@$(CC) $(TREE) -o $@ $<
 $(BUILD)/AEEModGen.o: $(GEN_DIR)/AEEModGen.c | $(BUILD)
 	@echo "  CC   AEEModGen.c (SDK)"

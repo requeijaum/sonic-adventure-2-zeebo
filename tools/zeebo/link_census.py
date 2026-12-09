@@ -65,6 +65,14 @@ def main(argv):
         o = os.path.join(objdir, rel[:-2] + ".o")
         if os.path.exists(o):
             objs.append(o)
+    for d, _, fs in os.walk(os.path.join(ROOT, "ports/zeebo/src")):  # the ARM assembly files
+        for f in fs:
+            if f.endswith(".S"):
+                o = os.path.join(objdir, "ports/zeebo/src", f[:-2] + ".o")
+                os.makedirs(os.path.dirname(o), exist_ok=True)
+                subprocess.run(["arm-none-eabi-gcc", "-mcpu=arm1136j-s", "-mfloat-abi=soft", "-c", "-o", o, os.path.join(d, f)],
+                               check=True)
+                objs.append(o)
     out = subprocess.run(["arm-none-eabi-nm", "-A"] + objs, capture_output=True, text=True).stdout
     defined, undef = set(), collections.defaultdict(set)
     for line in out.splitlines():

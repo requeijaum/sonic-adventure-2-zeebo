@@ -3,18 +3,18 @@
 Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm`, sem link). Fontes: os `.c` de
 `config/1st_read/splits.txt` mais `ports/zeebo/src`.
 
-849 fontes `.c` (785 com objeto, 93 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
-**243 nomes sem definição.**
+849 fontes `.c` (789 com objeto, 93 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
+**232 nomes sem definição.**
 
 | grupo | nomes |
 |---|---:|
 | Ninja (asm de desenho/luz) | 92 |
-| SDK sistema/som/video | 52 |
-| jogo (asm .src e dados do tree) | 42 |
+| SDK sistema/som/video | 48 |
+| jogo (asm .src e dados do tree) | 37 |
 | libgcc (soft-float) | 26 |
 | linker script | 22 |
-| libc/libm | 5 |
 | Kamui | 4 |
+| libc/libm | 3 |
 
 ## Ninja (asm de desenho/luz)
 
@@ -22,11 +22,11 @@ Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm
 
 ## SDK sistema/som/video
 
-`ADXF_Ocbi`, `DCTAFZ_DenseCbp`, `DCTAFZ_SparseDc`, `MPVABDEC_EraseBlock6`, `MPVABDEC_IntraBlock`, `MPVABDEC_NintraBlock`, `MPVACMC_BiMakeMbTaSub`, `MPVACMC_OneMakeMbTaSub`, `MPVACMC_OutputIntra6blk`, `MPVACMC_OutputMbRfb`, `MPVACMC_PpicSkipBlk`, `MPVAMC_OneRef1`, `MPVAMC_OneRef1Byte`, `MPVAMC_OneRef1Long`, `MPVAMC_OneRef1Word`, `MPVAMC_OneRef4`, `MPVAMC_OneRefH2`, `MPVAMC_OneRefV2`, `MPVASEC_CheckSectionSeq`, `UTY_PopFr`, `UTY_PushFr`, `gdGdcCheckDmaTrans`, `gdGdcExecServer`, `gdGdcG1DmaEnd`, `gdGdcGetCmdStat`, `gdGdcGetDrvStat`, `gdGdcInitSystem`, `gdGdcReadAbort`, `gdGdcReqCmd`, `gdGdcReqDmaTrans`, `gdGdcReset`, `kbCfgGetId`, `kbCfgIni`, `pdVmsLcdBltAsm`, `pdVmsLcdBltAsmFlipH`, `pdVmsLcdBltAsmFlipHV`, `pdVmsLcdBltAsmFlipV`, `syBtFlDeleteSct`, `syBtFlGetInfo`, `syBtFlRead`, `syBtFlWrite`, `syCacheICI_P2_`, `syCacheInit_P2_`, `syCacheOCBI`, `syCacheOCBP`, `syCacheOCWB`, `syCachePurgeAll`, `syFbrCreateFiberMain`, `syFbrDelayedSwitchToFiber`, `syFbrSwitchToFiber`, `syIntBrkRteRte`, `syIntInit`
+`ADXF_Ocbi`, `DCTAFZ_DenseCbp`, `DCTAFZ_SparseDc`, `MPVABDEC_EraseBlock6`, `MPVABDEC_IntraBlock`, `MPVABDEC_NintraBlock`, `MPVACMC_BiMakeMbTaSub`, `MPVACMC_OneMakeMbTaSub`, `MPVACMC_OutputIntra6blk`, `MPVACMC_OutputMbRfb`, `MPVACMC_PpicSkipBlk`, `MPVAMC_OneRef1`, `MPVAMC_OneRef1Byte`, `MPVAMC_OneRef1Long`, `MPVAMC_OneRef1Word`, `MPVAMC_OneRef4`, `MPVAMC_OneRefH2`, `MPVAMC_OneRefV2`, `MPVASEC_CheckSectionSeq`, `gdGdcCheckDmaTrans`, `gdGdcExecServer`, `gdGdcG1DmaEnd`, `gdGdcGetCmdStat`, `gdGdcGetDrvStat`, `gdGdcInitSystem`, `gdGdcReadAbort`, `gdGdcReqCmd`, `gdGdcReqDmaTrans`, `gdGdcReset`, `pdVmsLcdBltAsm`, `pdVmsLcdBltAsmFlipH`, `pdVmsLcdBltAsmFlipHV`, `pdVmsLcdBltAsmFlipV`, `syBtFlDeleteSct`, `syBtFlGetInfo`, `syBtFlRead`, `syBtFlWrite`, `syCacheICI_P2_`, `syCacheInit_P2_`, `syCacheOCBI`, `syCacheOCBP`, `syCacheOCWB`, `syCachePurgeAll`, `syFbrCreateFiberMain`, `syFbrDelayedSwitchToFiber`, `syFbrSwitchToFiber`, `syIntBrkRteRte`, `syIntInit`
 
 ## jogo (asm .src e dados do tree)
 
-`_mp_SemaphoreAddress`, `collision_mesh_alloc`, `collision_mesh_clear_buckets`, `collision_mesh_free`, `collision_mesh_list`, `collision_mesh_pool_init`, `collision_mesh_take_buckets`, `mesh_point_distance2`, `mpeg_matrix`, `mpeg_window_0`, `mpeg_window_1`, `mpeg_window_10`, `mpeg_window_11`, `mpeg_window_12`, `mpeg_window_13`, `mpeg_window_14`, `mpeg_window_15`, `mpeg_window_2`, `mpeg_window_3`, `mpeg_window_4`, `mpeg_window_5`, `mpeg_window_6`, `mpeg_window_7`, `mpeg_window_8`, `mpeg_window_9`, `polygon_alloc`, `polygon_find_floor`, `polygon_find_heights`, `polygon_pool_init`, `present_step`, `readout_task_time`, `readout_timing`, `rom_system_reload`, `vector_length2`, `vmsfs_getword_big`, `vmsfs_getword_little`, `vmsfs_memcpyl`, `vmsfs_setword_big`, `vmsfs_setword_little`, `wide_draw_sprite_2d`, `wide_project_screen`, `zam_xmtrx_transform_points`
+`_mp_SemaphoreAddress`, `collision_mesh_alloc`, `collision_mesh_clear_buckets`, `collision_mesh_free`, `collision_mesh_list`, `collision_mesh_pool_init`, `collision_mesh_take_buckets`, `mesh_point_distance2`, `mpeg_matrix`, `mpeg_window_0`, `mpeg_window_1`, `mpeg_window_10`, `mpeg_window_11`, `mpeg_window_12`, `mpeg_window_13`, `mpeg_window_14`, `mpeg_window_15`, `mpeg_window_2`, `mpeg_window_3`, `mpeg_window_4`, `mpeg_window_5`, `mpeg_window_6`, `mpeg_window_7`, `mpeg_window_8`, `mpeg_window_9`, `polygon_alloc`, `polygon_find_floor`, `polygon_find_heights`, `polygon_pool_init`, `present_step`, `readout_task_time`, `readout_timing`, `rom_system_reload`, `vector_length2`, `wide_draw_sprite_2d`, `wide_project_screen`, `zam_xmtrx_transform_points`
 
 ## libgcc (soft-float)
 
@@ -36,10 +36,10 @@ Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm
 
 `_BSG_BGN`, `_BSG_END`, `_B_BGN`, `_B_END`, `_DSGLH_BGN`, `_DSG_BGN`, `_DSG_END`, `_DSG_ROM`, `_D_BGN`, `_D_END`, `_D_ROM`, `_END_PSGSFD00`, `_POSTSG_BGN`, `_POSTSG_END`, `_POST_BGN`, `_POST_END`, `_PRESG_BGN`, `_PRESG_END`, `_PRE_BGN`, `_PRE_END`, `_SIZE_PSGSFD00`, `_START_PSGSFD00`
 
-## libc/libm
-
-`cosf`, `longjmp`, `setjmp`, `sinf`, `sqrtf`
-
 ## Kamui
 
 `kmiExCallBackFunc`, `kmiMemCopy4`, `kmiMemCopy8`, `kmiPurgeCache`
+
+## libc/libm
+
+`cosf`, `sinf`, `sqrtf`

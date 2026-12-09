@@ -38,3 +38,10 @@ o chord de 16:9 e a tela de falha: `ports/zeebo/src/port_zeebo.c` faz o papel de
 | `.src` | corpo | verificação |
 |---|---|---|
 | `src/system/prs.src` | `ports/zeebo/src/prs_zeebo.c` (da especificação no topo do asm) | `ports/zeebo/tests/prs_test.c`: 67 arquivos PRS do disco (81.053.030 bytes) idênticos ao decodificador validador do próprio `engine/dc/prs_checked.c` e ao `prs.c` do port SA1, 0 divergências |
+
+| `.src` | corpo | verificação |
+|---|---|---|
+| `sdk/runtime/setjmp.src`, `longjmp.src` | `ports/zeebo/src/setjmp_zeebo.S` (ARM: r4-r11, sp, lr; contrato de `setjmp.h`) | autoteste `jump` no zeebx |
+| `sdk/shinobi/vmsasm.src` | `vmsasm_zeebo.c` (campos de 16 bits da VMU, cópia de longs) | autoteste `vms` no zeebx |
+| `sdk/sofdec/sh_push.src` | `sh_push_zeebo.c` (sem registradores FPU a salvar: no-ops) | só leitura |
+| `sdk/shinobi/kcfg.src` | `kcfg_zeebo.c`: o registro do boot ROM do Dreamcast (ID com soma, país, idioma, TV) fixo em EUA/inglês/NTSC, ID de placeholder | só leitura; o ID real do Zeebo vem depois |
