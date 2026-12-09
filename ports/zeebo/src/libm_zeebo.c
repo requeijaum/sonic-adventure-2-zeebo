@@ -1,5 +1,5 @@
 /* sqrtf, sinf and cosf for the Zeebo, where a BREW module has no libm. SH4ZAM's software back end calls them. Plain
- * single-precision arithmetic, no table: sqrtf is Newton's iteration from the exponent halved, within 1 ulp (measured); sinf and cosf reduce to [-pi/4, pi/4] by quadrants (Cody-Waite, three
+ * single-precision arithmetic, no table: sqrtf is Newton's iteration from the exponent halved, within 1 ulp (measured, denormals included); sinf and cosf reduce to [-pi/4, pi/4] by quadrants (Cody-Waite, three
  * constants, as cephes has them) and take a Taylor polynomial, measured 2 ulps at most (absolute 9e-8) for |x| up to 5190, and the reduction loses digits beyond that. ports/zeebo/tests/libm_test.c
  * measures it against the host's libm. */
 
@@ -15,16 +15,25 @@ float sqrtf(float x)
     if ((c.u & 0x7F800000u) == 0x7F800000u) {
         return x;
     }
-    /* fast: x * rsqrt(x), integer seed plus three divide-free Newton steps (about 1-2 ulp) */
+    /* fast: x * rsqrt(x), integer seed plus three divide-free Newton steps, then one Heron correction so that squares
+     * of exact floats come back exact; denormals are scaled by 2^48 (result by 2^-24) */
     {
-        float h = 0.5F * x;
+        float k = 1.0F, h, r;
 
+        if (c.u < 0x00800000u) {
+            x *= 281474976710656.0F;
+            c.f = x;
+            k = 5.9604645e-08F;
+        }
+        h = 0.5F * x;
         c.u = 0x5F375A86u - (c.u >> 1);
         y = c.f;
         y = y * (1.5F - h * y * y);
         y = y * (1.5F - h * y * y);
         y = y * (1.5F - h * y * y);
-        return x * y;
+        r = x * y;
+        r = r + (x - r * r) * (0.5F * y);
+        return r * k;
     }
 }
 

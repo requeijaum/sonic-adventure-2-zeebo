@@ -9494,7 +9494,7 @@ static void host_FSRRA(struct st *s)
     (void)_zstk;
     for (i = 0; i < 16; i++) { _zr[i] = s->r[i]; _zf0[i] = s->f[i]; _zf1[i] = s->x[i]; }
     _zfpul.u = s->fpul; _zmacl = s->macl; _zT = s->t;
-    _zf0[1] = 1.0f / zasm_sqrt(_zf0[1]);
+    _zf0[1] = zasm_rsqrt(_zf0[1]);
     for (i = 0; i < 16; i++) { s->r[i] = (unsigned)_zr[i]; s->f[i] = _zf0[i]; s->x[i] = _zf1[i]; }
     s->fpul = _zfpul.u; s->macl = _zmacl; s->t = _zT;
 }

@@ -443,3 +443,9 @@ em outra janela (carga); não confirmei qual fase é; só instruções, sem o cu
 (antes 4 iterações de divisão e ajuste de ulp). Medido na fase real (mesma lista de teclas): 2686 → 3862 disparos em 300 s virtuais. Quadro final conferido por visão (cena coerente).
 Não verificado: oráculo SH-4 nos casos de FSRRA (o FSRRA do SH-4 também é aproximado), `libm_test.c` (o sqrtf agora tem ~1-2 ulp, não "dentro de 1 ulp"), denormais, e o fluxo de vértices do TA não foi comparado por hash.
 Pendente do mesmo perfil: corpos `njDirectDraw*`, `zeebo_ta_decode` (9%), `list`/`put`.
+
+**Correção do sqrtf/FSRRA rápido (verificado no host e no oráculo).** A versão do commit 6537979 errava: `sqrtf` até 2 ulps (o comentário dizia 1), denormais muito errados (`sqrtf(1.4e-45)` dava 6.2e-26, certo 3.74e-23),
+10337 quadrados exatos k² não voltavam k, e `zasm_rsqrt` tinha erro relativo 4,7e-6 (pior que os ~2^-21 do FSRRA do SH-4) e errava denormais. Agora: `zasm_rsqrt` com três passos de Newton e denormais escalados por 2^48
+(resultado por 2^24); `sqrtf` com a mesma escala, três passos e uma correção de Heron sem divisão. Medido (gcc -O2 x86 SSE, 20 M amostras aleatórias): `sqrtf` máx 0,76 ulp, 0 quadrados exatos falhando (k<5e6), `libm_test` 1 ulp;
+`zasm_rsqrt` erro relativo máx 1,48e-7 (2^-22,7); casos 0, ±0, denormais, inf, nan, -1 corretos. Oráculo SH-4 `insn` (regerado: o FSRRA estava velho como `1.0f/zasm_sqrt`): 8569 valores, 0 diferenças.
+Não verificado: o FSRRA isolado (o oráculo só usa entradas positivas em grade de 1/64), os outros casos com sqrt (meshsearch etc.), FMA em outros alvos, e uma reconstrução ARM com a versão corrigida.
