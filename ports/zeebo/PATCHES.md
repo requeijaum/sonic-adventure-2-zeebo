@@ -47,22 +47,26 @@ o chord de 16:9 e a tela de falha: `ports/zeebo/src/port_zeebo.c` faz o papel de
 | `sdk/shinobi/kcfg.src` | `kcfg_zeebo.c`: o registro do boot ROM do Dreamcast (ID com soma, país, idioma, TV) fixo em EUA/inglês/NTSC, ID de placeholder | só leitura; o ID real do Zeebo vem depois |
 
 ## O oráculo SH-4 (`ports/zeebo/tests/sh4/`)
-O assembly que o port traduz roda de verdade num SH-4: `qemu-system-sh4` (placa r2d, CPU SH7750R) executa os objetos do build de Dreamcast
-(`build/dc`, no Ryzen), e o mesmo caso roda no host contra o corpo em C do Zeebo; `oracle.py CASO` compara os valores impressos. Uso e limites
-estão no topo de `oracle.py`. Resultado em 08/12/2026:
+O assembly que o port traduz roda de verdade num SH-4: `qemu-system-sh4` (placa r2d, CPU sh7785, a única com FSRRA/FSCA) executa os objetos do
+build de Dreamcast (`build/dc`, no Ryzen), e o mesmo caso roda no host (arredondando para zero, como o FPSCR do Dreamcast) contra o corpo em C do
+Zeebo; `oracle.py CASO` compara os valores impressos. O qemu da distro erra FIPR e FTRV (soma `fr[m+i]*fr[n+i]` em vez de `fr[4m+i]*fr[4n+i]`,
+FTRV sempre em FV0, e os dois ilegais com PR=0): `qemu-fipr.patch` conserta e `build_qemu.sh` compila esse qemu (10 min, o `oracle.py` o usa de
+`~/projects/sa2-zeebo-stuff/qemu-src` no Ryzen). Resultado em 08/12/2026:
 
 | caso | rotinas | valores | divergências |
 |---|---|---:|---|
 | `clipz` | `njClipZ` | 200 | 0, bit a bit |
-| `vector` | `vector_distance` | 301 | 0 (maior diferença 2 ulps: o SH-4 arredonda para zero, o host para o mais próximo) |
-| `colors` | `vlist_shade`, `vlist_copy_shaded` (exatos), `point_midpoint` | 1350 | 0 |
-| `detmatrix` | `njDetMatrix` (caminho da matriz) | 101 | 0 até 256 ulps (maior 128: a soma cancela, a ordem das parcelas muda os últimos dígitos) |
+| `dotfrom` | `vector_dot_from` (FIPR) | 300 | 0, bit a bit |
+| `polygon` | `polygon_distance2_fipr` (FIPR) | 300 | 0, bit a bit |
+| `projscreen` | `njProjectScreen`, caminho da matriz (FIPR) | 200 | 0, bit a bit |
+| `vector` | `vector_distance` | 301 | 0 (maior diferença 1 ulp, da raiz quadrada) |
+| `colors` | `vlist_shade`, `vlist_copy_shaded`, `point_midpoint` | 1350 | 0, bit a bit |
+| `detmatrix` | `njDetMatrix` (caminho da matriz) | 101 | 0 até 256 ulps (maior 128: o corpo usa o determinante do SH4ZAM, a soma cancela e a ordem das parcelas muda os últimos dígitos) |
 | `meshpool` | pools de polígonos e malhas, buckets por z, `polygon_alloc`, `take_buckets`, `collision_mesh_free`, `add_polygon` (de `mesh.src`) | 72 | 0 (o `prev` da primeira malha não se compara: o asm guarda o endereço negado da lista, o corpo Zeebo guarda nulo) |
 
-Limite do qemu: o FIPR dele está errado (soma `fr[m+i]*fr[n+i]` em vez de `fr[4m+i]*fr[4n+i]`, e exige FPSCR.PR=1), então `vector_dot_from`,
-`polygon_distance2_fipr` e o caminho da matriz de `njProjectScreen` não têm oráculo: só leitura do assembly. O FTRV provavelmente tem o
-mesmo defeito e não foi testado.
+Sem oráculo: o caminho de `njDetMatrix`/`njProjectScreen` com matriz nula (lê XMTRX), as rotinas de `mesh.src` que ainda não existem em C e tudo que o
+qemu não modela (cache, store queue).
 
 | `.src` | corpo | verificação |
 |---|---|---|
-| `src/collision/mesh.src` (parte 1) | `ports/zeebo/src/mesh_zeebo.c`: pools, buckets, distâncias, `matrix_calc_point`. As buscas `polygon_find_floor`/`find_heights` ainda faltam | oráculo `meshpool`; `vector_length2`, `mesh_point_distance2(_across)` são FIPR (sem oráculo) |
+| `src/collision/mesh.src` (parte 1) | `ports/zeebo/src/mesh_zeebo.c`: pools, buckets, distâncias, `matrix_calc_point`. As buscas `polygon_find_floor`/`find_heights` ainda faltam | oráculo `meshpool`; as distâncias (`vector_length2`, `mesh_point_distance2(_across)`) usam FIPR e ainda não têm caso próprio |

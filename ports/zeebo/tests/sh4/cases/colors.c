@@ -3,7 +3,7 @@
  * count in its high half), then 4 words a vertex (point, color), then the end word NJD_CE (255).
  * sh4: build/dc/modules/shared/vertex_colors.o
  * zeebo: ports/zeebo/src/vertex_colors_zeebo.c
- * ulps: 2 */
+ * ulps: 0 */
 #include "../oracle.h"
 
 int vlist_shade(int *vlist, unsigned color);

@@ -2,7 +2,7 @@
  * is left out: it is FIPR, which qemu's SH-4 gets wrong (see oracle.py)
  * sh4: build/dc/src/system/vector.o
  * zeebo: ports/zeebo/src/vector_zeebo.c
- * ulps: 2 */
+ * ulps: 1 */
 #include "../oracle.h"
 
 float vector_distance(const float *from, const float *to);

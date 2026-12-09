@@ -8,11 +8,12 @@ built it), `zeebo:` sources (ports/zeebo/src), and `ulps:` (how far a float tag,
 in the last place; other tags must match exactly). The SH-4 side runs on REMOTE (default the Ryzen, which has
 tools/sh-elf, qemu-system-sh4 and build/dc); the host side builds and runs here. Exit 0 where every tag agrees.
 
-What this can and can't check. qemu runs SH-4 integer and FPU code well enough for the asm the tree has, with two
-limits found on 08/12/2026: (1) FIPR (and so FTRV, likely) is wrong and needs FPSCR.PR=1: its result is the sum of
-fr[m+i]*fr[n+i], i=0..3, with m and n the vector numbers, not fr[4m+i]*fr[4n+i], and a PR=0 program gets an illegal
-instruction. A routine that uses FIPR can't be checked here: vector_dot_from, polygon_distance2_fipr, njProjectScreen's
-matrix path. (2) The SH-4 side rounds toward zero (the Dreamcast's FPSCR, 0x00040001) where the host rounds to
+What this can and can't check. The distro's qemu runs SH-4 integer and FPU code well enough for most of the asm, but
+FIPR and FTRV are wrong in it (found 08/12/2026): FIPR sums fr[m+i]*fr[n+i] with m and n the vector numbers instead of
+fr[4m+i]*fr[4n+i], FTRV works on FV0 whatever its operand, and both are illegal at FPSCR.PR=0. qemu-fipr.patch fixes
+them and build_qemu.sh builds that qemu: the cases that use FIPR/FTRV need it (oracle.py runs it from
+~/projects/sa2-zeebo-stuff/qemu-src on the remote, or QEMU=). The harness runs the sh7785 CPU model, the only
+ones with FSRRA/FSCA. Still: (2) The SH-4 side rounds toward zero (the Dreamcast's FPSCR, 0x00040001) where the host rounds to
 nearest, so a float tag may differ by an ulp or two: set `ulps:`. Case inputs come from rndf, on a 1/64 grid, so both
 sides start from the same bits. The harness clears SR.BL first: qemu resets the CPU on any exception while it is set.
 """
@@ -62,7 +63,7 @@ def sh4_run(case, meta, remote, rroot):
     subprocess.run(["ssh", remote, "mkdir -p %s/ports/zeebo/tests" % rroot], check=True)
     subprocess.run(["rsync", "-a", HERE, "%s:%s/ports/zeebo/tests/" % (remote, rroot)], check=True)
     rel = os.path.relpath(case, ROOT)
-    cmd = "cd %s && sh ports/zeebo/tests/sh4/run.sh ports/zeebo/tests/sh4/platform_sh4.c %s -- %s" % (
+    cmd = "cd %s && QEMU=${QEMU:-$HOME/projects/sa2-zeebo-stuff/qemu-src/qemu-10.2.1/build/qemu-system-sh4} sh ports/zeebo/tests/sh4/run.sh ports/zeebo/tests/sh4/platform_sh4.c %s -- %s" % (
         rroot, rel, " ".join(meta["sh4"]))
     return subprocess.run(["ssh", remote, cmd], capture_output=True, text=True, check=True).stdout
 

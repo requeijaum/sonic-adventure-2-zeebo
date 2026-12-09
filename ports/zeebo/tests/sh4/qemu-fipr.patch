@@ -1,0 +1,59 @@
+--- a/target/sh4/op_helper.c	2026-02-13 01:45:57.000000000 -0300
++++ b/target/sh4/op_helper.c	2026-12-09 05:16:52.695588658 -0300
+@@ -456,19 +456,20 @@
+     int bank, i;
+     float32 r, p;
+ 
+-    bank = (env->sr & FPSCR_FR) ? 16 : 0;
++    /* sa2-zeebo oracle patch: m and n number 4-register vectors (FVm, FVn), and the FR bank is FPSCR s */
++    bank = (env->fpscr & FPSCR_FR) ? 16 : 0;
+     r = float32_zero;
+     set_float_exception_flags(0, &env->fp_status);
+ 
+     for (i = 0 ; i < 4 ; i++) {
+-        p = float32_mul(env->fregs[bank + m + i],
+-                        env->fregs[bank + n + i],
++        p = float32_mul(env->fregs[bank + 4 * m + i],
++                        env->fregs[bank + 4 * n + i],
+                         &env->fp_status);
+         r = float32_add(r, p, &env->fp_status);
+     }
+     update_fpscr(env, GETPC());
+ 
+-    env->fregs[bank + n + 3] = r;
++    env->fregs[bank + 4 * n + 3] = r;
+ }
+ 
+ void helper_ftrv(CPUSH4State *env, uint32_t n)
+@@ -478,8 +479,9 @@
+     float32 r[4];
+     float32 p;
+ 
+-    bank_matrix = (env->sr & FPSCR_FR) ? 0 : 16;
+-    bank_vector = (env->sr & FPSCR_FR) ? 16 : 0;
++    /* sa2-zeebo oracle patch: the vector is FVn (it was always FV0), and the FR bank is FPSCR s */
++    bank_matrix = (env->fpscr & FPSCR_FR) ? 0 : 16;
++    bank_vector = ((env->fpscr & FPSCR_FR) ? 16 : 0) + 4 * n;
+     set_float_exception_flags(0, &env->fp_status);
+     for (i = 0 ; i < 4 ; i++) {
+         r[i] = float32_zero;
+--- a/target/sh4/translate.c	2026-02-13 01:45:57.000000000 -0300
++++ b/target/sh4/translate.c	2026-12-09 05:16:52.695173118 -0300
+@@ -1740,7 +1740,7 @@
+         return;
+     case 0xf0ed: /* fipr FVm,FVn */
+         CHECK_FPU_ENABLED
+-        CHECK_FPSCR_PR_1
++        CHECK_FPSCR_PR_0
+         {
+             TCGv m = tcg_constant_i32((ctx->opcode >> 8) & 3);
+             TCGv n = tcg_constant_i32((ctx->opcode >> 10) & 3);
+@@ -1750,7 +1750,7 @@
+         break;
+     case 0xf0fd: /* ftrv XMTRX,FVn */
+         CHECK_FPU_ENABLED
+-        CHECK_FPSCR_PR_1
++        CHECK_FPSCR_PR_0
+         {
+             if ((ctx->opcode & 0x0300) != 0x0100) {
+                 goto do_illegal;
