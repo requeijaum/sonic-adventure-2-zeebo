@@ -1,0 +1,55 @@
+/* To merge into ports/zeebo/platform/zaudio_zeebo.c (BREW side). Same technique as zsfx_buffer()/zsfx_start() above it. NOT compiled here. */
+#define VOICE_SLOTS 2
+#define VOICE_RATE 22050
+typedef struct { IMedia *m; unsigned char *buf; int cap_frames; int frames; uint32 t0, tpause; int paused, state; } Vox; /* state 0 idle 1 playing 2 done */
+static Vox vox[VOICE_SLOTS];
+
+static void vox_release(Vox *v, int free_buf)
+{
+    if (v->m) { IMEDIA_Stop(v->m); IMEDIA_Release(v->m); v->m = NULL; }
+    if (free_buf && v->buf) { FREE(v->buf); v->buf = NULL; v->cap_frames = 0; }
+    v->state = 0; v->paused = 0;
+}
+/* PCM area for `frames` samples (44 B RIFF header kept in front). Reuses the slot's buffer when it is big enough. */
+short *zpcm_open(int slot, int frames)
+{
+    Vox *v = &vox[slot];
+    vox_release(v, 0);
+    if (v->buf && v->cap_frames < frames) { FREE(v->buf); v->buf = NULL; v->cap_frames = 0; }
+    if (!v->buf) { v->buf = (unsigned char *)MALLOC(44 + (uint32)frames * 2); if (!v->buf) return NULL; v->cap_frames = frames; }
+    v->frames = frames;
+    return (short *)(void *)(v->buf + 44);
+}
+int zpcm_play(int slot, int frames, int vol100)
+{
+    Vox *v = &vox[slot]; AEEMediaData md; unsigned bytes = (unsigned)frames * 2u;
+    /* RIFF header exactly as zsfx_start(): PCM, 1 ch, VOICE_RATE, 16 bit */
+    MEMCPY(v->buf, "RIFF", 4); put32le(v->buf + 4, 36 + bytes); MEMCPY(v->buf + 8, "WAVEfmt ", 8); put32le(v->buf + 16, 16);
+    put16le(v->buf + 20, 1); put16le(v->buf + 22, 1); put32le(v->buf + 24, VOICE_RATE); put32le(v->buf + 28, VOICE_RATE * 2);
+    put16le(v->buf + 32, 2); put16le(v->buf + 34, 16); MEMCPY(v->buf + 36, "data", 4); put32le(v->buf + 40, bytes);
+    if (ISHELL_CreateInstance(shell, AEECLSID_MEDIA, (void **)&v->m) != SUCCESS || !v->m) { v->m = NULL; return -1; }
+    md.clsData = MMD_BUFFER; md.pData = v->buf; md.dwSize = 44 + bytes;
+    IMEDIA_SetVolume(v->m, (uint16)vol100);
+    if (IMEDIA_SetMediaData(v->m, &md) != SUCCESS || IMEDIA_Play(v->m) != SUCCESS) { vox_release(v, 0); return -1; }
+    v->state = 1; v->t0 = GETUPTIMEMS(); v->paused = 0;
+    return 0;
+}
+/* 1 while playing (or paused). Time based, like the SFX pool; also register an IMEDIA notify (MM_STATUS_DONE/ABORT -> state = 2) if available. */
+int zpcm_playing(int slot)
+{
+    Vox *v = &vox[slot];
+    if (v->state != 1) return 0;
+    if (v->paused) return 1;
+    return (GETUPTIMEMS() - v->t0) < (uint32)((unsigned)v->frames * 1000u / VOICE_RATE + 50u);
+}
+void zpcm_stop(int slot) { vox_release(&vox[slot], 1); }          /* releases the PCM buffer too (heap back to the game) */
+void zpcm_pause(int slot, int on)
+{
+    Vox *v = &vox[slot];
+    if (!v->m || on == v->paused) return;
+    if (on) { v->tpause = GETUPTIMEMS() - v->t0; IMEDIA_Pause(v->m); }
+    else { v->t0 = GETUPTIMEMS() - v->tpause; IMEDIA_Resume(v->m); }
+    v->paused = on;
+}
+void zpcm_volume(int slot, int vol100) { if (vox[slot].m) IMEDIA_SetVolume(vox[slot].m, (uint16)vol100); }
+unsigned zpcm_time_ms(int slot) { Vox *v = &vox[slot]; return v->paused ? v->tpause : (v->state == 1 ? GETUPTIMEMS() - v->t0 : 0); }

@@ -266,7 +266,7 @@ short *zsfx_buffer(int *slot_out, int *max_frames)
     s = &sfx[pick];
     sfx_release(s);
     if (s->buf == NULL) {
-        s->buf = (unsigned char *)MALLOC(44 + SFX_MAXFRAMES * 2);
+        s->buf = (unsigned char *)MALLOC(44 + SFX_MAXFRAMES * 4) /* room to widen a clip to stereo for a pan */;
         if (s->buf == NULL) {
             return NULL;
         }
@@ -276,26 +276,42 @@ short *zsfx_buffer(int *slot_out, int *max_frames)
     return (short *)(void *)(s->buf + 44);
 }
 
-/* play the frames in the slot's PCM area, volume 0..100; 0 on success */
-int zsfx_start(int slot, int frames, int volume)
+/* play the frames in the slot's PCM area, volume 0..100, pan 0..127 (64 the middle: the clip stays mono; else it widens to
+ * stereo in place, backward, the louder side at full); 0 on success */
+int zsfx_start_pan(int slot, int frames, int volume, int pan)
 {
     Sfx *s;
     AEEMediaData md;
-    unsigned bytes = (unsigned)frames * 2u;
+    int chans = 1, i;
+    unsigned bytes;
 
     if (shell == NULL || slot < 0 || slot >= SFX_SLOTS || frames <= 0 || sfx[slot].buf == NULL) {
         return -1;
     }
     s = &sfx[slot];
+    if (pan < 0) pan = 0;
+    if (pan > 127) pan = 127;
+    if (pan < 62 || pan > 66) {
+        short *pcm = (short *)(void *)(s->buf + 44);
+        int gl = pan <= 64 ? 64 : (127 - pan) * 64 / 63;
+        int gr = pan >= 64 ? 64 : pan;
+        for (i = frames - 1; i >= 0; i--) {
+            int v = pcm[i];
+            pcm[2 * i + 1] = (short)(v * gr / 64);
+            pcm[2 * i] = (short)(v * gl / 64);
+        }
+        chans = 2;
+    }
+    bytes = (unsigned)frames * 2u * (unsigned)chans;
     MEMCPY(s->buf, "RIFF", 4);
     put32le(s->buf + 4, 36 + bytes);
     MEMCPY(s->buf + 8, "WAVEfmt ", 8);
     put32le(s->buf + 16, 16);
     put16le(s->buf + 20, 1);
-    put16le(s->buf + 22, 1);
+    put16le(s->buf + 22, (unsigned)chans);
     put32le(s->buf + 24, SFX_RATE);
-    put32le(s->buf + 28, SFX_RATE * 2);
-    put16le(s->buf + 32, 2);
+    put32le(s->buf + 28, SFX_RATE * 2u * (unsigned)chans);
+    put16le(s->buf + 32, 2u * (unsigned)chans);
     put16le(s->buf + 34, 16);
     MEMCPY(s->buf + 36, "data", 4);
     put32le(s->buf + 40, bytes);
@@ -316,6 +332,17 @@ int zsfx_start(int slot, int frames, int volume)
     s->dur_ms = (uint32)frames * 1000u / SFX_RATE + 50u;
     s->serial = ++sfx_serial;
     return 0;
+}
+
+int zsfx_start(int slot, int frames, int volume)
+{
+    return zsfx_start_pan(slot, frames, volume, 64);
+}
+
+/* a clip's serial, to tell later whether the slot still plays it */
+int zsfx_stamp(int slot)
+{
+    return (slot >= 0 && slot < SFX_SLOTS && sfx[slot].used) ? (int)sfx[slot].serial : 0;
 }
 
 void zsfx_stop(int slot)

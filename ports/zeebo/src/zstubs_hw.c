@@ -2137,7 +2137,6 @@ long long sdMidiGetFxLev(void) { zsd_hit("sdMidiGetFxLev", __builtin_return_addr
 long long sdMidiGetPan(void) { zsd_hit("sdMidiGetPan", __builtin_return_address(0)); return 0; }
 long long sdMidiGetPitch(void) { zsd_hit("sdMidiGetPitch", __builtin_return_address(0)); return 0; }
 long long sdMidiGetSpeed(void) { zsd_hit("sdMidiGetSpeed", __builtin_return_address(0)); return 0; }
-long long sdMidiGetStat(void) { zsd_hit("sdMidiGetStat", __builtin_return_address(0)); return 0; }
 long long sdMidiGetTotalBeatTime(void) { zsd_hit("sdMidiGetTotalBeatTime", __builtin_return_address(0)); return 0; }
 long long sdMidiGetVol(void) { zsd_hit("sdMidiGetVol", __builtin_return_address(0)); return 0; }
 long long sdMidiPause(void) { zsd_hit("sdMidiPause", __builtin_return_address(0)); return 0; }
@@ -2145,10 +2144,7 @@ long long sdMidiResetAllPrm(void) { zsd_hit("sdMidiResetAllPrm", __builtin_retur
 long long sdMidiResetPrmWrk(void) { zsd_hit("sdMidiResetPrmWrk", __builtin_return_address(0)); return 0; }
 long long sdMidiServer(void) { zsd_hit("sdMidiServer", __builtin_return_address(0)); return 0; }
 long long sdMidiSetFxLev(void) { zsd_hit("sdMidiSetFxLev", __builtin_return_address(0)); return 0; }
-long long sdMidiSetPan(void) { zsd_hit("sdMidiSetPan", __builtin_return_address(0)); return 0; }
 long long sdMidiSetPitch(void) { zsd_hit("sdMidiSetPitch", __builtin_return_address(0)); return 0; }
-long long sdMidiSetVol(void) { zsd_hit("sdMidiSetVol", __builtin_return_address(0)); return 0; }
-long long sdMidiStop(void) { zsd_hit("sdMidiStop", __builtin_return_address(0)); return 0; }
 long long sdModuleCheckPort(void) { zsd_hit("sdModuleCheckPort", __builtin_return_address(0)); return 0; }
 long long sdModuleClosePort(void) { zsd_hit("sdModuleClosePort", __builtin_return_address(0)); return 0; }
 long long sdModuleOpenPort(void) { zsd_hit("sdModuleOpenPort", __builtin_return_address(0)); return 0; }
