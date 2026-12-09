@@ -68,7 +68,7 @@ def main(argv):
     for d, _, fs in os.walk(os.path.join(ROOT, "ports/zeebo/src")):  # the ARM assembly files
         for f in fs:
             if f.endswith(".S"):
-                o = os.path.join(objdir, "ports/zeebo/src", f[:-2] + ".o")
+                o = os.path.join(objdir, "ports/zeebo/src", f[:-2] + "_S.o")
                 os.makedirs(os.path.dirname(o), exist_ok=True)
                 subprocess.run(["arm-none-eabi-gcc", "-mcpu=arm1136j-s", "-mfloat-abi=soft", "-c", "-o", o, os.path.join(d, f)],
                                check=True)

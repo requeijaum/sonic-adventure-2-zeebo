@@ -13,3 +13,10 @@ sdk/ninja/njProjectScreen.c
 # (the port's video path takes its place). the Zeebo boot is the applet's entry
 sdk/shinobi/strt2.c
 sdk/sofdec/mpv_lib.c
+# the GD-ROM file system and its drive driver: ports/zeebo/src/gdfs_zeebo.c is the gdFs the game calls, over zeebo_file.h
+sdk/shinobi/gdfs.c
+sdk/shinobi/gdfshn.c
+sdk/shinobi/gdfsdir.c
+sdk/shinobi/gdfsif.c
+sdk/shinobi/gdctl.c
+sdk/shinobi/gdDec.c
