@@ -326,3 +326,9 @@ corpos de iluminação (`njLtSrcs3`: FIPR/clamp), para o vértice sem projeção
 FIFO aceita qualquer volume. O stand-in reservava 100 palavras e o jogo escrevia 112 mil (0x1b7a0) por quadro, por cima das listas seguintes (era o
 "overflow" medido por `SA2G TA list overflow`). Agora uma lista habilitada com menos de 0x1000 palavras ganha um trecho de 0x40000 do ring. A cena
 mudou (superfícies cinzentas de estrada onde havia ruído), mas o 3D continua errado; o relatório de overflow ficou ligado.
+
+**Experimento: ordem dos pares do FMOV (descartado).** Gerei os 81 corpos de novo com a convenção oposta para `FMOV DRn` com SZ=1 (carga e
+escrita naturais, `FRn` no endereço baixo) e rodei a mesma cena: a imagem muda, mas continua uma laje esticada sobre fundo preto, e a contagem de
+parâmetros desconhecidos do leitor do TA é a mesma. A convenção do qemu/oráculo (`FRn+1` no endereço baixo) fica. Em `SA2G TA unknown ctl` o
+primeiro desvio é um float lido como controle logo depois de linhas `x, uv, y, z, controle, 0, cor, 0` e de um cabeçalho de 32 bytes normal
+(`8080008b`); o leitor perde o passo em algum ponto antes e não sei onde.

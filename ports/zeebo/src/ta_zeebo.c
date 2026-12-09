@@ -252,7 +252,22 @@ static void list(const unsigned *w, unsigned n, unsigned list_no)
             pos += size;
             break;
         }
-        default:
+        default: {
+            static unsigned reported, skipn;
+
+            if (zeebo_ta_frames > 600 && reported < 2 && skipn++ > 20) {
+                static const char *const nm[40] = {"u00","u01","u02","u03","u04","u05","u06","u07","u08","u09","u10","u11","u12","u13","u14","u15","u16","u17","u18","u19","u20","u21","u22","u23","u24","u25","u26","u27","u28","u29","u30","u31","u32","u33","u34","u35","u36","u37","u38","u39"};
+                unsigned q, base = pos >= 16 ? pos - 16 : 0;
+
+                reported++;
+                zeebo_note("SA2G TA unknown ctl at word", pos);
+                zeebo_note("  list", list_no);
+                zeebo_note("  last header", hdr);
+                for (q = 0; q < 40 && base + q < n; q++) {
+                    zeebo_note(nm[q], w[base + q]);
+                }
+            }
+        }
             zeebo_ta_unknown++;
             pos += 8;
             break;
