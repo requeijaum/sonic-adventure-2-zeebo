@@ -53,7 +53,12 @@ Sint32 _njCnkModDrawModel(NJS_CNK_MODEL *model)
     w->nbvertex = nbvertex;
     w->vertices = (NJS_POINT3 *)vlist;
     w->buf = buf;
+#ifdef ZEEBO
+    /* the vertex buffer is RAM here: a store-queue flush to it is a plain store (SQ_ADDRESS would land in the TA ring) */
+    w->sq = (Uint32 *)buf;
+#else
     w->sq = SQ_ADDRESS((Uint32)buf);
+#endif
     SQ_MAP((Uint32)buf);
     w->dist_x = _nj_screen_.dist * _nj_scr_aspect_x_;
     w->dist_y = _nj_screen_.dist * _nj_scr_aspect_y_;

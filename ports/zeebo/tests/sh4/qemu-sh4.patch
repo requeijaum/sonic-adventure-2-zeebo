@@ -125,3 +125,83 @@
 +    float r = cosf(a);
 +    return *(float32 *)&r;
 +}
+--- a/qemu-10.2.1/target/sh4/translate.c
++++ b/qemu-10.2.1/target/sh4/translate.c
+@@ -341,6 +341,23 @@
+     tcg_gen_extr_i64_i32(cpu_fregs[reg + 1], cpu_fregs[reg], t);
+ }
+ 
++/* sa2-zeebo oracle patch: FMOV with SZ=1 moves a pair of registers to/from memory in natural order (first memory word
++   in FRn, second in FRn+1; qemu put the first word in FRn+1). SH4ZAM loads column-major matrices into XD0.. this way.
++   Double arithmetic (fadd DRn...) keeps gen_load_fpr64/gen_store_fpr64: their DRn is the (FRn, FRn+1) pair. */
++static inline void gen_load_fpr64_mem(DisasContext *ctx, TCGv_i64 t, int reg)
++{
++    tcg_debug_assert((reg & 1) == 0);
++    reg ^= ctx->fbank;
++    tcg_gen_concat_i32_i64(t, cpu_fregs[reg], cpu_fregs[reg + 1]);
++}
++
++static inline void gen_store_fpr64_mem(DisasContext *ctx, TCGv_i64 t, int reg)
++{
++    tcg_debug_assert((reg & 1) == 0);
++    reg ^= ctx->fbank;
++    tcg_gen_extr_i64_i32(cpu_fregs[reg], cpu_fregs[reg + 1], t);
++}
++
+ #define B3_0 (ctx->opcode & 0xf)
+ #define B6_4 ((ctx->opcode >> 4) & 0x7)
+ #define B7_4 ((ctx->opcode >> 4) & 0xf)
+@@ -968,7 +985,7 @@
+         CHECK_FPU_ENABLED
+         if (ctx->tbflags & FPSCR_SZ) {
+             TCGv_i64 fp = tcg_temp_new_i64();
+-            gen_load_fpr64(ctx, fp, XHACK(B7_4));
++            gen_load_fpr64_mem(ctx, fp, XHACK(B7_4));
+             tcg_gen_qemu_st_i64(fp, REG(B11_8), ctx->memidx,
+                                 MO_TEUQ | MO_ALIGN);
+         } else {
+@@ -982,7 +999,7 @@
+             TCGv_i64 fp = tcg_temp_new_i64();
+             tcg_gen_qemu_ld_i64(fp, REG(B7_4), ctx->memidx,
+                                 MO_TEUQ | MO_ALIGN);
+-            gen_store_fpr64(ctx, fp, XHACK(B11_8));
++            gen_store_fpr64_mem(ctx, fp, XHACK(B11_8));
+         } else {
+             tcg_gen_qemu_ld_i32(FREG(B11_8), REG(B7_4), ctx->memidx,
+                                 MO_TEUL | MO_ALIGN);
+@@ -994,7 +1011,7 @@
+             TCGv_i64 fp = tcg_temp_new_i64();
+             tcg_gen_qemu_ld_i64(fp, REG(B7_4), ctx->memidx,
+                                 MO_TEUQ | MO_ALIGN);
+-            gen_store_fpr64(ctx, fp, XHACK(B11_8));
++            gen_store_fpr64_mem(ctx, fp, XHACK(B11_8));
+             tcg_gen_addi_i32(REG(B7_4), REG(B7_4), 8);
+         } else {
+             tcg_gen_qemu_ld_i32(FREG(B11_8), REG(B7_4), ctx->memidx,
+@@ -1008,7 +1025,7 @@
+             TCGv addr = tcg_temp_new_i32();
+             if (ctx->tbflags & FPSCR_SZ) {
+                 TCGv_i64 fp = tcg_temp_new_i64();
+-                gen_load_fpr64(ctx, fp, XHACK(B7_4));
++                gen_load_fpr64_mem(ctx, fp, XHACK(B7_4));
+                 tcg_gen_subi_i32(addr, REG(B11_8), 8);
+                 tcg_gen_qemu_st_i64(fp, addr, ctx->memidx,
+                                     MO_TEUQ | MO_ALIGN);
+@@ -1029,7 +1046,7 @@
+                 TCGv_i64 fp = tcg_temp_new_i64();
+                 tcg_gen_qemu_ld_i64(fp, addr, ctx->memidx,
+                                     MO_TEUQ | MO_ALIGN);
+-                gen_store_fpr64(ctx, fp, XHACK(B11_8));
++                gen_store_fpr64_mem(ctx, fp, XHACK(B11_8));
+             } else {
+                 tcg_gen_qemu_ld_i32(FREG(B11_8), addr, ctx->memidx,
+                                     MO_TEUL | MO_ALIGN);
+@@ -1043,7 +1060,7 @@
+             tcg_gen_add_i32(addr, REG(B11_8), REG(0));
+             if (ctx->tbflags & FPSCR_SZ) {
+                 TCGv_i64 fp = tcg_temp_new_i64();
+-                gen_load_fpr64(ctx, fp, XHACK(B7_4));
++                gen_load_fpr64_mem(ctx, fp, XHACK(B7_4));
+                 tcg_gen_qemu_st_i64(fp, addr, ctx->memidx,
+                                     MO_TEUQ | MO_ALIGN);
+             } else {

@@ -108,7 +108,7 @@ qemu não modela (cache, store queue).
 
 | origem | corpo | verificação |
 |---|---|---|
-| `sdk/ninja/njCnkSimpleVertex{V,V1,SHV}.c` (kernels de vértice do desenhista simples, FTRV) | `ports/zeebo/src/njCnkVertex_zeebo.c`: um laço em C sobre `shz_xmtrx_transform_vec4`, na ordem das contas do asm, que escreve as entradas de 32 bytes do `NJS_CNK_SIMPLE_BUF` | oráculo SH-4 (`cases/cnkvertexv.c`, QEMU corrigido): 2484 valores, 0 diferenças, bit a bit (36 rodadas, com vértices atrás do olho). **Ressalva do SHV:** o asm lê 4 floats com `FMOV DRn`; num SH-4 little-endian esse movimento de 64 bits põe a 1ª palavra da memória em FR(n+1), então o vetor é (v1, v0, v3, v2). O QEMU faz assim e o corpo C o segue; não conferi num SH-4 real |
+| `sdk/ninja/njCnkSimpleVertex{V,V1,SHV}.c` (kernels de vértice do desenhista simples, FTRV) | `ports/zeebo/src/njCnkVertex_zeebo.c`: um laço em C sobre `shz_xmtrx_transform_vec4`, na ordem das contas do asm, que escreve as entradas de 32 bytes do `NJS_CNK_SIMPLE_BUF` | oráculo SH-4 (`cases/cnkvertexv.c`, QEMU corrigido): 2484 valores, 0 diferenças, bit a bit (36 rodadas, com vértices atrás do olho). **SHV:** o asm lê 4 floats com `FMOV DRn`; na ordem natural (1ª palavra da memória em FRn, a do `shz_xmtrx_load_4x4`) o vetor é (v0, v1, v2, v3). O QEMU original punha a 1ª palavra em FR(n+1) (vetor (v1, v0, v3, v2)); `qemu-sh4.patch` agora troca isso nos FMOV de memória, e o caso passa com o corpo gerado `gen/njCnkSimpleVertexSHV.c`. Não conferi num SH-4 real |
 
 ## Os corpos de asm do Ninja, traduzidos por máquina (`tools/zeebo/asm2c.py`)
 
@@ -388,5 +388,12 @@ Evidências: o `shz_xmtrx_load_4x4` do SH4ZAM carrega matriz coluna-maior com `f
 `NJS_DIRECT_VERTEX` (px,py,pz,...) com `FMOV @R9+,DR4/DR6` para alimentar o FTRV. Medido (subagente, mesma cena de 3300 quadros): relatórios `SA2G ta unknown`
 de 10 (até 0x4243f) para 0; vértices por quadro de ~0xdd0 para ~0x7458; quadro do GL: rua em perspectiva de City Escape, prédios, carros, anéis, HUD.
 A conclusão anterior ("descartado") vinha de um ciclo de reconstrução incompleto (suspeita; não reexecutei o estado antigo). **Não confirmado em SH-4 real**;
-o QEMU (e portanto `tests/sh4`, `gen_insn_oracle.py`) implementa a ordem oposta e vai discordar nos casos de par: precisa do mesmo ajuste.
+o QEMU implementava a ordem oposta: `tests/sh4/qemu-sh4.patch` agora tem os FMOV de memória (`@Rm`, `@Rm+`, `@(R0,Rm)`, e os stores) em ordem natural (`gen_load/store_fpr64_mem`; a aritmética DRn não muda) e `gen_insn_oracle.py` regenerou `insn.c`. Oráculo completo com o qemu refeito: 11 casos, 0 diferenças (insn 8569 valores, cnkvertexv 2484).
 Resta: uma faixa diagonal azul/vermelha esticada (canto superior esquerdo), Sonic ausente e bolhas de flare grandes; o quadro ainda tem "Press Start Button" por cima.
+
+**Faixa diagonal e Sonic ausente: o vertex buffer do Chunk (`_nj_vertex_*.sq`).** Os cinco `njCnkModel{E,EM,S,SM}.c` e `njCnkModifier.c` apontavam `.sq` para
+`SQ_ADDRESS(buf)`, que no Zeebo é uma palavra do anel do TA (`zeebo_sq_ring`); sem flush da fila de stores (o `asm2c` descarta PREF/OCBI) as entradas projetadas
+nunca chegavam ao buffer real e os triângulos liam coordenadas de modelo (vértices em torno de (0,0), z fixado em 0). Agora, sob `#ifdef ZEEBO`, `.sq = (Uint32 *)buf`.
+Medido (subagente + minha reconstrução): a faixa azul/vermelha sumiu e o Sonic aparece no centro da pista. Não verificado: as variantes ponderadas/indexadas (VNNF, VI).
+Restam: bolhas translúcidas azuis grandes, e "Press Start Button" por cima (modo demo?). Oráculo SH-4: qemu corrigido para a ordem natural do FMOV,
+11 casos, 0 diferenças (ryzen; o qemu antigo não foi reexecutado, então não há número "antes").

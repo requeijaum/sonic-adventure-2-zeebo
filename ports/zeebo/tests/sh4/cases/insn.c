@@ -11728,7 +11728,7 @@ static void host_SZ_FMOV__R4__DR2(struct st *s)
     (void)_zstk;
     for (i = 0; i < 16; i++) { _zr[i] = s->r[i]; _zf0[i] = s->f[i]; _zf1[i] = s->x[i]; }
     _zfpul.u = s->fpul; _zmacl = s->macl; _zT = s->t;
-    _zf0[3] = ((float *)_zr[4])[0]; _zf0[2] = ((float *)_zr[4])[1];
+    _zf0[2] = ((float *)_zr[4])[0]; _zf0[3] = ((float *)_zr[4])[1];
     _zr[4] += 8;
     for (i = 0; i < 16; i++) { s->r[i] = (unsigned)_zr[i]; s->f[i] = _zf0[i]; s->x[i] = _zf1[i]; }
     s->fpul = _zfpul.u; s->macl = _zmacl; s->t = _zT;
@@ -11879,7 +11879,7 @@ static void host_SZ_FMOV__R4_DR2(struct st *s)
     (void)_zstk;
     for (i = 0; i < 16; i++) { _zr[i] = s->r[i]; _zf0[i] = s->f[i]; _zf1[i] = s->x[i]; }
     _zfpul.u = s->fpul; _zmacl = s->macl; _zT = s->t;
-    _zf0[3] = ((float *)_zr[4])[0]; _zf0[2] = ((float *)_zr[4])[1];
+    _zf0[2] = ((float *)_zr[4])[0]; _zf0[3] = ((float *)_zr[4])[1];
     for (i = 0; i < 16; i++) { s->r[i] = (unsigned)_zr[i]; s->f[i] = _zf0[i]; s->x[i] = _zf1[i]; }
     s->fpul = _zfpul.u; s->macl = _zmacl; s->t = _zT;
 }
@@ -12029,7 +12029,7 @@ static void host_SZ_FMOV___R0_R4__DR2(struct st *s)
     (void)_zstk;
     for (i = 0; i < 16; i++) { _zr[i] = s->r[i]; _zf0[i] = s->f[i]; _zf1[i] = s->x[i]; }
     _zfpul.u = s->fpul; _zmacl = s->macl; _zT = s->t;
-    _zf0[3] = ((float *)(_zr[0] + _zr[4]))[0]; _zf0[2] = ((float *)(_zr[0] + _zr[4]))[1];
+    _zf0[2] = ((float *)(_zr[0] + _zr[4]))[0]; _zf0[3] = ((float *)(_zr[0] + _zr[4]))[1];
     for (i = 0; i < 16; i++) { s->r[i] = (unsigned)_zr[i]; s->f[i] = _zf0[i]; s->x[i] = _zf1[i]; }
     s->fpul = _zfpul.u; s->macl = _zmacl; s->t = _zT;
 }
@@ -12180,7 +12180,7 @@ static void host_SZ_FMOV_DR2___R4(struct st *s)
     for (i = 0; i < 16; i++) { _zr[i] = s->r[i]; _zf0[i] = s->f[i]; _zf1[i] = s->x[i]; }
     _zfpul.u = s->fpul; _zmacl = s->macl; _zT = s->t;
     _zr[4] -= 8;
-    ((float *)_zr[4])[0] = _zf0[3]; ((float *)_zr[4])[1] = _zf0[2];
+    ((float *)_zr[4])[0] = _zf0[2]; ((float *)_zr[4])[1] = _zf0[3];
     for (i = 0; i < 16; i++) { s->r[i] = (unsigned)_zr[i]; s->f[i] = _zf0[i]; s->x[i] = _zf1[i]; }
     s->fpul = _zfpul.u; s->macl = _zmacl; s->t = _zT;
 }
@@ -12330,7 +12330,7 @@ static void host_SZ_FMOV_DR2__R4(struct st *s)
     (void)_zstk;
     for (i = 0; i < 16; i++) { _zr[i] = s->r[i]; _zf0[i] = s->f[i]; _zf1[i] = s->x[i]; }
     _zfpul.u = s->fpul; _zmacl = s->macl; _zT = s->t;
-    ((float *)_zr[4])[0] = _zf0[3]; ((float *)_zr[4])[1] = _zf0[2];
+    ((float *)_zr[4])[0] = _zf0[2]; ((float *)_zr[4])[1] = _zf0[3];
     for (i = 0; i < 16; i++) { s->r[i] = (unsigned)_zr[i]; s->f[i] = _zf0[i]; s->x[i] = _zf1[i]; }
     s->fpul = _zfpul.u; s->macl = _zmacl; s->t = _zT;
 }
@@ -12480,7 +12480,7 @@ static void host_SZ_FMOV_DR2___R0_R4_(struct st *s)
     (void)_zstk;
     for (i = 0; i < 16; i++) { _zr[i] = s->r[i]; _zf0[i] = s->f[i]; _zf1[i] = s->x[i]; }
     _zfpul.u = s->fpul; _zmacl = s->macl; _zT = s->t;
-    ((float *)(_zr[0] + _zr[4]))[0] = _zf0[3]; ((float *)(_zr[0] + _zr[4]))[1] = _zf0[2];
+    ((float *)(_zr[0] + _zr[4]))[0] = _zf0[2]; ((float *)(_zr[0] + _zr[4]))[1] = _zf0[3];
     for (i = 0; i < 16; i++) { s->r[i] = (unsigned)_zr[i]; s->f[i] = _zf0[i]; s->x[i] = _zf1[i]; }
     s->fpul = _zfpul.u; s->macl = _zmacl; s->t = _zT;
 }
@@ -13080,7 +13080,7 @@ static void host_SZ_FMOV__R4__XD2(struct st *s)
     (void)_zstk;
     for (i = 0; i < 16; i++) { _zr[i] = s->r[i]; _zf0[i] = s->f[i]; _zf1[i] = s->x[i]; }
     _zfpul.u = s->fpul; _zmacl = s->macl; _zT = s->t;
-    _zf1[3] = ((float *)_zr[4])[0]; _zf1[2] = ((float *)_zr[4])[1];
+    _zf1[2] = ((float *)_zr[4])[0]; _zf1[3] = ((float *)_zr[4])[1];
     _zr[4] += 8;
     for (i = 0; i < 16; i++) { s->r[i] = (unsigned)_zr[i]; s->f[i] = _zf0[i]; s->x[i] = _zf1[i]; }
     s->fpul = _zfpul.u; s->macl = _zmacl; s->t = _zT;
@@ -13232,7 +13232,7 @@ static void host_SZ_FMOV_XD2___R4(struct st *s)
     for (i = 0; i < 16; i++) { _zr[i] = s->r[i]; _zf0[i] = s->f[i]; _zf1[i] = s->x[i]; }
     _zfpul.u = s->fpul; _zmacl = s->macl; _zT = s->t;
     _zr[4] -= 8;
-    ((float *)_zr[4])[0] = _zf1[3]; ((float *)_zr[4])[1] = _zf1[2];
+    ((float *)_zr[4])[0] = _zf1[2]; ((float *)_zr[4])[1] = _zf1[3];
     for (i = 0; i < 16; i++) { s->r[i] = (unsigned)_zr[i]; s->f[i] = _zf0[i]; s->x[i] = _zf1[i]; }
     s->fpul = _zfpul.u; s->macl = _zmacl; s->t = _zT;
 }
@@ -13533,7 +13533,7 @@ static void host_SZ_FMOV_S_FR7___R4(struct st *s)
     for (i = 0; i < 16; i++) { _zr[i] = s->r[i]; _zf0[i] = s->f[i]; _zf1[i] = s->x[i]; }
     _zfpul.u = s->fpul; _zmacl = s->macl; _zT = s->t;
     _zr[4] -= 8;
-    ((float *)_zr[4])[0] = _zf1[7]; ((float *)_zr[4])[1] = _zf1[6];
+    ((float *)_zr[4])[0] = _zf1[6]; ((float *)_zr[4])[1] = _zf1[7];
     for (i = 0; i < 16; i++) { s->r[i] = (unsigned)_zr[i]; s->f[i] = _zf0[i]; s->x[i] = _zf1[i]; }
     s->fpul = _zfpul.u; s->macl = _zmacl; s->t = _zT;
 }
@@ -13683,7 +13683,7 @@ static void host_SZ_FMOV_S__R4__FR7(struct st *s)
     (void)_zstk;
     for (i = 0; i < 16; i++) { _zr[i] = s->r[i]; _zf0[i] = s->f[i]; _zf1[i] = s->x[i]; }
     _zfpul.u = s->fpul; _zmacl = s->macl; _zT = s->t;
-    _zf1[7] = ((float *)_zr[4])[0]; _zf1[6] = ((float *)_zr[4])[1];
+    _zf1[6] = ((float *)_zr[4])[0]; _zf1[7] = ((float *)_zr[4])[1];
     _zr[4] += 8;
     for (i = 0; i < 16; i++) { s->r[i] = (unsigned)_zr[i]; s->f[i] = _zf0[i]; s->x[i] = _zf1[i]; }
     s->fpul = _zfpul.u; s->macl = _zmacl; s->t = _zT;
@@ -13834,7 +13834,7 @@ static void host_SZ_FMOV_S_FR3__R4(struct st *s)
     (void)_zstk;
     for (i = 0; i < 16; i++) { _zr[i] = s->r[i]; _zf0[i] = s->f[i]; _zf1[i] = s->x[i]; }
     _zfpul.u = s->fpul; _zmacl = s->macl; _zT = s->t;
-    ((float *)_zr[4])[0] = _zf1[3]; ((float *)_zr[4])[1] = _zf1[2];
+    ((float *)_zr[4])[0] = _zf1[2]; ((float *)_zr[4])[1] = _zf1[3];
     for (i = 0; i < 16; i++) { s->r[i] = (unsigned)_zr[i]; s->f[i] = _zf0[i]; s->x[i] = _zf1[i]; }
     s->fpul = _zfpul.u; s->macl = _zmacl; s->t = _zT;
 }
@@ -13984,7 +13984,7 @@ static void host_SZ_FMOV_S_FR2___R0_R4_(struct st *s)
     (void)_zstk;
     for (i = 0; i < 16; i++) { _zr[i] = s->r[i]; _zf0[i] = s->f[i]; _zf1[i] = s->x[i]; }
     _zfpul.u = s->fpul; _zmacl = s->macl; _zT = s->t;
-    ((float *)(_zr[0] + _zr[4]))[0] = _zf0[3]; ((float *)(_zr[0] + _zr[4]))[1] = _zf0[2];
+    ((float *)(_zr[0] + _zr[4]))[0] = _zf0[2]; ((float *)(_zr[0] + _zr[4]))[1] = _zf0[3];
     for (i = 0; i < 16; i++) { s->r[i] = (unsigned)_zr[i]; s->f[i] = _zf0[i]; s->x[i] = _zf1[i]; }
     s->fpul = _zfpul.u; s->macl = _zmacl; s->t = _zT;
 }

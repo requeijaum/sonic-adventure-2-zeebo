@@ -397,7 +397,12 @@ void njCnkSimpleVlist(Sint16 *vlist, NJS_CNK_SIMPLE_BUF *vbuf)
         _nj_vertex_simple.vertices = vlist;
         buf = &vbuf[offset];
         _nj_vertex_simple.buf = buf;
+#ifdef ZEEBO
+    /* the vertex buffer is RAM here: a store-queue flush to it is a plain store (SQ_ADDRESS would land in the TA ring) */
+        _nj_vertex_simple.sq = (Uint32 *)buf;
+#else
         _nj_vertex_simple.sq = SQ_ADDRESS((Uint32)buf);
+#endif
         SQ_MAP((Uint32)buf);
         type = CNK_TYPE(head);
         _nj_calc_vertex_ += nbvertex;
