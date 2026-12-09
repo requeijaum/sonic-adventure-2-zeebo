@@ -36,7 +36,8 @@ extern Uint32 zeebo_sq_ring[];
 #define SQ_PTR_OFFSET(sq) ((Uint32)(sq) & SQ_OFFSET)
 #endif
 #ifdef ZEEBO
-#define SQ_ADDRESS(address) (&zeebo_sq_ring[(((address) & SQ_OFFSET) >> 2) & (ZEEBO_SQ_RING_WORDS - 1)])
+#define SQ_ADDRESS(address) zeebo_sq_address((Uint32)(address), __FILE__, __LINE__)
+Uint32 *zeebo_sq_address(Uint32 address, const char *file, int line);
 #else
 #define SQ_ADDRESS(address) ((Uint32 *)(((address) & SQ_OFFSET) | SQ_AREA))
 #endif

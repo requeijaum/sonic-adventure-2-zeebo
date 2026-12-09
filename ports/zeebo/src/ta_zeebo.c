@@ -309,12 +309,27 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
                     unsigned row, first = 0xFFFFFFFFu, i2, code[2] = {0, 0};
 
                     for (row = 0; row + 8 <= n; row += 8) {
-                        if ((r[row] >> 29) != 7 && (r[row + 4] >> 29) == 7) {
+                        unsigned t0 = r[row] >> 29;
+
+                        if (t0 != 7 && t0 != 4 && t0 != 5 && (r[row + 4] >> 29) == 7) {
                             first = row / 8;
                             break;
                         }
                     }
                     zeebo_note("SA2G first bad row", first);
+                    {
+                        extern const char *zeebo_sq_owner_file[];
+                        extern int zeebo_sq_owner_line[];
+                        unsigned orow = (((b & 0x3FFFFFF) >> 2) & 0xFFFFF) / 8 + first, back;
+
+                        for (back = 0; back < 0x8000 && orow >= back; back++) {
+                            if (zeebo_sq_owner_file[orow - back]) {
+                                zeebo_note(zeebo_sq_owner_file[orow - back], (unsigned)zeebo_sq_owner_line[orow - back]);
+                                zeebo_note("  rows before the bad row", back);
+                                break;
+                            }
+                        }
+                    }
                     if (first != 0xFFFFFFFFu) {
                         for (i2 = 0; i2 < 32; i2++) {
                             unsigned rr = (first >= 16 ? first - 16 : 0) + i2, c = 0;

@@ -332,3 +332,15 @@ escrita naturais, `FRn` no endereço baixo) e rodei a mesma cena: a imagem muda,
 parâmetros desconhecidos do leitor do TA é a mesma. A convenção do qemu/oráculo (`FRn+1` no endereço baixo) fica. Em `SA2G TA unknown ctl` o
 primeiro desvio é um float lido como controle logo depois de linhas `x, uv, y, z, controle, 0, cor, 0` e de um cabeçalho de 32 bytes normal
 (`8080008b`); o leitor perde o passo em algum ponto antes e não sei onde.
+
+**Quem escreve as linhas ruins (rastreado).** `SQ_ADDRESS` (nj_km.h) virou `zeebo_sq_address(addr, __FILE__, __LINE__)` (sq_zeebo.c) e guarda, por linha de
+8 palavras do ring, quem abriu a escrita; o relatório `SA2G first bad row` diz de quem é a primeira linha que não é cabeçalho nem vértice
+(controle na palavra 4). Resultado: é `gen/njDirectClipLit.c:268`, o desenho "direct" iluminado (`njDirectDraw_src.c`), que escreve
+`[x, uv, y, z, w4, -, cor, -]`. (A medida anterior de "linhas ruins" contava cabeçalhos com lixo velho na palavra 4; a nova ignora cabeçalhos.)
+Nesse corpo o vetor lido por `FMOV @R9+,DR4/DR6` e a matriz só fazem sentido (FR7 = pad, trocado por 1.0 para o FTRV) se `FMOV DRn` com SZ=1
+for natural (mem[0] em FRn); com a convenção do qemu (mem[0] em FRn+1) o vetor sai (y, x, pad, 1). Gerei os 81 corpos com a convenção natural e
+refiz o ciclo completo (census e programs, que na primeira tentativa faltaram e invalidaram o teste): as linhas ruins continuam e aparecem
+infinitos (ff800000/7f800000) no primeiro vértice direct, então a troca sozinha não basta: o `FTRV` do corpo usa `_zf1` (cópia do XMTRX do
+SH4ZAM, ordem coluna) e a matriz que o jogo carrega para o desenho direct pode estar vazia nesse ponto. Voltei aos corpos do qemu.
+Observação de contexto: o quadro de "gameplay" tem "Press Start Button" por cima, o que é o modo demo do título (o jogo carrega `stg13`, a estrada
+Radical Highway, sozinho depois de um tempo parado); ainda não confirmei que o Start do `--teclas` chega a levar ao menu.
