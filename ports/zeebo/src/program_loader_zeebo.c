@@ -6,6 +6,7 @@
 #include "zeebo_file.h"
 
 extern char zovl_prog[], zovl_area[];
+extern void gdFsOpen(void);
 extern void zeebo_note(const char *what, unsigned value);
 extern void zeebo_game_yield(void);
 
@@ -55,7 +56,7 @@ const struct zeebo_program *zeebo_program_find(const char *name)
 
 struct ovl_head {
     char magic[4];
-    unsigned link, ref, image, bss, head, nrel, pad;
+    unsigned link, ref, image, bss, head, nrel, pad; /* pad: the resident's gdFsOpen when linked */
 };
 
 const void *zeebo_program_load(const struct zeebo_program *zp)
@@ -65,7 +66,7 @@ const void *zeebo_program_load(const struct zeebo_program *zp)
     unsigned char *region = (unsigned char *)(zp->area ? zovl_area : zovl_prog);
     void *file;
     int size = 0, i, n;
-    unsigned delta;
+    unsigned delta, delta_ro;
 
     n = 0;
     for (const char *s = zp->ovl; *s && n < 40; s++) {
@@ -82,13 +83,16 @@ const void *zeebo_program_load(const struct zeebo_program *zp)
         return 0;
     }
     if (zeebo_file_read(file, 0, &h, (int)sizeof h) != (int)sizeof h || h.magic[0] != 'O' || h.magic[1] != 'V' ||
-        h.magic[2] != 'L' || h.magic[3] != '2') {
+        h.magic[2] != 'L' || h.magic[3] != '3') {
         zeebo_file_close(file);
         zeebo_note("SA2G program image bad", 0);
         return 0;
     }
     /* the image first, then the relocations in chunks (their offsets sit between the header and the image) */
-    delta = (unsigned)region - h.link;
+    delta = (unsigned)region - h.link;                     /* the read-write side: regions, data, bss, the RAM block */
+    delta_ro = (unsigned)gdFsOpen - h.pad;
+    zeebo_note("SA2G ovl delta rw", delta);
+    zeebo_note("SA2G ovl delta ro", delta_ro);                 /* the code side: the segments load apart, so the two differ */
     if (zeebo_file_read(file, (int)(sizeof h + h.nrel * 4), region, (int)h.image) != (int)h.image) {
         zeebo_file_close(file);
         zeebo_note("SA2G program image short", 0);
@@ -105,7 +109,20 @@ const void *zeebo_program_load(const struct zeebo_program *zp)
             return 0;
         }
         for (k = 0; k < count; k++) {
-            *(unsigned *)(region + chunk[k]) += delta;
+            unsigned off = chunk[k] & 0x3FFFFFFFu;
+            unsigned *word = (unsigned *)(region + off);
+
+            switch (chunk[k] >> 30) {
+            case 0:
+                *word += delta;
+                break;
+            case 1:
+                *word += delta_ro;
+                break;
+            default: /* a call or jump from the region to the code: its distance changed by the segments' difference */
+                *word = (*word & 0xFF000000u) | ((*word + ((delta_ro - delta) >> 2)) & 0x00FFFFFFu);
+                break;
+            }
         }
         i += count;
     }

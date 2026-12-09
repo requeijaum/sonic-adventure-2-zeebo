@@ -11,7 +11,8 @@ it is loaded: .ovl lists them. Relative branches stay right: the region lies in 
 
 .ovl (u32 little-endian): 'OVL2', link address of the region, address of the region symbol in the resident (the shift is the
 region's address now minus it), image bytes, bss bytes, offset of the head in the image, count of relocations, then the
-relocation offsets (into the image), then the image.
+relocation words (the offset into the image, the class in the top two bits: see the comments in the code), then the image.
+OVL3's last header word is the resident's gdFsOpen address (the shift of the code side is gdFsOpen's address now minus it).
 """
 import os, re, struct, subprocess, sys
 
@@ -30,6 +31,15 @@ def symbols(elf):
 
 
 res = symbols(resident)
+# where the resident's read-write segment starts: the module loads its two segments apart, so an address into the first (code,
+# rodata) moves by another amount than one into the second (data, bss, the regions, the RAM block)
+rw_start = None
+for l in subprocess.run([RE, "-SW", resident], capture_output=True, text=True).stdout.splitlines():
+    m = re.match(r"\s*\[\s*\d+\]\s+(\S+)\s+\S+\s+([0-9a-f]+)\s+[0-9a-f]+\s+([0-9a-f]+)\s+\d+\s+(\S*)\s", l)
+    if m and "W" in m.group(4) and "A" in m.group(4) and int(m.group(2), 16):
+        a = int(m.group(2), 16)
+        rw_start = a if rw_start is None else min(rw_start, a)
+ro_ref = res["gdFsOpen"]
 libgcc = subprocess.run(["arm-none-eabi-gcc", "-mcpu=arm1136j-s", "-mfloat-abi=soft", "-print-libgcc-file-name"],
                         capture_output=True, text=True).stdout.strip()
 heads = dict(l.split() for l in open(os.path.join(progs_dir, "heads.txt")) if l.strip())
@@ -42,7 +52,7 @@ for p in order:
     base = res[region]
     script = os.path.join(ovl_dir, p + ".ld")
     open(script, "w").write(
-        "SECTIONS {\n . = 0x%X;\n .zimg : { *(.text .text.*) *(.rodata .rodata.*) . = ALIGN(4); *(zp_%s_data) *(.data .data.*) "
+        "SECTIONS {\n . = 0x%X;\n .zimg : { *(.head) *(.text .text.*) *(.rodata .rodata.*) . = ALIGN(4); *(zp_%s_data) *(.data .data.*) "
         ". = ALIGN(4); }\n .zbss (NOLOAD) : { *(zp_%s_bss) *(.bss .bss.* COMMON) . = ALIGN(4); }\n"
         " end = .;   /* where the program ends: its own, not the resident's */\n /DISCARD/ : { *(.ARM.exidx*) *(.ARM.extab*) *(.comment) *(.ARM.attributes) *(.ARM.exidx) }\n}\n" % (base, p, p))
     elf = os.path.join(ovl_dir, p + ".elf")
@@ -64,15 +74,28 @@ for p in order:
     secs = subprocess.run([RE, "-SW", elf], capture_output=True, text=True).stdout
     m = re.search(r"\.zbss\s+\S+\s+\S+\s+\S+\s+([0-9a-f]+)", secs)
     bss = int(m.group(1), 16) if m else 0
+    # each relocation by class: 0 absolute word into the read-write side (the regions, data, bss: moves as the data does),
+    # 1 absolute word into the resident's code or rodata, 2 a call or jump to it (the offset changes by the two segments'
+    # difference). What stays inside the image or is a call within it needs nothing
     rels = []
+    end = base + len(image) + bss
     for l in subprocess.run([RE, "-rW", elf], capture_output=True, text=True).stdout.splitlines():
         w = l.split()
         if len(w) >= 3 and re.fullmatch(r"[0-9a-f]{8}", w[0]) and w[2].startswith("R_ARM"):
             types[w[2]] = types.get(w[2], 0) + 1
+            off = int(w[0], 16) - base
+            if not 0 <= off < len(image) - 3:
+                continue
+            word = struct.unpack_from("<I", image, off)[0]
             if w[2] == "R_ARM_ABS32":
-                off = int(w[0], 16) - base
-                if 0 <= off < len(image):
-                    rels.append(off)
+                rels.append(off | ((1 if word < rw_start else 0) << 30))
+            elif w[2] in ("R_ARM_CALL", "R_ARM_JUMP24"):
+                disp = word & 0xFFFFFF
+                if disp & 0x800000:
+                    disp -= 0x1000000
+                target = base + off + 8 + disp * 4
+                if target < rw_start:
+                    rels.append(off | (2 << 30))
     syms = symbols(elf)
     head = syms.get("zprog_%s_head" % p)
     if head is None:
@@ -80,7 +103,7 @@ for p in order:
         continue
     rels = sorted(set(rels))
     with open(os.path.join(ovl_dir, p + ".ovl"), "wb") as f:
-        f.write(b"OVL2" + struct.pack("<IIIIIII", base, base, len(image), bss, head - base, len(rels), 0))
+        f.write(b"OVL3" + struct.pack("<IIIIIII", base, base, len(image), bss, head - base, len(rels), ro_ref))
         f.write(struct.pack("<%dI" % len(rels), *rels))
         f.write(image)
     total += len(image) + len(rels) * 4

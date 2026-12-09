@@ -108,3 +108,15 @@ void port_stop(const char *what, const char *name, Uint32 number)
         }
     }
 }
+
+extern void zeebo_note(const char *what, unsigned value);
+
+void zeebo_asm_trap(unsigned target)
+{
+    zeebo_note("SA2G asm call target", target);
+    for (;;) {
+        if (zeebo_game_yield) {
+            zeebo_game_yield();
+        }
+    }
+}

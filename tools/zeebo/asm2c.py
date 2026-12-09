@@ -973,7 +973,9 @@ class ModFn(Fn):
                 self.call_body(c)
                 e("}")
             first = False
-        e("else __builtin_trap(); }")
+        # a target the analysis did not list (a function address pushed and called later): call it as a function with the SH
+        # registers' arguments, r0 as its result. The calls that matter here (njStartVertex*) take none and return a pointer
+        e("else { _zr[0] = ((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))%s)(_zr[4], _zr[5], _zr[6], _zr[7]); } }" % t)
         if k is not None:
             e("_zret%d:;" % k)
             self.live = True

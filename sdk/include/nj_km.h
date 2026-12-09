@@ -20,7 +20,7 @@ extern Uint32 zeebo_qacr[2];
 #define QACR0 (zeebo_qacr[0])
 #define QACR1 (zeebo_qacr[1])
 extern Uint32 zeebo_sq_ring[];
-#define ZEEBO_SQ_RING_WORDS 0x10000
+#define ZEEBO_SQ_RING_WORDS 0x100000
 #else
 #define QACR0 (*(Uint32 *)0xff000038)
 #define QACR1 (*(Uint32 *)0xff00003c)

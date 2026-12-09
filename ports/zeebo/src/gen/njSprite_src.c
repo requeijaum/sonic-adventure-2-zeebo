@@ -125,7 +125,7 @@ L_q_start___njDrawSprite2D:;
     else if (_ztgt2 == (uintptr_t)&zsym_njSetkmPointer) {
     njSetkmPointer();
     }
-    else __builtin_trap(); }
+    else { _zr[0] = ((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))_ztgt2)(_zr[4], _zr[5], _zr[6], _zr[7]); } }
     _zret1:;
     _zr[3] = 0x5A00002BU;
     _zr[4] = _zr[8];
@@ -629,7 +629,7 @@ L_q_start___njDrawSprite3D:;
     else if (_ztgt2 == (uintptr_t)&zsym_njSetkmPointer) {
     njSetkmPointer();
     }
-    else __builtin_trap(); }
+    else { _zr[0] = ((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))_ztgt2)(_zr[4], _zr[5], _zr[6], _zr[7]); } }
     _zret1:;
     _zr[2] = _zr[0];
     _zr[1] = (uint32_t)(int32_t)16;

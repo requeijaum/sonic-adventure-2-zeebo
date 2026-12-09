@@ -417,6 +417,14 @@ static Bool read_overlay(const char *name, const char *tag, Uint32 capacity,
 #endif
     if (size < (Sint32)header_size || memcmp(head->name, tag, 8) != 0 ||
         (head->unk_08 != 0) != program) {
+#ifdef ZEEBO
+        zeebo_note("SA2G head size", (unsigned)size);
+        zeebo_note("SA2G head name0", *(const unsigned *)head->name);
+        zeebo_note("SA2G head name1", *(const unsigned *)(head->name + 4));
+        zeebo_note("SA2G head unk8", (unsigned)head->unk_08);
+        zeebo_note("SA2G want program", (unsigned)program);
+        zeebo_note(tag, 0);
+#endif
         record_failure("HEAD", 0);
         return FALSE;
     }

@@ -987,8 +987,10 @@ void system_boot_init(void)
     ZEEBO_BOOT_NOTE(17);
     texmemlist = syMalloc(TEXTURE_COUNT * sizeof(NJS_TEXMEMLIST));
     ZEEBO_BOOT_NOTE(18);
+    ZEEBO_BOOT_NOTE(0x8000 + (_nj_current_ctx_ != 0));
     display_reset_full();
     ZEEBO_BOOT_NOTE(19);
+    ZEEBO_BOOT_NOTE(0x8100 + (_nj_current_ctx_ != 0));
     player_pads[0] = njGetPeripheral(NJD_PORT_A0);
     player_pads[1] = njGetPeripheral(NJD_PORT_B0);
     player_pads[2] = njGetPeripheral(NJD_PORT_C0);

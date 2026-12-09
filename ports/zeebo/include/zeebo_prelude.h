@@ -24,6 +24,8 @@ float powf(float, float), hypotf(float, float), fmodf(float, float), copysignf(f
 #include <stdint.h>
 /* bring-up: which step of a long routine the game reaches (the applet cannot see inside the game's fiber) */
 void zeebo_note(const char *what, unsigned value);
+/* the translated assembler's computed call met a target it has no case for: report it, stop (port_zeebo.c) */
+void zeebo_asm_trap(unsigned target) __attribute__((noreturn));
 #define ZEEBO_BOOT_NOTE(n) zeebo_note("SA2G boot step", (n))
 extern unsigned char zeebo_ram[0x1000000];
 #define ZA_REAL(a) ((uintptr_t)&zeebo_ram[(uintptr_t)(a) & 0x00FFFFFFu])

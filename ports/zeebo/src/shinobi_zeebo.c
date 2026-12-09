@@ -148,3 +148,78 @@ long buGetDiskFree(int drive, int type)
     (void)type;
     return 0x7fff;
 }
+
+/* Kamui's vertex buffer, as far as the game's draws need it. The game writes each polygon's parameter words to the TA list it
+ * has opened, at the address pCurrentPtr[list] holds, through the store queues (nj_km.h: SQ_ADDRESS lands in zeebo_sq_ring by the
+ * address' offset). Here the five lists are consecutive stretches of fake addresses, sized by the percentages njInitVertexBuffer
+ * asks for; kmRender hands the written ranges to the renderer (zeebo_ta_submit, once there is one), and kmFlipFrameBuffer
+ * starts the lists over, as the DC's Kamui does when it swaps the buffer. */
+#include <kamui.h>
+
+#define TA_LISTS 5
+#define TA_FAKE_BASE 0x10000000u
+#define TA_RING_WORDS 0x100000u
+
+static KMDWORD *ta_base[TA_LISTS];
+static KMDWORD *ta_cursor[TA_LISTS];
+static KMDWORD *ta_end[TA_LISTS];
+static KMCURRENTLISTSTATE ta_state;
+static KMDWORD ta_global[16];
+
+extern void zeebo_ta_submit(KMDWORD *const *base, KMDWORD *const *cursor, int lists) __attribute__((weak));
+
+static void ta_rewind(void)
+{
+    int i;
+
+    for (i = 0; i < TA_LISTS; i++) {
+        ta_cursor[i] = ta_base[i];
+    }
+}
+
+KMSTATUS kmSetSystemConfiguration(PKMSYSTEMCONFIGSTRUCT setup)
+{
+    unsigned words = setup->nVertexBufferSize;
+    unsigned used = 0x400; /* the ring's first words stay free */
+    int i;
+
+    if (words > TA_RING_WORDS - used) {
+        words = TA_RING_WORDS - used;
+    }
+    for (i = 0; i < TA_LISTS; i++) {
+        unsigned n = (unsigned)(setup->fBufferSize[i] * (float)words / 100.0F);
+
+        ta_base[i] = (KMDWORD *)(TA_FAKE_BASE + used * 4u);
+        ta_end[i] = (KMDWORD *)(TA_FAKE_BASE + (used + n) * 4u);
+        used += n;
+    }
+    ta_rewind();
+    if (setup->pBufferDesc != 0) {
+        setup->pBufferDesc->pCurrentPtr = ta_cursor;
+        setup->pBufferDesc->pGlobalParam = ta_global;
+        setup->pBufferDesc->pCurrentListState = &ta_state;
+        setup->pBufferDesc->ppBuffer = 0;
+        setup->pBufferDesc->Reserved0 = 0x1f;
+    }
+    return 0;
+}
+
+KMSTATUS kmDiscardVertexBuffer(PKMVERTEXBUFFDESC desc)
+{
+    (void)desc;
+    return 0;
+}
+
+KMSTATUS kmRender(void)
+{
+    if (zeebo_ta_submit) {
+        zeebo_ta_submit(ta_base, ta_cursor, TA_LISTS);
+    }
+    return 0;
+}
+
+KMSTATUS kmFlipFrameBuffer(void)
+{
+    ta_rewind();
+    return 0;
+}

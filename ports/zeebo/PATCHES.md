@@ -246,3 +246,17 @@ parâmetros do TA fica ali para um renderizador ler.
 **Estado:** o boot passa por `card_check` e entra no desenho (`njDrawPolygon`, `njSetkmPointer`), que para em `_nj_listtype_` nulo: as
 listas do TA (Kamui: `kmStartFrame`, `kmiDeviceExtension`) são stubs zero. O próximo passo é o renderizador: dar às listas o anel do
 SQ e converter o fluxo do TA em GLES.
+
+**Segmentos do módulo e relocação dos overlays.** O módulo carrega o segmento de código (text, rodata) e o de dados (data, bss, as
+regiões, o bloco de RAM) com deslocamentos que podem diferir (medido: 0x10200 e 0x101f0 numa montagem, iguais noutra). Por isso o
+`.ovl` (OVL3) classifica cada relocação: palavra absoluta para o lado de dados (soma o delta dos dados), palavra absoluta para o
+código/rodata do residente (soma o delta do código) e `bl`/`b` da região para o residente (o deslocamento relativo muda pela
+diferença dos dois). O limite é o início do segmento gravável do residente (`readelf -S`). O cabeçalho leva o endereço de `gdFsOpen`
+como referência do lado do código. A seção `.head` entra primeiro na imagem (o head do overlay).
+**Fila do TA.** `kmSetSystemConfiguration`, `kmRender`, `kmFlipFrameBuffer` e `kmDiscardVertexBuffer` são de `shinobi_zeebo.c`: as cinco
+listas são faixas consecutivas de endereços falsos (0x10000000+) que `SQ_ADDRESS` mapeia no anel de `sq_zeebo.c`; `kmRender` entrega as
+faixas a `zeebo_ta_submit` (ainda inexistente), `kmFlipFrameBuffer` recomeça as listas.
+**asm2c:** chamada computada para alvo fora da lista de candidatos (`njSprite` empurra `njStartVertex*` e chama depois) agora chama o
+ponteiro como função (r4..r7 de argumentos, r0 de retorno) em vez de `__builtin_trap`.
+**Estado:** o jogo roda 10 s no zeebx sem parar (518 voltas), carrega e executa OTHERPRINT.PRS pelo overlay; nada é desenhado (falta o
+leitor do anel do TA e a apresentação em GLES).

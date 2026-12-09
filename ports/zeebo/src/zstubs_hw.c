@@ -300,8 +300,6 @@ long long kmCreateFrameBufferSurface(void) { return 0; }
 long long kmCreateTABuffer(void) { return 0; }
 long long kmCreateTextureSurface(void) { return 0; }
 long long kmCreateVertexBuffer(void) { return 0; }
-long long kmDiscardVertexBuffer(void) { return 0; }
-long long kmFlipFrameBuffer(void) { return 0; }
 long long kmFlushVertexBuffer(void) { return 0; }
 long long kmFreeTexture(void) { return 0; }
 long long kmGarbageCollectTexture(void) { return 0; }
@@ -321,7 +319,6 @@ long long kmProcessVertexRenderState(void) { return 0; }
 long long kmQueryFinishFlushVertexBuffer(void) { return 0; }
 long long kmQueryFinishLastTextureDMA(void) { return 0; }
 long long kmReLoadMipmap(void) { return 0; }
-long long kmRender(void) { return 0; }
 long long kmRenderDirect(void) { return 0; }
 long long kmRenderTexture(void) { return 0; }
 long long kmRenderTextureDirect(void) { return 0; }
@@ -357,7 +354,6 @@ long long kmSetPixelClipping(void) { return 0; }
 long long kmSetStrideWidth(void) { return 0; }
 long long kmSetStripLength(void) { return 0; }
 long long kmSetStripOverRunCallback(void) { return 0; }
-long long kmSetSystemConfiguration(void) { return 0; }
 long long kmSetTexOverflowCallback(void) { return 0; }
 long long kmSetUserClipLevelAdjust(void) { return 0; }
 long long kmSetUserClipping(void) { return 0; }
