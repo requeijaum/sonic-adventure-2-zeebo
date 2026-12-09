@@ -130,6 +130,25 @@ static int sa2z_draw_game(void)
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
     glMatrixMode(GL_PROJECTION);
+            glLoadIdentity();
+            glOrthof(0.0f, 640.0f, 480.0f, 0.0f, -1.0f, 1.0f);
+            glMatrixMode(GL_MODELVIEW);
+            glLoadIdentity();
+            glDisable(GL_BLEND);
+            glEnable(GL_TEXTURE_2D);
+            glBindTexture(GL_TEXTURE_2D, id);
+            glTexEnvx(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+            glEnableClientState(GL_VERTEX_ARRAY);
+            glEnableClientState(GL_COLOR_ARRAY);
+            glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+            glVertexPointer(2, GL_FLOAT, 4 * sizeof(float), v);
+            glTexCoordPointer(2, GL_FLOAT, 4 * sizeof(float), v + 2);
+            glColorPointer(4, GL_UNSIGNED_BYTE, 0, white);
+            glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+            return 1;
+        }
+    }
+    glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
     glOrthof(0.0f, 640.0f, 480.0f, 0.0f, -1.0f, 1.0f);
     glMatrixMode(GL_MODELVIEW);

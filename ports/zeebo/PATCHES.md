@@ -305,3 +305,8 @@ array `zeebo_palette[1024]` e o modo (`KM_PALETTE_*`) fica em `zeebo_palette_mod
 (seletor nos bits 26-21 da palavra de textura). Compila e roda, mas **não** mudou os dígitos do HUD: as texturas que o primeiro quadro de
 gameplay usa são RGB565/ARGB1555/ARGB4444 (inclusive uma 256x64 ARGB4444 linear, `14014500`), nenhuma com paleta; a causa dos dígitos em ruído
 segue aberta (UV de sprite ou stride da textura linear são os suspeitos).
+
+**Dígitos do HUD: o que se sabe.** A textura linear ARGB4444 256x64 (`14014500`) é o texto "PRESS START BUTTON / Original Game (c) SEGA" da tela de título
+e sai legível (medido com um quadro cheio da textura): o decodificador de textura linear 4444 está certo. As texturas dos dígitos são outras e ainda
+não identifiquei qual. A execução não é determinística em quadros (as teclas do zeebx são por tempo virtual), então a mesma contagem de quadros cai ora na
+tela de título, ora na fase; para comparar quadros, fixar o momento pelo tempo, não por `--frames`.

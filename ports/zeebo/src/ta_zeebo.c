@@ -21,6 +21,7 @@ extern int zeebo_palette_mode;
 
 struct ta_batch {
     unsigned isp, tsp, tex;
+    unsigned ctl;
     unsigned list;
     unsigned first, count;
 };
@@ -84,6 +85,8 @@ static void put(const struct sv *s)
     }
 }
 
+static unsigned cur_ctl;
+
 static void begin_batch(unsigned isp, unsigned tsp, unsigned tex, unsigned list)
 {
     if (ta_nbatches < TA_MAX_BATCHES) {
@@ -92,6 +95,7 @@ static void begin_batch(unsigned isp, unsigned tsp, unsigned tex, unsigned list)
         b->isp = isp;
         b->tsp = tsp;
         b->tex = tex;
+        b->ctl = cur_ctl;
         b->list = list;
         b->first = ta_count;
         b->count = 0;
@@ -147,6 +151,7 @@ static void list(const unsigned *w, unsigned n, unsigned list_no)
             int big = (type == 4) && ((ctl & 4) && ct >= 2);
 
             hdr = ctl;
+            cur_ctl = ctl;
             sprite = (type == 5);
             ns = 0;
             begin_batch(w[pos + 1], w[pos + 2], (ctl & 8) ? w[pos + 3] : 0, list_no);
@@ -288,6 +293,25 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
         }
     }
     zeebo_ta_frames++;
+    if (zeebo_ta_frames == 1700) {
+        unsigned bi, bj;
+
+        for (bi = 0; bi < ta_nbatches; bi++) {
+            for (bj = 0; bj < bi && ta_batches[bj].tex != ta_batches[bi].tex; bj++) {
+            }
+            if (bj == bi && ta_batches[bi].tex) {
+                zeebo_note("SA2G used tex", ta_batches[bi].tex);
+                zeebo_note("  tsp", ta_batches[bi].tsp);
+                zeebo_note("  verts", ta_batches[bi].count);
+            }
+            if (!ta_batches[bi].tex && bi % 7 == 0 && bi < 140) {
+                zeebo_note("SA2G flat batch ctl", ta_batches[bi].ctl);
+                zeebo_note("  isp", ta_batches[bi].isp);
+                zeebo_note("  tsp", ta_batches[bi].tsp);
+                zeebo_note("  verts", ta_batches[bi].count);
+            }
+        }
+    }
     if ((zeebo_ta_frames % 40) == 0) {
         zeebo_note("SA2G ta frame", zeebo_ta_frames);
         zeebo_note("SA2G ta verts", ta_count);
