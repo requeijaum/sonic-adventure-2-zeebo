@@ -75,3 +75,7 @@ qemu não modela (cache, store queue).
 | origem | corpo | verificação |
 |---|---|---|
 | `syCache*`, `kmiPurgeCache`, `ADXF_Ocbi`, `syIntInit`, `syIntBrkRteRte`, `kmiMemCopy4/8`, `kmiExCallBackFunc`, `present_step`, `readout_*`, `rom_system_reload`, `wide_*`, `zam_xmtrx_transform_points` | `ports/zeebo/src/sdk_shims_zeebo.c`: no-ops (cache, interrupções, readout) e cópias por `memcpy` | só compila para ARM; sem teste. `rom_system_reload` trava em laço: o applet deve fechar em vez disso. Ainda faltam os serviços com comportamento: GD-ROM (`gdGdc*`), flash (`syBtFl*`), fibers (`syFbr*`), Sofdec/MPVA, `pdVmsLcdBlt*`, `sinf/cosf/sqrtf` |
+
+| origem | corpo | verificação |
+|---|---|---|
+| `sqrtf`, `sinf`, `cosf` (o BREW não tem libm; o back end de software do SH4ZAM os chama) | `ports/zeebo/src/libm_zeebo.c` | `ports/zeebo/tests/libm_test.c` contra a libm do host: sqrtf 1 ulp; sinf 2 ulps e cosf 1 ulp onde \|y\|>0,1, erro absoluto 9e-8, para \|x\| até 5190 |

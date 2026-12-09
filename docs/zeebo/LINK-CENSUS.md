@@ -3,8 +3,8 @@
 Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm`, sem link). Fontes: os `.c` de
 `config/1st_read/splits.txt` mais `ports/zeebo/src`.
 
-849 fontes `.c` (793 com objeto, 93 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
-**200 nomes sem definição.**
+849 fontes `.c` (794 com objeto, 93 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
+**197 nomes sem definição.**
 
 | grupo | nomes |
 |---|---:|
@@ -13,7 +13,6 @@ Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm
 | libgcc (soft-float) | 26 |
 | linker script | 22 |
 | jogo (asm .src e dados do tree) | 18 |
-| libc/libm | 3 |
 
 ## Ninja (asm de desenho/luz)
 
@@ -34,7 +33,3 @@ Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm
 ## jogo (asm .src e dados do tree)
 
 `_mp_SemaphoreAddress`, `mpeg_matrix`, `mpeg_window_0`, `mpeg_window_1`, `mpeg_window_10`, `mpeg_window_11`, `mpeg_window_12`, `mpeg_window_13`, `mpeg_window_14`, `mpeg_window_15`, `mpeg_window_2`, `mpeg_window_3`, `mpeg_window_4`, `mpeg_window_5`, `mpeg_window_6`, `mpeg_window_7`, `mpeg_window_8`, `mpeg_window_9`
-
-## libc/libm
-
-`cosf`, `sinf`, `sqrtf`
