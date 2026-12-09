@@ -164,10 +164,13 @@ static void list(const unsigned *w, unsigned n, unsigned list_no)
                 face[2] = c[2];
                 face[3] = c[3];
             } else if (ct >= 2) {
-                face[3] = byte01(f(w[pos + 4]));
-                face[0] = byte01(f(w[pos + 5]));
-                face[1] = byte01(f(w[pos + 6]));
-                face[2] = byte01(f(w[pos + 7]));
+                /* the face color is words 4 to 7 of a 32-byte header, 8 to 11 of the 64-byte one (the offset color is 12 to 15) */
+                unsigned fo = big ? 8 : 4;
+
+                face[3] = byte01(f(w[pos + fo]));
+                face[0] = byte01(f(w[pos + fo + 1]));
+                face[1] = byte01(f(w[pos + fo + 2]));
+                face[2] = byte01(f(w[pos + fo + 3]));
             } else {
                 face[0] = face[1] = face[2] = face[3] = 255;
             }
@@ -281,6 +284,49 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
                     a4++;
                 } else if ((r[i] >> 29) == 4 || (r[i] >> 29) == 5) {
                     h++;
+                }
+            }
+            if (a4 > 100 && a0 > 100) {
+                static int shown;
+
+                if (shown++ < 1) {
+                    unsigned row, first = 0xFFFFFFFFu, i2, code[2] = {0, 0};
+
+                    for (row = 0; row + 8 <= n; row += 8) {
+                        if ((r[row] >> 29) != 7 && (r[row + 4] >> 29) == 7) {
+                            first = row / 8;
+                            break;
+                        }
+                    }
+                    zeebo_note("SA2G first bad row", first);
+                    if (first != 0xFFFFFFFFu) {
+                        for (i2 = 0; i2 < 32; i2++) {
+                            unsigned rr = (first >= 16 ? first - 16 : 0) + i2, c = 0;
+
+                            if ((rr + 1) * 8 <= n) {
+                                if ((r[rr * 8] >> 29) == 7) {
+                                    c = 1;
+                                } else if ((r[rr * 8 + 4] >> 29) == 7) {
+                                    c = 2;
+                                } else if ((r[rr * 8] >> 29) == 4 || (r[rr * 8] >> 29) == 5) {
+                                    c = 3;
+                                }
+                            }
+                            code[i2 / 16] |= c << ((i2 % 16) * 2);
+                        }
+                        zeebo_note("SA2G rows -16..-1 (2 bits each: 1 good vtx, 2 bad, 3 header)", code[0]);
+                        zeebo_note("SA2G rows 0..15", code[1]);
+                        {
+                            static const char *const nm[32] = {"b00", "b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b09", "b10",
+                                                               "b11", "b12", "b13", "b14", "b15", "b16", "b17", "b18", "b19", "b20", "b21",
+                                                               "b22", "b23", "b24", "b25", "b26", "b27", "b28", "b29", "b30", "b31"};
+                            unsigned q2;
+
+                            for (q2 = 0; q2 < 32 && (first - 1) * 8 + q2 < n; q2++) {
+                                zeebo_note(nm[q2], r[(first - 1) * 8 + q2]);
+                            }
+                        }
+                    }
                 }
             }
             zeebo_note("SA2G rows list", (unsigned)order[k]);

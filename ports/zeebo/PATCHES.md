@@ -310,3 +310,10 @@ segue aberta (UV de sprite ou stride da textura linear são os suspeitos).
 e sai legível (medido com um quadro cheio da textura): o decodificador de textura linear 4444 está certo. As texturas dos dígitos são outras e ainda
 não identifiquei qual. A execução não é determinística em quadros (as teclas do zeebx são por tempo virtual), então a mesma contagem de quadros cai ora na
 tela de título, ora na fase; para comparar quadros, fixar o momento pelo tempo, não por `--frames`.
+
+**3D: o que o ring mostrou (aberto).** Na lista opaca de um quadro, após ~600 linhas de vértices bons vêm cabeçalhos de polígono de 64 bytes
+(controle `808000ae`: intensidade, offset, textura) e, depois deles, vértices cujo x, y, z são do **espaço do modelo** (-3.9, -5.8, -0.03), sem a
+projeção; o texto dos dados é de float de normal/uv, não de cor. Ou seja, o caminho com iluminação (os corpos `njCnk*Env*`/`njLtSrcs3`) está
+mandando o vértice ao TA sem transformá-lo, ou a transformação (FTRV com o XMTRX do SH4ZAM em software) devolve a entrada. Corrigido de passagem: a
+cor de face de um cabeçalho de 64 bytes está nas palavras 8 a 11 (as 4 a 7 só no de 32). Próximo: checar o XMTRX (`zasm_xmtrx_load/store` e a
+carga da matriz em `njSetMatrix`/`njCnkSetMatrix`) com um vértice conhecido.
