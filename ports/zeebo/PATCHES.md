@@ -45,3 +45,19 @@ o chord de 16:9 e a tela de falha: `ports/zeebo/src/port_zeebo.c` faz o papel de
 | `sdk/shinobi/vmsasm.src` | `vmsasm_zeebo.c` (campos de 16 bits da VMU, cópia de longs) | autoteste `vms` no zeebx |
 | `sdk/sofdec/sh_push.src` | `sh_push_zeebo.c` (sem registradores FPU a salvar: no-ops) | só leitura |
 | `sdk/shinobi/kcfg.src` | `kcfg_zeebo.c`: o registro do boot ROM do Dreamcast (ID com soma, país, idioma, TV) fixo em EUA/inglês/NTSC, ID de placeholder | só leitura; o ID real do Zeebo vem depois |
+
+## O oráculo SH-4 (`ports/zeebo/tests/sh4/`)
+O assembly que o port traduz roda de verdade num SH-4: `qemu-system-sh4` (placa r2d, CPU SH7750R) executa os objetos do build de Dreamcast
+(`build/dc`, no Ryzen), e o mesmo caso roda no host contra o corpo em C do Zeebo; `oracle.py CASO` compara os valores impressos. Uso e limites
+estão no topo de `oracle.py`. Resultado em 08/12/2026:
+
+| caso | rotinas | valores | divergências |
+|---|---|---:|---|
+| `clipz` | `njClipZ` | 200 | 0, bit a bit |
+| `vector` | `vector_distance` | 301 | 0 (maior diferença 2 ulps: o SH-4 arredonda para zero, o host para o mais próximo) |
+| `colors` | `vlist_shade`, `vlist_copy_shaded` (exatos), `point_midpoint` | 1350 | 0 |
+| `detmatrix` | `njDetMatrix` (caminho da matriz) | 101 | 0 até 256 ulps (maior 128: a soma cancela, a ordem das parcelas muda os últimos dígitos) |
+
+Limite do qemu: o FIPR dele está errado (soma `fr[m+i]*fr[n+i]` em vez de `fr[4m+i]*fr[4n+i]`, e exige FPSCR.PR=1), então `vector_dot_from`,
+`polygon_distance2_fipr` e o caminho da matriz de `njProjectScreen` não têm oráculo: só leitura do assembly. O FTRV provavelmente tem o
+mesmo defeito e não foi testado.

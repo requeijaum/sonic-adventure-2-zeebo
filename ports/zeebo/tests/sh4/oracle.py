@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Run one case of the SH-4 oracle: the Dreamcast build's SH-4 code under qemu against the Zeebo's C body on the host.
+
+    python3 ports/zeebo/tests/sh4/oracle.py CASE [--remote HOST] [--remote-root DIR]
+
+CASE is cases/CASE.c. Its header comment names `sh4:` objects (the Dreamcast build's, from build/dc on the machine that
+built it), `zeebo:` sources (ports/zeebo/src), and `ulps:` (how far a float tag, one named f_*, may differ in units
+in the last place; other tags must match exactly). The SH-4 side runs on REMOTE (default the Ryzen, which has
+tools/sh-elf, qemu-system-sh4 and build/dc); the host side builds and runs here. Exit 0 where every tag agrees.
+
+What this can and can't check. qemu runs SH-4 integer and FPU code well enough for the asm the tree has, with two
+limits found on 08/12/2026: (1) FIPR (and so FTRV, likely) is wrong and needs FPSCR.PR=1: its result is the sum of
+fr[m+i]*fr[n+i], i=0..3, with m and n the vector numbers, not fr[4m+i]*fr[4n+i], and a PR=0 program gets an illegal
+instruction. A routine that uses FIPR can't be checked here: vector_dot_from, polygon_distance2_fipr, njProjectScreen's
+matrix path. (2) The SH-4 side rounds toward zero (the Dreamcast's FPSCR, 0x00040001) where the host rounds to
+nearest, so a float tag may differ by an ulp or two: set `ulps:`. Case inputs come from rndf, on a 1/64 grid, so both
+sides start from the same bits. The harness clears SR.BL first: qemu resets the CPU on any exception while it is set.
+"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+
+
+def header(path):
+    text = open(path).read()
+    meta = {"sh4": [], "zeebo": [], "ulps": "0"}
+    for key in meta:
+        for m in re.finditer(r"^ \* %s:\s*(.+?)\s*(?:\*/)?$" % key, text, re.M):
+            if key == "ulps":
+                meta[key] = m.group(1)
+            else:
+                meta[key] += m.group(1).split()
+    return meta
+
+
+def host_run(case, meta, tmp):
+    gcc = subprocess.run(["gcc", "-print-file-name=include"], capture_output=True, text=True).stdout.strip()
+    flags = ["-O1", "-w", "-DZEEBO", "-DDREAMCAST", "-DNONMATCHING", "-DNDEBUG", "-ffreestanding", "-nostdinc",
+             "-fno-strict-aliasing", "-fpack-struct=4", "-I" + gcc, "-Iports/zeebo/include", "-isystem", "tools/sh4zam/include",
+             "-include", "ports/zeebo/include/zeebo_prelude.h", "-Isdk/include", "-Isrc", "-Imodules", "-I."]
+    objs = []
+    sw = [os.path.join("tools/sh4zam/source", f) for f in ("shz_version.c",)]
+    swdir = "tools/sh4zam/source/sw"
+    sw += [os.path.join(swdir, f) for f in sorted(os.listdir(os.path.join(ROOT, swdir))) if f.endswith(".c")]
+    for i, src in enumerate(meta["zeebo"] + sw):
+        o = os.path.join(tmp, "z%d.o" % i)
+        subprocess.run(["gcc", "-c", "-o", o, src] + flags, cwd=ROOT, check=True)
+        objs.append(o)
+    plat = ["gcc", "-O1", "-w", "-I" + os.path.join(HERE), "-o", os.path.join(tmp, "host"),
+            os.path.join(HERE, "platform_host.c"), case] + objs + ["-lm"]
+    subprocess.run(plat, cwd=ROOT, check=True)
+    return subprocess.run([os.path.join(tmp, "host")], capture_output=True, text=True, check=True).stdout
+
+
+def sh4_run(case, meta, remote, rroot):
+    subprocess.run(["ssh", remote, "mkdir -p %s/ports/zeebo/tests" % rroot], check=True)
+    subprocess.run(["rsync", "-a", HERE, "%s:%s/ports/zeebo/tests/" % (remote, rroot)], check=True)
+    rel = os.path.relpath(case, ROOT)
+    cmd = "cd %s && sh ports/zeebo/tests/sh4/run.sh ports/zeebo/tests/sh4/platform_sh4.c %s -- %s" % (
+        rroot, rel, " ".join(meta["sh4"]))
+    return subprocess.run(["ssh", remote, cmd], capture_output=True, text=True, check=True).stdout
+
+
+def ulps(a, b):
+    def key(u):
+        return u if u < 0x80000000 else 0x80000000 - u
+    return abs(key(a) - key(b))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("case")
+    ap.add_argument("--remote", default="192.168.1.62")
+    ap.add_argument("--remote-root", default="/mnt/200GB/sonic-adventure-2-zeebo")
+    a = ap.parse_args()
+    case = os.path.join(HERE, "cases", a.case + ".c")
+    meta = header(case)
+    with tempfile.TemporaryDirectory() as tmp:
+        host = host_run(case, meta, tmp).split("\n")
+    sh4 = sh4_run(case, meta, a.remote, a.remote_root).split("\n")
+    host = [l for l in host if l]
+    sh4 = [l for l in sh4 if l]
+    if "DONE" not in sh4:
+        print("SH-4 side did not finish; got %d lines:\n%s" % (len(sh4), "\n".join(sh4[-5:])))
+        return 2
+    tol = int(meta["ulps"].split()[0])
+    bad = 0
+    if len(host) != len(sh4):
+        print("line counts differ: host %d, sh4 %d" % (len(host), len(sh4)))
+        bad += 1
+    shown = 0
+    worst = 0
+    for n, (h, s) in enumerate(zip(host, sh4)):
+        if h == s:
+            continue
+        if h.split()[0].startswith("f_"):
+            worst = max(worst, ulps(int(h.split()[1], 16), int(s.split()[1], 16)))
+        ht, hv = h.split()
+        st, sv = s.split()
+        ok = ht == st and ht.startswith("f_") and ulps(int(hv, 16), int(sv, 16)) <= tol
+        if not ok:
+            bad += 1
+            if shown < 8:
+                print("line %d: host %s | sh4 %s" % (n, h, s))
+                shown += 1
+    print("%s: %d values, %d differences (ulps<=%d, largest float gap %d)" % (a.case, len(host) - 1, bad, tol, worst))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
