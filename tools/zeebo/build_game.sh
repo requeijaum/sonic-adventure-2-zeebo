@@ -18,3 +18,4 @@ python3 tools/zeebo/link_programs.py "$SA2_OBJ" build/zeebo/progs ports/zeebo/sr
 python3 tools/zeebo/cc_one.py ports/zeebo/src/programs_zeebo.c
 python3 tools/zeebo/link_census.py "$SA2_OBJ" | head -3
 make -C ports/zeebo game
+python3 tools/zeebo/gen_ovl.py build/zeebo/sa2g.elf build/zeebo/progs build/zeebo/ovl | tail -1   # make game does this too

@@ -28,6 +28,13 @@ extern Uint32 zeebo_sq_ring[];
 #define QACR_AREA 0x1c
 #define QACR_AREA_SHIFT 24
 /* the store queue address that writes to address */
+/* the offset a store queue pointer stands for: its low SQ_OFFSET bits on the DC; here its place in the ring, in bytes, which is
+ * the same number SQ_ADDRESS took from the address */
+#ifdef ZEEBO
+#define SQ_PTR_OFFSET(sq) ((Uint32)((const Uint32 *)(sq) - zeebo_sq_ring) << 2)
+#else
+#define SQ_PTR_OFFSET(sq) ((Uint32)(sq) & SQ_OFFSET)
+#endif
 #ifdef ZEEBO
 #define SQ_ADDRESS(address) (&zeebo_sq_ring[(((address) & SQ_OFFSET) >> 2) & (ZEEBO_SQ_RING_WORDS - 1)])
 #else

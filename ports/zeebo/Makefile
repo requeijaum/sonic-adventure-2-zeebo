@@ -138,4 +138,11 @@ $(BUILD)/sa2g.elf: $(GAME_O) $(SRC)/elf2mod_sa2.x
 $(BUILD)/sa2g.mod: $(BUILD)/sa2g.elf $(ELF2MOD)
 	@echo "  MOD  $@"
 	@WINEDEBUG=-all wine $(ELF2MOD) -output $@ $<
-game: $(BUILD)/sa2g.mod
+# the overlay images are tied to the resident's addresses: they are made again with every resident, and put beside the module
+# (the game opens them by name like disc files)
+.PHONY: ovl
+ovl: $(BUILD)/sa2g.elf
+	python3 $(ROOT)/tools/zeebo/gen_ovl.py $(BUILD)/sa2g.elf $(BUILD)/progs $(BUILD)/ovl | tail -1
+	for f in $(BUILD)/ovl/*.ovl; do ln -f $$f $(BUILD)/$$(basename $$f); done
+
+game: $(BUILD)/sa2g.mod ovl

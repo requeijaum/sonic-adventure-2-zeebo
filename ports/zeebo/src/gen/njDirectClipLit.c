@@ -619,8 +619,12 @@ void njDirectDrawObject(NJS_DIRECT_HEAD *model)
     trans_area = (address >> QACR_AREA_SHIFT) & QACR_AREA;
     /* @hack spelling: trans_queue's store queue address in two steps, where
      * SQ_ADDRESS(address) would do */
+#ifdef ZEEBO
+    trans_queue = SQ_ADDRESS(address);
+#else
     trans_queue = (Uint32 *)(address & SQ_OFFSET);
     trans_queue = (Uint32 *)((Uint32)trans_queue | SQ_AREA);
+#endif
 #ifdef NONMATCHING
 #else
     /* @hack redundant: a test of the drawers' addresses in a block that
@@ -680,8 +684,8 @@ void njDirectDrawObject(NJS_DIRECT_HEAD *model)
         head = head->next;
     } while (head);
     _nj_parameterkm_.opaque =
-        (Uint32 *)(((Uint32)opaque_queue & SQ_OFFSET) | opaque_base);
+        (Uint32 *)(SQ_PTR_OFFSET(opaque_queue) | opaque_base);
     _nj_parameterkm_.trans =
-        (Uint32 *)(((Uint32)trans_queue & SQ_OFFSET) | trans_base);
+        (Uint32 *)(SQ_PTR_OFFSET(trans_queue) | trans_base);
     njSetkmPointer();
 }

@@ -222,7 +222,7 @@ void njCharacter(Sint16 x, Sint16 y, char c)
  * sprite */
 #define PRINT_CLOSE()                                                          \
     (_nj_vertex_buffer_.pCurrentPtr[KM_TRANS_POLYGON] =                        \
-         (Uint32 *)(((Uint32)print_sq & SQ_OFFSET) | list_top))
+         (Uint32 *)(SQ_PTR_OFFSET(print_sq) | list_top))
 
 void njPrintC(Int loc, const char *s)
 {

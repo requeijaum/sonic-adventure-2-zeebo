@@ -762,7 +762,7 @@ Uint32 *njEndModifierClip(Uint32 *sq)
 
 void njEndVertex(const Uint32 *sq)
 {
-    *_nj_listtype_ = (Uint32 *)(((Uint32)sq & SQ_OFFSET) | _nj_sq_base_);
+    *_nj_listtype_ = (Uint32 *)(SQ_PTR_OFFSET(sq) | _nj_sq_base_);
 }
 
 void njSetkmColorMode(Uint32 mode)

@@ -260,3 +260,10 @@ faixas a `zeebo_ta_submit` (ainda inexistente), `kmFlipFrameBuffer` recomeça as
 ponteiro como função (r4..r7 de argumentos, r0 de retorno) em vez de `__builtin_trap`.
 **Estado:** o jogo roda 10 s no zeebx sem parar (518 voltas), carrega e executa OTHERPRINT.PRS pelo overlay; nada é desenhado (falta o
 leitor do anel do TA e a apresentação em GLES).
+**Ponteiros de fila.** `SQ_PTR_OFFSET(sq)` (nj_km.h) devolve o deslocamento que um ponteiro de store queue representa (na DC, seus 26 bits
+baixos; aqui, o lugar no anel): `njEndVertex`, `njPrintC` e `njDirectClipLit` o usam para devolver o próximo endereço da lista. Sem isso a
+lista pulava para endereços de RAM. Os endereços falsos das listas ficam em 0x30000000 (0x10000000 é o heap do zeebx). **Os `.ovl`
+dependem dos endereços do residente:** o alvo `ovl` do Makefile os gera de novo a cada `make game`; uma imagem velha dá deltas e chamadas
+erradas (travamentos que mudam com o layout).
+**Medido:** com listas sãs, a OTHERPRINT escreve ~40 palavras por quadro na lista translúcida (parâmetros do TA: fim de lista, vértices
+com fim de strip). Nada os lê ainda.

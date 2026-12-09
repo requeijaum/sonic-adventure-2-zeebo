@@ -107,7 +107,6 @@ void zchain_run(void)
 {
     int i;
     static int logged;
-
     for (i = 0; i < CHAIN_MAX; i++) {
         if (chain[i].used && chain[i].func != 0) {
             if (logged < 12) {
@@ -157,7 +156,7 @@ long buGetDiskFree(int drive, int type)
 #include <kamui.h>
 
 #define TA_LISTS 5
-#define TA_FAKE_BASE 0x10000000u
+#define TA_FAKE_BASE 0x30000000u
 #define TA_RING_WORDS 0x100000u
 
 static KMDWORD *ta_base[TA_LISTS];
@@ -212,6 +211,9 @@ KMSTATUS kmDiscardVertexBuffer(PKMVERTEXBUFFDESC desc)
 
 KMSTATUS kmRender(void)
 {
+    static int frames;
+
+    frames++;
     if (zeebo_ta_submit) {
         zeebo_ta_submit(ta_base, ta_cursor, TA_LISTS);
     }
