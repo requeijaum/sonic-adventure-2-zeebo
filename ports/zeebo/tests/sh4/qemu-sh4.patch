@@ -1,0 +1,127 @@
+--- a/qemu-10.2.1/target/sh4/translate.c	2026-02-13 01:45:57.000000000 -0300
++++ b/qemu-10.2.1/target/sh4/translate.c	2026-12-09 06:59:47.707070316 -0300
+@@ -1605,10 +1605,10 @@
+         return;
+     case 0x4004: /* rotl Rn */
+         tcg_gen_rotli_i32(REG(B11_8), REG(B11_8), 1);
+-        tcg_gen_andi_i32(cpu_sr_t, REG(B11_8), 0);
++        tcg_gen_andi_i32(cpu_sr_t, REG(B11_8), 1);
+         return;
+     case 0x4005: /* rotr Rn */
+-        tcg_gen_andi_i32(cpu_sr_t, REG(B11_8), 0);
++        tcg_gen_andi_i32(cpu_sr_t, REG(B11_8), 1);
+         tcg_gen_rotri_i32(REG(B11_8), REG(B11_8), 1);
+         return;
+     case 0x4000: /* shll Rn */
+@@ -1711,7 +1711,7 @@
+         CHECK_FPU_ENABLED
+         CHECK_FPSCR_PR_0
+         gen_helper_fsrra_FT(FREG(B11_8), tcg_env, FREG(B11_8));
+-        break;
++        return; /* sa2-zeebo oracle patch: it was break, which fell through to illegal instruction */
+     case 0xf08d: /* fldi0 FRn - FPSCR: R[PR] */
+         CHECK_FPU_ENABLED
+         CHECK_FPSCR_PR_0
+@@ -1740,7 +1740,7 @@
+         return;
+     case 0xf0ed: /* fipr FVm,FVn */
+         CHECK_FPU_ENABLED
+-        CHECK_FPSCR_PR_1
++        CHECK_FPSCR_PR_0
+         {
+             TCGv m = tcg_constant_i32((ctx->opcode >> 8) & 3);
+             TCGv n = tcg_constant_i32((ctx->opcode >> 10) & 3);
+@@ -1750,8 +1750,15 @@
+         break;
+     case 0xf0fd: /* ftrv XMTRX,FVn */
+         CHECK_FPU_ENABLED
+-        CHECK_FPSCR_PR_1
++        CHECK_FPSCR_PR_0
+         {
++            if ((ctx->opcode & 0x0100) == 0) {
++                /* sa2-zeebo oracle patch: fsca FPUL,DRn (1111 nnn0 1111 1101): FRn = sin, FRn+1 = cos */
++                int dr = (ctx->opcode >> 8) & 0xe;
++                gen_helper_fsca_sin(FREG(dr), tcg_env, cpu_fpul);
++                gen_helper_fsca_cos(FREG(dr + 1), tcg_env, cpu_fpul);
++                return;
++            }
+             if ((ctx->opcode & 0x0300) != 0x0100) {
+                 goto do_illegal;
+             }
+--- a/qemu-10.2.1/target/sh4/helper.h	2026-02-13 01:45:57.000000000 -0300
++++ b/qemu-10.2.1/target/sh4/helper.h	2026-12-09 06:59:20.918260613 -0300
+@@ -37,6 +37,8 @@
+ DEF_HELPER_FLAGS_2(fsqrt_FT, TCG_CALL_NO_WG, f32, env, f32)
+ DEF_HELPER_FLAGS_2(fsqrt_DT, TCG_CALL_NO_WG, f64, env, f64)
+ DEF_HELPER_FLAGS_2(fsrra_FT, TCG_CALL_NO_WG, f32, env, f32)
++DEF_HELPER_FLAGS_2(fsca_sin, TCG_CALL_NO_WG, f32, env, i32)
++DEF_HELPER_FLAGS_2(fsca_cos, TCG_CALL_NO_WG, f32, env, i32)
+ DEF_HELPER_FLAGS_2(ftrc_FT, TCG_CALL_NO_WG, i32, env, f32)
+ DEF_HELPER_FLAGS_2(ftrc_DT, TCG_CALL_NO_WG, i32, env, f64)
+ DEF_HELPER_3(fipr, void, env, i32, i32)
+--- a/qemu-10.2.1/target/sh4/op_helper.c	2026-02-13 01:45:57.000000000 -0300
++++ b/qemu-10.2.1/target/sh4/op_helper.c	2026-12-09 06:59:20.918489763 -0300
+@@ -21,6 +21,7 @@
+ #include "exec/helper-proto.h"
+ #include "accel/tcg/cpu-ldst.h"
+ #include "fpu/softfloat.h"
++#include <math.h>
+ 
+ #ifndef CONFIG_USER_ONLY
+ 
+@@ -456,19 +457,20 @@
+     int bank, i;
+     float32 r, p;
+ 
+-    bank = (env->sr & FPSCR_FR) ? 16 : 0;
++    /* sa2-zeebo oracle patch: m and n number 4-register vectors (FVm, FVn), and the FR bank is FPSCR s */
++    bank = (env->fpscr & FPSCR_FR) ? 16 : 0;
+     r = float32_zero;
+     set_float_exception_flags(0, &env->fp_status);
+ 
+     for (i = 0 ; i < 4 ; i++) {
+-        p = float32_mul(env->fregs[bank + m + i],
+-                        env->fregs[bank + n + i],
++        p = float32_mul(env->fregs[bank + 4 * m + i],
++                        env->fregs[bank + 4 * n + i],
+                         &env->fp_status);
+         r = float32_add(r, p, &env->fp_status);
+     }
+     update_fpscr(env, GETPC());
+ 
+-    env->fregs[bank + n + 3] = r;
++    env->fregs[bank + 4 * n + 3] = r;
+ }
+ 
+ void helper_ftrv(CPUSH4State *env, uint32_t n)
+@@ -478,8 +480,9 @@
+     float32 r[4];
+     float32 p;
+ 
+-    bank_matrix = (env->sr & FPSCR_FR) ? 0 : 16;
+-    bank_vector = (env->sr & FPSCR_FR) ? 16 : 0;
++    /* sa2-zeebo oracle patch: the vector is FVn (it was always FV0), and the FR bank is FPSCR s */
++    bank_matrix = (env->fpscr & FPSCR_FR) ? 0 : 16;
++    bank_vector = ((env->fpscr & FPSCR_FR) ? 16 : 0) + 4 * n;
+     set_float_exception_flags(0, &env->fp_status);
+     for (i = 0 ; i < 4 ; i++) {
+         r[i] = float32_zero;
+@@ -496,3 +499,18 @@
+         env->fregs[bank_vector + i] = r[i];
+     }
+ }
++
++/* sa2-zeebo oracle patch: FSCA (qemu 10.2.1 has no case for it). the angle is the low 16 bits of FPUL, in 1/65536 of a turn */
++float32 helper_fsca_sin(CPUSH4State *env, uint32_t fpul)
++{
++    float a = (float)(fpul & 0xFFFFu) * (6.28318530717958647692f / 65536.0f);
++    float r = sinf(a);
++    return *(float32 *)&r;
++}
++
++float32 helper_fsca_cos(CPUSH4State *env, uint32_t fpul)
++{
++    float a = (float)(fpul & 0xFFFFu) * (6.28318530717958647692f / 65536.0f);
++    float r = cosf(a);
++    return *(float32 *)&r;
++}

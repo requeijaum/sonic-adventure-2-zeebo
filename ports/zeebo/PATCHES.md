@@ -127,7 +127,18 @@ corpos que a ferramenta ainda não faz: `njCnkEasyMultiVertexVNDepthQueue` (slot
 
 **Verificação, e o que não há:** o oráculo SH-4 roda o código C gerado contra o asm real no QEMU corrigido: `njCnkSimpleVertex{V,V1,SHV}`
 (2484 valores), `njProjectScreen` (200) e `njDetMatrix` (101): 0 diferenças, bit a bit (o gerado ficou mais perto do SH-4 que o
-corpo à mão do `njDetMatrix`, que dava até 128 ulps). Os outros ~100 arquivos compilam para ARM mas **não têm caso de oráculo**:
-a semântica de cada instrução é a do SH-4 conforme a ferramenta a entende (FIPR, FTRV, FSCA, FSRRA, FMAC sem fusão, saturação do
-FTRC), sem ter sido comparada instrução a instrução. Os valores de float seguem o arredondamento do ARM soft-float (para o
+corpo à mão do `njDetMatrix`, que dava até 128 ulps). Os outros ~100 arquivos compilam para ARM mas **não têm caso de oráculo de função**; o que há é o oráculo de instrução abaixo. Os valores de float seguem o arredondamento do ARM soft-float (para o
 mais próximo), não o do SH-4 (para zero). Nada rodou no zeebx ainda.
+
+**Oráculo de instrução** (`tools/zeebo/gen_insn_oracle.py` escreve `tests/sh4/cases/insn.c`): 97 testes, cada um uma instrução ou
+sequência curta (inteiras, memória com `@Rn+`/`@-Rn`/`@(R0,Rn)`, flutuantes, FIPR, FTRV, FSCA, FSRRA, FMAC, FLOAT/FTRC, pares
+com SZ=1 incluindo XD, FRCHG), executada de 24 estados aleatórios como assembly SH-4 em linha no QEMU e como o C que `asm2c.py`
+escreve para as mesmas linhas no host, comparando r0-r13, os dois bancos de float, FPUL, MACL, T e a memória: **8569 valores, 0
+diferenças**; tudo bit a bit exceto FDIV/FSQRT/FSRRA (até 2 ulps: o SH-4 arredonda para zero) e FSCA (até 16 ulps, perto dos
+zeros; o FSCA real tem erro próprio). Limites: nada de desvios, JSR nem literais (esses só passam nos kernels inteiros); os
+acessos de 64 bits foram testados alinhados em 8 (o QEMU recusa o desalinhamento; os kernels do jogo podem usar alinhamento de
+4, **não coberto**); sem acessos de 16 bits além de `MOV.W @Rn+`.
+
+O QEMU 10.2.1 precisou de mais três correções para esse oráculo (`tests/sh4/qemu-sh4.patch`, que `build_qemu.sh` aplica e que
+substitui o `qemu-fipr.patch`): `FSCA` não existia (ilegal), `ROTR`/`ROTL` zeravam T em vez de pôr o bit que sai, e
+`FSRRA` caía em instrução ilegal.

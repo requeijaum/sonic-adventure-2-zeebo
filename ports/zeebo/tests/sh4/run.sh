@@ -27,4 +27,4 @@ for s in $SRCS; do
 done
 $CC -T "$HERE/link.ld" -Wl,--unresolved-symbols=ignore-all -o "$OUT/test.elf" "$OUT/crt0.o" $OBJ "$@" -L"$LIBGCC" -lgcc
 "$SH_ELF/bin/sh-elf-objcopy" -O binary "$OUT/test.elf" "$OUT/test.bin"
-timeout 20 ${QEMU:-qemu-system-sh4} -M r2d -cpu ${CPU:-sh7785} -kernel "$OUT/test.bin" -nographic -monitor none -serial stdio 2>/dev/null | sed "/^DONE/q"
+timeout ${TMO:-90} ${QEMU:-qemu-system-sh4} -M r2d -cpu ${CPU:-sh7785} -kernel "$OUT/test.bin" -nographic -monitor none -serial stdio 2>/dev/null | sed "/^DONE/q"

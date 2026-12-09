@@ -53,7 +53,8 @@ def host_run(case, meta, tmp):
         o = os.path.join(tmp, "z%d.o" % i)
         subprocess.run(["gcc", "-c", "-o", o, src] + flags, cwd=ROOT, check=True)
         objs.append(o)
-    plat = ["gcc", "-O1", "-w", "-no-pie", "-I" + os.path.join(HERE), "-o", os.path.join(tmp, "host"),
+    plat = ["gcc", "-O1", "-w", "-no-pie", "-I" + os.path.join(HERE), "-I" + os.path.join(ROOT, "ports/zeebo/include"),
+            "-isystem", os.path.join(ROOT, "tools/sh4zam/include"), "-o", os.path.join(tmp, "host"),
             os.path.join(HERE, "platform_host.c"), case] + objs + ["-lm"]
     subprocess.run(plat, cwd=ROOT, check=True)
     return subprocess.run([os.path.join(tmp, "host")], capture_output=True, text=True, check=True).stdout
@@ -65,7 +66,10 @@ def sh4_run(case, meta, remote, rroot):
     rel = os.path.relpath(case, ROOT)
     cmd = "cd %s && QEMU=${QEMU:-$HOME/projects/sa2-zeebo-stuff/qemu-src/qemu-10.2.1/build/qemu-system-sh4} sh ports/zeebo/tests/sh4/run.sh ports/zeebo/tests/sh4/platform_sh4.c %s -- %s" % (
         rroot, rel, " ".join(meta["sh4"]))
-    return subprocess.run(["ssh", remote, cmd], capture_output=True, text=True, check=True).stdout
+    r = subprocess.run(["ssh", remote, cmd], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit("sh4 side failed (%d):\n%s%s" % (r.returncode, r.stdout[-1500:], r.stderr[-1500:]))
+    return r.stdout
 
 
 def sx(u):
