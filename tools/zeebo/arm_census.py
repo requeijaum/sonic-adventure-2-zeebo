@@ -54,10 +54,12 @@ def sources():
             d = os.path.join(ROOT, sub)
             if os.path.isdir(d):
                 out += [os.path.join(sub, x) for x in sorted(os.listdir(d)) if x.endswith(".c") and not x.endswith(".inc.c")]
-    rep = os.path.join(ROOT, "ports/zeebo/replaced.txt")
     skip = set()
-    if os.path.exists(rep):
-        skip = {l.strip() for l in open(rep) if l.strip() and not l.startswith("#")}
+    for name in ("replaced.txt", "replaced_gen.txt"):
+        rep = os.path.join(ROOT, "ports/zeebo", name)
+        if os.path.exists(rep):
+            skip |= {l.strip() for l in open(rep) if l.strip() and not l.startswith("#")}
+    if skip:
         out = [o for o in out if o not in skip]
         for d, _, fs in os.walk(os.path.join(ROOT, "ports/zeebo/src")):
             out += [os.path.relpath(os.path.join(d, x), ROOT) for x in fs if x.endswith(".c")]

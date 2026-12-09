@@ -112,3 +112,39 @@ float cosf(float x)
         return sin_k(r);
     }
 }
+
+/* modff: the fraction, and the integer part (both with x's sign) through ip. exact: the integer part is x with the
+ * fraction bits cleared. a NaN or an infinity has no fraction */
+float modff(float x, float *ip)
+{
+    union { float f; unsigned u; } v;
+    int e;
+
+    v.f = x;
+    e = (int)((v.u >> 23) & 0xFF) - 127;
+    if (e >= 23) {
+        *ip = x;
+        if (e == 128 && (v.u & 0x7FFFFF) != 0) {
+            return x; /* NaN */
+        }
+        v.u &= 0x80000000u;
+        return v.f;
+    }
+    if (e < 0) {
+        v.u &= 0x80000000u;
+        *ip = v.f;
+        return x;
+    }
+    v.u &= ~(0x7FFFFFu >> e);
+    *ip = v.f;
+    return x - v.f;
+}
+
+float fabsf(float x)
+{
+    union { float f; unsigned u; } v;
+
+    v.f = x;
+    v.u &= 0x7FFFFFFFu;
+    return v.f;
+}

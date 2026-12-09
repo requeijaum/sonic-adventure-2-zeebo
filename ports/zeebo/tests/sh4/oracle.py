@@ -53,7 +53,7 @@ def host_run(case, meta, tmp):
         o = os.path.join(tmp, "z%d.o" % i)
         subprocess.run(["gcc", "-c", "-o", o, src] + flags, cwd=ROOT, check=True)
         objs.append(o)
-    plat = ["gcc", "-O1", "-w", "-I" + os.path.join(HERE), "-o", os.path.join(tmp, "host"),
+    plat = ["gcc", "-O1", "-w", "-no-pie", "-I" + os.path.join(HERE), "-o", os.path.join(tmp, "host"),
             os.path.join(HERE, "platform_host.c"), case] + objs + ["-lm"]
     subprocess.run(plat, cwd=ROOT, check=True)
     return subprocess.run([os.path.join(tmp, "host")], capture_output=True, text=True, check=True).stdout

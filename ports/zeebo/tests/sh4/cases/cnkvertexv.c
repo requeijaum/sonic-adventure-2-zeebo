@@ -1,7 +1,7 @@
 /* njCnkSimpleVertexV, V1 and SHV: sdk/ninja/njCnkSimpleVertex{V,V1,SHV}.c (SH-4 asm, FTRV) against ports/zeebo/src/njCnkVertex_zeebo.c.
  * Needs the patched qemu.
  * sh4: build/dc/sdk/ninja/njCnkSimpleVertexV.o build/dc/sdk/ninja/njCnkSimpleVertexV1.o build/dc/sdk/ninja/njCnkSimpleVertexSHV.o
- * zeebo: ports/zeebo/src/njCnkVertex_zeebo.c ports/zeebo/tests/sh4/xmtrx_host.c
+ * zeebo: ports/zeebo/src/gen/njCnkSimpleVertexV.c ports/zeebo/src/gen/njCnkSimpleVertexV1.c ports/zeebo/src/gen/njCnkSimpleVertexSHV.c ports/zeebo/tests/sh4/xmtrx_host.c ports/zeebo/src/libm_zeebo.c
  * ulps: 16 */
 #include "../oracle.h"
 
@@ -9,9 +9,9 @@ struct work {
     float light[3];
     float inten, ambient;
     int nbvertex;
-    void *vertices;
-    float *buf;
-    float *sq;
+    unsigned vertices;   /* 32-bit addresses, as on the SH-4 and the ARM: the host build is non-PIE so statics sit low */
+    unsigned buf;
+    unsigned sq;
     float dist_x, dist_y, cx, cy;
     unsigned reserved[3];
 };
@@ -74,9 +74,9 @@ void oracle_run(void)
             buf[i] = 0.0F;
         }
         w.nbvertex = n;
-        w.vertices = verts;
-        w.buf = buf;
-        w.sq = buf;
+        w.vertices = (unsigned)(unsigned long)verts;
+        w.buf = (unsigned)(unsigned long)buf;
+        w.sq = (unsigned)(unsigned long)buf;
         w.dist_x = 500.0F;
         w.dist_y = (round & 2) ? 375.0F : 500.0F;
         w.cx = 320.0F;

@@ -109,3 +109,25 @@ qemu não modela (cache, store queue).
 | origem | corpo | verificação |
 |---|---|---|
 | `sdk/ninja/njCnkSimpleVertex{V,V1,SHV}.c` (kernels de vértice do desenhista simples, FTRV) | `ports/zeebo/src/njCnkVertex_zeebo.c`: um laço em C sobre `shz_xmtrx_transform_vec4`, na ordem das contas do asm, que escreve as entradas de 32 bytes do `NJS_CNK_SIMPLE_BUF` | oráculo SH-4 (`cases/cnkvertexv.c`, QEMU corrigido): 2484 valores, 0 diferenças, bit a bit (36 rodadas, com vértices atrás do olho). **Ressalva do SHV:** o asm lê 4 floats com `FMOV DRn`; num SH-4 little-endian esse movimento de 64 bits põe a 1ª palavra da memória em FR(n+1), então o vetor é (v1, v0, v3, v2). O QEMU faz assim e o corpo C o segue; não conferi num SH-4 real |
+
+## Os corpos de asm do Ninja, traduzidos por máquina (`tools/zeebo/asm2c.py`)
+
+Em vez de traduzir à mão cerca de 5700 linhas de asm SH-4 dos desenhistas Chunk e das luzes, `tools/zeebo/asm2c.py` lê cada
+`#pragma inline_asm` de `sdk/ninja/*.c` e escreve em `ports/zeebo/src/gen/` uma cópia do arquivo em que o corpo é C: os
+registradores do SH-4 viram variáveis locais (`_zr`, os dois bancos de float `_zf0`/`_zf1`, `_zfpul`, `_zT`), o controle de
+fluxo vira `goto`, o slot de atraso roda antes do desvio, FSCHG/FRCHG são seguidos em tempo de tradução, `FMOV` com SZ=1 move
+pares (primeira palavra da memória em FR(n+1), como em little-endian), e XMTRX é o banco de trás, copiado do XMTRX global do
+SH4ZAM na entrada e de volta na saída. `ports/zeebo/include/zasm.h` dá o resto (`modff`, `FSCA`, `FTRC` saturando, `JSR`).
+A lista das fontes cobertas fica em `ports/zeebo/replaced_gen.txt` (o censo a lê junto com `replaced.txt`).
+
+Resultado: 110 arquivos traduzidos por inteiro (mais 8 com corpo à mão em `ports/zeebo/src`, que ficam); o censo de ARM
+passou de 88 para 12 falhas e o link do residente de 115 para 37 símbolos faltando (26 libgcc, 3 do serviço de arquivos, 8
+corpos que a ferramenta ainda não faz: `njCnkEasyMultiVertexVNDepthQueue` (slot de atraso com rótulo), `njDCalcPoint3DT2`,
+`project_textured`, `specular_power` (BRAF), `njDirectClipLit`).
+
+**Verificação, e o que não há:** o oráculo SH-4 roda o código C gerado contra o asm real no QEMU corrigido: `njCnkSimpleVertex{V,V1,SHV}`
+(2484 valores), `njProjectScreen` (200) e `njDetMatrix` (101): 0 diferenças, bit a bit (o gerado ficou mais perto do SH-4 que o
+corpo à mão do `njDetMatrix`, que dava até 128 ulps). Os outros ~100 arquivos compilam para ARM mas **não têm caso de oráculo**:
+a semântica de cada instrução é a do SH-4 conforme a ferramenta a entende (FIPR, FTRV, FSCA, FSRRA, FMAC sem fusão, saturação do
+FTRC), sem ter sido comparada instrução a instrução. Os valores de float seguem o arredondamento do ARM soft-float (para o
+mais próximo), não o do SH-4 (para zero). Nada rodou no zeebx ainda.

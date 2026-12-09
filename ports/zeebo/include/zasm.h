@@ -1,0 +1,67 @@
+/* Support for the C that tools/zeebo/asm2c.py writes from the SH-4 assembly bodies. XMTRX lives in SH4ZAM (its
+ * software back end on the Zeebo and the host); a body works on a copy of it and writes the copy back. */
+#ifndef ZASM_H
+#define ZASM_H
+#include <stdint.h>
+#include <sh4zam/shz_xmtrx.h>
+
+/* the libm of ports/zeebo/src/libm_zeebo.c (the host's, in the oracle) */
+float sqrtf(float);
+float sinf(float);
+float cosf(float);
+float modff(float, float *);
+float fabsf(float);
+
+static inline void zasm_xmtrx_load(float *dst16)
+{
+    shz_xmtrx_store_4x4((shz_mat4x4_t *)dst16);
+}
+
+static inline void zasm_xmtrx_store(const float *src16)
+{
+    shz_xmtrx_load_4x4((const shz_mat4x4_t *)src16);
+}
+
+static inline float zasm_sqrt(float x)
+{
+    return sqrtf(x);
+}
+
+/* FTRC: toward zero, saturating */
+static inline uint32_t zasm_ftrc(float x)
+{
+    if (x >= 2147483648.0f) {
+        return 0x7FFFFFFFu;
+    }
+    if (x <= -2147483648.0f) {
+        return 0x80000000u;
+    }
+    return (uint32_t)(int32_t)x;
+}
+
+/* FSCA: the angle is the low 16 bits of FPUL, in 1/65536 of a turn */
+static inline void zasm_fsca(uint32_t fpul, float *s, float *c)
+{
+    float a = (float)(fpul & 0xFFFFu) * (6.28318530717958647692f / 65536.0f);
+
+    *s = sinf(a);
+    *c = cosf(a);
+}
+
+/* JSR: the callees the Ninja bodies name. r4 to r7 hold integer arguments, f[4..] the floats, and the result goes to
+ * r[0] or f[0] */
+typedef union {
+    uint32_t u;
+    float f;
+} zasm_fpul_t;
+
+static inline void zasm_call(uintptr_t target, uintptr_t *r, float *f, zasm_fpul_t *fpul)
+{
+    (void)fpul;
+    if (target == (uintptr_t)&modff) {
+        f[0] = modff(f[4], (float *)r[4]);
+    } else {
+        __builtin_trap();
+    }
+}
+#endif
