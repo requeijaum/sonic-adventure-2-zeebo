@@ -4,20 +4,32 @@ Registro de itens de desempenho já identificados e medidos, mas ainda **não im
 a evidência, o que mudar, como provar que não quebrou e o que fica de fora. Quando um item for feito, mova-o para
 `ports/zeebo/PATCHES.md` com a medição e marque aqui como feito (com o hash do commit).
 
-Última atualização: 09/12/2026. Origem da evidência: perfil de PC por amostragem no zeebx (`PATCHES.md`, seção
-"Perfil real da fase") e comparação com o SA1 (`~/projects/sonic-adventure-zeebo`).
+Última atualização: 09/12/2026 (revisada após auditoria contra `PATCHES.md`; ver "Correções" no fim). Origem da
+evidência: perfis de PC por amostragem no zeebx (`PATCHES.md`, seções "Perfil real da fase" e "Segunda rodada de
+otimização") e comparação com o SA1 (`~/projects/sonic-adventure-zeebo`).
+
+## Prioridade atual (reavaliada com o 2º perfil)
+Linha do tempo medida (disparos de timer em 300 s virtuais, mesma lista de teclas, City Escape): **2686** (base)
+-> **3862** (+44%, `sqrtf`/FSRRA rápidos) -> **4433** (+14,8%, detecção de mudança de textura, `8a67aa2`).
+Depois disso o soft-float ainda é ~52% (`__aeabi_fadd` 21,6%, `__mulsf3` 21,3%) e os chamadores são:
+`njCnkSimpleVertexVN` 16,0 M, `njDirectDrawD8` 14,5 M, `njCnkSimpleTexture` 10,0 M, `njCnkSimpleVertexVNNF` 8,3 M.
+1. **P4 (kernels Chunk Simple VN/VNNF/Texture)** passa a ser o primeiro alvo (é o que a sessão tem em andamento).
+2. **P1 (`njDirectDrawD8`)** vem em seguida; ver as ressalvas dele (o corpo gerado já é enxuto).
 
 ---
 
 ## P1 — `njDirectDrawD8` (e família `njDirectDraw*`) em ponto fixo / ASM ARM1136
 
-**Estado:** pendente. Prioridade alta (o maior alvo medido).
+**Estado:** pendente. Prioridade média: era o maior alvo no 1º perfil; no 2º, `njDirectDrawD8` fica atrás de `njCnkSimpleVertexVN`.
 
 **Evidência (zeebx, City Escape, modo 5)**
-- Soft-float da libgcc = **81% das instruções amostradas**: `__aeabi_fadd` 26,8%, `__mulsf3` 24,3%, `__divsf3` 15,6%,
-  `__nesf2` 5,6%, comparações ~7%.
-- Chamadores (LR): `njDirectDrawD8` 27,9 M de 91,6 M de amostras, `sqrtf` 26,8 M, `njDirectDrawD8Clip` 4,2 M.
-- Os kernels Chunk Easy escritos à mão ficaram em 0,13% (por isso não deram ganho; ver `PATCHES.md`).
+- **1º perfil** (antes do `sqrtf` rápido): soft-float da libgcc = 81% das instruções: `__aeabi_fadd` 26,8%, `__mulsf3`
+  24,3%, `__divsf3` 15,6%, `__nesf2` 5,6%. Chamadores (LR): `njDirectDrawD8` 27,9 M de 91,6 M de amostras, `sqrtf` 26,8 M,
+  `njDirectDrawD8Clip` 4,2 M. Os kernels Chunk Easy escritos à mão ficaram em 0,13% (por isso não deram ganho).
+- **2º perfil** (depois de `sqrtf`/FSRRA rápidos e do cache de textura): soft-float 52%; `njDirectDrawD8` 14,5 M (queda
+  de 27,9 M porque o `sqrtf` saiu do caminho). **O que domina agora é o Chunk Simple** (VN 16,0 M, Texture 10,0 M, VNNF 8,3 M).
+- A sessão avaliou o D8 gerado e o achou **já enxuto: ~15 multiplicações e 11 somas por vértice**. Q16 reduz o custo do
+  soft-float por operação, mas não o número de operações: o ganho esperado é menor do que o 1º perfil sugeria.
 - `njDirectDraw*` desenha o terreno da fase (`world_land_draw_entries`, `src/collision/world.c`). Código: `sdk/ninja/
   njDirectDraw.src`, `njDirectDrawClip.src`, `njDirectClipLit.c`; a tradução usada no ARM é
   `ports/zeebo/src/gen/njDirectDraw_src.c` (gerada por `tools/zeebo/asm2c.py`). O formato D8 guarda u/v numa palavra
@@ -29,7 +41,11 @@ a evidência, o que mudar, como provar que não quebrou e o que fica de fora. Qu
   `zarm11_asm.h` do SA1 (`ports/zeebo/zarm11_asm.h`, 212 linhas). Tratar `D8Clip` (recorte do plano próximo) junto.
 - Mesma ideia para `sqrtf` / `FSRRA` por inteiro com `CLZ` + Newton (hoje há versão em C sem divisões:
   commits `6537979`, `483c503`).
-- Ordem sugerida: (1) `njDirectDrawD8`, (2) `njDirectDrawD8Clip`, (3) variantes lit (`njDirectClipLit`), (4) `sqrtf`.
+- Ordem sugerida (após P4): (1) `njDirectDrawD8`, (2) `njDirectDrawD8Clip`, (3) variantes lit (`njDirectClipLit`).
+  O `sqrtf`/FSRRA já foi feito em C (ver `PATCHES.md`); uma versão com `CLZ` só vale se o perfil mostrar que ainda pesa.
+- **Já rejeitado pela sessão (não repetir às cegas):** trocar `__mulsf3`/`__addsf3`/`__divsf3` e as conversões da libgcc
+  por C inteiro. Foi igual ao hardware bit a bit em 20 M casos no host, **mas a fase rodou mais devagar (3546 contra
+  3994 disparos)**. Ponto fixo/ASM só vale onde a conta cabe em poucas instruções `SMULL`/`SMLAL`; medir antes de adotar.
 
 **Gates de aceitação (todos)**
 1. **Oráculo SH-4** (QEMU com os `.o` reais, `ports/zeebo/tests/sh4/`): novo caso por função, tolerância declarada. O
@@ -38,8 +54,9 @@ a evidência, o que mudar, como provar que não quebrou e o que fica de fora. Qu
 2. **Imagem:** mesmo quadro TA antes/depois (hash de quadro e `glReadPixels` em ≥ 8 quadros); a diferença de pixels
    tem de ser 0 ou explicada (x/y de tela com arredondamento, como no caso do Chunk).
 3. **`tools/novfp.sh`: 0 instruções VFP** no ELF (o ARM11 do Zeebo não tem VFP).
-4. **Medição:** disparos de timer em 300 s virtuais no zeebx (hoje referência de commit anterior) e perfil de PC antes/
-   depois; reportar a fatia do soft-float.
+4. **Medição:** disparos de timer em 300 s virtuais no zeebx com a mesma lista de teclas (referência atual: **4433**) e
+   perfil de PC antes/depois; reportar a fatia do soft-float. Um ganho que não aparece nos disparos não conta (foi o caso
+   dos seis kernels Chunk Easy: 2686 contra 2683).
 5. Sem regressão de estabilidade: soak de 600 s virtuais em City Escape sem trap.
 
 **Ressalvas / riscos**
@@ -58,15 +75,22 @@ animação distante, poda de `polygon_sweep`).
 - Distância de desenho configurável (ver `drawdist.cfg` do SA1) como alavanca de FPS; padrão 50% a validar visualmente.
 - Gate: hash de quadro com a mesma câmera (a diferença deve ser só o que ficou fora da tela) + medição de timer.
 
-## P3 — `zeebo_ta_decode` (~9–10% das instruções) e `tw_index`
+## P3 — `zeebo_ta_decode` (~10,7%) e `tw_index` (7,5%)
 
-**Estado:** pendente (do perfil). Decodificação de textura para hash/cache; já houve ganho (`8a67aa2`, +15%). Próximo:
-upload só por carimbo da VRAM e decodificação preguiçosa.
+**Estado:** parcialmente feito (`8a67aa2`, +14,8%): `tw_index` por espalhamento de bits, hash em palavras de 32 bits e
+serial de VRAM (`zeebo_vram_serial`) por entrada do cache, com reconferência forçada a cada 120 desenhos.
+**Falta:** as texturas paletizadas (formatos 5 e 6) ainda são sempre re-hasheadas (`njPalette.c` escreve a paleta fora do
+serial). As decodificações completas acabam por volta do quadro 1670 (250 no total): o custo de carga é pontual; o
+contínuo é o hash de detecção de mudança.
+**Risco não testado:** o serial supõe que só `kmiCopyToFrameBuffer` escreve textura não paletizada; testar outra fase com
+streaming de textura.
 
 ## P4 — Demais kernels Chunk (Simple/VNNF/VNX/SHV...)
 
-**Estado:** em andamento fora do caminho quente. Só vale depois do P1: no perfil atual a família Chunk Easy é 0,13% e
-`njCnkSimpleVertexVNNF`/`njCnkSimpleTexture` aparecem em ~8–10 M amostras no segundo perfil. Rever a prioridade com o perfil novo.
+**Estado:** **em andamento e agora o 1º alvo.** A família Easy (feita à mão, `ea8ef53`) valia 0,13% e não rendeu. No 2º
+perfil os que pesam são `njCnkSimpleVertexVN` 16,0 M, `njCnkSimpleTexture` 10,0 M e `njCnkSimpleVertexVNNF` 8,3 M. Os
+arquivos da sessão estão em `ports/zeebo/pending/` (`njCnkSimple*`, `cnk_simple_kernel.h`) com o caso de oráculo
+`cases/cnksimple.c`. Mesmos gates do P1. Faltam também VNX, VNX1, SHV, SHVN e VI (não são quentes hoje).
 
 ## P5 — Pacote de processo (acelera o desenvolvimento, do SA1)
 
@@ -116,15 +140,18 @@ Do primeiro quadro ao jogo completo (áudio, FMV, PT-BR): ~18 dias de calendári
 5. **Texturas:** 16 bpp (`TEX16`), modo PS1 PALETTE4/8 + Fast-Alpha, ATITC (sem encoder ainda); upload só no começo do quadro
    (GPU Adreno com binning não gosta de alterar textura já usada no quadro).
 6. **Resolução dinâmica:** 3D em sub-resolução + HUD 2D nativa via `glCopyTexSubImage2D`. Só ajuda fill; o gargalo é CPU.
-7. **Compilação:** `-O3` só nos arquivos quentes e `-Os` no resto; sem `-ffast-math`; manter `-ffp-contract=off`,
-   `-fno-strict-aliasing`, `-fwrapv`, `-mfloat-abi=soft`.
+7. **Compilação:** no SA1 o código do jogo sai em `-O3 -fno-tree-vectorize` e os arquivos do port em `-Os`; sem
+   `-ffast-math`; flags `-ffp-contract=off`, `-fno-strict-aliasing`, `-fwrapv`, `-mfloat-abi=soft`. **No SA2 hoje:** jogo em
+   `-O2` (`SA2_OPT` em `tools/zeebo/build_game.sh`, com `-fno-tree-loop-distribute-patterns` por causa de laços que
+   viravam `memcpy`) e port em `-Os` (`ports/zeebo/Makefile`). Testar `-O3` só nos arquivos quentes é barato, mas medir
+   tamanho do `.mod` e os disparos de timer; não conferi se `-ffp-contract=off` está nas flags do SA2.
 
 ## Processo (como acelerar o desenvolvimento)
 8. **Build 453 s -> 41 s:** `gen_traps` lê o ELF direto, `gen_ovl` com dicionário e cache por conteúdo (inclui o hash do
    compressor), `flock`, `-MMD`. Ciclo 2 do PDCA (`pdca-build.md`): `make all` como pré-requisito, cortar cópias de 100 MB,
    cache por hash de `full.o`, variantes como alvos que compartilham objetos, `lld` no lugar do `ld`. O SA2 tem 865 objetos
    e 68 overlays: o cache por conteúdo vale a pena.
-9. **Gate de regressão por hash de quadro** (`hash_ref.sh`, `frame_hash.sh`, `check.sh`, `hash_gate.sh`): toda otimização do
+9. **Gate de regressão por hash de quadro** (`hash_ref.sh`, `frame_hash.sh`, `hash_gate.sh` em `ports/zeebo/tools/` e `ports/zeebo/check.sh`): toda otimização do
    SA1 foi provada com "hash IGUAL". No SA2 hoje é `glReadPixels` em ~8 quadros; vale padronizar em script.
 10. **Instrumentação por função antes de mexer:** histograma por endereço de retorno (`tools/instr.sh`), `prof_report.py`, HUD de
     profiler em tela (CPU/GPU/tasks/timeline 64F), contadores `vprof`. Perdeu-se ~1,5 h no SA2 com kernels Chunk que valiam 0,13%.
@@ -138,3 +165,15 @@ Do primeiro quadro ao jogo completo (áudio, FMV, PT-BR): ~18 dias de calendári
 - Hipóteses não medidas no SA1: `SMLAD`/`SMUAD` (risco de overflow em Q15 sem normalizar) e faixa do `GL_FIXED` (Q16.16, ±32767,99998).
 - `aee_GetUpTimeMS` chamado 396 vezes por quadro: cachear por tique derruba a resolução do timer do engine (60 Hz); investigar o uso antes.
 - O SA1 não tinha a exigência de bit-compatibilidade com o SH-4 que o SA2 tem (oráculo): ponto fixo muda arredondamento.
+
+---
+
+## Correções desta revisão (09/12/2026)
+Auditoria deste documento contra `PATCHES.md` e os arquivos do repositório (todos os caminhos citados existem; o `check.sh`
+do SA1 fica em `ports/zeebo/check.sh`, não em `tools/`):
+- A 1ª versão tratava o `njDirectDrawD8` como o maior alvo, com base só no 1º perfil. Corrigido: depois do `sqrtf` rápido
+  e do cache de textura, o Chunk Simple domina, e o D8 gerado já é enxuto.
+- Faltava registrar o experimento rejeitado (soft-float da libgcc por C inteiro: mais lento) e a base de comparação (4433).
+- Faltava o estado real do P3 (já feito em parte) e as flags de compilação reais do SA2 (`-O2` no jogo).
+- Itens do SA1 não conferidos no SA2: `-ffp-contract=off`, `-O3` por arquivo, `GL_FIXED`/`SMLAD` (hipóteses do SA1, sem medida).
+- Fora deste documento, de propósito: áudio e FMV (marco Z5 do plano) e o fato de o SA2 ainda não ter `roadmap.md`/`todo.md`.
