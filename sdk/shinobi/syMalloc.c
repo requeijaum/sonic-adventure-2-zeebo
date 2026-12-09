@@ -155,12 +155,54 @@ void *malloc(size_t size)
 
 /* take the first free block after sygMallocFreep with room for size bytes and a
  * header. a larger block gives up its end */
+#ifdef ZEEBO
+/* a check of the free list, at each call: the first call that finds it broken says who called */
+extern void zeebo_note(const char *what, unsigned value);
+
+static int heap_broke;
+
+static void heap_check(const char *what, void *caller, void *arg)
+{
+    union heap_unit *p = sygMallocBase.header.next;
+    int n;
+    static int reported;
+
+    for (n = 0; n < 200000 && !reported; n++) {
+        if (p == &sygMallocBase) {
+            return;
+        }
+        if ((char *)p < heap_first || (char *)p >= heap_first + heap_size || ((Uint32)p & 3) != 0) {
+            reported = 1;
+            heap_broke = 1;
+            zeebo_note("  heap first", (unsigned)heap_first);
+            zeebo_note("  heap size", (unsigned)heap_size);
+            zeebo_note(what, (unsigned)caller);
+            zeebo_note("  free list broken at", (unsigned)p);
+            zeebo_note("  argument", (unsigned)arg);
+            return;
+        }
+        p = p->header.next;
+    }
+}
+#endif
+
+int zeebo_heap_check_tag(unsigned tag)
+{
+    heap_broke = 0;
+    heap_check("SA2G heap broken at tag", (void *)tag, 0);
+    return heap_broke;
+}
+
 void *syMalloc_default_malloc(Uint32 size)
 {
     union heap_unit *block;
     union heap_unit *before;
     Uint32 units;
     Uint16 mask;
+
+#ifdef ZEEBO
+    heap_check("SA2G heap broken before syMalloc, caller", __builtin_return_address(0), (void *)size);
+#endif
 
     mask = get_imask();
     set_imask(IMASK_ALL);
@@ -213,6 +255,10 @@ void syMalloc_default_free(void *ptr)
     union heap_unit *block;
     union heap_unit *before;
     Uint16 mask;
+
+#ifdef ZEEBO
+    heap_check("SA2G heap broken before syFree, caller", __builtin_return_address(0), ptr);
+#endif
 
     mask = get_imask();
     set_imask(IMASK_ALL);

@@ -888,7 +888,16 @@ int loader_read_prs(const char *name, void *dest)
 
     result = loader_read(name, WORK_AREA, NULL);
     if (result >= 0) {
+#ifdef ZEEBO
+        Sint32 out = prs_decompress(WORK_AREA, dest);
+
+        if ((Uint32)dest + (Uint32)out > (Uint32)ZA(0x8cb00000)) {
+            zeebo_note(name, (Uint32)dest - (Uint32)ZA(0));
+            zeebo_note("  decompressed bytes", (Uint32)out);
+        }
+#else
         prs_decompress(WORK_AREA, dest);
+#endif
     }
     syCacheICI();
     return result;

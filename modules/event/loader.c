@@ -369,6 +369,19 @@ int event_load_step(void)
 #endif
     int i;
 
+#ifdef ZEEBO
+    {
+        static unsigned calls;
+
+        if (calls++ < 40) {
+            extern void zeebo_note(const char *what, unsigned value);
+
+            zeebo_note("SA2G event state", (unsigned)state);
+            zeebo_note("SA2G event seq index", (unsigned)event_sequence_index);
+            zeebo_note("SA2G event selected", (unsigned)selected);
+        }
+    }
+#endif
 #ifdef NONMATCHING
     /* this side fails the load for an index past sequence_events, or where
      * EVENT won't open */

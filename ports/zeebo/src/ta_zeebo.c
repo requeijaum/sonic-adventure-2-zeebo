@@ -10,6 +10,7 @@
 #include <stddef.h>
 
 extern unsigned zeebo_sq_ring[];
+extern void zeebo_note(const char *what, unsigned value);
 extern unsigned char zeebo_vram[];
 
 #define TA_RING_MASK 0xFFFFF
@@ -267,6 +268,12 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
         }
     }
     zeebo_ta_frames++;
+    if ((zeebo_ta_frames % 40) == 0) {
+        zeebo_note("SA2G ta frame", zeebo_ta_frames);
+        zeebo_note("SA2G ta verts", ta_count);
+        zeebo_note("SA2G ta batches", ta_nbatches);
+        zeebo_note("SA2G ta unknown", zeebo_ta_unknown);
+    }
 }
 
 unsigned zeebo_ta_vertices(const float **pos, const unsigned char **rgba)

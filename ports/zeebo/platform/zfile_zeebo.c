@@ -51,16 +51,45 @@ static IFile *open_either(const char *path)
     return IFILEMGR_OpenFile(file_mgr, low, _OFM_READ);
 }
 
+/* the names that were not there. The disc's files do not appear later, and the event scan asks for a thousand names a pass, each
+ * a call into BREW's file manager: a miss is remembered (by a 32-bit hash; a collision would hide a file, so the table keeps the
+ * hash of the lower-cased name and a second one) */
+#define MISS_SLOTS 8192
+static unsigned miss_a[MISS_SLOTS], miss_b[MISS_SLOTS];
+
+static void name_hash(const char *path, unsigned *a, unsigned *b)
+{
+    unsigned h1 = 2166136261u, h2 = 5381u;
+
+    for (; *path; path++) {
+        unsigned c = (unsigned char)((*path >= 'A' && *path <= 'Z') ? *path + 32 : *path);
+
+        h1 = (h1 ^ c) * 16777619u;
+        h2 = h2 * 33u + c;
+    }
+    *a = h1 | 1u;
+    *b = h2;
+}
+
 void *zeebo_file_open(const char *path, int *size)
 {
     IFile *f;
     FileInfo info;
+    unsigned a, b, slot;
 
     if (file_mgr == NULL || path == NULL) {
         return NULL;
     }
+    name_hash(path, &a, &b);
+    for (slot = a % MISS_SLOTS; miss_a[slot] != 0; slot = (slot + 1) % MISS_SLOTS) {
+        if (miss_a[slot] == a && miss_b[slot] == b) {
+            return NULL;
+        }
+    }
     f = open_either(path);
     if (f == NULL) {
+        miss_a[slot] = a;
+        miss_b[slot] = b;
         return NULL;
     }
     if (IFILE_GetInfo(f, &info) != SUCCESS) {
@@ -68,6 +97,14 @@ void *zeebo_file_open(const char *path, int *size)
         return NULL;
     }
     *size = (int)info.dwSize;
+    {
+        static unsigned opens;
+
+        if ((++opens % 20000) == 1) {
+            extern void zeebo_note(const char *what, unsigned value);
+            zeebo_note(path, opens);
+        }
+    }
     return f;
 }
 

@@ -53,8 +53,31 @@ void sa2g_step(void)
 
 extern unsigned zeebo_polls;
 
+void zeebo_note(const char *what, unsigned value);
+
 void zeebo_game_yield(void)
 {
+    static unsigned yields;
+
+    if ((++yields % 30) == 0) {
+        extern char zovl_prog[], zovl_area[];
+        const unsigned *sp = (const unsigned *)__builtin_frame_address(0);
+        int i, found = 0;
+
+        zeebo_note("SA2G yield from", (unsigned)__builtin_return_address(0));
+        for (i = 0; i < 1024 && found < 6; i++) {
+            unsigned v = sp[i];
+
+            if ((v >= (unsigned)zovl_prog && v < (unsigned)zovl_prog + 0x370000u) ||
+                (v >= (unsigned)zovl_area && v < (unsigned)zovl_area + 0x1e0000u)) {
+                zeebo_note("SA2G overlay return", v - ((v >= (unsigned)zovl_area) ? (unsigned)zovl_area : (unsigned)zovl_prog));
+                found++;
+            } else if (v >= 0x20000 && v < 0x225000u && (v & 3) == 0 && found < 6) {
+                zeebo_note("SA2G text return", v);
+                found++;
+            }
+        }
+    }
     zeebo_polls = 0;
     syFbrSwitchToFiber(fbr_applet);
 }

@@ -348,8 +348,16 @@ Bool texture_load_pvm_memory(const void *archive, Uint32 size,
     Uint32 count, i, failed, failed_number, upload_size;
     Uint8 *upload = NULL;
     char *names;
+#ifdef ZEEBO
+    extern void zeebo_heap_check_tag(unsigned tag);
+#define HC(n) zeebo_heap_check_tag(n)
+#else
+#define HC(n) ((void)0)
+#endif
 
+    HC(1);
     count = inspect_pvm(archive, size, &upload_size, NULL);
+    HC(2);
     if (count == 0 || target == NULL || target->textures == NULL ||
         target->nbTexture != count) {
         texture_discard_pvm(target);
@@ -372,10 +380,13 @@ Bool texture_load_pvm_memory(const void *archive, Uint32 size,
         inspect_pvm(archive, size, &upload_size, upload);
         archive = upload;
     }
+    HC(3);
     names = (char *)(entries + count);
     staged.nbTexture = 0;
     njSetPvmTextureList(&staged, entries, names, count);
+    HC(4);
     if (njLoadTexturePvmMemory((Uint8 *)archive, &staged) < 0) {
+        HC(5);
         /* Ninja gives each name its entry's global index before it loads any
          * texture. it then loads the textures in the order of their numbers.
          * so a name holds a texture record only where its number lies below
@@ -395,7 +406,9 @@ Bool texture_load_pvm_memory(const void *archive, Uint32 size,
         texture_discard_pvm(target);
         return FALSE;
     }
+    HC(6);
     texture_discard_pvm(target);
+    HC(7);
     owner->count = count;
     for (i = 0; i < count; i++) {
         owner->handles[i] = entries[i].texaddr;

@@ -40,6 +40,14 @@ void syTmrInit(void)
 extern void zeebo_note(const char *what, unsigned value) __attribute__((weak));
 unsigned zeebo_polls;
 
+/* every zero stub calls this: a wait loop that polls one never yields, and the applet cannot preempt the game's fiber */
+void zeebo_stub_hit(void *caller)
+{
+    if (++zeebo_polls == 300000u && zeebo_note) {
+        zeebo_note("SA2G stub polled without yield, caller", (unsigned)caller);
+    }
+}
+
 unsigned syTmrGetCount(void)
 {
     if (++zeebo_polls == 200000u && zeebo_note) {

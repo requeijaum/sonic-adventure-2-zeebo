@@ -145,9 +145,18 @@ Sint32 njReadTexturePartLow(NJS_TEXMEMLIST *tex, Uint32 *pTexture,
     if (tex == NULL) {
         return -1;
     }
+#ifdef ZEEBO
+    /* the video memory is zeebo_vram (shinobi_zeebo.c); pSurface is an offset into it */
+    {
+        extern unsigned char zeebo_vram[];
+
+        addr = (void *)(zeebo_vram + (Uint32)tex->texinfo.texsurface.pSurface + offset);
+    }
+#else
     addr = (void *)(((Uint32)tex->texinfo.texsurface.pSurface |
                      TEXTURE_MEMORY_P2) +
                     offset);
+#endif
     njTexMemCopy(pTexture, addr, size);
     return 1;
 }

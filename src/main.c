@@ -339,6 +339,17 @@ int game_mode_step(void)
 
     /* @hack spelling: state set in the switch's expression, where its
      * declaration would set it */
+#ifdef ZEEBO
+    {
+        static int last_mode = -1;
+        static unsigned steps;
+
+        if (game_state.mode != last_mode || (++steps % 200) == 0) {
+            last_mode = game_state.mode;
+            zeebo_note("SA2G game mode", (unsigned)game_state.mode);
+        }
+    }
+#endif
     switch ((state = &game_state)->mode) {
     case GAME_MODE_BOOT:
         ZEEBO_BOOT_NOTE(0x1000);

@@ -280,3 +280,8 @@ deslocamento), as cópias para ela e os registradores como palavras. `ta_zeebo.c
 `hello.c` guarda GL textures numa cache por (palavra de textura, tamanho do TSP) validada por um hash dos texels. Fora ainda: YUV, bump e
 paletas (cinza), UV de 16 bits em sprites só pelo caminho empacotado, blend por lista só aproximado. Verificado: o quadro da segalogo no zeebx
 mostra "PRESENTED BY" e o logotipo SEGA texturizados (`sa2g.gl.bmp`).
+**O heap do jogo estava fora da arena.** `sbinit.c` declarava `extern unsigned char *zeebo_ram;` (um ponteiro, do desenho antigo) enquanto
+`zeebo_ram` é o array: `MEMORY_END` lia o primeiro word do array (0) e o heap ficava em 0xC00000, por cima de outros dados estáticos. Os travamentos
+que mudavam com o layout, e o "heap broken" na carga de texturas, vinham disso. Corrigido (`zeebo_ram[]`); o jogo agora roda 1600 quadros no zeebx
+(11 vezes menos instruções por quadro) e fica na tela de título, com "PRESS START BUTTON" piscando; logotipo, fundo e textos texturizados certos
+em inspeção visual de 4 quadros (`--frames=N` + `sa2g.gl.bmp`). `FRAMES` do applet passou de 600 para 100000.

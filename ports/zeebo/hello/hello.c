@@ -19,7 +19,7 @@ int sa2g_start(void) __attribute__((weak));
 void sa2g_step(void) __attribute__((weak));
 void zchain_run(void) __attribute__((weak));
 
-#define FRAMES 600
+#define FRAMES 100000
 #define FRAME_MS 16
 
 typedef struct {
