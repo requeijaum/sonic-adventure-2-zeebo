@@ -57,9 +57,9 @@ Sint32 njCnkSimpleVertexSHV(struct nj_cnk_simple_work *work)
     _zf0[10] = 1.0f;
     _zr[6] = (uint32_t)(int32_t)0;
 L_q_vertex:;
-    _zf0[5] = ((float *)_zr[3])[0]; _zf0[4] = ((float *)_zr[3])[1];
+    _zf0[4] = ((float *)_zr[3])[0]; _zf0[5] = ((float *)_zr[3])[1];
     _zr[3] += 8;
-    _zf0[7] = ((float *)_zr[3])[0]; _zf0[6] = ((float *)_zr[3])[1];
+    _zf0[6] = ((float *)_zr[3])[0]; _zf0[7] = ((float *)_zr[3])[1];
     _zr[3] += 8;
     { float v0 = _zf0[4], v1 = _zf0[5], v2 = _zf0[6], v3 = _zf0[7];
     _zf0[4] = _zf1[0] * v0 + _zf1[4] * v1 + _zf1[8] * v2 + _zf1[12] * v3;

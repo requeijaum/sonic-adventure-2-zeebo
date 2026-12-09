@@ -259,13 +259,13 @@ L_q_project:;
     _zf0[11] = _zf0[11] + _zf0[1];
     _zr[7] += (uintptr_t)(intptr_t)64;
     _zr[7] -= 8;
-    ((float *)_zr[7])[0] = _zf0[3]; ((float *)_zr[7])[1] = _zf0[2];
+    ((float *)_zr[7])[0] = _zf0[2]; ((float *)_zr[7])[1] = _zf0[3];
     _zr[7] -= 8;
-    ((float *)_zr[7])[0] = _zf0[11]; ((float *)_zr[7])[1] = _zf0[10];
+    ((float *)_zr[7])[0] = _zf0[10]; ((float *)_zr[7])[1] = _zf0[11];
     _zr[7] -= 8;
-    ((float *)_zr[7])[0] = _zf0[9]; ((float *)_zr[7])[1] = _zf0[8];
+    ((float *)_zr[7])[0] = _zf0[8]; ((float *)_zr[7])[1] = _zf0[9];
     _zr[7] -= 8;
-    ((float *)_zr[7])[0] = _zf0[13]; ((float *)_zr[7])[1] = _zf0[12];
+    ((float *)_zr[7])[0] = _zf0[12]; ((float *)_zr[7])[1] = _zf0[13];
     _zr[6] += (uintptr_t)(intptr_t)32;
     { int _zc8 = _zT;
     if (_zc8) goto L_q_done; }

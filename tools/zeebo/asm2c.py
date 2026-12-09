@@ -758,7 +758,7 @@ class Fn:
             h, l = self.pair(d)
             if step == "pre":
                 self.e("r[%d] -= 8;" % reg)
-            self.e("%s = ((float *)%s)[0]; %s = ((float *)%s)[1];" % (l, addr, h, addr))
+            self.e("%s = ((float *)%s)[0]; %s = ((float *)%s)[1];" % (h, addr, l, addr))
             if step == "post":
                 self.e("r[%d] += 8;" % reg)
         else:
@@ -766,7 +766,7 @@ class Fn:
             h, l = self.pair(s)
             if step == "pre":
                 self.e("r[%d] -= 8;" % reg)
-            self.e("((float *)%s)[0] = %s; ((float *)%s)[1] = %s;" % (addr, l, addr, h))
+            self.e("((float *)%s)[0] = %s; ((float *)%s)[1] = %s;" % (addr, h, addr, l))
             if step == "post":
                 self.e("r[%d] += 8;" % reg)
 

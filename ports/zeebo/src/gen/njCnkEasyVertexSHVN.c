@@ -86,9 +86,9 @@ Sint32 njCnkEasyVertexSHVN(struct nj_cnk_easy_work *work)
     _zr[0] = (uint32_t)(int32_t)0;
     _zr[6] = (uint32_t)(int32_t)0;
 L_q_vertex:;
-    _zf0[5] = ((float *)_zr[3])[0]; _zf0[4] = ((float *)_zr[3])[1];
+    _zf0[4] = ((float *)_zr[3])[0]; _zf0[5] = ((float *)_zr[3])[1];
     _zr[3] += 8;
-    _zf0[7] = ((float *)_zr[3])[0]; _zf0[6] = ((float *)_zr[3])[1];
+    _zf0[6] = ((float *)_zr[3])[0]; _zf0[7] = ((float *)_zr[3])[1];
     _zr[3] += 8;
     { float v0 = _zf0[4], v1 = _zf0[5], v2 = _zf0[6], v3 = _zf0[7];
     _zf0[4] = _zf1[0] * v0 + _zf1[4] * v1 + _zf1[8] * v2 + _zf1[12] * v3;
@@ -96,9 +96,9 @@ L_q_vertex:;
     _zf0[6] = _zf1[2] * v0 + _zf1[6] * v1 + _zf1[10] * v2 + _zf1[14] * v3;
     _zf0[7] = _zf1[3] * v0 + _zf1[7] * v1 + _zf1[11] * v2 + _zf1[15] * v3;
     }
-    _zf0[9] = ((float *)_zr[3])[0]; _zf0[8] = ((float *)_zr[3])[1];
+    _zf0[8] = ((float *)_zr[3])[0]; _zf0[9] = ((float *)_zr[3])[1];
     _zr[3] += 8;
-    _zf0[11] = ((float *)_zr[3])[0]; _zf0[10] = ((float *)_zr[3])[1];
+    _zf0[10] = ((float *)_zr[3])[0]; _zf0[11] = ((float *)_zr[3])[1];
     _zr[3] += 8;
     _zf0[11] = _zf0[12] * _zf0[8] + _zf0[13] * _zf0[9] + _zf0[14] * _zf0[10] + _zf0[15] * _zf0[11];
     _zf0[7] = 1.0f;

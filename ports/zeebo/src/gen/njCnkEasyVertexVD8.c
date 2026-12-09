@@ -81,10 +81,10 @@ L_q_far:;
     _zf0[3] = _zf0[3] + _zf0[0] * _zf0[5];
     _zT = ((uint32_t)_zr[0] & 1U) == 0;
     _zr[2] -= 8;
-    ((float *)_zr[2])[0] = _zf0[1]; ((float *)_zr[2])[1] = _zf0[0];
+    ((float *)_zr[2])[0] = _zf0[0]; ((float *)_zr[2])[1] = _zf0[1];
     { int _zc1 = !_zT;
     _zr[2] -= 8;
-    ((float *)_zr[2])[0] = _zf0[3]; ((float *)_zr[2])[1] = _zf0[2];
+    ((float *)_zr[2])[0] = _zf0[2]; ((float *)_zr[2])[1] = _zf0[3];
     if (_zc1) goto L_q_half; }
     _zr[7] += (uintptr_t)(intptr_t)32;
 L_q_half:;

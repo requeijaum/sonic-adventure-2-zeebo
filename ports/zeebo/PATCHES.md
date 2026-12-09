@@ -381,3 +381,12 @@ dividir o vão. O `kmiVQalloc` do port dava só `dwTextureSize` (512), então ca
 Medido: score, tempo e vidas legíveis no quadro da fase. (Diagnóstico por subagente; simulação com os dados reais do PVM: 0 de 11 dígitos diferem do isolado.)
 Notas dos estudos: o run NÃO termina em ~121 s (era o `--seconds` da execução); o jogo segue na fase até o limite. Faltam 59 `SONIC2/EVENT/e00xx.prs`.
 Backlog: fog, sombras (volumes modificadores), render-to-texture, YUV/bump e som são zero-stubs (relatório em docs a atualizar).
+
+**FMOV DRn natural (corrige o experimento descartado acima): o 3D da fase aparece.** `asm2c.py` agora carrega/escreve os pares SZ=1 na ordem natural
+(primeira palavra da memória em FRn, não em FRn+1) e os 50 corpos de `gen/` foram regerados (sem o `njInitMatrix.c` extra que a ferramenta produz).
+Evidências: o `shz_xmtrx_load_4x4` do SH4ZAM carrega matriz coluna-maior com `fmov.d @r,xd0..xd14`, e o `.src` do desenho direct lê
+`NJS_DIRECT_VERTEX` (px,py,pz,...) com `FMOV @R9+,DR4/DR6` para alimentar o FTRV. Medido (subagente, mesma cena de 3300 quadros): relatórios `SA2G ta unknown`
+de 10 (até 0x4243f) para 0; vértices por quadro de ~0xdd0 para ~0x7458; quadro do GL: rua em perspectiva de City Escape, prédios, carros, anéis, HUD.
+A conclusão anterior ("descartado") vinha de um ciclo de reconstrução incompleto (suspeita; não reexecutei o estado antigo). **Não confirmado em SH-4 real**;
+o QEMU (e portanto `tests/sh4`, `gen_insn_oracle.py`) implementa a ordem oposta e vai discordar nos casos de par: precisa do mesmo ajuste.
+Resta: uma faixa diagonal azul/vermelha esticada (canto superior esquerdo), Sonic ausente e bolhas de flare grandes; o quadro ainda tem "Press Start Button" por cima.
