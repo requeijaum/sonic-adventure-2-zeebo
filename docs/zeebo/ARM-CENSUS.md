@@ -15,7 +15,16 @@ SH4ZAM (`tools/sh4zam`, o mesmo commit que o `make dc` busca), sem copiar códig
       python3 tools/zeebo/arm_census.py OUT.json -j 4          # só parse: ~16 s
     SA2_OBJ=<dir> ...                                           # compila -O0 para objetos: ~80 s
 
-## Resultado
+## Correção (mesmo dia): o 3178 acima era do caminho errado
+O primeiro censo rodou **sem** `-DDREAMCAST`: o código cai no lado SHC das guardas e os corpos `#pragma inline_asm`
+(`#ifdef DREAMCAST`) nem eram lidos, então o número era inflado. O caminho que o port Zeebo deve seguir é o do
+port de Dreamcast (`DREAMCAST`+`NONMATCHING`, SH4ZAM, ganchos de `engine/dc`) com as peças de SH-4 trocadas. Por isso agora o censo
+define `DREAMCAST` e `ZEEBO` e põe `ports/zeebo/include` na frente do `sdk/include`, com **cabeçalhos-sombra**
+(`machine.h`, `zam.h`) no lugar dos que usam instruções SH-4: a árvore do jogo não é tocada.
+Resultado nesse caminho: **3089 de 3186 `.c` passam; 97 falham, todos por assembly SH-4** (lista em `ASM-BACKLOG.md`).
+Os números da tabela abaixo são do censo antigo e ficam como histórico.
+
+## Resultado (censo antigo, sem DREAMCAST)
 | passo | arquivos que passam (de 3186 `.c`) |
 |---|---:|
 | só `-I` da rota, sem corpos gerados | 1210 |

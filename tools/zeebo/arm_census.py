@@ -29,6 +29,10 @@ def flags(defs, nonmatching):
     f = ["-fsyntax-only", "-mcpu=arm1136j-s", "-mfloat-abi=soft", "-std=gnu17", "-ffreestanding",
          "-nostdinc", "-idirafter", inc, "-fpack-struct=4", "-fno-strict-aliasing", "-fwrapv",
          "-w", "-fmax-errors=3", "-DNDEBUG"]
+    f.append("-DZEEBO")
+    if os.environ.get("SA2_PRELUDE"):
+        f.append("-Iports/zeebo/include")  # first: the shadow headers win over sdk/include's
+        defs = defs + ["DREAMCAST"]  # the console-port path of the tree, with ZEEBO's overrides
     if nonmatching:
         f.append("-DNONMATCHING")
     f += ["-D" + d for d in defs]
