@@ -131,7 +131,7 @@ $(BUILD)/game_entry.o: $(SRC)/hello/game_entry.c | $(BUILD)
 	@$(CC) $(BREW) -o $@ $<
 $(BUILD)/sa2g.elf: $(GAME_O) $(LDSCRIPT)
 	@echo "  LD   $@"
-	@$(LD) --emit-relocs --gc-sections -u AEEMod_Load -u AEEClsCreateInstance -u sa2g_entry -T $(LDSCRIPT) -o $@ $(GAME_O) $(LDLIBS)
+	@$(LD) --emit-relocs --gc-sections -u AEEMod_Load -u AEEClsCreateInstance -T $(LDSCRIPT) -o $@ $(GAME_O) $(LDLIBS)
 $(BUILD)/sa2g.mod: $(BUILD)/sa2g.elf $(ELF2MOD)
 	@echo "  MOD  $@"
 	@WINEDEBUG=-all wine $(ELF2MOD) -output $@ $<

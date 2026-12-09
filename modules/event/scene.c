@@ -142,8 +142,23 @@ KEPT static struct ending_movie ending_movies[2] = {
 #include "event/scene/ending_movies.inc"
 };
 static Uint32 idle_colors[] = {0x80ff0000, 0x8000ff00, 0x800000ff};
+#ifdef ZEEBO /* static initializer: offsets now, zeebo_rebase_*() adds the RAM block's base at start-up */
+#undef ZA
+#define ZA(a) ZA_OFF(a)
+#endif
 struct event_scene_file *event_scene_file =
     (struct event_scene_file *)EVENT_SCENE_AREA;
+#ifdef ZEEBO
+#undef ZA
+#define ZA(a) ZA_REAL(a)
+#endif
+#ifdef ZEEBO
+void zeebo_rebase_scene(void)
+{
+    ZEEBO_REBASE(event_scene_file);
+}
+#endif
+
 #ifdef NONMATCHING
 #else
 static struct message_list *message_file =

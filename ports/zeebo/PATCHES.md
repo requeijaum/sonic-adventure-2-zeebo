@@ -172,7 +172,7 @@ e os 3 de `zeebo_file_*` (em `platform/zfile_zeebo.c`, que o censo não linka). 
 `zeebo_ram[16 MB]` (`.bss`, `heap_zeebo.c`), constante de link, então vale em inicializadores estáticos; as duas visões (P0 `0x0c`
 e P1 `0x8c`) dão no mesmo byte. Onde o jogo converte entre as visões por máscara (`file_span.h`, `areas.h` `DEMO_AREA_BYTES`,
 `loader.c` `overlay_callback`, `garden.c`, `pitfall.c`) o `ZEEBO` vira identidade. `ZA` é identidade no build do DC.
-O .mod leva os 16 MB como zeros (o .mod de 24 MB do SA1 mostra que o carregador aguenta); um mapa menor fica para depois.
+(Revisto abaixo: o bloco de RAM deixou de ser `.bss`.)
 **Não resolvido:** `loader.c`/`garden.c` carregam *overlays* de código SH-4 do disco (`overlay_callback`): no port os módulos
 estão compilados no residente e a instalação de overlay precisa de um substituto.
 
@@ -191,3 +191,24 @@ de verificação, sem ponto de entrada nem .mod: nada foi executado.
 `elf2mod.exe` gera o .mod: **24,3 MB** (.text 1,87 MB depois do gc, .data 179 KB, .bss 22,2 MB). No zeebx o .mod carrega e o applet
 do hello roda dentro dele (EVT_APP_START, 359 quadros em 6 s virtuais). O `main` do jogo só está referenciado
 (`hello/game_entry.c`), **não é chamado**: o próximo passo é rodá-lo num fiber.
+
+**O jogo roda num fiber (`hello/game_entry.c`) e o bloco de RAM é dinâmico.** `sa2g_start` (chamado no `EVT_APP_START`) aloca os
+16 MB de RAM do DC com `MALLOC` e põe `main` num fiber de 1 MB; o tick do applet chama `sa2g_step` (troca para o fiber) e
+`zeebo_game_yield` volta. O bloco não é mais `.bss`: o jogo distingue offset de ponteiro por "abaixo de `0x0c000000`"
+(`relocate.c`, `player.c`), os endereços do módulo são baixos e o heap do BREW (`0x10000000` em diante) fica acima. Por isso `ZA()`
+deixou de ser constante e os 9 inicializadores estáticos com endereço fixo (`scene`, `script`, `camlin`, `camset`, `mini_event`,
+`fall`, `garden`, `pitfall`) guardam o offset (`ZA_OFF`, com `#undef ZA` em volta) e uma `zeebo_rebase_*()` soma a base no início
+(`areas_zeebo.c`); `ZEEBO_REBASE(v)` faz a soma. O heap do jogo é o último 1/4 do bloco (`MEMORY_END` em `sbinit.c`), como no DC.
+`sdk/shinobi/sg_sybt.c` (chamadas à ROM de boot) foi substituído em `platform_stubs_zeebo.c`; `ntutl`, `sg_dpldr`, `sg_ov.h` passam
+por `ZA`. `tools/zeebo/cc_one.py` recompila um arquivo como o `arm_census` com `SA2_OBJ`/`SA2_OPT`.
+
+**Primeiro resultado no zeebx:** o jogo começa (`game start=0`) e para em `syCblCheckCable` (`PDTRA`, `0xff800030`): é a primeira
+das camadas de hardware do DC que o `main` toca. Também descobri que o `1ST_READ` não contém `modules/` (nenhum `scene.c`, `garden.c`,
+`script.c`, `pitfall.c` entre os 865 objetos): são os programas/overlays que o jogo carrega do disco, e o port precisa ligá-los no
+.mod e trocar a instalação de overlay (`loader_start_program`) por uma chamada estática.
+
+**Camadas de hardware que ainda tocam endereços do SH-4/PVR/Holly** (lista por busca de endereços em `sdk/`): `sdk/shinobi`
+(`sg_syCbl`, `sg_syRtc`, `sh4tmr`, `syCache`, `syChain`, `syIntChk*`, `syMmu`, `sySq`, `sy_g2_*`, `syhw`, `kdapi`, `mpdrv`,
+`sg_exchk`), `sdk/ninja/*_kamui_lib.c` e `njSystem.c`/`njTexLow.c`/`njPalette.c`, `engine/dc/crash*.c`, `sdk/modem`, `sdk/network`
+(`scif`, `uart`), `sdk/nexgen`. O SA1 as trata por inteiro (`zshinobi.c`, `zsys.c`, `zninjasys.c`, `zkamui.c`, `zthreads.c`, ~2600 linhas):
+é o modelo a seguir aqui.

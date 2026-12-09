@@ -41,8 +41,24 @@
 #define LIGHT_MARKER_AHEAD 50.0F
 
 static Sint32 work_size = sizeof(struct event_script_work);
+#ifdef ZEEBO /* static initializer: offsets now, zeebo_rebase_*() adds the RAM block's base at start-up */
+#undef ZA
+#define ZA(a) ZA_OFF(a)
+#endif
 struct event_tracks *event_tracks = (struct event_tracks *)EVENT_TRACK_AREA;
 struct event_script_work *event_script_work = EVENT_SCRIPT_AREA;
+#ifdef ZEEBO
+#undef ZA
+#define ZA(a) ZA_REAL(a)
+#endif
+#ifdef ZEEBO
+void zeebo_rebase_script(void)
+{
+    ZEEBO_REBASE(event_tracks);
+    ZEEBO_REBASE(event_script_work);
+}
+#endif
+
 static Sint32 motion_event = -1;
 static Sint32 lighting_event = -1;
 static NJS_VECTOR motion_marker = {2.0F, 2.0F, 2.0F};

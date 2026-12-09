@@ -61,6 +61,10 @@ static const struct angles camlin_model_ang = {0, 0, 0};
  * R1,R1 at 0x8c0aec4a). the copy of the held node then writes all 32 bytes
  * past the table (MOV.L R1,@(16,R3) at 0x8c0aef1a, and the stores after
  * it) */
+#ifdef ZEEBO /* static initializer: offsets now, zeebo_rebase_*() adds the RAM block's base at start-up */
+#undef ZA
+#define ZA(a) ZA_OFF(a)
+#endif
 struct camlin_node *camlin_tables[CAMLIN_TABLES + 1] = {
     NULL,
     (struct camlin_node *)CAMLIN_AREA_0,
@@ -69,6 +73,23 @@ struct camlin_node *camlin_tables[CAMLIN_TABLES + 1] = {
     (struct camlin_node *)CAMLIN_AREA_END,
     (struct camlin_node *)CAMLIN_AREA_END,
 };
+#ifdef ZEEBO
+#undef ZA
+#define ZA(a) ZA_REAL(a)
+#endif
+#ifdef ZEEBO
+void zeebo_rebase_camlin(void)
+{
+    int i;
+
+    for (i = 0; i < CAMLIN_TABLES + 1; i++) {
+        if (camlin_tables[i]) {
+            ZEEBO_REBASE(camlin_tables[i]);
+        }
+    }
+}
+#endif
+
 
 /* the colors at the ends of camlin_draw's lines: player path links, camera
  * path links, and other camera links. SHC refuses braces around each color,

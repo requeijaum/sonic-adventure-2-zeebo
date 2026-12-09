@@ -362,7 +362,15 @@ struct garden_area_file {
 /* by enum chao_area, from CHAO_AREA_NEUTRAL. each limit is the lowest address
  * above the slot that another load fills. the race's head and the entrance's
  * both hold ALSTRACE */
+#ifdef ZEEBO /* static initializer: offsets now, zeebo_rebase_*() adds the RAM block's base at start-up */
+#undef ZA
+#define ZA(a) ZA_OFF(a)
+#endif
+#ifdef ZEEBO
+static struct garden_area_file area_files[] = {
+#else
 static const struct garden_area_file area_files[] = {
+#endif
     {"ChaoStgNeut.PRS", "ALSTNEUT", (uintptr_t)MESSAGE_AREA},
     {"ChaoStgHero.PRS", "ALSTHERO", (uintptr_t)MESSAGE_AREA},
     {"ChaoStgDark.PRS", "ALSTDARK", (uintptr_t)MESSAGE_AREA},
@@ -371,6 +379,21 @@ static const struct garden_area_file area_files[] = {
     {"ChaoStgKinder.PRS", "ALSTKNDR", (uintptr_t)MESSAGE_AREA},
     {"ChaoStgLobby.PRS", "ALSTLOBY", (uintptr_t)CHAO_LOBBY_LAND_AREA},
 };
+#ifdef ZEEBO
+#undef ZA
+#define ZA(a) ZA_REAL(a)
+#endif
+#ifdef ZEEBO
+void zeebo_rebase_garden(void)
+{
+    unsigned i;
+
+    for (i = 0; i < sizeof area_files / sizeof area_files[0]; i++) {
+        area_files[i].limit += (uintptr_t)zeebo_ram;
+    }
+}
+#endif
+
 
 static void garden_load_area(struct task *task, struct chao_area_head *area)
 {

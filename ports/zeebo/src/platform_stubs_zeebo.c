@@ -93,3 +93,22 @@ void mpeg_synth_pcm(MPEG_SYNTH *filter, const Float *samples, Sint32 channel, Si
     (void)channel;
     (void)pcm;
 }
+
+/* sdk/shinobi/sg_sybt.c: the program's exit and the boot ROM's disc check, both calls into the DC's boot ROM. Here the
+ * exit hands control back to the applet for good, and a disc is always there */
+extern void zeebo_game_yield(void) __attribute__((weak));
+const char *const sygBtBuild = "\nsyBt Ver 1.07 Build:Jun 22 2000 16:16:08\n";
+
+void syBtExit(void)
+{
+    for (;;) {
+        if (zeebo_game_yield) {
+            zeebo_game_yield();
+        }
+    }
+}
+
+Sint32 syBtCheckDisc(void)
+{
+    return 0;
+}

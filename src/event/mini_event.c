@@ -156,14 +156,40 @@ static void mini_event_fade_step(void);
 static void mini_event_play_voice(int line);
 static void mini_event_vibrate(int code);
 
+#ifdef ZEEBO /* static initializer: offsets now, zeebo_rebase_*() adds the RAM block's base at start-up */
+#undef ZA
+#define ZA(a) ZA_OFF(a)
+#endif
 static struct message_list *mini_event_message_lists =
     (struct message_list *)MESSAGE_AREA;
 static struct mini_event_script *mini_event_script =
     (struct mini_event_script *)SCRIPT_AREA;
+#ifdef ZEEBO
+#undef ZA
+#define ZA(a) ZA_REAL(a)
+#endif
+
 /* MESSAGE_AREA again */
+#ifdef ZEEBO
+#undef ZA
+#define ZA(a) ZA_OFF(a)
+#endif
 static void *dat_8c0fbde8 = MESSAGE_AREA;
 static struct mini_event_requests *mini_event_requests =
     (struct mini_event_requests *)REQUEST_AREA;
+#ifdef ZEEBO
+#undef ZA
+#define ZA(a) ZA_REAL(a)
+#endif
+#ifdef ZEEBO /* static initializers above hold offsets: the RAM block's base is added at start-up */
+void zeebo_rebase_mini_event(void)
+{
+    ZEEBO_REBASE(mini_event_message_lists);
+    ZEEBO_REBASE(mini_event_script);
+    ZEEBO_REBASE(dat_8c0fbde8);
+    ZEEBO_REBASE(mini_event_requests);
+}
+#endif
 
 Float mini_event_frame;
 static Float mini_event_length;

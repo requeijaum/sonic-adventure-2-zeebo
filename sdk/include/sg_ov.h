@@ -1,6 +1,9 @@
 /* Shinobi overlay library, as far as the sources use it */
 #ifndef SG_OV_H
 #define SG_OV_H
+#ifndef ZA
+#define ZA(a) (a) /* the Zeebo build maps the DC's fixed RAM addresses into its RAM block (zeebo_prelude.h) */
+#endif
 #include <sg_xpt.h>
 #include <sj.h>
 
@@ -45,10 +48,10 @@ typedef OVS_MDL_OBJ *OVMDL;
 
 /* every module finds the library table through two words in low memory: the
  * table's address and its capacity */
-#define OVD_LIBTBL_ADR_PTR 0x8c00fff0
-#define OVD_LIBTBL_ADR_MAX 0x8c00fff4
+#define OVD_LIBTBL_ADR_PTR ZA(0x8c00fff0)
+#define OVD_LIBTBL_ADR_MAX ZA(0x8c00fff4)
 /* the default table's address and capacity */
-#define OVD_DEF_LIBTBL_ADR 0x8c00fc00
+#define OVD_DEF_LIBTBL_ADR ZA(0x8c00fc00)
 #define OVD_DEF_LIBTBL_MAX 120
 /* the table: nlib libraries, each with its count of references */
 typedef struct {

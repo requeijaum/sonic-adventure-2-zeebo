@@ -1,5 +1,8 @@
 /* the Network SDK's utilities, whose record survives a jump to another
  * program and back */
+#ifndef ZA
+#define ZA(a) (a) /* the Zeebo build maps the DC's fixed RAM addresses into its RAM block (zeebo_prelude.h) */
+#endif
 #include <nt_utl.h>
 #include <sg_xpt.h>
 #include <string.h>
@@ -20,7 +23,7 @@ struct utl_record {
     Uint8 up[UTL_BUFFER_BYTES];
     Uint8 down[UTL_BUFFER_BYTES];
 };
-#define UTL_ADDRESS ((struct utl_record *)0x8c008200)
+#define UTL_ADDRESS ((struct utl_record *)ZA(0x8c008200))
 /* the bytes "AGES", read as a little-endian word */
 #define UTL_MAGIC 0x53454741
 

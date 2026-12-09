@@ -64,9 +64,28 @@ extern NJS_TEXLIST race_pitfall_texlist;
 #define PITFALL_TEXLIST (&race_pitfall_texlist)
 #endif
 
+#ifdef ZEEBO /* static initializer: offsets now, zeebo_rebase_*() adds the RAM block's base at start-up */
+#undef ZA
+#define ZA(a) ZA_OFF(a)
+#endif
 KEPT static NJS_CNK_OBJECT *pitfall_covers[PITFALLS] = {
 #include "chaostgrace/pitfall/pitfall_covers.inc"
 };
+#ifdef ZEEBO
+#undef ZA
+#define ZA(a) ZA_REAL(a)
+#endif
+#ifdef ZEEBO
+void zeebo_rebase_pitfall(void)
+{
+    int i;
+
+    for (i = 0; i < PITFALLS; i++) {
+        ZEEBO_REBASE(pitfall_covers[i]);
+    }
+}
+#endif
+
 
 static NJS_POINT3 pitfall_positions[PITFALLS] = {
 #include "chaostgrace/pitfall/pitfall_positions.inc"

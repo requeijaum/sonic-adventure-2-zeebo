@@ -1,5 +1,8 @@
 /* ntLDBrowser, the Network SDK's way out of the game to the Dream Passport
  * browser */
+#ifndef ZA
+#define ZA(a) (a) /* the Zeebo build maps the DC's fixed RAM addresses into its RAM block (zeebo_prelude.h) */
+#endif
 #include <nt_utl.h>
 #include <sg_xpt.h>
 #include <shinobi.h>
@@ -9,7 +12,7 @@
 #define PT_ALPHA_REF (*(volatile Uint32 *)0xa05f811c)
 
 /* where the loader is read and run, just past the ntUtl record */
-#define LD_ADDRESS ((void *)0x8c008300)
+#define LD_ADDRESS ((void *)ZA(0x8c008300))
 
 /* the game's own exit, which no header in sdk/include declares */
 void sbExitSystem(void);

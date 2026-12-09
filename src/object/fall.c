@@ -60,7 +60,22 @@ static void fall_turn(struct task_work *work, NJS_VECTOR *vector);
 void fall_turn_back(struct task_work *work, NJS_VECTOR *vector);
 /* NOLINTEND(misc-use-internal-linkage) */
 
+#ifdef ZEEBO /* static initializer: offsets now, zeebo_rebase_*() adds the RAM block's base at start-up */
+#undef ZA
+#define ZA(a) ZA_OFF(a)
+#endif
 Uint8 *dummy_object_buffer = WORK_AREA;
+#ifdef ZEEBO
+#undef ZA
+#define ZA(a) ZA_REAL(a)
+#endif
+#ifdef ZEEBO
+void zeebo_rebase_fall(void)
+{
+    ZEEBO_REBASE(dummy_object_buffer);
+}
+#endif
+
 struct dummy_request dummy_request = {0, FALSE, 0, FALSE, 0, FALSE, FALSE};
 Sint32 dummy_object_count = 0;
 Sint32 far_safe_count = 0;

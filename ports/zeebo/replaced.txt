@@ -34,3 +34,4 @@ sdk/ninja/njCnkSimpleVertexV.c
 sdk/ninja/njCnkSimpleVertexV1.c
 sdk/ninja/njCnkSimpleVertexSHV.c
 sdk/runtime/modff.c
+sdk/shinobi/sg_sybt.c

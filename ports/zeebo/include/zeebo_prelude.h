@@ -15,11 +15,16 @@ float powf(float, float), hypotf(float, float), fmodf(float, float), copysignf(f
 
 #endif
 
-/* the DC's main RAM (16 MB at 0x8c000000, seen again at 0x0c000000) is an array in .bss (heap_zeebo.c): ZA() turns a fixed
- * address of the game into an address in it, and stays a link-time constant, so static initializers can use it. the
- * .mod carries the 16 MB as zeros (the SA1 port's 24 MB .mod shows the loader copes); a smaller map can come later */
+/* the DC's main RAM (16 MB at 0x8c000000, seen again at 0x0c000000) is a block the applet takes from BREW's heap at start-up
+ * (sa2g_start): ZA() turns a fixed address of the game into an address in it. it is not .bss because the game tells a file
+ * offset from a pointer by "below 0x0c000000" (relocate.c, player.c): the module's own addresses are low, BREW's heap
+ * (0x10000000 up) is above. so ZA() is no constant: static initializers that used it are set by ports/zeebo/src/areas_zeebo.c */
 #ifndef __ASSEMBLER__
 #include <stdint.h>
-extern unsigned char zeebo_ram[0x1000000];
-#define ZA(a) ((uintptr_t)&zeebo_ram[(uintptr_t)(a) & 0x00FFFFFFu])
+extern unsigned char *zeebo_ram;
+#define ZA_REAL(a) ((uintptr_t)zeebo_ram + ((uintptr_t)(a) & 0x00FFFFFFu))
+#define ZA(a) ZA_REAL(a)
+/* the offset alone, a constant: for static initializers, which a zeebo_rebase_*() then moves into the block */
+#define ZA_OFF(a) ((uintptr_t)(a) & 0x00FFFFFFu)
+#define ZEEBO_REBASE(v) ((v) = (__typeof__(v))((uintptr_t)(v) + (uintptr_t)zeebo_ram))
 #endif

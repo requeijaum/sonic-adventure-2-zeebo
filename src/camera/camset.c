@@ -13,6 +13,10 @@
 
 /* the bounds of the three tables zones.h describes. table 2 ends where the
  * camlin areas start */
+#ifdef ZEEBO /* static initializer: offsets now, zeebo_rebase_*() adds the RAM block's base at start-up */
+#undef ZA
+#define ZA(a) ZA_OFF(a)
+#endif
 struct camera_zone *camera_zone_tables[] = {
     (struct camera_zone *)CAMSET_AREA,
     (struct camera_zone *)CAMSET_AREA_0,
@@ -24,6 +28,23 @@ struct camera_zone *camera_zone_tables[] = {
     (struct camera_zone *)CAMLIN_AREA_0,
 #endif
 };
+#ifdef ZEEBO
+#undef ZA
+#define ZA(a) ZA_REAL(a)
+#endif
+#ifdef ZEEBO
+void zeebo_rebase_camset(void)
+{
+    unsigned i;
+
+    for (i = 0; i < sizeof camera_zone_tables / sizeof camera_zone_tables[0]; i++) {
+        if (camera_zone_tables[i]) {
+            ZEEBO_REBASE(camera_zone_tables[i]);
+        }
+    }
+}
+#endif
+
 
 struct camera_zone *camset_last_put;
 

@@ -24,9 +24,9 @@
 #define REGION_BITS 0xe0000000
 #define MAIN_MEMORY_END 0x0d000000
 #ifdef ZEEBO
-/* the Zeebo's heap is a block of the module's own (ports/zeebo/src/heap_zeebo.c), not main memory's end */
-extern Uint8 zeebo_heap[HEAP_SIZE];
-#define MEMORY_END ((Uint32)zeebo_heap + HEAP_SIZE)
+/* the Zeebo's heap is the last 4 MB of its 16 MB RAM block (ports/zeebo/src/heap_zeebo.c), where the DC's was */
+extern unsigned char *zeebo_ram;
+#define MEMORY_END ((Uint32)zeebo_ram + 0x1000000)
 #else
 #define MEMORY_END ((((Uint32)_BSG_END) & REGION_BITS) | MAIN_MEMORY_END)
 #endif
