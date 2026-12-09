@@ -12,6 +12,11 @@ static int hid_axes[4];
 /* the Z-Pad through IHID, once a frame (hello.c): buttons as PDD_DGT_* bits and both sticks, -128 to 127 */
 void zpad_hid(unsigned bits, int lx, int ly, int rx, int ry)
 {
+    if (bits != hid_bits) {
+        extern void zeebo_note(const char *, unsigned);
+
+        zeebo_note("SA2G hid bits", bits);
+    }
     hid_bits = bits;
     hid_axes[0] = lx;
     hid_axes[1] = ly;
@@ -50,6 +55,13 @@ void pdInitPeripheral(Sint32 logic, void *recvbuf, void *sendbuf)
 
 void pdExecPeripheralServer(void)
 {
+    static unsigned calls;
+
+    if (++calls == 1 || calls == 500) {
+        extern void zeebo_note(const char *, unsigned);
+
+        zeebo_note("SA2G pdExecPeripheralServer call", calls);
+    }
     unsigned now = held | latched | hid_bits;
 
     latched = 0;
@@ -61,6 +73,11 @@ void pdExecPeripheralServer(void)
     pad.y2 = (Sint16)hid_axes[3];
     pad.press = now & ~pad.old;
     pad.release = pad.old & ~now;
+    if (pad.press) {
+        extern void zeebo_note(const char *, unsigned);
+
+        zeebo_note("SA2G pad press", pad.press);
+    }
     pad.on = now;
     pad.off = ~now;
     pad.old = now;

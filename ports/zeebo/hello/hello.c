@@ -337,8 +337,10 @@ static void sa2z_hid_open_device(void)
                                 AEEUID_HIDJoystick_RightThumb_Y};
 
     if (!sa2z_hid || IHID_GetConnectedDevices(sa2z_hid, AEEUID_HID_Joystick_Device, h, 4, &n) != SUCCESS || n < 1) {
+        DBGPRINTF("SA2Z hid: no joystick (hid=%d n=%d)", sa2z_hid != 0, n);
         return;
     }
+    DBGPRINTF("SA2Z hid: %d joystick(s)", n);
     if (IHID_CreateDevice(sa2z_hid, h[0], &sa2z_dev) != SUCCESS || !sa2z_dev) {
         sa2z_dev = 0;
         return;
@@ -420,6 +422,8 @@ static void sa2z_hid_poll(void)
     }
     for (events = 0; events < 64 && IHIDDevice_GetNextButtonEvent(sa2z_dev, &b, &ts, &lost) == SUCCESS; events++) {
         unsigned bit = sa2z_uid_bits(b.nButtonUID);
+
+        DBGPRINTF("SA2Z hid event uid=%x state=%d bit=%x", (unsigned)b.nButtonUID, (int)b.nState, bit);
 
         if (b.nState) {
             sa2z_hid_bits |= bit;

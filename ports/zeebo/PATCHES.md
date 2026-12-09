@@ -344,3 +344,11 @@ infinitos (ff800000/7f800000) no primeiro vértice direct, então a troca sozinh
 SH4ZAM, ordem coluna) e a matriz que o jogo carrega para o desenho direct pode estar vazia nesse ponto. Voltei aos corpos do qemu.
 Observação de contexto: o quadro de "gameplay" tem "Press Start Button" por cima, o que é o modo demo do título (o jogo carrega `stg13`, a estrada
 Radical Highway, sozinho depois de um tempo parado); ainda não confirmei que o Start do `--teclas` chega a levar ao menu.
+
+**Entrada no zeebx (corrige uma conclusão anterior).** `zeebx run --teclas=MS:nome` entrega **teclas AVK** (EVT_KEY), não botões do Z-Pad: aceita
+`up down left right select ok confirma star pound clr`, dígitos e códigos `0x....`; `start`, `b1` e afins eram aceitos sem aviso e não
+chegavam ao IHID (nenhum evento de botão; medido com `SA2Z hid event`/`SA2G hid bits`). Por isso o "Start leva à fase" do registro anterior era o **modo demo** do
+título (o jogo carrega `stg13` sozinho depois de um tempo). Para apertar Start no applet usar `--teclas=MS:0xe036` (AVK_SOFT1, que
+`sa2z_key_bits` mapeia em Start); `select` vira A. Com Start entregue (`SA2G pad press 8`), o título escurece (fade) e os arquivos de menu carregam
+(`storyMain`, `newMenu`, `fileSelect`, `screenEffect`), mas até 2400 quadros (71 s virtuais) o menu não aparece: o título fica escurecido.
+Esse é o próximo bloqueio, antes do 3D da fase.
