@@ -19,6 +19,13 @@ Medido em 08/12/2026. Codec e leitor: `tools/zeebo/sa2save.py`. Layout e cifra v
 - `SONIC2___ALF` (Chao, 52 blocos = 26.624 B) é arquivo à parte e **ainda não decodificado** (o decomp o trata
   em `modules/chao/`, não em `src/save/`).
 
+## 1.1 Verificação independente: um save gravado pelo próprio jogo recompilado
+O teste no Flycast (build `make dc-disc`, 08/12/2026) criou uma VMU nova (`MK-51117.A1.bin`, 128 KiB) com um único
+`SONIC2___S01` de 18 blocos (182 livres). `sa2save.py` lê esse arquivo com **checksum válido**: progresso 1/0/0, 0 emblemas, 0 estágios com rank,
+o estado de "jogo novo". Esse save não vem de nenhuma fonte externa: foi escrito pelo código de `src/save` do decomp compilado,
+então confirma a cifra e o checksum também no sentido da escrita, não só da leitura dos 65 saves da comunidade.
+Limite: é um save em estado inicial (o jogador entrou na primeira fase mas não fechou nada), então não exercita os campos de progresso.
+
 ## 2. O seu save (`~/RetroArch/saves/...[!].A1.bin`, 128 KiB)
 
 Contém `SONIC2___S01` (18 blocos) e `SONIC2___ALF` (52 blocos), 130 blocos livres, checksum OK.
@@ -34,7 +41,7 @@ O `.A1.A1.bin.pre2018bak` tem os dois mesmos arquivos mais um `DREAMKEY.SY2`.
 | flags/bits | 16 flags, 11 bits | início de jogo |
 | Chao emblems / kart / boss / awards | 0 / 0 / 0 / 0 | nada |
 | criado | dia 13, 20:09:35 | `date` do `save_clear`; casa com o carimbo do ALF (13/11/2019 20:54) |
-| tempo | 288.614 passos de `save_count_time` | **~1h20 se 60 por segundo, ~2h40 se 30; não validado** |
+| tempo | 288.614 passos de `save_count_time` | **1h20min10s**: `STEPS_PER_SECOND 60` (`game_state.h:47`) e a tela de arquivos divide `play_time` por `STEPS_PER_HOUR`/`STEPS_PER_MINUTE` (`file_select.c:584-588`) |
 
 É um **save novo de início de Hero**: nada de endgame para preservar. O `ALF` tem 52 blocos (Chao Garden existente);
 não sei o que há dentro porque ainda não está decodificado.
@@ -61,7 +68,7 @@ Camadas de progresso encontradas (progresso Hero/Dark/Last, emblemas máx. 180 =
 
 Há **29 saves com 180 emblemas e 12 prêmios**; o de `flags` mais alto (73: `00001915` e `v28090`) é o candidato a "tudo
 aberto". Os outros têm 54 a 70 flags (54, 55, 56, 57, 58, 69, 70), então "180 emblemas" não é igual a "tudo desbloqueado". Quais flags faltam nos de 54-57 **não foi
-decodificado** (a numeração das flags de SA2 só está parcialmente comentada no decomp). Um dos 65 (`00000112`) tem 9728 B (19 blocos, 512 B a mais que os 9216 normais) e também passa o checksum; não investiguei o que são esses 512 B (o leitor ignora tudo além dos 8460 B de dados).
+decodificado** (a numeração das flags de SA2 só está parcialmente comentada no decomp). Um dos 65 (`00000112`) tem 9728 B (19 blocos; o `.vmi` também diz 9728): os 512 B a mais são **todos zero** (conferido) e o checksum passa; é só preenchimento de outra ferramenta. Em todos os saves (esse e os de 9216 B) há 64 bytes não nulos entre o fim dos dados (640+8460 = 9100) e 9216 que não decodifiquei; o leitor os ignora.
 
 ## 4. GameFAQs
 
