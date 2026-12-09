@@ -1,0 +1,142 @@
+/* The file service of include/zeebo_file.h over BREW's IFileMgr: what gdfs_zeebo.c reads the game's files through.
+ * Loose files in the applet's storage, one IFile each. (The SA1 port packs its assets in ZPAK containers to spare the
+ * eNAND's small files; the SA2 port can add that behind this same interface.) Written for this port from the BREW
+ * file API as the SA1 port's zfile.c uses it. */
+#include <AEEStdLib.h>
+#include <AEEShell.h>
+#include <AEEClassIDs.h>
+#include <AEEFile.h>
+
+#include "zeebo_file.h"
+
+static IFileMgr *file_mgr;
+
+/* take the file manager from the shell; 0 on success */
+int zfile_init(IShell *shell)
+{
+    if (file_mgr != NULL) {
+        return 0;
+    }
+    if (ISHELL_CreateInstance(shell, AEECLSID_FILEMGR, (void **)&file_mgr) != SUCCESS) {
+        file_mgr = NULL;
+        return -1;
+    }
+    return 0;
+}
+
+void zfile_exit(void)
+{
+    if (file_mgr != NULL) {
+        IFILEMGR_Release(file_mgr);
+        file_mgr = NULL;
+    }
+}
+
+/* the name as the package has it, then in lower case: BREW's file system is case sensitive and the disc's names
+ * are not, and the package is generated in lower case */
+static IFile *open_either(const char *path)
+{
+    char low[128];
+    IFile *f;
+    int i;
+
+    f = IFILEMGR_OpenFile(file_mgr, path, _OFM_READ);
+    if (f != NULL) {
+        return f;
+    }
+    for (i = 0; path[i] != 0 && i < (int)sizeof low - 1; i++) {
+        low[i] = (char)((path[i] >= 'A' && path[i] <= 'Z') ? path[i] + 32 : path[i]);
+    }
+    low[i] = 0;
+    return IFILEMGR_OpenFile(file_mgr, low, _OFM_READ);
+}
+
+void *zeebo_file_open(const char *path, int *size)
+{
+    IFile *f;
+    FileInfo info;
+
+    if (file_mgr == NULL || path == NULL) {
+        return NULL;
+    }
+    f = open_either(path);
+    if (f == NULL) {
+        return NULL;
+    }
+    if (IFILE_GetInfo(f, &info) != SUCCESS) {
+        IFILE_Release(f);
+        return NULL;
+    }
+    *size = (int)info.dwSize;
+    return f;
+}
+
+int zeebo_file_read(void *file, int offset, void *buf, int bytes)
+{
+    IFile *f = (IFile *)file;
+    int got;
+
+    if (IFILE_Seek(f, _SEEK_START, offset) != SUCCESS) {
+        return -1;
+    }
+    got = (int)IFILE_Read(f, (char *)buf, (uint32)bytes);
+    return got;
+}
+
+void zeebo_file_close(void *file)
+{
+    if (file != NULL) {
+        IFILE_Release((IFile *)file);
+    }
+}
+
+/* the applet's check of the service: write a file, read it back through the interface. 0 where it all agrees */
+int zfile_selftest(void)
+{
+    static const char name[] = "sa2z_selftest.bin";
+    char data[64];
+    char back[16];
+    IFile *w;
+    void *r;
+    int size = 0;
+    int i;
+
+    if (file_mgr == NULL) {
+        return 1;
+    }
+    for (i = 0; i < 64; i++) {
+        data[i] = (char)(i * 3 + 1);
+    }
+    if (IFILEMGR_Test(file_mgr, name) == SUCCESS) {
+        IFILEMGR_Remove(file_mgr, name);
+    }
+    w = IFILEMGR_OpenFile(file_mgr, name, _OFM_CREATE);
+    if (w == NULL) {
+        return 2;
+    }
+    if (IFILE_Write(w, data, 64) != 64) {
+        IFILE_Release(w);
+        return 3;
+    }
+    IFILE_Release(w);
+    if (zeebo_file_open("no_such_file.bin", &size) != NULL) {
+        return 4;
+    }
+    r = zeebo_file_open("SA2Z_SELFTEST.BIN", &size); /* the upper-case name finds the lower-case file */
+    if (r == NULL || size != 64) {
+        return 5;
+    }
+    if (zeebo_file_read(r, 20, back, 16) != 16) {
+        zeebo_file_close(r);
+        return 6;
+    }
+    for (i = 0; i < 16; i++) {
+        if (back[i] != data[20 + i]) {
+            zeebo_file_close(r);
+            return 7;
+        }
+    }
+    zeebo_file_close(r);
+    IFILEMGR_Remove(file_mgr, name);
+    return 0;
+}

@@ -95,3 +95,7 @@ qemu não modela (cache, store queue).
 | flash do boot ROM (`syBtFl*`), LCD da VMU (`pdVmsLcdBltAsm*`), semáforo do maple (`_mp_SemaphoreAddress`), filtro de áudio MPEG do Sofdec (`mpeg_synth_*`), `njMemCopy8/16/32` | `platform_stubs_zeebo.c` (o flash falha em toda chamada, o LCD e o semáforo não têm nada atrás, `mpeg_synth_create` devolve nulo, que `mpeg_audio.c` já trata) e `sdk_shims_zeebo.c` (`memcpy` por blocos) | só compila para ARM, sem teste |
 
 `replaced.txt` deixa de fora os blocos do decodificador MPEG do Sofdec (`dct_fz`, `mpeg_synth`, `mpv_cdec`, `mpv_cmc`, `mpv_err`, `mpv_frm`, `mpv_get`, `mpv_mc`, `mpvadec`): sem cutscenes na primeira versão. Falta saber se o player de filmes que sobra (`mw*`) linka sem eles; o censo não mostra símbolos faltando, mas o player não foi exercitado.
+
+| origem | corpo | verificação |
+|---|---|---|
+| backend de `zeebo_file.h` (o que o `gdfs_zeebo.c` lê) | `ports/zeebo/platform/zfile_zeebo.c`: BREW `IFileMgr`, arquivos soltos no armazenamento do app (nome do pacote, depois minúsculo). Sem ZPAK ainda: o SA1 empacota por causa do eNAND, o SA2 pode acrescentar isso atrás da mesma interface | autoteste `zfile` no zeebx: cria um arquivo de 64 bytes, abre pelo nome em maiúsculas, confere tamanho e 16 bytes lidos no deslocamento 20, e recusa um arquivo inexistente (`init=0 selftest=0`) |
