@@ -99,3 +99,5 @@ qemu não modela (cache, store queue).
 | origem | corpo | verificação |
 |---|---|---|
 | backend de `zeebo_file.h` (o que o `gdfs_zeebo.c` lê) | `ports/zeebo/platform/zfile_zeebo.c`: BREW `IFileMgr`, arquivos soltos no armazenamento do app (nome do pacote, depois minúsculo). Sem ZPAK ainda: o SA1 empacota por causa do eNAND, o SA2 pode acrescentar isso atrás da mesma interface | autoteste `zfile` no zeebx: cria um arquivo de 64 bytes, abre pelo nome em maiúsculas, confere tamanho e 16 bytes lidos no deslocamento 20, e recusa um arquivo inexistente (`init=0 selftest=0`) |
+
+| `src/system/sbinit.c` | guarda `ZEEBO` em `MEMORY_END`: o heap do `syMallocInit` é `zeebo_heap` (`src/heap_zeebo.c`, 4 MB no .bss, como a arena do SA1), não o fim da memória principal do DC. Tira o último símbolo do linker script (`_BSG_END`) | só compila para ARM |

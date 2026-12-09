@@ -3,15 +3,14 @@
 Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm`, sem link). Fontes: os `.c` de
 `config/1st_read/splits.txt` mais `ports/zeebo/src`.
 
-849 fontes `.c` (783 com objeto, 109 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
-**119 nomes sem definição.**
+849 fontes `.c` (784 com objeto, 109 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
+**118 nomes sem definição.**
 
 | grupo | nomes |
 |---|---:|
 | Ninja (asm de desenho/luz) | 89 |
 | libgcc (soft-float) | 26 |
 | jogo (asm .src e dados do tree) | 3 |
-| linker script | 1 |
 
 ## Ninja (asm de desenho/luz)
 
@@ -24,7 +23,3 @@ Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm
 ## jogo (asm .src e dados do tree)
 
 `zeebo_file_close`, `zeebo_file_open`, `zeebo_file_read`
-
-## linker script
-
-`_BSG_END`

@@ -23,7 +23,13 @@
  * MEMORY_END that end in _BSG_END's region */
 #define REGION_BITS 0xe0000000
 #define MAIN_MEMORY_END 0x0d000000
+#ifdef ZEEBO
+/* the Zeebo's heap is a block of the module's own (ports/zeebo/src/heap_zeebo.c), not main memory's end */
+extern Uint8 zeebo_heap[HEAP_SIZE];
+#define MEMORY_END ((Uint32)zeebo_heap + HEAP_SIZE)
+#else
 #define MEMORY_END ((((Uint32)_BSG_END) & REGION_BITS) | MAIN_MEMORY_END)
+#endif
 
 /* the bytes kdInitSystem's recvbuf takes: PAD_DEVICE_BYTES for each of
  * PAD_DEVICES devices in each of PAD_FRAMES frames. the send buffer has as
