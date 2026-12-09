@@ -675,7 +675,7 @@ class Fn:
 
     def op_FSRRA(self, a):
         r = self.FR(a[0])
-        self.e("%s = 1.0f / zasm_sqrt(%s);" % (r, r))
+        self.e("%s = zasm_rsqrt(%s);" % (r, r))
 
     def op_FCMP_GT(self, a):
         self.e("T = %s > %s;" % (self.FR(a[1]), self.FR(a[0])))

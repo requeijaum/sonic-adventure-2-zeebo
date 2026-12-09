@@ -7,7 +7,6 @@ float sqrtf(float x)
 {
     union { float f; unsigned u; } c;
     float y;
-    int i;
 
     if (!(x > 0.0F)) {
         return x == 0.0F ? x : (x - x) / (x - x);
@@ -16,39 +15,17 @@ float sqrtf(float x)
     if ((c.u & 0x7F800000u) == 0x7F800000u) {
         return x;
     }
-    c.u = (c.u >> 1) + 0x1FBD1DF5u;
-    y = c.f;
-    for (i = 0; i < 4; i++) {
-        y = 0.5F * (y + x / y);
-    }
-    /* settle the last bit: y is within 1 ulp, so test its neighbours' squares */
-    c.f = y;
+    /* fast: x * rsqrt(x), integer seed plus three divide-free Newton steps (about 1-2 ulp) */
     {
-        unsigned u = c.u;
-        float lo;
-        float hi;
+        float h = 0.5F * x;
 
-        c.u = u - 1;
-        lo = c.f;
-        c.u = u + 1;
-        hi = c.f;
-        {
-            float e0 = y * y - x;
-            float el = lo * lo - x;
-            float eh = hi * hi - x;
-
-            e0 = e0 < 0.0F ? -e0 : e0;
-            el = el < 0.0F ? -el : el;
-            eh = eh < 0.0F ? -eh : eh;
-            if (el < e0 && el <= eh) {
-                return lo;
-            }
-            if (eh < e0) {
-                return hi;
-            }
-        }
+        c.u = 0x5F375A86u - (c.u >> 1);
+        y = c.f;
+        y = y * (1.5F - h * y * y);
+        y = y * (1.5F - h * y * y);
+        y = y * (1.5F - h * y * y);
+        return x * y;
     }
-    return y;
 }
 
 /* sin and cos on [-pi/4, pi/4]: the Taylor series cut at degree 9 and 8 */

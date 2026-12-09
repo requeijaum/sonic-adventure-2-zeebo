@@ -437,3 +437,9 @@ simbolizador em `~/.hermes/cache/scratch/sub_prof/`, patch `pcprof.patch` para `
 `njDirectDrawD8` 27,9 M das 91,6 M de amostras, `sqrtf` 26,8 M, `njDirectDrawD8Clip` 4,2 M, `put` 2,9 M, `njCnkSimpleVertexVN` 2,8 M; os kernels Chunk Easy ficam em 0,13% (por isso a troca anterior não rendeu).
 Alvos: o desenho direct (`njDirectDraw*` do land da fase: `world_land_draw_entries`), `sqrtf`/FSRRA, `zeebo_ta_decode`. Ressalvas: o JIT só para em fim de bloco (viés para entradas de helper); a contraprova com o interpretador foi só
 em outra janela (carga); não confirmei qual fase é; só instruções, sem o custo do GL no host.
+
+**FSRRA e sqrtf rápidos: +44% de disparos de timer.** `zasm_rsqrt()` (`zasm.h`): semente por truque de bits inteiros mais dois passos de Newton, sem divisão (entrada <=0, inf ou nan cai em `1/sqrtf`);
+`asm2c.py` `op_FSRRA` emite `zasm_rsqrt(x)` e os 14 `gen/*.c` que usavam `1.0f / zasm_sqrt(x)` foram trocados por sed; `libm_zeebo.c` `sqrtf` = `x * rsqrt(x)` com três passos
+(antes 4 iterações de divisão e ajuste de ulp). Medido na fase real (mesma lista de teclas): 2686 → 3862 disparos em 300 s virtuais. Quadro final conferido por visão (cena coerente).
+Não verificado: oráculo SH-4 nos casos de FSRRA (o FSRRA do SH-4 também é aproximado), `libm_test.c` (o sqrtf agora tem ~1-2 ulp, não "dentro de 1 ulp"), denormais, e o fluxo de vértices do TA não foi comparado por hash.
+Pendente do mesmo perfil: corpos `njDirectDraw*`, `zeebo_ta_decode` (9%), `list`/`put`.

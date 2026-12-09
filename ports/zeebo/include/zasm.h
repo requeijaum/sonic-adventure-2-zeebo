@@ -40,6 +40,24 @@ static inline float zasm_sqrt(float x)
     return sqrtf(x);
 }
 
+/* FSRRA: 1/sqrt(x) by the integer bit hack plus two Newton steps (rel. error ~1e-7, no divide); x<=0 and inf/nan fall back to 1/sqrtf */
+static inline float zasm_rsqrt(float x)
+{
+    union { float f; uint32_t u; } c;
+    float h, y;
+
+    c.f = x;
+    if ((int32_t)c.u <= 0 || (c.u & 0x7F800000u) == 0x7F800000u) {
+        return 1.0f / sqrtf(x);
+    }
+    h = 0.5f * x;
+    c.u = 0x5F375A86u - (c.u >> 1);
+    y = c.f;
+    y = y * (1.5f - h * y * y);
+    y = y * (1.5f - h * y * y);
+    return y;
+}
+
 /* FTRC: toward zero, saturating */
 static inline uint32_t zasm_ftrc(float x)
 {

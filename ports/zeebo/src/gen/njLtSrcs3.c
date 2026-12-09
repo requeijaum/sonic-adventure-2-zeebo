@@ -376,7 +376,7 @@ void njChunkPointLight(NJS_LIGHT *light)
     _zT = _zf0[1] > _zf0[11];
     if (!_zT) goto L_q_done;
     _zf0[0] = _zf0[11];
-    _zf0[0] = 1.0f / zasm_sqrt(_zf0[0]);
+    _zf0[0] = zasm_rsqrt(_zf0[0]);
     _zf0[3] = 1.0f;
     _zr[0] = (uint32_t)(int32_t)104;
     _zf0[7] = _zf0[7] * _zf0[0];
@@ -584,7 +584,7 @@ void njChunkSpotLight(NJS_LIGHT *light)
     _zT = _zf0[9] > _zf0[7];
     if (!_zT) goto L_q_done;
     _zf0[9] = _zf0[7];
-    _zf0[7] = 1.0f / zasm_sqrt(_zf0[7]);
+    _zf0[7] = zasm_rsqrt(_zf0[7]);
     _zr[0] = (uint32_t)(int32_t)116;
     _zf0[6] = *(float *)(_zr[0] + _zr[4]);
     _zf0[10] = _zf0[10] * _zf0[7];

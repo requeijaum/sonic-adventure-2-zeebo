@@ -243,7 +243,7 @@ L_q_point:;
     _zf0[4] = _zf0[7];
     { uint32_t t = ((uint32_t)_zr[0] >> 31) & 1; _zr[0] = ((uint32_t)_zr[0] << 1) | _zT; _zT = t; }
     _zT = _zf0[15] > _zf0[7];
-    _zf0[4] = 1.0f / zasm_sqrt(_zf0[4]);
+    _zf0[4] = zasm_rsqrt(_zf0[4]);
     { uint32_t t = ((uint32_t)_zr[0] >> 31) & 1; _zr[0] = ((uint32_t)_zr[0] << 1) | _zT; _zT = t; }
     _zT = (uint32_t)_zr[0] == (uint32_t)(int32_t)3;
     { int _zc5 = _zT;
