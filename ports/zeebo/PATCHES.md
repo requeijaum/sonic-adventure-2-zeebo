@@ -321,3 +321,8 @@ carga da matriz em `njSetMatrix`/`njCnkSetMatrix`) com um vértice conhecido.
 **XMTRX medido.** `zasm_xmtrx_load` conta cargas (`zasm_dbg_*`, relatório `SA2G xmtrx loads` a cada 400 quadros): milhares de cargas por execução e nenhuma
 com a matriz toda zero ou identidade. A hipótese "o XMTRX chega vazio" está descartada; sobra a ordem da matriz (coluna x linha) na carga, ou os
 corpos de iluminação (`njLtSrcs3`: FIPR/clamp), para o vértice sem projeção e a intensidade negativa (-0.54) vistas no ring.
+
+**Lista sem buffer.** `njInitVertexBuffer` dá a uma lista sem buffer só 100 palavras (`NOBUF_WORDS`): no Dreamcast os polígonos dela vão direto ao TA, cuja
+FIFO aceita qualquer volume. O stand-in reservava 100 palavras e o jogo escrevia 112 mil (0x1b7a0) por quadro, por cima das listas seguintes (era o
+"overflow" medido por `SA2G TA list overflow`). Agora uma lista habilitada com menos de 0x1000 palavras ganha um trecho de 0x40000 do ring. A cena
+mudou (superfícies cinzentas de estrada onde havia ruído), mas o 3D continua errado; o relatório de overflow ficou ligado.

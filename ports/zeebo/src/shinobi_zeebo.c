@@ -196,11 +196,22 @@ KMSTATUS kmSetSystemConfiguration(PKMSYSTEMCONFIGSTRUCT setup)
     for (i = 0; i < TA_LISTS; i++) {
         unsigned n = (unsigned)(setup->fBufferSize[i] * (float)words / 100.0F);
 
+        /* a list the game gave only njSystem's NOBUF_WORDS (100) has no buffer on the Dreamcast: its polygons go straight into
+         * the TA, whose FIFO takes any amount. Here that list is a stretch of the ring big enough for a frame of them */
+        if (n > 0 && n < 0x1000 && used + 0x40000 <= TA_RING_WORDS) {
+            n = 0x40000;
+        }
+
         ta_base[i] = (KMDWORD *)(TA_FAKE_BASE + used * 4u);
         ta_end[i] = (KMDWORD *)(TA_FAKE_BASE + (used + n) * 4u);
         used += n;
     }
     ta_rewind();
+    zeebo_note("SA2G TA config: buffer words", setup->nVertexBufferSize);
+    for (i = 0; i < TA_LISTS; i++) {
+        zeebo_note("  percent x1000", (unsigned)(setup->fBufferSize[i] * 1000.0F));
+        zeebo_note("  words", (unsigned)(ta_end[i] - ta_base[i]));
+    }
     if (setup->pBufferDesc != 0) {
         setup->pBufferDesc->pCurrentPtr = ta_cursor;
         setup->pBufferDesc->pGlobalParam = ta_global;
@@ -221,7 +232,19 @@ KMSTATUS kmRender(void)
 {
     static int frames;
 
+    int i;
+    static int reported;
+
     frames++;
+    for (i = 0; i < TA_LISTS; i++) {
+        if (ta_cursor[i] > ta_end[i] && reported < 6) {
+            reported++;
+            zeebo_note("SA2G TA list overflow, list", (unsigned)i);
+            zeebo_note("  words written", (unsigned)(ta_cursor[i] - ta_base[i]));
+            zeebo_note("  words reserved", (unsigned)(ta_end[i] - ta_base[i]));
+            zeebo_note("  frame", (unsigned)frames);
+        }
+    }
     zeebo_ta_submit(ta_base, ta_cursor, TA_LISTS);
     return 0;
 }
