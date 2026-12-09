@@ -25,6 +25,8 @@ de comandos rodados nesta árvore; os marcados como **estimativa** ainda depende
   `chao/banks.txt` (4552 nós de modelo, 1839 meshes, 241 headers de movimento), 68 censos em `build/dc/census/`, 2,0 GB de
   `build/`. Um segundo `make dc` responde "Nada a ser feito" com exit 0. Não rodei `dc-images`/`dc-files`/`dc-disc` (linkam e
   empacotam as 68 imagens de SH-4; não são necessários para o port ARM, só como referência de comportamento).
+- **Z1, primeira medição (08/12/2026):** 3178 de 3186 `.c` compilam para ARM1136 soft-float com um prelúdio de ~60 linhas, 0 VFP; falta a superfície de asm (`nj*` 152) e o SDK. Detalhes e método em `docs/zeebo/ARM-CENSUS.md`.
+- **PC:** descartado por decisão do usuário (o autor do projeto deve fazer o port PC); o levantamento A-E fica em `~/projects/sa2-zeebo-stuff/pc-recon/` só como referência.
 - **Saves:** codec e catálogo em `tools/zeebo/sa2save.py` e `docs/zeebo/SAVES-SA2.md` (formato validado em 65 saves + o do usuário).
 - **Disco do host:** 11 GB livres (98% cheio). `make dc` escreve objetos e imagens em
   `build/dc/` (estimativa de ordem de grandeza: 1–2 GB, não medido aqui); builds de verdade
