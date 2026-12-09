@@ -12,9 +12,22 @@ float cosf(float);
 float modff(float, float *);
 float fabsf(float);
 
+extern unsigned zasm_dbg_loads, zasm_dbg_zero, zasm_dbg_ident;
+
 static inline void zasm_xmtrx_load(float *dst16)
 {
+    unsigned i, nz = 0;
+
     shz_xmtrx_store_4x4((shz_mat4x4_t *)dst16);
+    zasm_dbg_loads++;
+    for (i = 0; i < 16; i++) {
+        nz += dst16[i] != 0.0f;
+    }
+    if (nz == 0) {
+        zasm_dbg_zero++;
+    } else if (nz == 4 && dst16[0] == 1.0f && dst16[5] == 1.0f && dst16[10] == 1.0f && dst16[15] == 1.0f) {
+        zasm_dbg_ident++;
+    }
 }
 
 static inline void zasm_xmtrx_store(const float *src16)

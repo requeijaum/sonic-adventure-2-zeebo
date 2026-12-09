@@ -317,3 +317,7 @@ projeção; o texto dos dados é de float de normal/uv, não de cor. Ou seja, o 
 mandando o vértice ao TA sem transformá-lo, ou a transformação (FTRV com o XMTRX do SH4ZAM em software) devolve a entrada. Corrigido de passagem: a
 cor de face de um cabeçalho de 64 bytes está nas palavras 8 a 11 (as 4 a 7 só no de 32). Próximo: checar o XMTRX (`zasm_xmtrx_load/store` e a
 carga da matriz em `njSetMatrix`/`njCnkSetMatrix`) com um vértice conhecido.
+
+**XMTRX medido.** `zasm_xmtrx_load` conta cargas (`zasm_dbg_*`, relatório `SA2G xmtrx loads` a cada 400 quadros): milhares de cargas por execução e nenhuma
+com a matriz toda zero ou identidade. A hipótese "o XMTRX chega vazio" está descartada; sobra a ordem da matriz (coluna x linha) na carga, ou os
+corpos de iluminação (`njLtSrcs3`: FIPR/clamp), para o vértice sem projeção e a intensidade negativa (-0.54) vistas no ring.

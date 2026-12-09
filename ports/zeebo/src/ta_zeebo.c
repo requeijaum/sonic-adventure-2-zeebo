@@ -32,6 +32,7 @@ static unsigned ta_count;
 static struct ta_batch ta_batches[TA_MAX_BATCHES];
 static unsigned ta_nbatches;
 unsigned zeebo_ta_frames;
+unsigned zasm_dbg_loads, zasm_dbg_zero, zasm_dbg_ident;
 unsigned zeebo_ta_unknown;
 
 static float f(unsigned w)
@@ -357,6 +358,11 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
                 zeebo_note("  verts", ta_batches[bi].count);
             }
         }
+    }
+    if ((zeebo_ta_frames % 400) == 0) {
+        zeebo_note("SA2G xmtrx loads", zasm_dbg_loads);
+        zeebo_note("  all zero", zasm_dbg_zero);
+        zeebo_note("  identity", zasm_dbg_ident);
     }
     if ((zeebo_ta_frames % 40) == 0) {
         zeebo_note("SA2G ta frame", zeebo_ta_frames);
