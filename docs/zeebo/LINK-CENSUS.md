@@ -3,14 +3,14 @@
 Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm`, sem link). Fontes: os `.c` de
 `config/1st_read/splits.txt` mais `ports/zeebo/src`.
 
-849 fontes `.c` (789 com objeto, 93 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
-**232 nomes sem definição.**
+849 fontes `.c` (791 com objeto, 93 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
+**222 nomes sem definição.**
 
 | grupo | nomes |
 |---|---:|
 | Ninja (asm de desenho/luz) | 92 |
 | SDK sistema/som/video | 48 |
-| jogo (asm .src e dados do tree) | 37 |
+| jogo (asm .src e dados do tree) | 27 |
 | libgcc (soft-float) | 26 |
 | linker script | 22 |
 | Kamui | 4 |
@@ -26,7 +26,7 @@ Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm
 
 ## jogo (asm .src e dados do tree)
 
-`_mp_SemaphoreAddress`, `collision_mesh_alloc`, `collision_mesh_clear_buckets`, `collision_mesh_free`, `collision_mesh_list`, `collision_mesh_pool_init`, `collision_mesh_take_buckets`, `mesh_point_distance2`, `mpeg_matrix`, `mpeg_window_0`, `mpeg_window_1`, `mpeg_window_10`, `mpeg_window_11`, `mpeg_window_12`, `mpeg_window_13`, `mpeg_window_14`, `mpeg_window_15`, `mpeg_window_2`, `mpeg_window_3`, `mpeg_window_4`, `mpeg_window_5`, `mpeg_window_6`, `mpeg_window_7`, `mpeg_window_8`, `mpeg_window_9`, `polygon_alloc`, `polygon_find_floor`, `polygon_find_heights`, `polygon_pool_init`, `present_step`, `readout_task_time`, `readout_timing`, `rom_system_reload`, `vector_length2`, `wide_draw_sprite_2d`, `wide_project_screen`, `zam_xmtrx_transform_points`
+`_mp_SemaphoreAddress`, `mpeg_matrix`, `mpeg_window_0`, `mpeg_window_1`, `mpeg_window_10`, `mpeg_window_11`, `mpeg_window_12`, `mpeg_window_13`, `mpeg_window_14`, `mpeg_window_15`, `mpeg_window_2`, `mpeg_window_3`, `mpeg_window_4`, `mpeg_window_5`, `mpeg_window_6`, `mpeg_window_7`, `mpeg_window_8`, `mpeg_window_9`, `polygon_find_floor`, `polygon_find_heights`, `present_step`, `readout_task_time`, `readout_timing`, `rom_system_reload`, `wide_draw_sprite_2d`, `wide_project_screen`, `zam_xmtrx_transform_points`
 
 ## libgcc (soft-float)
 

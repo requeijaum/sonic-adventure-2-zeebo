@@ -57,7 +57,12 @@ estão no topo de `oracle.py`. Resultado em 08/12/2026:
 | `vector` | `vector_distance` | 301 | 0 (maior diferença 2 ulps: o SH-4 arredonda para zero, o host para o mais próximo) |
 | `colors` | `vlist_shade`, `vlist_copy_shaded` (exatos), `point_midpoint` | 1350 | 0 |
 | `detmatrix` | `njDetMatrix` (caminho da matriz) | 101 | 0 até 256 ulps (maior 128: a soma cancela, a ordem das parcelas muda os últimos dígitos) |
+| `meshpool` | pools de polígonos e malhas, buckets por z, `polygon_alloc`, `take_buckets`, `collision_mesh_free`, `add_polygon` (de `mesh.src`) | 72 | 0 (o `prev` da primeira malha não se compara: o asm guarda o endereço negado da lista, o corpo Zeebo guarda nulo) |
 
 Limite do qemu: o FIPR dele está errado (soma `fr[m+i]*fr[n+i]` em vez de `fr[4m+i]*fr[4n+i]`, e exige FPSCR.PR=1), então `vector_dot_from`,
 `polygon_distance2_fipr` e o caminho da matriz de `njProjectScreen` não têm oráculo: só leitura do assembly. O FTRV provavelmente tem o
 mesmo defeito e não foi testado.
+
+| `.src` | corpo | verificação |
+|---|---|---|
+| `src/collision/mesh.src` (parte 1) | `ports/zeebo/src/mesh_zeebo.c`: pools, buckets, distâncias, `matrix_calc_point`. As buscas `polygon_find_floor`/`find_heights` ainda faltam | oráculo `meshpool`; `vector_length2`, `mesh_point_distance2(_across)` são FIPR (sem oráculo) |
