@@ -3,13 +3,13 @@
 Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm`, sem link). Fontes: os `.c` de
 `config/1st_read/splits.txt` mais `ports/zeebo/src`.
 
-849 fontes `.c` (794 com objeto, 93 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
-**197 nomes sem definição.**
+849 fontes `.c` (797 com objeto, 93 sem: falham ou foram substituídas), 46 fontes que não são `.c` (`.src`).
+**196 nomes sem definição.**
 
 | grupo | nomes |
 |---|---:|
 | Ninja (asm de desenho/luz) | 92 |
-| SDK sistema/som/video | 39 |
+| SDK sistema/som/video | 38 |
 | libgcc (soft-float) | 26 |
 | linker script | 22 |
 | jogo (asm .src e dados do tree) | 18 |
@@ -20,7 +20,7 @@ Gerado por `tools/zeebo/link_census.py` sobre os objetos de `arm_census.py` (`nm
 
 ## SDK sistema/som/video
 
-`DCTAFZ_DenseCbp`, `DCTAFZ_SparseDc`, `MPVABDEC_EraseBlock6`, `MPVABDEC_IntraBlock`, `MPVABDEC_NintraBlock`, `MPVACMC_BiMakeMbTaSub`, `MPVACMC_OneMakeMbTaSub`, `MPVACMC_OutputIntra6blk`, `MPVACMC_OutputMbRfb`, `MPVACMC_PpicSkipBlk`, `MPVAMC_OneRef1`, `MPVAMC_OneRef1Byte`, `MPVAMC_OneRef1Long`, `MPVAMC_OneRef1Word`, `MPVAMC_OneRef4`, `MPVAMC_OneRefH2`, `MPVAMC_OneRefV2`, `MPVASEC_CheckSectionSeq`, `gdGdcCheckDmaTrans`, `gdGdcExecServer`, `gdGdcG1DmaEnd`, `gdGdcGetCmdStat`, `gdGdcGetDrvStat`, `gdGdcInitSystem`, `gdGdcReadAbort`, `gdGdcReqCmd`, `gdGdcReqDmaTrans`, `gdGdcReset`, `pdVmsLcdBltAsm`, `pdVmsLcdBltAsmFlipH`, `pdVmsLcdBltAsmFlipHV`, `pdVmsLcdBltAsmFlipV`, `syBtFlDeleteSct`, `syBtFlGetInfo`, `syBtFlRead`, `syBtFlWrite`, `syFbrCreateFiberMain`, `syFbrDelayedSwitchToFiber`, `syFbrSwitchToFiber`
+`DCTAFZ_DenseCbp`, `DCTAFZ_SparseDc`, `MPVABDEC_EraseBlock6`, `MPVABDEC_IntraBlock`, `MPVABDEC_NintraBlock`, `MPVACMC_BiMakeMbTaSub`, `MPVACMC_OneMakeMbTaSub`, `MPVACMC_OutputIntra6blk`, `MPVACMC_OutputMbRfb`, `MPVACMC_PpicSkipBlk`, `MPVAMC_OneRef1`, `MPVAMC_OneRef1Byte`, `MPVAMC_OneRef1Long`, `MPVAMC_OneRef1Word`, `MPVAMC_OneRef4`, `MPVAMC_OneRefH2`, `MPVAMC_OneRefV2`, `MPVASEC_CheckSectionSeq`, `gdGdcCheckDmaTrans`, `gdGdcExecServer`, `gdGdcG1DmaEnd`, `gdGdcGetCmdStat`, `gdGdcGetDrvStat`, `gdGdcInitSystem`, `gdGdcReadAbort`, `gdGdcReqCmd`, `gdGdcReqDmaTrans`, `gdGdcReset`, `pdVmsLcdBltAsm`, `pdVmsLcdBltAsmFlipH`, `pdVmsLcdBltAsmFlipHV`, `pdVmsLcdBltAsmFlipV`, `syBtFlDeleteSct`, `syBtFlGetInfo`, `syBtFlRead`, `syBtFlWrite`, `syFbrCreateFiberMain`, `syFbrDelayedSwitchToFiber`
 
 ## libgcc (soft-float)
 

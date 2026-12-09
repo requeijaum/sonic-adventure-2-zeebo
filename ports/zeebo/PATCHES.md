@@ -79,3 +79,7 @@ qemu não modela (cache, store queue).
 | origem | corpo | verificação |
 |---|---|---|
 | `sqrtf`, `sinf`, `cosf` (o BREW não tem libm; o back end de software do SH4ZAM os chama) | `ports/zeebo/src/libm_zeebo.c` | `ports/zeebo/tests/libm_test.c` contra a libm do host: sqrtf 1 ulp; sinf 2 ulps e cosf 1 ulp onde \|y\|>0,1, erro absoluto 9e-8, para \|x\| até 5190 |
+
+| `.src` | corpo | verificação |
+|---|---|---|
+| `sdk/shinobi/sg_syf2.src` (fibers) | `fiber_zeebo.S` (troca cooperativa: r4-r12 e lr, 10 palavras) e `fiber_zeebo.c` (primeiro quadro, variantes, `isr_pc/isr_sr`). As trocas "adiadas" de interrupção são imediatas: o Zeebo não tem essa interrupção | autoteste `fibers` no zeebx: dois fibers em pilhas próprias alternam 3 vezes, locais preservados, e devolvem ao principal (`fibers=0`). `sg_syfb.c` da árvore linka sem mudança |

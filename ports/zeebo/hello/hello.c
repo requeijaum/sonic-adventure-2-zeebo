@@ -10,6 +10,7 @@ int selftest_float(void);
 int selftest_div(void);
 int selftest_jump(void);
 int selftest_vms(void);
+int selftest_fibers(void);
 
 #define FRAMES 600
 #define FRAME_MS 16
@@ -45,8 +46,8 @@ static boolean sa2z_event(IApplet *pi, AEEEvent ev, uint16 w, uint32 dw)
     switch (ev) {
     case EVT_APP_START:
         DBGPRINTF("SA2Z start");
-        DBGPRINTF("SA2Z selftest prs=%d float=%d div=%d jump=%d vms=%d", selftest_prs(), selftest_float(), selftest_div(),
-                  selftest_jump(), selftest_vms());
+        DBGPRINTF("SA2Z selftest prs=%d float=%d div=%d jump=%d vms=%d fibers=%d", selftest_prs(), selftest_float(), selftest_div(),
+                  selftest_jump(), selftest_vms(), selftest_fibers());
         me->frame = 0;
         me->start_ms = GETUPTIMEMS();
         ISHELL_SetTimer(me->a.m_pIShell, FRAME_MS, sa2z_tick, me);

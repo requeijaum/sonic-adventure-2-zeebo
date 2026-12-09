@@ -29,9 +29,10 @@ BREW := $(COMMON) -DDYNAMIC_APP -DBREW_STATIC_APP -DAEE_SIMULATOR=0 -D'__declspe
         -I$(SRC)/hello -I$(VENDOR)/shadow40/inc -I$(VENDOR)/inc -I$(VENDOR)/brew40/sdk/inc \
         -I$(VENDOR)/brew40/sdk/inc/gles/gles_1_1
 # the tree's own sources (ported code): the tree's headers, none of BREW's
-TREE := $(COMMON) -DNONMATCHING -DZEEBO -DNDEBUG -I$(ROOT)/sdk/include -I$(ROOT)/src
+TREE := $(COMMON) -DNONMATCHING -DZEEBO -DNDEBUG -I$(SRC)/include -isystem $(ROOT)/tools/sh4zam/include -include $(SRC)/include/zeebo_prelude.h \
+       -I$(ROOT)/sdk/include -I$(ROOT)/src
 
-OBJS := $(BUILD)/hello.o $(BUILD)/selftest.o $(BUILD)/prs_zeebo.o $(BUILD)/setjmp_zeebo.o $(BUILD)/vmsasm_zeebo.o $(BUILD)/AEEModGen.o $(BUILD)/AEEAppGen.o
+OBJS := $(BUILD)/hello.o $(BUILD)/selftest.o $(BUILD)/prs_zeebo.o $(BUILD)/setjmp_zeebo.o $(BUILD)/vmsasm_zeebo.o $(BUILD)/fiber_zeebo_s.o $(BUILD)/fiber_zeebo.o $(BUILD)/sg_syfb.o $(BUILD)/memset.o $(BUILD)/memcpy.o $(BUILD)/AEEModGen.o $(BUILD)/AEEAppGen.o
 
 LIBGCC := $(dir $(shell $(CC) $(ARCH) -print-libgcc-file-name))
 LDLIBS := -L$(LIBGCC) -lgcc
@@ -58,6 +59,21 @@ $(BUILD)/prs_zeebo.o: $(SRC)/src/prs_zeebo.c | $(BUILD)
 $(BUILD)/setjmp_zeebo.o: $(SRC)/src/setjmp_zeebo.S | $(BUILD)
 	@echo "  AS   setjmp_zeebo.S"
 	@$(CC) $(ARCH) -c -o $@ $<
+$(BUILD)/fiber_zeebo_s.o: $(SRC)/src/fiber_zeebo.S | $(BUILD)
+	@echo "  AS   fiber_zeebo.S"
+	@$(CC) $(ARCH) -c -o $@ $<
+$(BUILD)/fiber_zeebo.o: $(SRC)/src/fiber_zeebo.c | $(BUILD)
+	@echo "  CC   fiber_zeebo.c"
+	@$(CC) $(TREE) -o $@ $<
+$(BUILD)/sg_syfb.o: $(ROOT)/sdk/shinobi/sg_syfb.c | $(BUILD)
+	@echo "  CC   sg_syfb.c"
+	@$(CC) $(TREE) -o $@ $<
+$(BUILD)/memset.o: $(ROOT)/sdk/runtime/memset.c | $(BUILD)
+	@echo "  CC   memset.c"
+	@$(CC) $(TREE) -o $@ $<
+$(BUILD)/memcpy.o: $(ROOT)/sdk/runtime/memcpy.c | $(BUILD)
+	@echo "  CC   memcpy.c"
+	@$(CC) $(TREE) -o $@ $<
 $(BUILD)/vmsasm_zeebo.o: $(SRC)/src/vmsasm_zeebo.c | $(BUILD)
 	@echo "  CC   vmsasm_zeebo.c"
 	@$(CC) $(TREE) -o $@ $<
