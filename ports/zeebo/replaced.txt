@@ -37,3 +37,9 @@ sdk/runtime/modff.c
 sdk/shinobi/sg_sybt.c
 sdk/runtime/memcpy.c
 sdk/runtime/memset.c
+sdk/ninja/njCnkEasyVertexV.c
+sdk/ninja/njCnkEasyVertexV1.c
+sdk/ninja/njCnkEasyVertexVD8.c
+sdk/ninja/njCnkEasyVertexVN.c
+sdk/ninja/njCnkEasyVertexVN1.c
+sdk/ninja/njCnkEasyVertexVND8.c

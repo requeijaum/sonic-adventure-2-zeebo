@@ -423,3 +423,10 @@ corpos de vértice Chunk à mão (25-40 ms), culling (8-10 ms por 10% de vértic
 em todos os dumps (antes 48) — correlação entre execuções, sem rastreio da escrita. `hello.c` guarda o estado GL e só chama quando muda, e funde lotes vizinhos contíguos de mesmo estado:
 `TexEnvx` 1,82 M → 3,3 mil, `DepthFunc/Mask` 1,85 M → 3,3 mil, `Enable` 2,0 M → 37 mil, `DrawArrays` 1,85 M → 1,63 M; `TexParameterx` ainda 1,79 M e `BindTexture` 1,49 M (mesma textura com tsp diferente).
 Identidade da imagem: teste em processo (removido), mesmo quadro TA com e sem cache/fusão, `glReadPixels` em 8 quadros: 0 bytes diferentes. Tempo por quadro não medido.
+
+**Kernels Easy do Chunk à mão (`njCnkEasyVertex{V,V1,VD8,VN,VN1,VND8}`).** Seis corpos escritos à mão em `ports/zeebo/src` (um corpo inline comum, `cnk_easy_kernel.h`: matriz lida uma vez,
+sem `_zr/_zf0` zerados nem cópia do XMTRX, luz girada uma vez por chamada) no lugar dos gerados; `asm2c.py` pula os `sdk/ninja/X.c` que têm `ports/zeebo/src/X.c`. Oráculo SH-4 (`cases/cnkeasy.c`, 2520 valores,
+12 por kernel, contra os `.o` reais do SH-4 no QEMU): 0 diferenças com tolerância de 32 ulps (as 4 diferenças a 16 ulps eram x/y de tela, soma de termos perto de 300 que cancela a ~14; SH-4 trunca, o host arredonda; a palavra D8 é bit a bit).
+Todos os 12 casos do oráculo passam, mas só rodando um de cada vez (rodadas paralelas dividem `/tmp/sh4oracle` no ryzen). ARM, `-Os`: V/V1/VD8/VND8 221→142-144 instruções, VN/VN1 338→236.
+**Ganho de velocidade: não medido, e a medida grosseira não mostra nada**: o número de disparos de timer em 300 s virtuais ficou em 2686 (antes 2683) e o quadro de fase é o mesmo; ou esses seis kernels não
+são o grosso do passo do jogo, ou o custo está em outro lugar (próximo passo: contar vértices por tipo de lista Chunk em City Escape e cronometrar por fase com o `GETUPTIMEMS` do perfil). Não feitos: VNNF, VNX, VNX1, SHV, SHVN, VI.

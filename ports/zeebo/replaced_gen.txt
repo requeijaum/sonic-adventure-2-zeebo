@@ -15,13 +15,7 @@ sdk/ninja/njCnkEasyTexture.c
 sdk/ninja/njCnkEasyTextureClip.c
 sdk/ninja/njCnkEasyVertexSHV.c
 sdk/ninja/njCnkEasyVertexSHVN.c
-sdk/ninja/njCnkEasyVertexV.c
-sdk/ninja/njCnkEasyVertexV1.c
-sdk/ninja/njCnkEasyVertexVD8.c
 sdk/ninja/njCnkEasyVertexVI.c
-sdk/ninja/njCnkEasyVertexVN.c
-sdk/ninja/njCnkEasyVertexVN1.c
-sdk/ninja/njCnkEasyVertexVND8.c
 sdk/ninja/njCnkEasyVertexVNNF.c
 sdk/ninja/njCnkEasyVertexVNX.c
 sdk/ninja/njCnkEasyVertexVNX1.c
