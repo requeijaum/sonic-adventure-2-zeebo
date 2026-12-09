@@ -35,6 +35,9 @@ def num(s):
         return -v if m.group(1) else v
     if re.fullmatch(r"-?\d+", s):
         return int(s)
+    t = re.sub(r"H'([0-9A-Fa-f]+)", lambda m: str(int(m.group(1), 16)), s)
+    if re.fullmatch(r"[\d+\-*/() ]+", t):
+        return int(eval(t, {}, {}))
     raise Skip("number " + s)
 
 
@@ -191,6 +194,8 @@ class Fn:
             m = re.fullmatch(r"(_\w+)(\+(\d+))?", a)
             if m:
                 return ("sym", m.group(1), int(m.group(3) or 0))
+            if a in self.data:
+                return ("dlabel", a)
             raise Skip("data " + a)
         if op == ".FDATA.S":
             import struct
@@ -205,7 +210,10 @@ class Fn:
                 raise Skip("fpscr state at %s" % lab)
             self.sz, self.fr = sz, fr
         elif not self.live:
-            raise Skip("label %s reached with no known state" % lab)
+            # only a branch later in the stream reaches it (a loop head after an unconditional branch): assume the
+            # usual state; that branch's note_target checks the assumption
+            self.sz, self.fr = 0, 0
+            self.state_at[lab] = (0, 0)
         self.live = True
 
     def note_target(self, lab):
@@ -215,15 +223,20 @@ class Fn:
         self.state_at[lab] = st
 
     def cname(self, lab):
-        return "L_" + lab.lstrip("?")
+        return ("L_q_" + lab[1:]) if lab.startswith("?") else ("L_" + lab)
 
     # ---- translate
-    def translate(self, snippet=False):
-        self.parse()
+    def translate(self, snippet=False, reach=None):
+        if not hasattr(self, "code"):
+            self.parse()
         code = self.code
         i = 0
         while i < len(code):
             labs, op, args = code[i]
+            if reach is not None and i not in reach:
+                self.live = False
+                i += 1
+                continue
             for lab in labs:
                 self.out.append("%s:;" % self.cname(lab))
                 self.flow_label(lab)
@@ -355,7 +368,10 @@ class Fn:
         handler = getattr(self, "op_" + op.replace(".", "_").replace("/", "_"), None)
         if handler is None:
             raise Skip("opcode " + op)
-        handler(a)
+        try:
+            handler(a)
+        except Skip as ex:
+            raise Skip("%s (in %s %s)" % (ex, op, ",".join(a)))
 
     def epilogue(self):
         ret = self.sig["ret"]
@@ -377,8 +393,8 @@ class Fn:
 
     def op_MOV_L(self, a):
         s, d = a
-        if s.startswith("#") or (s.startswith("?") and not s.startswith("@")):
-            if s.startswith("?"):
+        if s.startswith("#") or (not s.startswith("@") and not re.fullmatch(r"R\d+", s)):
+            if not s.startswith("#"):
                 v = self.pool_word(s)
             else:
                 body = s[1:]
@@ -386,6 +402,11 @@ class Fn:
                 v = ("sym", m.group(1), int(m.group(3) or 0)) if m else ("imm", num(s) & 0xFFFFFFFF)
             if v[0] == "imm":
                 self.e("%s = 0x%XU;" % (self.R(d), v[1]))
+            elif v[0] == "sym" and v[1] in getattr(self, "labels_all", ()):
+                self.e("%s = 0x%XU;" % (self.R(d), self.label_id(v[1])))
+            elif v[0] == "dlabel":
+                self.data_used.add(v[1])
+                self.e("%s = (uintptr_t)%s;" % (self.R(d), self.dname(v[1])))
             else:
                 self.e("%s = (uintptr_t)&%s + %d;" % (self.R(d), self.sym(v[1]), v[2]))
         elif s.startswith("@"):
@@ -397,6 +418,10 @@ class Fn:
             self.e("*(uint32_t *)%s = %s;" % (addr, self.R(s)))
             if step == "post":
                 self.e("r[%d] += 4;" % reg)
+
+    def label_id(self, lab):
+        """what a register holds for the address of a routine of this module: an id the dynamic call recognises"""
+        return 0x5A000000 + sorted(self.labels_all).index(lab)
 
     def sym(self, s):
         self.syms.add(s)
@@ -424,6 +449,23 @@ class Fn:
         if op == ".DATA.W":
             return (num(args[0]) + 0x8000) % 0x10000 - 0x8000
         raise Skip("pool kind " + op)
+
+    def op_MOV_B(self, a):
+        s, d = a
+        if s.startswith("@"):
+            addr, step, reg = self.mem(s)
+            if step == "pre":
+                self.e("r[%d] -= 1;" % reg)
+            self.e("%s = (uint32_t)(int32_t)*(int8_t *)%s;" % (self.R(d), addr))
+            if step == "post":
+                self.e("r[%d] += 1;" % reg)
+        else:
+            addr, step, reg = self.mem(d)
+            if step == "pre":
+                self.e("r[%d] -= 1;" % reg)
+            self.e("*(uint8_t *)%s = (uint8_t)%s;" % (addr, self.R(s)))
+            if step == "post":
+                self.e("r[%d] += 1;" % reg)
 
     def op_MOVA(self, a):
         if a[0].startswith("#"):
@@ -500,6 +542,9 @@ class Fn:
 
     def op_EXTU_B(self, a):
         self.e("%s = (uint8_t)%s;" % (self.R(a[1]), self.R(a[0])))
+
+    def op_EXTS_B(self, a):
+        self.e("%s = (uint32_t)(int32_t)(int8_t)%s;" % (self.R(a[1]), self.R(a[0])))
 
     def op_EXTU_W(self, a):
         self.e("%s = (uint16_t)%s;" % (self.R(a[1]), self.R(a[0])))
@@ -751,10 +796,548 @@ def split_sig(sig):
     return {"ret": rk, "ret_text": ret, "name": name, "params": ps, "params_text": params}
 
 
+
+# ---------------------------------------------------------------------------------------------------------------------
+# assembler modules (.src): several routines in one file, sub-routines with their own register conventions
+
+HEADER_DIRS = ["sdk/include", "src", "modules", "ports/zeebo/include"]
+_proto_cache = {}
+
+
+def find_proto(name):
+    """(ret_text, params) of a function declared in the tree's headers; params = [(kind, text)]"""
+    if name in _proto_cache:
+        return _proto_cache[name]
+    import glob
+    pat = re.compile(r"(?m)^[ \t]*((?:extern\s+|static\s+|const\s+|struct\s+|unsigned\s+)*[A-Za-z_][\w \t\*]*?)[ \t\*]+\**" + re.escape(name) +
+                     r"\s*\(([^;{)]*)\)\s*;")
+    found = None
+    for d in HEADER_DIRS:
+        for h in sorted(glob.glob(os.path.join(d, "**", "*.h"), recursive=True)):
+            try:
+                t = open(h, errors="replace").read()
+            except OSError:
+                continue
+            m = re.search(r"(?m)^[ \t]*(?:extern\s+)?([^\n;(){}=]*?)\b" + re.escape(name) + r"\s*\(([^;{)]*)\)\s*;", t)
+            if m:
+                found = m
+                break
+        if found:
+            break
+    from_c = False
+    if not found:
+        for h in sorted(glob.glob("sdk/*/*.c")):
+            try:
+                t = open(h, errors="replace").read()
+            except OSError:
+                continue
+            m = re.search(r"(?m)^([A-Za-z_][^\n;(){}=]*?)\b" + re.escape(name) + r"\s*\(([^;{)]*)\)\s*\{", t)
+            if m:
+                found = m
+                from_c = True
+                break
+    if not found:
+        _proto_cache[name] = None
+        return None
+    ret_text = found.group(1).strip()
+    full = found.group(0)
+    if "*" in full.split(name)[0]:
+        ret_text = (ret_text + " *").strip()
+    params = re.sub(r"\bregister\s+", "", found.group(2).strip())
+    sig = split_sig("%s %s(%s)" % (ret_text.replace("static", "").strip(), name, params))
+    sig["from_c"] = from_c
+    _proto_cache[name] = sig
+    return sig
+
+
+class ModFn(Fn):
+    def addr_taken(self, op, args):
+        """the symbol a MOV.L loads (an immediate symbol or a pool word naming one), or None"""
+        if op != "MOV.L" or len(args) != 2:
+            return None
+        if args[0].startswith("#_"):
+            return args[0][1:]
+        if not args[0].startswith(("@", "#")) and args[0] in self.data:
+            try:
+                v = self.pool_word(args[0])
+            except Skip:
+                return None
+            if v[0] == "sym":
+                return v[1]
+        return None
+
+    def lookback_sym(self, idx, reg):
+        """the symbol an earlier MOV.L #_sym,Rreg in the same straight run left in the register"""
+        code = self.code
+        j = idx - 1
+        while j >= 0 and idx - j <= 14:
+            labs, op, args = code[j]
+            if op == "MOV.L" and args[1] == "R%s" % reg:
+                if args[0].startswith("#"):
+                    return args[0][1:]
+                if not args[0].startswith("@") and args[0] in self.data:
+                    try:
+                        v = self.pool_word(args[0])
+                    except Skip:
+                        return None
+                    if v[0] == "sym":
+                        return v[1]
+                return None
+            if labs and j != idx - 1 and False:
+                break
+            j -= 1
+        return None
+
+    def insn(self, op, a, delay):
+        e = self.e
+        if op == "RTS":
+            self.slot(delay)
+            e("goto *_ztbl[_zpr];")
+            self.live = False
+            return
+        if op in ("BSR", "JSR"):
+            self.call(op, a, delay)
+            return
+        if op == "STS.L" and a[0] == "PR":
+            addr, step, reg = self.mem(a[1])
+            e("r[%d] -= 4; *(uint32_t *)r[%d] = _zpr;" % (reg, reg))
+            return
+        if op == "LDS.L" and a[1] == "PR":
+            addr, step, reg = self.mem(a[0])
+            e("_zpr = *(uint32_t *)r[%d]; r[%d] += 4;" % (reg, reg))
+            return
+        if op == "STS" and a[0] == "PR":
+            e("%s = _zpr;" % self.R(a[1]))
+            return
+        if op == "LDS" and a[1] == "PR":
+            e("_zpr = %s;" % self.R(a[0]))
+            return
+        Fn.insn(self, op, a, delay)
+
+    def call(self, op, a, delay):
+        e = self.e
+        if op == "BSR":
+            target = a[0]
+            if target not in self.labels_all:
+                return self.call_external(target, None, delay)
+        else:
+            m = re.fullmatch(r"@R(\d+)", a[0])
+            if not m:
+                raise Skip("JSR operand")
+            sym = self.lookback_sym(self.cur_index, m.group(1))
+            if sym is None:
+                return self.call_dynamic(m.group(1), delay)
+            target = sym
+            if target not in self.labels_all:
+                return self.call_external(target, m.group(1), delay)
+        # an internal sub-routine: PR is the index of a return label in the dispatch table
+        self.rets.append(None)
+        k = len(self.rets)
+        e("{")
+        self.slot(delay)
+        self.note_target(target)
+        e("_zpr = %d; goto %s; }" % (k, self.cname(target)))
+        e("_zret%d:;" % k)
+        self.live = True
+
+    def call_dynamic(self, reg, delay):
+        """JSR @Rn where Rn took one of several symbols earlier: pick by comparing"""
+        e = self.e
+        cands = []
+        for ci, (labs, op, args) in enumerate(self.code):
+            if getattr(self, "reach", None) is not None and ci not in self.reach:
+                continue   # another routine's code
+            if op == "MOV.L" and args[1] == "R%s" % reg:
+                sym = self.addr_taken(op, args)
+                if sym is not None and sym not in cands:
+                    cands.append(sym)
+        if not cands:
+            raise Skip("JSR target unknown")
+        self.tmp += 1
+        t = "_ztgt%d" % self.tmp
+        k = None
+        if any(c in self.labels_all for c in cands):
+            self.rets.append(None)
+            k = len(self.rets)
+        e("{ uintptr_t %s = _zr[%s];" % (t, reg))
+        self.slot(delay)
+        first = True
+        for c in cands:
+            pre = "" if first else "else "
+            if c in self.labels_all:
+                self.note_target(c)
+                e("%sif (%s == 0x%XU) { _zpr = %d; goto %s; }" % (pre, t, self.label_id(c), k, self.cname(c)))
+            else:
+                e("%sif (%s == (uintptr_t)&%s) {" % (pre, t, self.sym(c)))
+                self.call_body(c)
+                e("}")
+            first = False
+        e("else __builtin_trap(); }")
+        if k is not None:
+            e("_zret%d:;" % k)
+            self.live = True
+
+    def call_external(self, sym, reg, delay):
+        e = self.e
+        e("{")
+        self.slot(delay)
+        self.call_body(sym)
+        e("}")
+
+    def call_body(self, sym):
+        e = self.e
+        name = sym[1:]
+        sig = find_proto(name)
+        if sig is None:
+            raise Skip("no prototype for " + name)
+        if True:
+            # declared here with register-sized types (the ABI is the same); no tree header is included
+            gp = ", ".join("float" if k == "f" else "uintptr_t" for k, _ in sig["params"]) or "void"
+            gr = "void" if sig["ret"] == "void" else "float" if sig["ret"] == "float" else "uintptr_t"
+            self.decls.add("extern %s %s(%s);" % (gr, name, gp))
+        args = []
+        ni = 0
+        nf = 0
+        for kind, text in sig["params"]:
+            if kind == "f":
+                args.append("_zf%d[%d]" % (self.fr, 4 + nf))
+                nf += 1
+            else:
+                ptype = re.sub(r"\b(\w+)\s*(\[.*\])?\s*$", "", text).strip() or "uintptr_t"
+                if "[" in text:
+                    ptype += " *"
+                ptype = "uintptr_t"
+                args.append("(%s)_zr[%d]" % (ptype, 4 + ni))
+                ni += 1
+        call = "%s(%s)" % (name, ", ".join(args))
+        rk = sig["ret"]
+        if rk == "void":
+            e("%s;" % call)
+        elif rk == "float":
+            e("_zf%d[0] = %s;" % (self.fr, call))
+        else:
+            e("_zr[0] = (uintptr_t)%s;" % call)
+
+
+def prep_src(text):
+    """lines with ; comments gone and the .EQU names replaced by their values; (lines, exports, entries' comments)"""
+    equ = {}
+    out = []
+    lines = text.splitlines()
+    comments = {}
+    last_comment = []
+    for raw in lines:
+        c = raw.split(";", 1)
+        code = c[0].rstrip()
+        com = c[1].strip() if len(c) > 1 else ""
+        if not code.strip():
+            if com:
+                last_comment.append(com)
+            continue
+        m = re.match(r"^(\w+):\s*\.EQU\s+(.*)$", code.strip())
+        if m:
+            v = m.group(2).strip()
+            v = re.sub(r"H'([0-9A-Fa-f]+)", lambda x: str(int(x.group(1), 16)), v)
+            for k2, v2 in equ.items():
+                v = re.sub(r"\b%s\b" % re.escape(k2), str(v2), v)
+            equ[m.group(1)] = int(eval(v, {}, {}))
+            last_comment = []
+            continue
+        mm = re.match(r"^(\??\w+):", code.strip())
+        if mm:
+            comments[mm.group(1)] = list(last_comment)
+        last_comment = []
+        out.append(code)
+    names = sorted(equ, key=len, reverse=True)
+    res = []
+    for l in out:
+        head, sep, rest = l.lstrip().partition(" ")
+        if head.startswith(".") and rest:
+            body = rest
+            for k in names:
+                body = re.sub(r"(?<![\w?.'])%s(?![\w:'])" % re.escape(k), str(equ[k]), body)
+            l = "        %s %s" % (head, body)
+        elif not l.lstrip().startswith("."):
+            for k in names:
+                l = re.sub(r"(?<![\w?.])%s(?![\w:])" % re.escape(k), str(equ[k]), l)
+        res.append(l)
+    # a label that starts with ? is local to the code between two global labels: the same name repeats from routine to
+    # routine. give each its scope's name
+    scoped = []
+    scope = ""
+    for l in res:
+        m = re.match(r"^(\w+):", l.strip())
+        if m:
+            scope = m.group(1)
+        scoped.append(re.sub(r"\?(\w+)", lambda mm: "?%s__%s" % (mm.group(1), scope), l))
+    return scoped, comments
+
+
+def convert_src(path, outdir):
+    text = open(path).read()
+    lines, comments = prep_src(text)
+    exports = [re.match(r"\s*\.EXPORT\s+(\S+)", l).group(1) for l in lines if re.match(r"\s*\.EXPORT\s+", l)]
+    skipped = []
+    funcs = []
+    for ex in exports:
+        # the C declaration in the comment above the label
+        proto = None
+        coms = comments.get(ex, [])
+        for k in range(len(coms) - 1, -1, -1):
+            if re.search(r"\b%s\s*\(" % re.escape(ex[1:]), coms[k]):
+                joined = " ".join(coms[k:])
+                m = re.match(r"(.*?\))", joined)
+                proto = (m.group(1) if m else joined).rstrip(";")
+                break
+        if proto is None:
+            sig = find_proto(ex[1:])
+            if sig is None:
+                skipped.append((ex, "no C declaration"))
+                continue
+            proto = "%s %s(%s)" % (sig["ret_text"], sig["name"], sig["params_text"])
+        try:
+            funcs.append(gen_module_function(ex, proto, lines))
+        except Skip as e:
+            skipped.append((ex, str(e)))
+    if not funcs:
+        return 0, skipped
+    if skipped:
+        return 0, skipped
+    out = PRELUDE + "/* the routines are declared with register-sized types: the callers' headers give the real ones, and the calls\n * are the same on the ARM */\n\n" + "\n".join(funcs)
+    os.makedirs(outdir, exist_ok=True)
+    open(os.path.join(outdir, os.path.basename(path)[:-4] + "_src.c"), "w").write(out)
+    return len(funcs), skipped
+
+
+def reach_from(f, entry_label):
+    code = f.code
+    index = {}
+    for i, (labs, op, args) in enumerate(code):
+        for lab in labs:
+            index[lab] = i
+    f.labels_all = set(index)
+    if entry_label not in index:
+        raise Skip("entry label missing")
+    seen = set()
+    work = [index[entry_label]]
+    while work:
+        i = work.pop()
+        while i < len(code) and i not in seen:
+            seen.add(i)
+            labs, op, args = code[i]
+            if op is None:
+                i += 1
+                continue
+            slot_i = None
+            if op in ("BRA", "BF/S", "BT/S", "JSR", "RTS", "JMP", "BRAF", "BSR"):
+                slot_i = i + 1
+                seen.add(slot_i)
+            tsym = f.addr_taken(op, args)
+            if tsym in index:
+                work.append(index[tsym])   # a routine whose address is taken (a dynamic JSR may reach it)
+            if op in ("BRA", "BF", "BT", "BF/S", "BT/S", "BSR"):
+                if args[0] in index:
+                    work.append(index[args[0]])
+            if op == "JSR":
+                m = re.fullmatch(r"@R(\d+)", args[0])
+                f.cur_index = i
+                sym = f.lookback_sym(i, m.group(1)) if m else None
+                if sym in index:
+                    work.append(index[sym])
+            if op in ("BRA", "RTS", "JMP", "BRAF"):
+                break
+            i = (slot_i + 1) if slot_i is not None else i + 1
+    return seen
+
+
+def compute_states(f, entry_label):
+    """the (SZ, FR) at every label, by walking the flow graph from the entry (a loop head can sit after an unconditional
+    branch, so a linear pass does not know its state)"""
+    code = f.code
+    index = {}
+    for i, (labs, op, args) in enumerate(code):
+        for lab in labs:
+            index[lab] = i
+    states = {}
+    start = index[entry_label]
+    work = [(start, (0, 0))]
+    visited = {}
+
+    def eff(op, st):
+        if op == "FSCHG":
+            return (st[0] ^ 1, st[1])
+        if op == "FRCHG":
+            return (st[0], st[1] ^ 1)
+        return st
+
+    while work:
+        i, st = work.pop()
+        while i < len(code):
+            if visited.get(i) is not None:
+                if visited[i] != st:
+                    raise Skip("two FPSCR states reach instruction %d" % i)
+                break
+            visited[i] = st
+            labs, op, args = code[i]
+            for lab in labs:
+                states[lab] = st
+            if op is None:
+                i += 1
+                continue
+            if op in ("BRA", "BF", "BT", "BF/S", "BT/S", "BSR", "JSR", "RTS", "JMP", "BRAF"):
+                slot = op not in ("BF", "BT")
+                st2 = st
+                if slot:
+                    visited[i + 1] = st
+                    st2 = eff(code[i + 1][1], st)
+                tgt = None
+                if op in ("BRA", "BF", "BT", "BF/S", "BT/S", "BSR") and args[0] in index:
+                    tgt = args[0]
+                elif op == "JSR":
+                    m = re.fullmatch(r"@R(\d+)", args[0])
+                    f.cur_index = i
+                    sym = f.lookback_sym(i, m.group(1)) if m else None
+                    if sym in index:
+                        tgt = sym
+                if tgt is not None:
+                    work.append((index[tgt], st2))
+                if op in ("BRA", "RTS", "JMP", "BRAF"):
+                    break
+                st = st2
+                i = i + 2 if slot else i + 1
+                continue
+            tsym = f.addr_taken(op, args)
+            if tsym in index:
+                work.append((index[tsym], st))
+            st = eff(op, st)
+            i += 1
+    return states
+
+
+def gen_module_function(entry, proto, lines):
+    sig = split_sig(proto)
+    sig["ret_text"] = "void" if sig["ret"] == "void" else "float" if sig["ret"] == "float" else "uintptr_t"
+    f = ModFn(entry, sig, lines)
+    f.syms = set()
+    f.data_used = set()
+    f.uses_call = False
+    f.rets = []
+    f.decls = set()
+    f.parse()
+    # in a module every label is local: a routine's name is a label too
+    f.sz = f.fr = 0
+    elabel = entry
+    reach = reach_from(f, elabel)
+    f.reach = reach
+    f.state_at.update(compute_states(f, elabel))
+    f.state_at[elabel] = (0, 0)
+    f.live = False
+    # translate, tracking the instruction's index for the call lookback
+    orig_insn = f.insn
+
+    def insn_with_index(op, a, delay, _o=orig_insn):
+        return _o(op, a, delay)
+    code = f.code
+    # Fn.translate walks the list; give ModFn the index of the instruction being translated
+    walk = f.translate.__func__
+
+    class Walk(ModFn):
+        pass
+
+    body = translate_with_index(f, reach)
+    ints = [p for p in sig["params"] if p[0] == "i"]
+    flts = [p for p in sig["params"] if p[0] == "f"]
+    if len(ints) > 4 or len(flts) > 8:
+        raise Skip("arguments on the stack")
+    out = []
+    for s_ in sorted(f.syms):
+        out.append("extern char zsym%s[] __asm__(\"%s\");" % (s_, s_[1:]))
+    for d in sorted(f.decls):
+        out.append(d)
+    gen_ret = "void" if sig["ret"] == "void" else "float" if sig["ret"] == "float" else "uintptr_t"
+    gen_params = []
+    for kind, text in sig["params"]:
+        nm = re.findall(r"(\w+)\s*(?:\[.*\])?$", text)[0]
+        gen_params.append(("float " if kind == "f" else "uintptr_t ") + nm)
+    out.append("%s %s(%s)" % (gen_ret, sig["name"], ", ".join(gen_params) or "void"))
+    out.append("{")
+    for lab in sorted(f.data_used):
+        words = []
+        for op, args in f.data[lab]:
+            if op == ".DATA.L":
+                words.append("0x%XU" % (num(args[0]) & 0xFFFFFFFF))
+            elif op == ".FDATA.S":
+                import struct
+                words.append("0x%XU" % struct.unpack("<I", struct.pack("<f", fnum(args[0])))[0])
+            else:
+                raise Skip("data kind " + op)
+        out.append("    static const uint32_t %s[] = {%s};" % (f.dname(lab), ", ".join(words)))
+    out.append("    uintptr_t _zr[16] = {0};")
+    out.append("    float _zf0[16] = {0}, _zf1[16];")
+    out.append("    zasm_fpul_t _zfpul = {0};")
+    out.append("    uint32_t _zmacl = 0;")
+    out.append("    int _zT = 0;")
+    out.append("    uint32_t _zpr = 0;")
+    out.append("    uint32_t _zstk[96];")
+    out.append("    (void)_zmacl; (void)_zstk;")
+    tbl = ["&&_zexit"] + ["&&_zret%d" % (k + 1) for k in range(len(f.rets))]
+    out.append("    static void *const _ztbl[] = {%s};" % ", ".join(tbl))
+    out.append("    zasm_xmtrx_load(_zf1);")
+    for k, p in enumerate(ints):
+        nm = re.findall(r"(\w+)\s*(?:\[.*\])?$", p[1])[0]
+        out.append("    _zr[%d] = (uintptr_t)%s;" % (4 + k, nm))
+    for k, p in enumerate(flts):
+        nm = re.findall(r"(\w+)\s*$", p[1])[0]
+        out.append("    _zf0[%d] = %s;" % (4 + k, nm))
+    out.append("    _zr[15] = (uintptr_t)(_zstk + 96);")
+    out.append("    goto %s;" % f.cname(elabel))
+    out += body
+    out.append("_zexit:;")
+    ep = Fn.epilogue
+    saved = f.out
+    f.out = []
+    ep(f)
+    out += f.out
+    f.out = saved
+    out.append("}")
+    return "\n".join(out) + "\n"
+
+
+def translate_with_index(f, reach):
+    """Fn.translate with f.cur_index kept current (the JSR lookback needs it)"""
+    code = f.code
+    i = 0
+    while i < len(code):
+        labs, op, args = code[i]
+        if i not in reach:
+            f.live = False
+            i += 1
+            continue
+        for lab in labs:
+            f.out.append("%s:;" % f.cname(lab))
+            f.flow_label(lab)
+        if op is None:
+            i += 1
+            continue
+        delay = None
+        f.cur_index = i
+        if op in ("BRA", "BF/S", "BT/S", "JSR", "RTS", "JMP", "BRAF", "BSR"):
+            if i + 1 >= len(code):
+                raise Skip("branch at the end")
+            delay = code[i + 1][1:]
+            if code[i + 1][0]:
+                if op not in ("BRA", "BF/S", "BT/S"):
+                    raise Skip("labelled delay slot of " + op)
+            else:
+                i += 1
+        f.insn(op, args, delay)
+        i += 1
+    return f.out
+
+
 PRELUDE = r"""/* Generated by tools/zeebo/asm2c.py from the SH-4 assembly of this file: do not edit. The registers of the SH-4 are
  * locals (r, f0 and f1 for the two banks of floats, fpul, T, macl), the delay slots run before their branch, and XMTRX
  * is the back bank, copied in from the shared one on entry and out on exit. */
-#include <math.h>
 #include <stdint.h>
 #include <sh4zam/shz_xmtrx.h>
 #include "zasm.h"
@@ -892,6 +1475,9 @@ if __name__ == "__main__":
         import glob
         args = [f for f in sorted(glob.glob("sdk/ninja/*.c"))
                 if not os.path.exists(os.path.join("ports/zeebo/src", os.path.basename(f)))]
+        args += [f for f in sorted(glob.glob("sdk/ninja/*.src")) if not any(x in f for x in ("kmasm", "njMem.src", "njTexMemCopy"))]
+        # kmasm: Kamui's FPSCR callback. njMem (njMemCopy8/16/32 are memcpy shims in sdk_shims_zeebo.c; njMemCopySQ and
+        # njTexMemCopy move data through the SH-4's store queues to the PVR's memory: the port's textures go through GL)
     if outdir == "ports/zeebo/src/gen" and os.path.isdir(outdir):
         for f in os.listdir(outdir):   # a file that no longer translates must not stay behind
             if f.endswith(".c"):
@@ -899,6 +1485,13 @@ if __name__ == "__main__":
     ok = 0
     written = []
     for p in args:
+        if p.endswith(".src"):
+            n, sk = convert_src(p, outdir)
+            if sk or n == 0:
+                print("%-50s %d  %s" % (p, n, "; ".join("%s: %s" % x for x in sk)))
+            else:
+                ok += 1
+            continue
         n, sk = convert_file(p, outdir)
         if n > 0 and not sk:
             written.append(p)

@@ -151,3 +151,17 @@ gerados. Resultado: 81 arquivos gerados em `src/gen` (mais 8 com corpo à mão);
 `engine/dc/xmtrx.c`, `kmcopy_kamui_lib.c`, quatro arquivos de SDK de cache/interrupção/Sofdec), nenhuma de desenho. Faltam no link 6
 símbolos do Ninja que não são `#pragma inline_asm` e sim arquivos `.src` em assembler (`njDirectDraw*.src`, `njSprite.src`,
 `njDirectPointLoops.src`, `njLine3DKernels.src`, `njMem.src`, `njTexMemCopy.src`, `kmasm_kamui_lib.src`).
+
+**Módulos `.src` (assembler) do Ninja:** `asm2c.py` agora também lê `sdk/ninja/*.src` (`njDirectDraw`, `njDirectDrawClip`,
+`njDirectPointLoops`, `njLine3DKernels`, `njSprite`): `.EQU` substituídos, rótulos locais `?x` com o escopo entre dois rótulos
+globais (o mesmo nome repete de rotina em rotina), um C por rotina exportada com o código alcançável a partir dela, sub-rotinas
+internas (`BSR`, `JSR` para rótulo do módulo) com PR emulado por uma tabela de endereços de rótulos (`goto *`), `JSR` externo
+resolvido pelo protótipo (de cabeçalho ou da definição em C) e `JSR @Rn` com vários destinos possíveis por comparação. Os arquivos
+gerados (`src/gen/*_src.c`) não incluem cabeçalhos da árvore: declaram tudo com tipos do tamanho de registrador (a ABI no ARM é
+a mesma). Fora: `kmasm_kamui_lib.src` (callback de FPSCR do Kamui), `njMem.src` (`njMemCopy8/16/32/SQ` são `memcpy` em
+`sdk_shims_zeebo.c`) e `njTexMemCopy.src` (cópia por store queue para a memória do PVR: as texturas do port vão por GL).
+**Sem oráculo de função para os `.src`**: só compilam para ARM.
+
+Com isso o censo de link do residente não tem mais símbolo do jogo faltando: sobram só os 26 de libgcc (resolvidos no link final)
+e os 3 de `zeebo_file_*` (em `platform/zfile_zeebo.c`, que o censo não linka). Censo de ARM: 7 falhas (`engine/dc/crash.c`,
+`engine/dc/xmtrx.c`, `kmcopy_kamui_lib.c` e quatro arquivos de SDK de cache/interrupção/Sofdec).

@@ -148,3 +148,9 @@ void njMemCopy32(void *dst, const void *src, Sint32 num)
 {
     memcpy(dst, src, (size_t)num * 32);
 }
+
+/* njMemCopySQ: num blocks of 32 bytes through the store queues (ninja.h). no store queues here: a copy */
+void njMemCopySQ(void *dst, const void *src, Sint32 num)
+{
+    memcpy(dst, src, (size_t)num * 32);
+}
