@@ -43,3 +43,9 @@ sdk/ninja/njCnkEasyVertexVD8.c
 sdk/ninja/njCnkEasyVertexVN.c
 sdk/ninja/njCnkEasyVertexVN1.c
 sdk/ninja/njCnkEasyVertexVND8.c
+sdk/ninja/njCnkSimpleVertexVD8.c
+sdk/ninja/njCnkSimpleVertexVN.c
+sdk/ninja/njCnkSimpleVertexVN1.c
+sdk/ninja/njCnkSimpleVertexVND8.c
+sdk/ninja/njCnkSimpleVertexVNNF.c
+sdk/ninja/njCnkSimpleTexture.c

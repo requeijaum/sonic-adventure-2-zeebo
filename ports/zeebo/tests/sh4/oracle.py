@@ -20,6 +20,7 @@ sides start from the same bits. The harness clears SR.BL first: qemu resets the 
 import argparse
 import os
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -30,11 +31,13 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 
 def header(path):
     text = open(path).read()
-    meta = {"sh4": [], "zeebo": [], "ulps": "0", "aunits": "0"}
+    meta = {"sh4": [], "zeebo": [], "ulps": "0", "aunits": "0", "tag": []}
     for key in meta:
         for m in re.finditer(r"^ \* %s:\s*(.+?)\s*(?:\*/)?$" % key, text, re.M):
             if key in ("ulps", "aunits"):
                 meta[key] = m.group(1)
+            elif key == "tag":
+                meta[key].append(m.group(1))
             else:
                 meta[key] += m.group(1).split()
     return meta
@@ -99,6 +102,12 @@ def main():
         print("SH-4 side did not finish; got %d lines:\n%s" % (len(sh4), "\n".join(sh4[-5:])))
         return 2
     tol = int(meta["ulps"].split()[0])
+    # " * tag: f_name ulps=N abs=X": a float tag with its own ulps allowance, or one that also passes where the values are within
+    # X of each other (a sum that cancels to near 0 has no meaningful ulps; X is an allowance of the terms' size)
+    over = {}
+    for spec in meta["tag"]:
+        w = spec.split()
+        over[w[0]] = dict(kv.split("=") for kv in w[1:])
     bad = 0
     if len(host) != len(sh4):
         print("line counts differ: host %d, sh4 %d" % (len(host), len(sh4)))
@@ -110,9 +119,17 @@ def main():
             continue
         if h.split()[0].startswith("f_"):
             worst = max(worst, ulps(int(h.split()[1], 16), int(s.split()[1], 16)))
+        if len(h.split()) != 2 or len(s.split()) != 2:   # a stream that lost step with the other (one side's "DONE" line)
+            bad += 1
+            continue
         ht, hv = h.split()
         st, sv = s.split()
-        ok = ht == st and ht.startswith("f_") and ulps(int(hv, 16), int(sv, 16)) <= tol
+        ot = over.get(ht, {})
+        ok = ht == st and ht.startswith("f_") and ulps(int(hv, 16), int(sv, 16)) <= int(ot.get("ulps", tol))
+        if not ok and ht == st and "abs" in ot:
+            fh = struct.unpack("<f", struct.pack("<I", int(hv, 16)))[0]
+            fs = struct.unpack("<f", struct.pack("<I", int(sv, 16)))[0]
+            ok = abs(fh - fs) <= float(ot["abs"])
         if ht == st and ht.startswith("a_"):
             ok = abs(sx(int(hv, 16)) - sx(int(sv, 16))) <= int(meta["aunits"].split()[0])
         if not ok:

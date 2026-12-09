@@ -39,7 +39,6 @@ sdk/ninja/njCnkSimplePolygonEnv.c
 sdk/ninja/njCnkSimplePolygonEnvClip.c
 sdk/ninja/njCnkSimplePolygonEnvDb.c
 sdk/ninja/njCnkSimplePolygonEnvDbClip.c
-sdk/ninja/njCnkSimpleTexture.c
 sdk/ninja/njCnkSimpleTextureClip.c
 sdk/ninja/njCnkSimpleTextureD8.c
 sdk/ninja/njCnkSimpleTextureD8Env.c
@@ -51,15 +50,8 @@ sdk/ninja/njCnkSimpleTextureEnvDb.c
 sdk/ninja/njCnkSimpleTextureEnvDbClip.c
 sdk/ninja/njCnkSimpleVertexSHV.c
 sdk/ninja/njCnkSimpleVertexSHVN.c
-sdk/ninja/njCnkSimpleVertexV.c
-sdk/ninja/njCnkSimpleVertexV1.c
-sdk/ninja/njCnkSimpleVertexVD8.c
 sdk/ninja/njCnkSimpleVertexVI.c
-sdk/ninja/njCnkSimpleVertexVN.c
-sdk/ninja/njCnkSimpleVertexVN1.c
-sdk/ninja/njCnkSimpleVertexVND8.c
 sdk/ninja/njCnkSimpleVertexVNI.c
-sdk/ninja/njCnkSimpleVertexVNNF.c
 sdk/ninja/njCnkSimpleVertexVNS4.c
 sdk/ninja/njCnkSimpleVertexVNS5.c
 sdk/ninja/njCnkSimpleVertexVNX.c
