@@ -352,3 +352,10 @@ título (o jogo carrega `stg13` sozinho depois de um tempo). Para apertar Start 
 `sa2z_key_bits` mapeia em Start); `select` vira A. Com Start entregue (`SA2G pad press 8`), o título escurece (fade) e os arquivos de menu carregam
 (`storyMain`, `newMenu`, `fileSelect`, `screenEffect`), mas até 2400 quadros (71 s virtuais) o menu não aparece: o título fica escurecido.
 Esse é o próximo bloqueio, antes do 3D da fase.
+
+**Menu principal visível (ordem das listas translúcidas).** Depois do Start o título passa por `STEP_CARD_WARNING` (sem cartão: `save_warning_create`) e o `A` (`select`)
+o dispensa; o menu abre. Os rótulos não apareciam: a textura `04079100` (ARGB1555 linear, 256x32, "Single player mode") decodifica certo (quadro cheio
+com `SA2Z_DEBUG_TEX`), mas o jogo conta com a **ordenação automática da lista translúcida do TA** (mais longe primeiro, pelo 1/w) e o renderizador desenhava na ordem
+de envio, de modo que os painéis grandes cobriam os rótulos. Agora cada lote guarda o maior 1/w e o desenho põe os lotes opacos/punch como vieram e os
+translúcidos do mais longe ao mais perto (empate: ordem de envio). Resultado medido por visão: "1P PLAY", "EXTRA", "OPTIONS", "HOME PAGE" e a legenda "Single player mode"
+legíveis. Provável efeito também nos dígitos do HUD. Falta: teste de profundidade para o opaco (3D), que usa o Z-buffer do TA.

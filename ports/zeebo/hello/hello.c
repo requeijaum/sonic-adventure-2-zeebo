@@ -40,6 +40,7 @@ void zeebo_egl_resized(int w, int h)
 /* a Gouraud triangle that turns, and a textured quad: the two things a Chunk model's vertices become */
 unsigned zeebo_ta_vertices(const float **pos, const unsigned char **rgba);
 unsigned zeebo_ta_batch_count(void);
+float zeebo_ta_batch_z(unsigned i);
 void zeebo_ta_batch(unsigned i, unsigned *isp, unsigned *tsp, unsigned *tex, unsigned *list_no, unsigned *first, unsigned *count);
 int zeebo_ta_decode(unsigned tex, unsigned tsp, unsigned char *out, int *w, int *h, unsigned *sum);
 extern unsigned zeebo_ta_frames;
@@ -138,13 +139,71 @@ static int sa2z_draw_game(void)
     glDisable(GL_CULL_FACE);
     glEnableClientState(GL_VERTEX_ARRAY);
     glEnableClientState(GL_COLOR_ARRAY);
+#ifdef SA2Z_DEBUG_TEX
+    /* debugging aid: the texture word SA2Z_DEBUG_TEX, when a batch uses it, over the whole screen */
+    for (k = 0; k < nb && zeebo_ta_frames > 2200; k++) {
+        unsigned isp, tsp, tex, list_no, first, count;
+
+        zeebo_ta_batch(k, &isp, &tsp, &tex, &list_no, &first, &count);
+        if (tex == (unsigned)SA2Z_DEBUG_TEX) {
+            static const GLfloat q[] = {0, 0, 0, 0, 640, 0, 1, 0, 0, 480, 0, 1, 640, 480, 1, 1};
+            GLuint id = sa2z_texture(tex, tsp);
+
+            glDisable(GL_BLEND);
+            glDisableClientState(GL_COLOR_ARRAY);
+            glColor4f(1, 1, 1, 1);
+            glEnable(GL_TEXTURE_2D);
+            glBindTexture(GL_TEXTURE_2D, id);
+            glTexEnvx(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+            glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+            glVertexPointer(2, GL_FLOAT, 4 * sizeof(float), q);
+            glTexCoordPointer(2, GL_FLOAT, 4 * sizeof(float), q + 2);
+            glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+            return 1;
+        }
+    }
+#endif
     glVertexPointer(2, GL_FLOAT, 4 * sizeof(float), pos);
     glColorPointer(4, GL_UNSIGNED_BYTE, 0, rgba);
     glTexCoordPointer(2, GL_FLOAT, 4 * sizeof(float), pos + 2);
-    for (k = 0; k < nb; k++) {
+    /* the order: opaque and punch-through batches as submitted, then the translucent ones far to near (the TA sorts them), ties in
+     * submission order */
+    static unsigned short order[4096];
+    unsigned m = 0, oi, oj;
+
+    for (k = 0; k < nb && m < 4096; k++) {
+        unsigned isp0, tsp0, tex0, list0, first0, count0;
+
+        zeebo_ta_batch(k, &isp0, &tsp0, &tex0, &list0, &first0, &count0);
+        if (list0 == 0 || list0 == 4) {
+            order[m++] = (unsigned short)k;
+        }
+    }
+    for (k = 0; k < nb && m < 4096; k++) {
+        unsigned isp0, tsp0, tex0, list0, first0, count0;
+
+        zeebo_ta_batch(k, &isp0, &tsp0, &tex0, &list0, &first0, &count0);
+        if (list0 != 0 && list0 != 4) {
+            oi = m++;
+            while (oi > 0 && zeebo_ta_batch_z(order[oi - 1]) > zeebo_ta_batch_z((unsigned)k) && order[oi - 1] >= 0) {
+                unsigned a0, b0, c0, d0, e0, f0;
+
+                zeebo_ta_batch(order[oi - 1], &a0, &b0, &c0, &d0, &e0, &f0);
+                if (d0 == 0 || d0 == 4) {
+                    break;
+                }
+                order[oi] = order[oi - 1];
+                oi--;
+            }
+            order[oi] = (unsigned short)k;
+        }
+    }
+    (void)oj;
+    for (oi = 0; oi < m; oi++) {
         unsigned isp, tsp, tex, list_no, first, count;
         GLuint id = 0;
 
+        k = order[oi];
         zeebo_ta_batch(k, &isp, &tsp, &tex, &list_no, &first, &count);
         if (count == 0 || first + count > n) {
             continue;

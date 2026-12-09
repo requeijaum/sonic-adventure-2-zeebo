@@ -24,6 +24,7 @@ struct ta_batch {
     unsigned ctl;
     unsigned list;
     unsigned first, count;
+    float zmax; /* the nearest vertex (1/w, larger is nearer): translucent batches draw far to near, as the TA's auto-sort does */
 };
 
 static float ta_pos[TA_MAX_VERTS][4]; /* x, y, u, v */
@@ -58,7 +59,7 @@ static unsigned char byte01(float v)
 }
 
 struct sv {
-    float x, y, u, v;
+    float x, y, z, u, v;
     unsigned char c[4];
 };
 
@@ -83,6 +84,9 @@ static void put(const struct sv *s)
         ta_rgba[ta_count][3] = s->c[3];
         ta_count++;
         ta_batches[ta_nbatches - 1].count++;
+        if (s->z > ta_batches[ta_nbatches - 1].zmax) {
+            ta_batches[ta_nbatches - 1].zmax = s->z;
+        }
     }
 }
 
@@ -100,6 +104,7 @@ static void begin_batch(unsigned isp, unsigned tsp, unsigned tex, unsigned list)
         b->list = list;
         b->first = ta_count;
         b->count = 0;
+        b->zmax = -1.0e30F;
     }
 }
 
@@ -192,6 +197,7 @@ static void list(const unsigned *w, unsigned n, unsigned list_no)
                 a.c[3] = b.c[3] = c.c[3] = d.c[3] = face[3];
                 a.x = f(w[pos + 1]);
                 a.y = f(w[pos + 2]);
+                a.z = b.z = c.z = d.z = f(w[pos + 3]);
                 b.x = f(w[pos + 4]);
                 b.y = f(w[pos + 5]);
                 c.x = f(w[pos + 7]);
@@ -243,6 +249,7 @@ static void list(const unsigned *w, unsigned n, unsigned list_no)
             if (ns < 256) {
                 s.x = f(w[pos + 1]);
                 s.y = f(w[pos + 2]);
+                s.z = f(w[pos + 3]);
                 strip[ns++] = s;
             }
             if (ctl & 0x10000000) {
@@ -370,7 +377,19 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
         }
     }
     zeebo_ta_frames++;
-    if (zeebo_ta_frames == 1700) {
+    if (zeebo_ta_frames == 2250) {
+        unsigned qi;
+
+        zeebo_note("SA2G batch sequence, count", ta_nbatches);
+        for (qi = 0; qi < ta_nbatches && qi < 60; qi++) {
+            zeebo_note("Q list", ta_batches[qi].list);
+            zeebo_note("  tex", ta_batches[qi].tex);
+            zeebo_note("  tsp", ta_batches[qi].tsp);
+            zeebo_note("  n", ta_batches[qi].count);
+            zeebo_note("  rgba0", (unsigned)ta_rgba[ta_batches[qi].first][0] << 24 | (unsigned)ta_rgba[ta_batches[qi].first][1] << 16 | (unsigned)ta_rgba[ta_batches[qi].first][2] << 8 | ta_rgba[ta_batches[qi].first][3]);
+        }
+    }
+    if (zeebo_ta_frames == 2250) {
         unsigned bi, bj;
 
         for (bi = 0; bi < ta_nbatches; bi++) {
@@ -380,6 +399,17 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
                 zeebo_note("SA2G used tex", ta_batches[bi].tex);
                 zeebo_note("  tsp", ta_batches[bi].tsp);
                 zeebo_note("  verts", ta_batches[bi].count);
+                if (ta_batches[bi].tex == 0x4079100u) {
+                    unsigned fv = ta_batches[bi].first, vv;
+
+                    for (vv = 0; vv < 6; vv++) {
+                        zeebo_note("   x*16", (unsigned)(int)(ta_pos[fv + vv][0] * 16.0f));
+                        zeebo_note("   y*16", (unsigned)(int)(ta_pos[fv + vv][1] * 16.0f));
+                        zeebo_note("   u*256", (unsigned)(int)(ta_pos[fv + vv][2] * 256.0f));
+                        zeebo_note("   v*256", (unsigned)(int)(ta_pos[fv + vv][3] * 256.0f));
+                        zeebo_note("   rgba", (unsigned)ta_rgba[fv + vv][0] << 24 | (unsigned)ta_rgba[fv + vv][1] << 16 | (unsigned)ta_rgba[fv + vv][2] << 8 | ta_rgba[fv + vv][3]);
+                    }
+                }
             }
             if (!ta_batches[bi].tex && bi % 7 == 0 && bi < 140) {
                 zeebo_note("SA2G flat batch ctl", ta_batches[bi].ctl);
@@ -412,6 +442,11 @@ unsigned zeebo_ta_vertices(const float **pos, const unsigned char **rgba)
 unsigned zeebo_ta_batch_count(void)
 {
     return ta_nbatches;
+}
+
+float zeebo_ta_batch_z(unsigned i)
+{
+    return ta_batches[i].zmax;
 }
 
 void zeebo_ta_batch(unsigned i, unsigned *isp, unsigned *tsp, unsigned *tex, unsigned *list_no, unsigned *first, unsigned *count)
