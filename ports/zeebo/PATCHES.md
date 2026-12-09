@@ -430,3 +430,10 @@ sem `_zr/_zf0` zerados nem cópia do XMTRX, luz girada uma vez por chamada) no l
 Todos os 12 casos do oráculo passam, mas só rodando um de cada vez (rodadas paralelas dividem `/tmp/sh4oracle` no ryzen). ARM, `-Os`: V/V1/VD8/VND8 221→142-144 instruções, VN/VN1 338→236.
 **Ganho de velocidade: não medido, e a medida grosseira não mostra nada**: o número de disparos de timer em 300 s virtuais ficou em 2686 (antes 2683) e o quadro de fase é o mesmo; ou esses seis kernels não
 são o grosso do passo do jogo, ou o custo está em outro lugar (próximo passo: contar vértices por tipo de lista Chunk em City Escape e cronometrar por fase com o `GETUPTIMEMS` do perfil). Não feitos: VNNF, VNX, VNX1, SHV, SHVN, VI.
+
+**Perfil real da fase (amostragem de PC no zeebx, build à parte).** 114 G instruções amostradas em modo 5 (31-300 s virtuais; JIT em fatias de ~1000 instruções, PC e LR por parada; ferramenta e
+simbolizador em `~/.hermes/cache/scratch/sub_prof/`, patch `pcprof.patch` para `zeebx-emu-copytex`, não comitado). **Soft-float de libgcc = 81% das instruções**: `__aeabi_fadd` 26,8%, `__mulsf3` 24,3%, `__divsf3` 15,6%,
+`__nesf2` 5,6%, comparações ~7%; `zeebo_ta_decode` 9,0% (decodificação de textura para o hash/cache), `list` 2,6%, `sa2z_tick` 2,3%, `sqrtf` 1,6%, `put` 1,3%. Quem chama o soft-float (LR):
+`njDirectDrawD8` 27,9 M das 91,6 M de amostras, `sqrtf` 26,8 M, `njDirectDrawD8Clip` 4,2 M, `put` 2,9 M, `njCnkSimpleVertexVN` 2,8 M; os kernels Chunk Easy ficam em 0,13% (por isso a troca anterior não rendeu).
+Alvos: o desenho direct (`njDirectDraw*` do land da fase: `world_land_draw_entries`), `sqrtf`/FSRRA, `zeebo_ta_decode`. Ressalvas: o JIT só para em fim de bloco (viés para entradas de helper); a contraprova com o interpretador foi só
+em outra janela (carga); não confirmei qual fase é; só instruções, sem o custo do GL no host.
