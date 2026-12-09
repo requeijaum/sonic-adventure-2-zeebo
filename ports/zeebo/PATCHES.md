@@ -16,6 +16,15 @@ Guardas na árvore (cada uma comenta o arquivo que tem o corpo):
 |---|---|---|
 | `src/system/vector.c` | `vector_dot_from`, `vector_distance` (`#pragma asm`) | `vector_zeebo.c` |
 | `src/collision/polygon.c` | `polygon_distance2_fipr` (`#pragma inline_asm`) | `polygon_zeebo.c` |
+| `modules/shared/vertex_colors.c` | `vlist_copy_shaded`, `vlist_shade`, `point_midpoint` (`#pragma asm`) | `vertex_colors_zeebo.c` |
+| `src/system/cache.c` | `cache_empty` (operand-cache flush, a no-op here), `matrix_load_parent` | `cache_zeebo.c` |
 
 Os corpos são lidos do assembly (cada comentário diz o que as instruções fazem). Não há SH-4 aqui para comparar a saída:
 a soma dos produtos pode diferir nos últimos bits. A validação é rodar contra o Flycast (referência do port DC).
+
+Testes: `ports/zeebo/tests/shade_test.py` confere `shade_word` (o sombreamento de cor de `vlist_shade`) contra um modelo literal das
+instruções SH-4, em 200000 pares: 0 divergências. Os demais corpos não têm teste: só leitura do assembly.
+
+Ficam de fora desta etapa, por serem camada de SDK (cache, interrupções, divisão de 64 bits do Sofdec) e não lógica de jogo:
+`sdk/shinobi/syCache.c`, `syIntCtrl.c`, `sdk/sofdec/adx_fcch.c`, `sh_dmul.c`, `sdk/ninja/kmcopy_kamui_lib.c`. Vão para a camada de
+shims do SDK (equivalente ao `zshinobi` do SA1), onde o BREW assume cache e interrupções.

@@ -4,12 +4,12 @@ Gerado por `tools/zeebo/asm_backlog.py` sobre um censo de `tools/zeebo/arm_censu
 os corpos `#pragma inline_asm` para SH-4; no ARM cada um precisa de um corpo em C (`ports/zeebo/src`, com o original
 listado em `ports/zeebo/replaced.txt`). Os `.src` (assembler separado) não entram aqui.
 
-**Já substituídos em C: 9 arquivos.** Ainda falham **88 arquivos, 79 corpos, 6368 linhas de asm.**
+**Já substituídos em C: 9 arquivos.** Ainda falham **86 arquivos, 79 corpos, 6368 linhas de asm.**
 
 | tipo | arquivos | corpos | linhas de asm |
 |---|---:|---:|---:|
 | desenho/luz | 81 | 54 | 5740 |
-| matematica/logica | 3 | 0 | 0 |
+| matematica/logica | 1 | 0 | 0 |
 | sistema/Sofdec | 4 | 25 | 628 |
 
 `desenho/luz` é o que a rota B do plano substitui (compilador de chunk para VBO), sem traduzir linha a linha.
@@ -98,9 +98,7 @@ listado em `ports/zeebo/replaced.txt`). Os `.src` (assembler separado) não entr
 | `sdk/ninja/njDCalcPoint3D2.c` | desenho/luz | 0 | 0 | - |
 | `sdk/ninja/njDirectClipLit.c` | desenho/luz | 0 | 0 | - |
 | `sdk/ninja/njDrawPolygon3D.c` | desenho/luz | 0 | 0 | - |
-| `modules/shared/vertex_colors.c` | matematica/logica | 0 | 0 | - |
 | `sdk/ninja/kmcopy_kamui_lib.c` | matematica/logica | 0 | 0 | - |
-| `src/system/cache.c` | matematica/logica | 0 | 0 | - |
 | `sdk/shinobi/syCache.c` | sistema/Sofdec | 16 | 453 | pref_lines, enter_p2, ocbi_lines, ocbi_low_entries ... |
 | `sdk/sofdec/adx_fcch.c` | sistema/Sofdec | 6 | 142 | enter_p2, ocbi_lines, ocbi_low_entries, ocbi_high_entries ... |
 | `sdk/shinobi/syIntCtrl.c` | sistema/Sofdec | 3 | 33 | purge_lines, unblock_exceptions, syIntEnableInt |

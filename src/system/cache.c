@@ -29,7 +29,7 @@ void fun_8c0187b4(void)
 {
 }
 
-#ifdef DREAMCAST
+#if defined(DREAMCAST) && !defined(ZEEBO) /* ZEEBO: ports/zeebo/src/cache_zeebo.c */
 /* @asm open: every instruction is one SHC writes for C */
 #pragma asm
         .SECTION    P,CODE,ALIGN=32

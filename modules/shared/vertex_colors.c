@@ -58,7 +58,7 @@ Sint32 vlist_set_color(Sint32 *vlist, Uint32 color)
 }
 #endif
 
-#ifdef DREAMCAST
+#if defined(DREAMCAST) && !defined(ZEEBO) /* ZEEBO: ports/zeebo/src/vertex_colors_zeebo.c */
 /* clang-format off */
 /* @asm operand: integer-constant, MOV.L #NJD_CE,R6 at 0x8c53476a loads 255,
  * which CMP/EQ then reads as an integer */
