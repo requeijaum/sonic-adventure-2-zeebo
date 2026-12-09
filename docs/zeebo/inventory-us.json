@@ -1,0 +1,329 @@
+{
+ "bytes": 1014860009,
+ "category": {
+  "audio": {
+   "bytes": 502267012,
+   "files": 140
+  },
+  "data": {
+   "bytes": 28625607,
+   "files": 519
+  },
+  "model": {
+   "bytes": 152630008,
+   "files": 1183
+  },
+  "text": {
+   "bytes": 2958463,
+   "files": 146
+  },
+  "texture": {
+   "bytes": 144212181,
+   "files": 559
+  },
+  "video": {
+   "bytes": 184166738,
+   "files": 25
+  }
+ },
+ "files": 2572,
+ "group": {
+  "boss/title": {
+   "audio": 34508800,
+   "model": 8827127,
+   "text": 982543,
+   "texture": 1444
+  },
+  "chao": {
+   "audio": 73759706,
+   "data": 582034,
+   "model": 8057216,
+   "text": 101618,
+   "texture": 9737595
+  },
+  "event": {
+   "audio": 152391680,
+   "data": 17821030,
+   "model": 61008209,
+   "text": 177331,
+   "texture": 59352193,
+   "video": 169879926
+  },
+  "other": {
+   "audio": 241606826,
+   "data": 8754031,
+   "model": 40818819,
+   "text": 1696971,
+   "texture": 18874897,
+   "video": 14286812
+  },
+  "stage00": {
+   "data": 1431648,
+   "model": 8,
+   "texture": 88903
+  },
+  "stage01": {
+   "model": 8,
+   "texture": 100180
+  },
+  "stage02": {
+   "texture": 318653
+  },
+  "stage03": {
+   "data": 384,
+   "model": 1024437,
+   "texture": 1668915
+  },
+  "stage04": {
+   "data": 912,
+   "model": 820326,
+   "texture": 1799956
+  },
+  "stage05": {
+   "data": 912,
+   "model": 704244,
+   "texture": 1529574
+  },
+  "stage06": {
+   "data": 912,
+   "model": 748030,
+   "texture": 1588483
+  },
+  "stage07": {
+   "data": 1440,
+   "model": 839125,
+   "texture": 1419794
+  },
+  "stage08": {
+   "data": 1440,
+   "model": 685289,
+   "texture": 1333112
+  },
+  "stage09": {
+   "data": 912,
+   "model": 712315,
+   "texture": 1295920
+  },
+  "stage10": {
+   "data": 1440,
+   "model": 899387,
+   "texture": 1410469
+  },
+  "stage11": {
+   "data": 1968,
+   "model": 712946,
+   "texture": 1444766
+  },
+  "stage12": {
+   "data": 912,
+   "model": 658679,
+   "texture": 1405616
+  },
+  "stage13": {
+   "data": 912,
+   "model": 1183344,
+   "texture": 1582846
+  },
+  "stage14": {
+   "data": 384,
+   "model": 854013,
+   "texture": 1431267
+  },
+  "stage15": {
+   "data": 912,
+   "model": 637626,
+   "texture": 1156854
+  },
+  "stage16": {
+   "data": 384,
+   "model": 700461,
+   "texture": 1751117
+  },
+  "stage17": {
+   "data": 384,
+   "model": 756895,
+   "texture": 1414027
+  },
+  "stage18": {
+   "data": 1440,
+   "model": 1064399,
+   "texture": 1514071
+  },
+  "stage19": {
+   "data": 528,
+   "model": 361619,
+   "texture": 1380486
+  },
+  "stage20": {
+   "data": 384,
+   "model": 413931,
+   "texture": 606429
+  },
+  "stage21": {
+   "data": 912,
+   "model": 972428,
+   "texture": 1235836
+  },
+  "stage22": {
+   "data": 912,
+   "model": 912660,
+   "texture": 1421129
+  },
+  "stage23": {
+   "data": 912,
+   "model": 1061211,
+   "texture": 1350604
+  },
+  "stage24": {
+   "data": 1440,
+   "model": 808619,
+   "texture": 1335073
+  },
+  "stage25": {
+   "data": 1440,
+   "model": 1102037,
+   "texture": 1447789
+  },
+  "stage26": {
+   "data": 1968,
+   "model": 1049565,
+   "texture": 1275686
+  },
+  "stage27": {
+   "data": 1440,
+   "model": 656825,
+   "texture": 1315173
+  },
+  "stage28": {
+   "data": 912,
+   "model": 937381,
+   "texture": 1377895
+  },
+  "stage29": {
+   "model": 393848,
+   "texture": 764513
+  },
+  "stage30": {
+   "data": 1440,
+   "model": 1009238,
+   "texture": 1337899
+  },
+  "stage31": {
+   "data": 384,
+   "model": 679124,
+   "texture": 209206
+  },
+  "stage32": {
+   "data": 384,
+   "model": 804805,
+   "texture": 1645270
+  },
+  "stage33": {
+   "model": 362141,
+   "texture": 982324
+  },
+  "stage34": {
+   "data": 384,
+   "model": 1271266,
+   "texture": 1141271
+  },
+  "stage35": {
+   "data": 384,
+   "model": 994286,
+   "texture": 737896
+  },
+  "stage36": {
+   "data": 384,
+   "model": 896987,
+   "texture": 862334
+  },
+  "stage37": {
+   "data": 384,
+   "model": 960390,
+   "texture": 996323
+  },
+  "stage38": {
+   "data": 1440,
+   "model": 962964,
+   "texture": 1063194
+  },
+  "stage39": {
+   "data": 384,
+   "model": 433430,
+   "texture": 926402
+  },
+  "stage40": {
+   "data": 384,
+   "model": 864181,
+   "texture": 1271527
+  },
+  "stage41": {
+   "data": 384,
+   "model": 675798,
+   "texture": 1395536
+  },
+  "stage42": {
+   "data": 912,
+   "model": 330286,
+   "texture": 935933
+  },
+  "stage43": {
+   "data": 384,
+   "model": 755896,
+   "texture": 1466825
+  },
+  "stage44": {
+   "data": 1440,
+   "model": 856710,
+   "texture": 1772277
+  },
+  "stage45": {
+   "data": 912,
+   "model": 374041,
+   "texture": 1736699
+  },
+  "stage53": {
+   "model": 1062
+  },
+  "stage54": {
+   "model": 8
+  },
+  "stage55": {
+   "model": 962
+  },
+  "stage56": {
+   "data": 384
+  },
+  "stage70": {
+   "model": 3711
+  },
+  "stage71": {
+   "model": 4094
+  },
+  "stage90": {
+   "model": 5601
+  }
+ },
+ "language": {
+  "de": {
+   "bytes": 21746,
+   "files": 11
+  },
+  "en": {
+   "bytes": 78727383,
+   "files": 20
+  },
+  "es": {
+   "bytes": 21683,
+   "files": 11
+  },
+  "fr": {
+   "bytes": 21919,
+   "files": 11
+  },
+  "ja": {
+   "bytes": 3327934,
+   "files": 76
+  }
+ }
+}
