@@ -3,6 +3,9 @@
 #ifndef ZEEBO
 #define ZEEBO_BOOT_NOTE(n) ((void)0)
 #endif
+#ifdef ZEEBO
+#include "zquality.h"
+#endif
 #include <kamui.h>
 #include <ninja.h>
 #include <sg_bup.h>
@@ -81,9 +84,19 @@ void frame_wait(void)
     int left = frame_countdown;
 
 #endif
+#ifdef ZEEBO
+    {
+        unsigned zt = zeebo_uptime_ms();
+        while (frame_countdown > 0) {
+            ZEEBO_YIELD();
+        }
+        zp_acc[ZP_VSYNC] += zeebo_uptime_ms() - zt;
+    }
+#else
     while (frame_countdown > 0) {
         ZEEBO_YIELD();
     }
+#endif
     frame_countdown = frame_interval;
 #ifdef NONMATCHING
     /* this side ends the frame for the port, which draws its readout over
@@ -95,8 +108,17 @@ void frame_wait(void)
     if (frame_render_off == TRUE) {
         kmResetPointer();
     } else {
+#ifdef ZEEBO
+        {
+            unsigned zt = zeebo_uptime_ms();
+            njRenderStart();
+            njFlipFrameBuffer();
+            zp_acc[ZP_PRESENT] += zeebo_uptime_ms() - zt;
+        }
+#else
         njRenderStart();
         njFlipFrameBuffer();
+#endif
     }
     pdExecPeripheralServer();
 #ifdef NONMATCHING

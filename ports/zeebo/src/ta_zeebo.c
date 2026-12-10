@@ -7,6 +7,7 @@
  * packed, 1 floats, 2 and 3 intensity), bit 3 texture, bit 2 offset color, bit 0 16-bit UVs. Parameters are 32 bytes, or 64 for
  * a header with an offset or volume color and for float colors with texture or sprites. A polygon header's words 1 to 3 are the
  * ISP/TSP instruction, the TSP instruction and the texture control word. */
+#include "zquality.h"
 #include <stddef.h>
 
 extern unsigned zeebo_sq_ring[];
@@ -61,6 +62,62 @@ static unsigned char byte01(float v)
     return (unsigned char)(v * 255.0F);
 }
 
+/* the same conversion from the float's bits, in integer ops (the ARM11 has no FPU: every float compare/multiply is a library call).
+ * byte01(v) = v <= 0 ? 0 : v >= 1 ? 255 : (unsigned char)(v * 255.0F), where v * 255.0F is rounded to float (nearest even) first.
+ * Verified against the float version for every float bit pattern in tools/zeebo/tests (ta_byte01_test.c) */
+static unsigned char byte01_bits(unsigned b)
+{
+    unsigned e = b >> 23, m, p, nb, low, r;
+    unsigned long long pr;
+    unsigned s;
+
+    if (b >= 0x3F800000u && b < 0x80000000u) {
+        return 255; /* v >= 1 (and +inf, +NaN) */
+    }
+    if ((b & 0x80000000u) || e == 0) {
+        return 0; /* v <= 0, or denormal (v * 255 < 1) */
+    }
+    m = (b & 0x7FFFFFu) | 0x800000u;
+    p = m * 255u; /* v * 255 = p * 2^(e - 127 - 23), p < 2^32 */
+    s = 150u - e; /* the shift to the integer part, >= 24 */
+    if (p >= 0x1000000u) {
+        nb = 32u - (unsigned)__builtin_clz(p) - 24u;
+        low = p & ((1u << nb) - 1u);
+        pr = p - low;
+        r = 1u << nb;
+        if (low > (r >> 1) || (low == (r >> 1) && ((p >> nb) & 1u))) {
+            pr += r;
+        }
+    } else {
+        pr = p;
+    }
+    if (s > 32u) {
+        return 0;
+    }
+    pr >>= s;
+    return pr > 255u ? 255 : (unsigned char)pr;
+}
+
+static unsigned bits_of(float v)
+{
+    union {
+        unsigned u;
+        float f;
+    } c;
+
+    c.f = v;
+    return c.u;
+}
+
+/* float compare a > b from the bits, as a total order (-0 < +0: irrelevant for the callers) */
+static int gt_bits(unsigned a, unsigned b)
+{
+    unsigned ka = (a & 0x80000000u) ? ~a : (a | 0x80000000u);
+    unsigned kb = (b & 0x80000000u) ? ~b : (b | 0x80000000u);
+
+    return ka > kb;
+}
+
 struct sv {
     float x, y, z, u, v;
     unsigned char c[4];
@@ -83,7 +140,20 @@ static void put(const struct sv *s)
     if (ta_count < TA_MAX_VERTS) {
         ta_pos[ta_count][0] = s->x;
         ta_pos[ta_count][1] = s->y;
-        ta_pos[ta_count][2] = s->z < 0.0F ? 0.0F : (s->z > 0.999F ? 0.999F : s->z); /* ortho(-1, 1) makes the depth -z: larger 1/w is nearer */
+        {
+            /* z clamped to [0, 0.999] (ortho(-1, 1) makes the depth -z: larger 1/w is nearer), by bits: no float compare */
+            unsigned zb = bits_of(s->z);
+            float zc = s->z;
+
+            if ((zb & 0x7FFFFFFFu) > 0x7F800000u) {
+                /* NaN: the float compares were false, the value passed through */
+            } else if ((zb & 0x80000000u) && zb != 0x80000000u) {
+                zc = 0.0F;
+            } else if (!(zb & 0x80000000u) && zb > 0x3F7FBE77u) { /* bits of 0.999F */
+                zc = 0.999F;
+            }
+            ta_pos[ta_count][2] = zc;
+        }
         ta_pos[ta_count][3] = s->u;
         ta_pos[ta_count][4] = s->v;
         ta_rgba[ta_count][0] = s->c[0];
@@ -92,7 +162,7 @@ static void put(const struct sv *s)
         ta_rgba[ta_count][3] = s->c[3];
         ta_count++;
         ta_batches[ta_nbatches - 1].count++;
-        if (s->z > ta_batches[ta_nbatches - 1].zmax) {
+        if (gt_bits(bits_of(s->z), bits_of(ta_batches[ta_nbatches - 1].zmax))) {
             ta_batches[ta_nbatches - 1].zmax = s->z;
         }
     }
@@ -144,6 +214,7 @@ static void list(const unsigned *w, unsigned n, unsigned list_no)
     unsigned hdr = 0;           /* the last polygon header's control word */
     int sprite = 0;
     unsigned char face[4] = {255, 255, 255, 255};
+    float facef[3] = {255.0F / 255.0F, 255.0F / 255.0F, 255.0F / 255.0F}; /* face[i] / 255.0F, per header, not per vertex */
     struct sv strip[256];
     unsigned ns = 0;
 
@@ -181,13 +252,16 @@ static void list(const unsigned *w, unsigned n, unsigned list_no)
                 /* the face color is words 4 to 7 of a 32-byte header, 8 to 11 of the 64-byte one (the offset color is 12 to 15) */
                 unsigned fo = big ? 8 : 4;
 
-                face[3] = byte01(f(w[pos + fo]));
-                face[0] = byte01(f(w[pos + fo + 1]));
-                face[1] = byte01(f(w[pos + fo + 2]));
-                face[2] = byte01(f(w[pos + fo + 3]));
+                face[3] = byte01_bits(w[pos + fo]);
+                face[0] = byte01_bits(w[pos + fo + 1]);
+                face[1] = byte01_bits(w[pos + fo + 2]);
+                face[2] = byte01_bits(w[pos + fo + 3]);
             } else {
                 face[0] = face[1] = face[2] = face[3] = 255;
             }
+            facef[0] = face[0] / 255.0F;
+            facef[1] = face[1] / 255.0F;
+            facef[2] = face[2] / 255.0F;
             pos += big ? 16 : 8;
             break;
         }
@@ -242,16 +316,16 @@ static void list(const unsigned *w, unsigned n, unsigned list_no)
             } else if (ct == 1) {
                 unsigned o = tex ? 8 : 4;
 
-                s.c[3] = byte01(f(w[pos + o]));
-                s.c[0] = byte01(f(w[pos + o + 1]));
-                s.c[1] = byte01(f(w[pos + o + 2]));
-                s.c[2] = byte01(f(w[pos + o + 3]));
+                s.c[3] = byte01_bits(w[pos + o]);
+                s.c[0] = byte01_bits(w[pos + o + 1]);
+                s.c[1] = byte01_bits(w[pos + o + 2]);
+                s.c[2] = byte01_bits(w[pos + o + 3]);
             } else {
                 float in = f(w[pos + 6]);
 
-                s.c[0] = byte01(in * (face[0] / 255.0F));
-                s.c[1] = byte01(in * (face[1] / 255.0F));
-                s.c[2] = byte01(in * (face[2] / 255.0F));
+                s.c[0] = byte01_bits(bits_of(in * facef[0]));
+                s.c[1] = byte01_bits(bits_of(in * facef[1]));
+                s.c[2] = byte01_bits(bits_of(in * facef[2]));
                 s.c[3] = face[3];
             }
             if (ns < 256) {
@@ -387,6 +461,8 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
             list(&zeebo_sq_ring[((b & 0x3FFFFFF) >> 2) & TA_RING_MASK], n, (unsigned)order[k]);
         }
     }
+    zp_acc[ZP_VERTS] += ta_count;
+    zp_acc[ZP_BATCHES] += ta_nbatches;
     zeebo_ta_frames++;
     if (zeebo_ta_frames == 2801) {
         unsigned qi;

@@ -394,7 +394,7 @@ static void task_draw_level(int level)
 #ifdef ZEEBO
     zq_level = level;
 #endif
-    walk_tasks(task_levels[level], task_draw_one);
+    ZP_RUN(ZP_DRAW0 + level, walk_tasks(task_levels[level], task_draw_one));
 #else
     struct task *task;
     struct task *first;
@@ -547,7 +547,13 @@ void task_step_all(void)
     }
 }
 
+static void task_draw_all_body(void);
 void task_draw_all(void)
+{
+    ZP_RUN(ZP_DRAWALL, task_draw_all_body());
+}
+
+static void task_draw_all_body(void)
 {
     int level;
 

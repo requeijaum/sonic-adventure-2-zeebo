@@ -900,9 +900,9 @@ static void world_land_draw(struct task *task)
     /* @hack spelling: world_land_shown compared with TRUE, where
      * world_land_shown alone would do */
     if (world_land_shown == TRUE) {
-        world_land_list_drawn();
-        world_land_draw_entries();
-        world_land_draw_motions();
+        ZP_RUN(ZP_LLIST, world_land_list_drawn());
+        ZP_RUN(ZP_LENT, world_land_draw_entries());
+        ZP_RUN(ZP_LMOT, world_land_draw_motions());
     }
     draw_attr_restore();
 }

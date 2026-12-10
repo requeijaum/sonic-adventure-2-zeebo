@@ -222,6 +222,7 @@ long buGetDiskFree(int drive, int type)
  * asks for; kmRender hands the written ranges to the renderer (zeebo_ta_submit, once there is one), and kmFlipFrameBuffer
  * starts the lists over, as the DC's Kamui does when it swaps the buffer. */
 #include <kamui.h>
+#include "zquality.h"
 
 #define TA_LISTS 5
 #define TA_FAKE_BASE 0x30000000u
@@ -320,7 +321,12 @@ KMSTATUS kmRender(void)
             zeebo_note("  frame", (unsigned)frames);
         }
     }
-    zeebo_ta_submit(ta_base, ta_cursor, TA_LISTS);
+    {
+        unsigned t0 = zeebo_uptime_ms();
+        zeebo_ta_submit(ta_base, ta_cursor, TA_LISTS);
+        zp_acc[ZP_SUBMIT] += zeebo_uptime_ms() - t0;
+        zp_acc[ZP_NSUB]++;
+    }
     return 0;
 }
 

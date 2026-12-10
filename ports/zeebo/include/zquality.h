@@ -26,7 +26,8 @@ extern unsigned zc_logic_total, zc_draw_total;
 void zc_init(void);
 /* logic-step phases: ZP_PAD, ZP_TASK0..5, ZP_COLL (+ ZP_C_* parts), ZP_MESH, ZP_CLOCK. zp_acc = virtual ms spent (bench), zc_abl bit = skip */
 enum { ZP_PAD, ZP_TASK0, ZP_TASK1, ZP_TASK2, ZP_TASK3, ZP_TASK4, ZP_TASK5, ZP_COLL, ZP_MESH, ZP_CLOCK,
-       ZP_C_PLAYERS, ZP_C_ATTACKS, ZP_C_UNK9, ZP_C_ENEMIES, ZP_C_OBJECTS, ZP_C_MUTUAL, ZP_LOOP, ZP_FADE, ZP_CYCLE, ZP_GAP, ZP_WAITSTEP, ZP_PRESENT, ZP_N };
+       ZP_C_PLAYERS, ZP_C_ATTACKS, ZP_C_UNK9, ZP_C_ENEMIES, ZP_C_OBJECTS, ZP_C_MUTUAL, ZP_LOOP, ZP_FADE, ZP_CYCLE, ZP_GAP, ZP_WAITSTEP, ZP_PRESENT,
+       ZP_DRAW0, ZP_DRAW1, ZP_DRAW2, ZP_DRAW3, ZP_DRAW4, ZP_DRAW5, ZP_DRAWALL, ZP_HUD, ZP_VSYNC, ZP_SUBMIT, ZP_VERTS, ZP_BATCHES, ZP_NSUB, ZP_LLIST, ZP_LENT, ZP_LMOT, ZP_LDIR, ZP_LCNK, ZP_N };
 extern unsigned zc_abl, zp_acc[ZP_N];
 extern unsigned zeebo_uptime_ms(void);
 #define ZP_ON(i) (!(zc_abl & (1u << (i))))

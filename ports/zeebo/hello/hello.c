@@ -453,21 +453,43 @@ static void sa2z_make_texture(TSa2Z *me)
 
 static void sa2z_hid_poll(void);
 
+static unsigned tk_chain, tk_step, tk_draw, tk_swap, tk_all, tk_last, tk_gap;
+
 static void sa2z_tick(void *cx)
 {
     TSa2Z *me = (TSa2Z *)cx;
+    unsigned t0 = GETUPTIMEMS(), t1, t2, t3, t4;
 
+    if (tk_last) {
+        tk_gap += t0 - tk_last; /* from the end of the last tick to the start of this: idle time (timer wait) */
+    }
     me->frame++;
     sa2z_hid_poll();
     if (zchain_run) {
         zchain_run(); /* the vertical blank's handlers */
     }
+    t1 = GETUPTIMEMS();
     if (sa2g_step) {
         sa2g_step();
     }
+    t2 = GETUPTIMEMS();
     if (me->has_gl) {
         sa2z_draw(me);
+        t3 = GETUPTIMEMS();
         zeebo_egl_swap(&me->egl);
+    } else {
+        t3 = t2;
+    }
+    t4 = GETUPTIMEMS();
+    tk_chain += t1 - t0;
+    tk_step += t2 - t1;
+    tk_draw += t3 - t2;
+    tk_swap += t4 - t3;
+    tk_all += t4 - t0;
+    tk_last = t4;
+    if ((me->frame % 120) == 0) {
+        DBGPRINTF("SA2G tick %d: chain %d step %d draw %d swap %d busy %d idle-gap %d (ms, cumulative)", (int)me->frame, (int)tk_chain,
+                  (int)tk_step, (int)tk_draw, (int)tk_swap, (int)tk_all, (int)tk_gap);
     }
     if (me->frame >= FRAMES) {
         uint32 ms = GETUPTIMEMS() - me->start_ms;
@@ -477,7 +499,14 @@ static void sa2z_tick(void *cx)
         ISHELL_CloseApplet(me->a.m_pIShell, FALSE);
         return;
     }
-    ISHELL_SetTimer(me->a.m_pIShell, FRAME_MS, sa2z_tick, me);
+    {
+        /* the next tick is due FRAME_MS after this one began, not FRAME_MS after it ended: a slow frame (game + draw + swap > 16 ms)
+         * used to be followed by another 16 ms of idle wait (measured: 16 of the 60 ms of a City Escape frame) */
+        unsigned spent = GETUPTIMEMS() - t0;
+        int wait = spent >= FRAME_MS ? 1 : (int)(FRAME_MS - spent);
+
+        ISHELL_SetTimer(me->a.m_pIShell, wait, sa2z_tick, me);
+    }
 }
 
 

@@ -2203,7 +2203,7 @@ static void play_draw_step(void)
     } else {
         task_draw_all();
     }
-    hud_draw();
+    ZP_RUN(ZP_HUD, hud_draw());
     if (game_state.two_players != 0 && banner_timer > 0) {
         banner_draw();
     }
