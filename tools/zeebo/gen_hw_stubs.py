@@ -13,6 +13,8 @@ import os, re, subprocess, sys
 obj_dir, out, hand = sys.argv[1:4]
 srcs = sys.argv[4:]
 hand_names = set()
+# the Sofdec player is hand-written too (the stubs of mwPly*/SFD_* stay out of the generated file)
+hand = hand + ",ports/zeebo/src/zmovie_zeebo.c"
 for h in hand.split(","):
     if os.path.exists(h):
         hand_names |= set(re.findall(r"(?m)^[A-Za-z_][\w \t\*]*?\b(\w+)\s*\(", open(h).read()))

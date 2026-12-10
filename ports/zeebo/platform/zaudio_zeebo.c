@@ -14,7 +14,7 @@
 #define ZMM_STATUS_DONE 2
 #define ZMM_CMD_PLAY 4
 
-#define SLOTS 4
+#define SLOTS 5 /* 0-3: the music handles (src/zaudio_zeebo.c), 4: the movie sound (zmovie_plat.c) */
 #define NAME_BYTES 64
 
 /* states zmedia_stat returns */

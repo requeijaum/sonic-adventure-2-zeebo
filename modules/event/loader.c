@@ -505,6 +505,32 @@ int event_load_step(void)
         on_disc[EVENT_STAFF_ROLL] = TRUE;
         /* fall through */
     case SELECT_EVENT:
+#ifdef ZEEBO
+        {
+            /* test knob: movie_test.txt (\"e0428.sfd\") plays that event's movie, as the sequence does */
+            extern void *zeebo_file_open(const char *path, int *size);
+            extern int zeebo_file_read(void *file, int offset, void *buf, int bytes);
+            extern void zeebo_file_close(void *file);
+            static int knob_done;
+            int size = 0;
+            void *f = knob_done ? NULL : zeebo_file_open("movie_test.txt", &size);
+
+            if (f != NULL) {
+                char t[8];
+                int got = zeebo_file_read(f, 0, t, 5), k, v = 0;
+
+                zeebo_file_close(f);
+                knob_done = 1;
+                for (k = 1; k < got && k < 5; k++) {
+                    v = v * 10 + (t[k] - '0');
+                }
+                selected = v;
+                state = SHOW_LOADING;
+                loading_frames = 0;
+                break;
+            }
+        }
+#endif
         if (game_flags[FLAG_SEQUENCE]) {
 #ifdef NONMATCHING
             /* this side fails the load for an event past MAX_EVENTS. it steps

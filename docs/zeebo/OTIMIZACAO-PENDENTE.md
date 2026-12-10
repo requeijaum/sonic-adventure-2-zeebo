@@ -186,7 +186,7 @@ Feito: BGM por `ADXT_*` -> IMedia/MP3 (`PATCHES.md`, "Áudio, primeiro caminho")
 1. **Todos os MP3 do disco**: só `title`, `c_escap1`(+`_lp`), `item_get` foram convertidos. Sem MP3 a faixa fica muda (STOP). Converter as 137 (~165 MiB estimados) e checar o `_lp` de cada uma das 88 com laço; o laço é emendado só pelo aviso `DONE` (vão de emenda não medido).
 2. **SFX (`sd*`, ~30 funções; 149 arquivos de stub)**: nada toca. Opção recomendada no relatório de áudio: amostras em tempo de execução num mixer (`IMediaPCM`), bancos SMLT v2 (SMPB de estágio com offset 0xFFFFFFFF ainda sem origem). Limite do aparelho: 4 objetos codificados + 4 MIDI ao mesmo tempo.
 3. **Vozes** (`ADXT_StartAfs`, `event_adx*.afs`, 2678 clipes): hoje PLAYEND imediato. Converter para IMA ADPCM e tocar de buffer (pool ≤4 objetos, um deles é o MP3 da música).
-4. **FMV** (`mw*`/`SFD_*`, 10 .SFD, 159 MiB): sem som nem imagem.
+4. **FMV** (`mw*`/`SFD_*`): **feito em tela cheia (10/12/2026, `PATCHES.md` "FMV: player Sofdec por software")**: pl_mpeg 320x240 + MP3 por `IMedia`, e0428 provado no zeebx (imagem, som correlação 0,988, sem vazamento). Pendente: os outros 9 filmes, japonês, fade-in, tempo real no aparelho, e os filmes de cena `.M1V` (sem imagem, `GetMvFrm` 0).
 5. **`ADXT_GetTime`** vem do relógio da plataforma, não do DSP: pode divergir da posição real após pausa/stall (usado por `music_time`).
 6. **`IMEDIA_EnableChannelShare(TRUE)`** não é chamado; necessário (hipótese, não testada) para mais de uma mídia ao mesmo tempo.
 7. **Sem medida no aparelho**: latência, custo de CPU do IMedia/arquivo, comportamento de Pause/Resume e do `DONE` no DSP real.

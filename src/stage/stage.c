@@ -823,6 +823,29 @@ int stage_step(void)
         static int last_mode = -1;
         static unsigned n;
 
+        {
+            /* test knob: a file movie_test.txt (a name, "e0428.sfd") in the staged data takes the game to the event mode ~5 s into a
+             * stage; the event loader (modules/event/loader.c) then plays that movie full screen (the event overlay is not
+             * callable from here) */
+            extern void *zeebo_file_open(const char *path, int *size);
+            extern int zeebo_file_read(void *file, int offset, void *buf, int bytes);
+            extern void zeebo_file_close(void *file);
+            static int movie_tick, movie_tried;
+
+            if (!movie_tried && ++movie_tick == 300) {
+                int size = 0;
+                void *f = zeebo_file_open("movie_test.txt", &size);
+
+                movie_tried = 1;
+                if (f != NULL) {
+                    zeebo_file_close(f);
+                    zeebo_note("SA2G movie test: to GAME_MODE_EVENT", 1);
+                    game_state.next_mode = GAME_MODE_START;
+                    game_state.mode = GAME_MODE_EVENT;
+                }
+            }
+        }
+
         if (stage_mode != last_mode) {
             last_mode = stage_mode;
             zeebo_note("SA2G stage_mode", (unsigned)stage_mode);

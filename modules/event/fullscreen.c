@@ -334,10 +334,23 @@ void event_movie_play(struct event_movie_request *request)
 #ifdef NONMATCHING
     /* this side plays nothing for a request without a file */
     Bool played = FALSE;
+#ifdef ZEEBO
+    /* the Zeebo plays the converter's movie_zeebo/eNNNN.m1v; the disc's .sfd need not be staged (a movie with neither is skipped by
+     * the player, not failed) */
+    {
+        extern int zmovie_available(const char *name);
+
+        if (request == NULL || request->name == NULL ||
+            (loader_file_size(request->name) <= 0 && !zmovie_available(request->name))) {
+            return FALSE;
+        }
+    }
+#else
     if (request == NULL || request->name == NULL ||
         loader_file_size(request->name) <= 0) {
         return FALSE;
     }
+#endif
 #endif
     syCacheICI();
     njWaitVSync();

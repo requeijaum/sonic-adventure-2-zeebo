@@ -86,6 +86,9 @@ $(BUILD)/vmsasm_zeebo.o: $(SRC)/src/vmsasm_zeebo.c | $(BUILD)
 $(BUILD)/zaudio_zeebo.o: $(SRC)/platform/zaudio_zeebo.c | $(BUILD)
 	@echo "  CC   zaudio_zeebo.c"
 	@$(CC) $(BREW) -I$(SRC)/include -o $@ $<
+$(BUILD)/zmovie_plat.o: $(SRC)/platform/zmovie_plat.c $(SRC)/platform/pl_mpeg.h | $(BUILD)
+	@echo "  CC   zmovie_plat.c"
+	@$(CC) $(BREW) -O2 -I$(SRC)/platform/zplm_shim -I$(SRC)/include -o $@ $<
 $(BUILD)/zeebo_egl.o: $(SRC)/platform/zeebo_egl.c | $(BUILD)
 	@echo "  CC   zeebo_egl.c"
 	@$(CC) $(BREW) -I$(SRC)/platform -o $@ $<
@@ -130,7 +133,7 @@ limpar:
 #   SA2_OBJ=build/zeebo/res SA2_OPT="-O2 ..." python3 tools/zeebo/arm_census.py ...; python3 tools/zeebo/link_census.py build/zeebo/res
 #   make game          build/zeebo/sa2g.mod
 RES        := $(BUILD)/res
-APPLET_O   := $(addprefix $(BUILD)/,hello.o selftest.o zfile_zeebo.o zaudio_zeebo.o zeebo_egl.o sdk-egl-1x.o sdk-gles-1x.o sdk-gles-ext.o AEEModGen.o AEEAppGen.o game_entry.o)
+APPLET_O   := $(addprefix $(BUILD)/,hello.o selftest.o zfile_zeebo.o zaudio_zeebo.o zmovie_plat.o zeebo_egl.o sdk-egl-1x.o sdk-gles-1x.o sdk-gles-ext.o AEEModGen.o AEEAppGen.o game_entry.o)
 GAME_O     := $(APPLET_O) $(shell cat $(RES)/resident_objs.txt 2>/dev/null)
 # what the programs take from the resident (kept against --gc-sections) and the sizes of their regions: tools/zeebo/link_programs.py
 ZOVL_U     := $(addprefix -u ,$(shell cat $(BUILD)/progs/needed_symbols.txt 2>/dev/null))

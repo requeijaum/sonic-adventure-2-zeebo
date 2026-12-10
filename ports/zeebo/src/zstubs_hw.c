@@ -359,7 +359,6 @@ char sdlG2DmaHistoryIndex[4] __attribute__((aligned(8)));
 char sdlMemBlkG2DmaErrNum[4] __attribute__((aligned(8)));
 char sfa_build[4] __attribute__((aligned(8)));
 char sfa_init_cnt[4] __attribute__((aligned(8)));
-char sfd_hn_last[4] __attribute__((aligned(8)));
 char sj_build[4] __attribute__((aligned(8)));
 char sjmem_init_cnt[4] __attribute__((aligned(8)));
 char sjmem_obj[1152] __attribute__((aligned(8)));
@@ -877,17 +876,14 @@ long long SFD_Pause(void) { zeebo_stub_hit_n("SFD_Pause", __builtin_return_addre
 long long SFD_RelFrm(void) { zeebo_stub_hit_n("SFD_RelFrm", __builtin_return_address(0)); return 0; }
 long long SFD_Seek(void) { zeebo_stub_hit_n("SFD_Seek", __builtin_return_address(0)); return 0; }
 long long SFD_SetAdxtPara(void) { zeebo_stub_hit_n("SFD_SetAdxtPara", __builtin_return_address(0)); return 0; }
-long long SFD_SetAudioCh(void) { zeebo_stub_hit_n("SFD_SetAudioCh", __builtin_return_address(0)); return 0; }
 long long SFD_SetConcatPlay(void) { zeebo_stub_hit_n("SFD_SetConcatPlay", __builtin_return_address(0)); return 0; }
 long long SFD_SetCond(void) { zeebo_stub_hit_n("SFD_SetCond", __builtin_return_address(0)); return 0; }
-long long SFD_SetErrFn(void) { zeebo_stub_hit_n("SFD_SetErrFn", __builtin_return_address(0)); return 0; }
 long long SFD_SetMpvCond(void) { zeebo_stub_hit_n("SFD_SetMpvCond", __builtin_return_address(0)); return 0; }
 long long SFD_SetMpvPara(void) { zeebo_stub_hit_n("SFD_SetMpvPara", __builtin_return_address(0)); return 0; }
 long long SFD_SetSeekPosTbl(void) { zeebo_stub_hit_n("SFD_SetSeekPosTbl", __builtin_return_address(0)); return 0; }
 long long SFD_SetSpeed(void) { zeebo_stub_hit_n("SFD_SetSpeed", __builtin_return_address(0)); return 0; }
 long long SFD_SetUsrIsSkipFn(void) { zeebo_stub_hit_n("SFD_SetUsrIsSkipFn", __builtin_return_address(0)); return 0; }
 long long SFD_SetUsrTimeFn(void) { zeebo_stub_hit_n("SFD_SetUsrTimeFn", __builtin_return_address(0)); return 0; }
-long long SFD_SetVideoCh(void) { zeebo_stub_hit_n("SFD_SetVideoCh", __builtin_return_address(0)); return 0; }
 long long SFD_Standby(void) { zeebo_stub_hit_n("SFD_Standby", __builtin_return_address(0)); return 0; }
 long long SFD_Start(void) { zeebo_stub_hit_n("SFD_Start", __builtin_return_address(0)); return 0; }
 long long SFD_StartHeadAnaly(void) { zeebo_stub_hit_n("SFD_StartHeadAnaly", __builtin_return_address(0)); return 0; }
@@ -1796,27 +1792,15 @@ long long mwMvfUngetFreeFrm(void) { zeebo_stub_hit_n("mwMvfUngetFreeFrm", __buil
 long long mwMvfUnlock(void) { zeebo_stub_hit_n("mwMvfUnlock", __builtin_return_address(0)); return 0; }
 long long mwPlyCalcCompoBufSize(void) { zeebo_stub_hit_n("mwPlyCalcCompoBufSize", __builtin_return_address(0)); return 0; }
 long long mwPlyCalcWorkCompo(void) { zeebo_stub_hit_n("mwPlyCalcWorkCompo", __builtin_return_address(0)); return 0; }
-long long mwPlyCalcWorkCprmSfd(void) { zeebo_stub_hit_n("mwPlyCalcWorkCprmSfd", __builtin_return_address(0)); return 0; }
 long long mwPlyCalcWorkSfd(void) { zeebo_stub_hit_n("mwPlyCalcWorkSfd", __builtin_return_address(0)); return 0; }
-long long mwPlyCalcWorkSofdec(void) { zeebo_stub_hit_n("mwPlyCalcWorkSofdec", __builtin_return_address(0)); return 0; }
-long long mwPlyCreateSofdec(void) { zeebo_stub_hit_n("mwPlyCreateSofdec", __builtin_return_address(0)); return 0; }
 long long mwPlyEntryDecExecCb(void) { zeebo_stub_hit_n("mwPlyEntryDecExecCb", __builtin_return_address(0)); return 0; }
 long long mwPlyEntryDecSkipCb(void) { zeebo_stub_hit_n("mwPlyEntryDecSkipCb", __builtin_return_address(0)); return 0; }
-long long mwPlyEntryErrFunc(void) { zeebo_stub_hit_n("mwPlyEntryErrFunc", __builtin_return_address(0)); return 0; }
 long long mwPlyEntryFxCb(void) { zeebo_stub_hit_n("mwPlyEntryFxCb", __builtin_return_address(0)); return 0; }
-long long mwPlyExecDrawSvr(void) { zeebo_stub_hit_n("mwPlyExecDrawSvr", __builtin_return_address(0)); return 0; }
-long long mwPlyExecServer(void) { zeebo_stub_hit_n("mwPlyExecServer", __builtin_return_address(0)); return 0; }
-long long mwPlyExecTexSvr(void) { zeebo_stub_hit_n("mwPlyExecTexSvr", __builtin_return_address(0)); return 0; }
-long long mwPlyExitSystem(void) { zeebo_stub_hit_n("mwPlyExitSystem", __builtin_return_address(0)); return 0; }
-long long mwPlyFinishNj2(void) { zeebo_stub_hit_n("mwPlyFinishNj2", __builtin_return_address(0)); return 0; }
-long long mwPlyFinishSfdFx(void) { zeebo_stub_hit_n("mwPlyFinishSfdFx", __builtin_return_address(0)); return 0; }
-long long mwPlyFinishSofdec(void) { zeebo_stub_hit_n("mwPlyFinishSofdec", __builtin_return_address(0)); return 0; }
 long long mwPlyGetBright(void) { zeebo_stub_hit_n("mwPlyGetBright", __builtin_return_address(0)); return 0; }
 long long mwPlyGetBrightOfst(void) { zeebo_stub_hit_n("mwPlyGetBrightOfst", __builtin_return_address(0)); return 0; }
 long long mwPlyGetDispZ(void) { zeebo_stub_hit_n("mwPlyGetDispZ", __builtin_return_address(0)); return 0; }
 long long mwPlyGetInputSj(void) { zeebo_stub_hit_n("mwPlyGetInputSj", __builtin_return_address(0)); return 0; }
 long long mwPlyGetMskFrm(void) { zeebo_stub_hit_n("mwPlyGetMskFrm", __builtin_return_address(0)); return 0; }
-long long mwPlyGetMvFrm(void) { zeebo_stub_hit_n("mwPlyGetMvFrm", __builtin_return_address(0)); return 0; }
 long long mwPlyGetNumDecPool(void) { zeebo_stub_hit_n("mwPlyGetNumDecPool", __builtin_return_address(0)); return 0; }
 long long mwPlyGetNumDispWait(void) { zeebo_stub_hit_n("mwPlyGetNumDispWait", __builtin_return_address(0)); return 0; }
 long long mwPlyGetNumDropFrm(void) { zeebo_stub_hit_n("mwPlyGetNumDropFrm", __builtin_return_address(0)); return 0; }
@@ -1828,31 +1812,18 @@ long long mwPlyGetNumTotalSkip(void) { zeebo_stub_hit_n("mwPlyGetNumTotalSkip", 
 long long mwPlyGetRnvImg(void) { zeebo_stub_hit_n("mwPlyGetRnvImg", __builtin_return_address(0)); return 0; }
 long long mwPlyGetRnvMsk(void) { zeebo_stub_hit_n("mwPlyGetRnvMsk", __builtin_return_address(0)); return 0; }
 long long mwPlyGetVideoSw(void) { zeebo_stub_hit_n("mwPlyGetVideoSw", __builtin_return_address(0)); return 0; }
-long long mwPlyInitSfdFx(void) { zeebo_stub_hit_n("mwPlyInitSfdFx", __builtin_return_address(0)); return 0; }
-long long mwPlyInitSfdNj2(void) { zeebo_stub_hit_n("mwPlyInitSfdNj2", __builtin_return_address(0)); return 0; }
-long long mwPlyInitSofdec(void) { zeebo_stub_hit_n("mwPlyInitSofdec", __builtin_return_address(0)); return 0; }
-long long mwPlyInitSystem(void) { zeebo_stub_hit_n("mwPlyInitSystem", __builtin_return_address(0)); return 0; }
 long long mwPlyLinkStm(void) { zeebo_stub_hit_n("mwPlyLinkStm", __builtin_return_address(0)); return 0; }
 long long mwPlyLock(void) { zeebo_stub_hit_n("mwPlyLock", __builtin_return_address(0)); return 0; }
-long long mwPlyPreInitSofdec(void) { zeebo_stub_hit_n("mwPlyPreInitSofdec", __builtin_return_address(0)); return 0; }
-long long mwPlyResetSfdFx(void) { zeebo_stub_hit_n("mwPlyResetSfdFx", __builtin_return_address(0)); return 0; }
 long long mwPlySetAdjustY16(void) { zeebo_stub_hit_n("mwPlySetAdjustY16", __builtin_return_address(0)); return 0; }
-long long mwPlySetAlphTbl(void) { zeebo_stub_hit_n("mwPlySetAlphTbl", __builtin_return_address(0)); return 0; }
 long long mwPlySetAsync(void) { zeebo_stub_hit_n("mwPlySetAsync", __builtin_return_address(0)); return 0; }
-long long mwPlySetAudioSw(void) { zeebo_stub_hit_n("mwPlySetAudioSw", __builtin_return_address(0)); return 0; }
-long long mwPlySetBright(void) { zeebo_stub_hit_n("mwPlySetBright", __builtin_return_address(0)); return 0; }
 long long mwPlySetBrightOfst(void) { zeebo_stub_hit_n("mwPlySetBrightOfst", __builtin_return_address(0)); return 0; }
-long long mwPlySetCompoMode(void) { zeebo_stub_hit_n("mwPlySetCompoMode", __builtin_return_address(0)); return 0; }
 long long mwPlySetDispMode(void) { zeebo_stub_hit_n("mwPlySetDispMode", __builtin_return_address(0)); return 0; }
-long long mwPlySetDispPos(void) { zeebo_stub_hit_n("mwPlySetDispPos", __builtin_return_address(0)); return 0; }
 long long mwPlySetDispSize(void) { zeebo_stub_hit_n("mwPlySetDispSize", __builtin_return_address(0)); return 0; }
-long long mwPlySetDispZ(void) { zeebo_stub_hit_n("mwPlySetDispZ", __builtin_return_address(0)); return 0; }
 long long mwPlySetFastHalfpel(void) { zeebo_stub_hit_n("mwPlySetFastHalfpel", __builtin_return_address(0)); return 0; }
 long long mwPlySetIpicOnly(void) { zeebo_stub_hit_n("mwPlySetIpicOnly", __builtin_return_address(0)); return 0; }
 long long mwPlySetMat(void) { zeebo_stub_hit_n("mwPlySetMat", __builtin_return_address(0)); return 0; }
 long long mwPlySetNeverSkip(void) { zeebo_stub_hit_n("mwPlySetNeverSkip", __builtin_return_address(0)); return 0; }
 long long mwPlySetVertexBuffer(void) { zeebo_stub_hit_n("mwPlySetVertexBuffer", __builtin_return_address(0)); return 0; }
-long long mwPlySetVideoSw(void) { zeebo_stub_hit_n("mwPlySetVideoSw", __builtin_return_address(0)); return 0; }
 long long mwPlySfdAddWritePtr(void) { zeebo_stub_hit_n("mwPlySfdAddWritePtr", __builtin_return_address(0)); return 0; }
 long long mwPlySfdCalcWorkStmBuf(void) { zeebo_stub_hit_n("mwPlySfdCalcWorkStmBuf", __builtin_return_address(0)); return 0; }
 long long mwPlySfdCreate(void) { zeebo_stub_hit_n("mwPlySfdCreate", __builtin_return_address(0)); return 0; }
@@ -1867,7 +1838,6 @@ long long mwPlySfdSjCopyToSfd(void) { zeebo_stub_hit_n("mwPlySfdSjCopyToSfd", __
 long long mwPlySfdStandby(void) { zeebo_stub_hit_n("mwPlySfdStandby", __builtin_return_address(0)); return 0; }
 long long mwPlySfdStart(void) { zeebo_stub_hit_n("mwPlySfdStart", __builtin_return_address(0)); return 0; }
 long long mwPlySfdStop(void) { zeebo_stub_hit_n("mwPlySfdStop", __builtin_return_address(0)); return 0; }
-long long mwPlyStartFrame(void) { zeebo_stub_hit_n("mwPlyStartFrame", __builtin_return_address(0)); return 0; }
 long long mwPlyUnlock(void) { zeebo_stub_hit_n("mwPlyUnlock", __builtin_return_address(0)); return 0; }
 long long mwReturnToMain(void) { zeebo_stub_hit_n("mwReturnToMain", __builtin_return_address(0)); return 0; }
 long long mwReturnToMainFromIntr(void) { zeebo_stub_hit_n("mwReturnToMainFromIntr", __builtin_return_address(0)); return 0; }
@@ -2056,7 +2026,6 @@ long long pdExecPeripheralServerUser(void) { zeebo_stub_hit_n("pdExecPeripheralS
 long long pdExitPeripheral(void) { zeebo_stub_hit_n("pdExitPeripheral", __builtin_return_address(0)); return 0; }
 long long pdGetMode(void) { zeebo_stub_hit_n("pdGetMode", __builtin_return_address(0)); return 0; }
 long long pdGetOptimize(void) { zeebo_stub_hit_n("pdGetOptimize", __builtin_return_address(0)); return 0; }
-long long pdGetPeripheralInfo(void) { zeebo_stub_hit_n("pdGetPeripheralInfo", __builtin_return_address(0)); return 0; }
 long long pdGunCheck(void) { zeebo_stub_hit_n("pdGunCheck", __builtin_return_address(0)); return 0; }
 long long pdGunEnter(void) { zeebo_stub_hit_n("pdGunEnter", __builtin_return_address(0)); return 0; }
 long long pdGunGetFlashColor(void) { zeebo_stub_hit_n("pdGunGetFlashColor", __builtin_return_address(0)); return 0; }

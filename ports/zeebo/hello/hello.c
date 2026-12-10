@@ -39,6 +39,7 @@ void zeebo_egl_resized(int w, int h)
 }
 
 /* a Gouraud triangle that turns, and a textured quad: the two things a Chunk model's vertices become */
+int zmv_draw(void);
 unsigned zeebo_ta_vertices(const float **pos, const unsigned char **rgba);
 unsigned zeebo_ta_batch_count(void);
 float zeebo_ta_batch_z(unsigned i);
@@ -147,6 +148,9 @@ static int sa2z_draw_game(void)
 
     drawframe++;
 
+    if (zmv_draw()) { /* a movie shows (platform/zmovie_plat.c): its picture is the whole frame */
+        return 1;
+    }
     if (zeebo_ta_frames == 0) {
         return 0;
     }

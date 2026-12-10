@@ -185,6 +185,18 @@ long buInit(int capacity, int drives, void *work, void *cb)
     return 0;
 }
 
+/* pdGetPeripheralInfo was a zero stub returning NULL; pad.c:284, file_select.c:478/652/666, save.c:1536 and mcwarn.c:229 all
+ * dereference the result (->type), reading whatever lives at address 0. A static all-zero record means "nothing plugged in" (no
+ * controller/storage/vibration bits), the same answer the NULL read gave on zeebx, without the NULL dereference. To offer a save
+ * card, set PDD_DEVTYPE_STORAGE (1 << 1) in .type for the sockets (drive_ports[], file_select.c:90) once buXxx is file-backed. */
+const void *pdGetPeripheralInfo(unsigned port)
+{
+    static struct { unsigned type, reserved[3]; unsigned char is_root, area_code, connector_dir[2]; char product_name[32], license[64]; unsigned short stdby_pow, max_pow; } info;
+
+    (void)port;
+    return &info;
+}
+
 long buFindFirstFile(int drive, char *name)
 {
     (void)drive;
