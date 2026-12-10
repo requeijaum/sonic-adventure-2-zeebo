@@ -73,6 +73,18 @@ void title_screen_continue(int which)
 
 Bool title_screen_step(void)
 {
+    {
+        extern void zeebo_note(const char *what, unsigned value);
+        static int last_step = -1;
+
+        if (last_step != menu_control.step) {
+            last_step = menu_control.step;
+            zeebo_note("SA2G title step", (unsigned)menu_control.step);
+        }
+        if (pad_press_repeat[0]) {
+            zeebo_note("SA2G title press", pad_press_repeat[0]);
+        }
+    }
     switch (menu_control.step) {
     case STEP_SHOW:
         menu_works.alpha_title->shown = TRUE;

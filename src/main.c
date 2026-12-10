@@ -331,6 +331,17 @@ static void start_program(const char *name, const char *tag)
 }
 #endif
 
+#ifdef ZEEBO
+/* for the port's pad (pad_zeebo.c, the story autopilot knob): the stage step counter, or -1 when no real (non demo) City Escape runs */
+int zeebo_autopilot_step(void)
+{
+    if ((game_state.mode != GAME_MODE_STAGE && game_state.mode != GAME_MODE_STAGE_RUN) || game_state.demo != 0 || stage_current_id() != STAGE_CITY_ESCAPE) {
+        return -1;
+    }
+    return (int)game_state.steps;
+}
+#endif
+
 int game_mode_step(void)
 {
     struct game_state *state;
@@ -347,6 +358,12 @@ int game_mode_step(void)
         if (game_state.mode != last_mode || (++steps % 200) == 0) {
             last_mode = game_state.mode;
             zeebo_note("SA2G game mode", (unsigned)game_state.mode);
+            {
+                extern Sint32 sequence_events[];
+            zeebo_note("SA2G  seq/step", ((unsigned)game_flags[FLAG_SEQUENCE] << 8) | (unsigned)game_flags[FLAG_SEQUENCE_STEP]);
+            zeebo_note("SA2G  stage/next_mode", ((unsigned)stage_current_id() << 8) | (unsigned)game_state.next_mode);
+            zeebo_note("SA2G  events0", ((unsigned)sequence_events[0] << 8));
+            }
             {
                 extern void zeebo_stub_dump(void);
                 extern unsigned zeebo_ta_frames;

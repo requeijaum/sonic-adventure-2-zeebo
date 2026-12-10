@@ -1,0 +1,61 @@
+== scenario full: bgm=96k split=True voices=en,jp movies=True movie_audio=en,jp m1v_kbps=1000
+  category        files        MiB
+  data_prs         1701      232.4
+  ovl                67      123.2
+  bgm               225      112.5
+  voice_jp            1       74.3
+  voice_en            1       71.0
+  mod                 2       45.0
+  movie_video        10       39.6
+  data_small        552       29.8
+  movie_audio        20        8.6
+  x_prog_prs          -          -   (skipped 67 files, 40.1 MiB)
+  x_adx               -          -   (skipped 137 files, 330.2 MiB)
+  x_disc_m1v          -          -   (skipped 15 files, 16.7 MiB)
+  x_sfd               -          -   (skipped 10 files, 159.0 MiB)
+  SHIP loose-layout :  2579 files     736.5 MiB
+  SHIP pack-layout  :   253 files     739.2 MiB (2048-aligned ZPAK)
+  with ovl+small data zstd (needs loader support):     615.9 MiB
+  vs 1024 MiB budget: FITS (72.2% used, 284.8 MiB left)
+  vs  512 MiB budget: OVER (144.4% used, -227.2 MiB left)
+== scenario lite: bgm=64k split=True voices=en movies=False movie_audio=- m1v_kbps=1000
+  category        files        MiB
+  data_prs         1701      232.4
+  ovl                67      123.2
+  bgm               225       75.0
+  voice_en            1       71.0
+  mod                 2       45.0
+  data_small        552       29.8
+  x_prog_prs          -          -   (skipped 67 files, 40.1 MiB)
+  x_adx               -          -   (skipped 137 files, 330.2 MiB)
+  x_disc_m1v          -          -   (skipped 15 files, 16.7 MiB)
+  x_sfd               -          -   (skipped 10 files, 159.0 MiB)
+  voice_jp            -          -   (skipped 1 files, 74.3 MiB)
+  movie_video         -          -   (skipped 10 files, 39.6 MiB)
+  movie_audio         -          -   (skipped 20 files, 8.6 MiB)
+  SHIP loose-layout :  2548 files     576.5 MiB
+  SHIP pack-layout  :   231 files     579.2 MiB (2048-aligned ZPAK)
+  with ovl+small data zstd (needs loader support):     455.9 MiB
+  vs 1024 MiB budget: FITS (56.6% used, 444.8 MiB left)
+  vs  512 MiB budget: OVER (113.1% used, -67.2 MiB left)
+== scenario minimal: bgm=48k split=True voices=- movies=False movie_audio=- m1v_kbps=1000
+  category        files        MiB
+  data_prs         1701      232.4
+  ovl                67      123.2
+  bgm               225       56.3
+  mod                 2       45.0
+  data_small        552       29.8
+  x_prog_prs          -          -   (skipped 67 files, 40.1 MiB)
+  x_adx               -          -   (skipped 137 files, 330.2 MiB)
+  x_disc_m1v          -          -   (skipped 15 files, 16.7 MiB)
+  x_sfd               -          -   (skipped 10 files, 159.0 MiB)
+  voice_jp            -          -   (skipped 1 files, 74.3 MiB)
+  voice_en            -          -   (skipped 1 files, 71.0 MiB)
+  movie_video         -          -   (skipped 10 files, 39.6 MiB)
+  movie_audio         -          -   (skipped 20 files, 8.6 MiB)
+  SHIP loose-layout :  2547 files     486.7 MiB
+  SHIP pack-layout  :   230 files     489.4 MiB (2048-aligned ZPAK)
+  with ovl+small data zstd (needs loader support):     366.1 MiB
+  vs 1024 MiB budget: FITS (47.8% used, 534.6 MiB left)
+  vs  512 MiB budget: FITS (95.6% used, 22.6 MiB left)
+manifest: manifest.json

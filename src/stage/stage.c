@@ -846,12 +846,41 @@ int stage_step(void)
             }
         }
 
+        {
+            /* test knob (a DEV SKIP, documented in PATCHES.md): a file clear_test.txt in the staged data makes a real (non demo) stage
+             * call stage_clear(0), the goal ring's entry, 20 game seconds in: the results screen, stage_end(CLEAR), sequence_advance and
+             * the next story step run as after a real goal. The goal itself is beyond what the blind key script reaches */
+            extern void *zeebo_file_open(const char *path, int *size);
+            extern void zeebo_file_close(void *file);
+            static int clear_tried;
+
+            if (!clear_tried && stage_mode == STAGE_PLAY && game_state.demo == 0 && game_state.steps >= 1200) {
+                int size = 0;
+                void *f = zeebo_file_open("clear_test.txt", &size);
+
+                clear_tried = 1;
+                if (f != NULL) {
+                    zeebo_file_close(f);
+                    zeebo_note("SA2G clear test: stage_clear(0)", 1);
+                    stage_clear(0);
+                }
+            }
+        }
         if (stage_mode != last_mode) {
             last_mode = stage_mode;
             zeebo_note("SA2G stage_mode", (unsigned)stage_mode);
             zeebo_note("SA2G stage id", (unsigned)stage_current_id());
             zeebo_note("SA2G stage rings", (unsigned)game_state.rings[0]);
-        } else if (++n % 300 == 0) {
+        } else if (++n % 150 == 0) {
+            if (player_tasks[0] != NULL) {
+                struct player *pl = PLAYER_RECORD(0);
+
+                zeebo_note("SA2G player x", (unsigned)(int)player_tasks[0]->work->pos.x);
+                zeebo_note("SA2G player y", (unsigned)(int)player_tasks[0]->work->pos.y);
+                zeebo_note("SA2G player z", (unsigned)(int)player_tasks[0]->work->pos.z);
+                zeebo_note("SA2G player spd.x*100", (unsigned)(int)(pl->spd.x * 100.0F));
+                zeebo_note("SA2G player action/work", ((unsigned)(Uint8)pl->action << 16) | (unsigned)(Uint16)pl->flags);
+            }
             zeebo_note("SA2G stage rings", (unsigned)game_state.rings[0]);
             zeebo_note("SA2G stage clock sec", (unsigned)(game_state.minute * 60 + game_state.second));
         }

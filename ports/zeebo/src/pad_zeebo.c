@@ -5,7 +5,8 @@
 
 static PDS_PERIPHERAL pad;
 static PDS_PERIPHERAL empty[4];
-static unsigned held, latched, tap, tap_ttl;
+extern unsigned zeebo_ta_frames;
+static unsigned held, latched, tap, tap_until;
 static unsigned hid_bits;
 static int hid_axes[4];
 
@@ -30,7 +31,9 @@ void zpad_key(int down, unsigned bits)
     if (down) {
         /* zeebx (and the Zeebo's shell) send EVT_KEY and no EVT_KEY_RELEASE for a key: the press is held a few frames, as a tap is */
         tap |= bits;
-        tap_ttl = 4;
+        /* held 6 rendered frames (not 4 calls of the server: it is called several times a frame, and the game runs at a fraction of
+         * 60 Hz on the emulator, so a repeating key (the key script of a story run) would leave gaps: Sonic would never reach his speed) */
+        tap_until = zeebo_ta_frames + 6;
         held |= bits;
         latched |= bits;
     } else {
@@ -56,6 +59,59 @@ void pdInitPeripheral(Sint32 logic, void *recvbuf, void *sendbuf)
     }
 }
 
+/* The story autopilot (a dev knob, off unless build/zeebo/autopilot13.bin exists): the City Escape attract demo's recorded pad
+ * (demo13.prs, cut by sub_story2/mkautopilot.py to 24-byte records per game step: u32 on, u32 press, s16 x1, s16 y1, s8 pushed (+3 pad),
+ * s32 stick angle, f32 stick stroke: the first player's part of struct pad_demo_frame) is what src/system/pad.c feeds the player's
+ * pad record (as DEMO_ON does) while a REAL (non demo) City Escape runs: the replay of a human's input. Start is masked by the tool. */
+extern int zeebo_autopilot_step(void);
+extern void *zeebo_file_open(const char *path, int *size);
+extern int zeebo_file_read(void *file, int offset, void *buf, int bytes);
+extern void zeebo_file_close(void *file);
+#define AP_REC 24
+static unsigned char ap_data[AP_REC * 4400];
+static int ap_frames = -1;
+
+int zeebo_autopilot_frame(unsigned char *out)
+{
+    int step = zeebo_autopilot_step();
+    int i;
+
+    if (step < 0) {
+        return 0;
+    }
+    if (ap_frames < 0) {
+        int size = 0;
+        void *f = zeebo_file_open("autopilot13.bin", &size);
+
+        ap_frames = 0;
+        if (f != NULL) {
+            int got = 0, n;
+
+            if (size > (int)sizeof(ap_data)) {
+                size = sizeof(ap_data);
+            }
+            /* the file service may return short reads: loop to the end */
+            while (got < size && (n = zeebo_file_read(f, got, ap_data + got, size - got)) > 0) {
+                got += n;
+            }
+            ap_frames = got / AP_REC;
+            zeebo_file_close(f);
+        }
+        {
+            extern void zeebo_note(const char *, unsigned);
+
+            zeebo_note("SA2G autopilot frames", (unsigned)ap_frames);
+        }
+    }
+    if (step >= ap_frames) {
+        return 0;
+    }
+    for (i = 0; i < AP_REC; i++) {
+        out[i] = ap_data[step * AP_REC + i];
+    }
+    return 1;
+}
+
 void pdExecPeripheralServer(void)
 {
     static unsigned calls;
@@ -67,7 +123,7 @@ void pdExecPeripheralServer(void)
     }
     unsigned now;
 
-    if (tap_ttl && --tap_ttl == 0) {
+    if (tap && (int)(zeebo_ta_frames - tap_until) >= 0) {
         held &= ~tap;
         tap = 0;
     }

@@ -412,6 +412,37 @@ static void pad_run_demo(void)
     struct pad_demo_frame *frame;
     int i;
 
+#ifdef ZEEBO
+    {
+        /* the story autopilot knob (pad_zeebo.c): the recorded City Escape demo pad replayed into a real stage, as DEMO_ON does */
+        extern int zeebo_autopilot_frame(unsigned char *out);
+        unsigned char r[24];
+
+        if (game_state.demo == 0 && zeebo_autopilot_frame(r)) {
+            Uint32 on = r[0] | (r[1] << 8) | (r[2] << 16) | ((Uint32)r[3] << 24);
+            Uint32 press = r[4] | (r[5] << 8) | (r[6] << 16) | ((Uint32)r[7] << 24);
+
+            player_pad_records[0].old = player_pad_records[0].on;
+            player_pad_records[0].on = on;
+            player_pad_records[0].off = ~on;
+            player_pad_records[0].press = press;
+            player_pad_records[0].release = ~player_pad_records[0].old ^ player_pad_records[0].off;
+            player_pad_records[0].x1 = (Sint16)(r[8] | (r[9] << 8));
+            player_pad_records[0].y1 = (Sint16)(r[10] | (r[11] << 8));
+            player_pad_records[0].l = IDLE_TRIGGER;
+            player_pad_records[0].r = IDLE_TRIGGER;
+            player_pad_records[0].x2 = 0;
+            player_pad_records[0].y2 = 0;
+            pad_stick_pushed[0] = (Sint8)r[12];
+            pad_sticks[0].ang = (Angle)(Sint32)(r[16] | (r[17] << 8) | (r[18] << 16) | ((Uint32)r[19] << 24));
+            {
+                Uint32 sb = r[20] | (r[21] << 8) | (r[22] << 16) | ((Uint32)r[23] << 24);
+                pad_sticks[0].stroke = *(Float *)&sb;
+            }
+            return;
+        }
+    }
+#endif
     if (game_state.demo == 0) {
         return;
     }
