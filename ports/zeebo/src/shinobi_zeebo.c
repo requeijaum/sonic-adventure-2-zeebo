@@ -48,6 +48,54 @@ void zeebo_stub_hit(void *caller)
     }
 }
 
+/* the stubs by name (the literal's address keys a slot): first hit and every 2^k-th are noted, zeebo_stub_dump gives the top ones */
+#define STUB_SLOTS 1024
+static const char *stub_name[STUB_SLOTS];
+static unsigned stub_count[STUB_SLOTS];
+unsigned zeebo_stub_total;
+
+void zeebo_stub_hit_n(const char *name, void *caller)
+{
+    unsigned h = ((unsigned)name >> 2) * 2654435761u >> 22, n;
+
+    zeebo_stub_total++;
+    while (stub_name[h & (STUB_SLOTS - 1)] && stub_name[h & (STUB_SLOTS - 1)] != name) {
+        h++;
+    }
+    h &= STUB_SLOTS - 1;
+    stub_name[h] = name;
+    n = ++stub_count[h];
+    if (zeebo_note && (n & (n - 1)) == 0 && n >= 1) {
+        zeebo_note(name, n);
+    }
+    zeebo_stub_hit(caller);
+}
+
+/* the five most called stubs so far, as notes "SA2G stubtop <name>" with the count */
+void zeebo_stub_dump(void)
+{
+    unsigned last = ~0u, k, i, best, bi;
+
+    for (k = 0; k < 6; k++) {
+        best = 0;
+        bi = STUB_SLOTS;
+        for (i = 0; i < STUB_SLOTS; i++) {
+            if (stub_name[i] && stub_count[i] > best && stub_count[i] < last) {
+                best = stub_count[i];
+                bi = i;
+            }
+        }
+        if (bi == STUB_SLOTS) {
+            break;
+        }
+        last = best;
+        if (zeebo_note) {
+            zeebo_note("SA2G stubtop", best);
+            zeebo_note(stub_name[bi], best);
+        }
+    }
+}
+
 unsigned syTmrGetCount(void)
 {
     if (++zeebo_polls == 200000u && zeebo_note) {

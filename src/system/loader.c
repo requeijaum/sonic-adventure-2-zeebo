@@ -414,6 +414,26 @@ static Bool read_overlay(const char *name, const char *tag, Uint32 capacity,
         }
         memcpy(STAGE_SLOT, head, sizeof(struct program_overlay));
     }
+    /* the file's own data (what no C models: stg21's 0x8c593b58..0x8c593e88 holds texlists, their names, objects) keeps the DC's
+     * absolute pointers into the file (0x8c5xxxxx, or 0x0c5xxxxx in the P0 view): rebase every aligned word that lands inside the
+     * file's own span to the arena. As the events' scene files (modules/event/loader.c) do */
+    {
+        Uint32 *w = (Uint32 *)STAGE_SLOT;
+        Uint32 n = (Uint32)size / 4, i, rebased = 0;
+        const Uint32 lo = 0x0c500000u, hi = 0x0c500000u + (Uint32)size;
+
+        for (i = 0; i < n; i++) {
+            Uint32 v = w[i] & 0x1FFFFFFFu;
+
+            if ((w[i] >> 24) == 0x8c || (w[i] >> 24) == 0x0c) {
+                if (v >= lo && v < hi) {
+                    w[i] = (Uint32)ZA(v);
+                    rebased++;
+                }
+            }
+        }
+        zeebo_note("SA2G stage file words rebased", rebased);
+    }
 #endif
     if (size < (Sint32)header_size || memcmp(head->name, tag, 8) != 0 ||
         (head->unk_08 != 0) != program) {

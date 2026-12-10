@@ -2,6 +2,7 @@
  * sdk/shinobi/sg_syCbl.c, sdk/shinobi/sg_syRtc.c, sdk/shinobi/sh4tmr.c, sdk/shinobi/syChain.c, sdk/shinobi/syIntChkDump.c, sdk/shinobi/syIntChkScif.c, sdk/shinobi/syMmu.c, sdk/shinobi/sySq.c, sdk/shinobi/sy_g2_sys_init.c, sdk/shinobi/sy_g2_dma_end_interrupt_handler.c, sdk/shinobi/sy_g2_dma_set_protect.c, sdk/shinobi/syhw.c, sdk/shinobi/kdapi.c, sdk/shinobi/mpdrv.c, sdk/shinobi/sg_exchk.c, sdk/shinobi/pdmain.c, sdk/ninja/bgplane_kamui_lib.c, sdk/ninja/dma_kamui_lib.c, sdk/ninja/fballoc_kamui_lib.c, sdk/ninja/hwinit_kamui_lib.c, sdk/ninja/inifile_kamui_lib.c, sdk/ninja/internal_kamui_lib.c, sdk/ninja/interupt_kamui_lib.c, sdk/ninja/kmcalbac_kamui_lib.c, sdk/ninja/kmdevice_kamui_lib.c, sdk/ninja/kmframe_kamui_lib.c, sdk/ninja/kmglobal_kamui_lib.c, sdk/ninja/kmimem_kamui_lib.c, sdk/ninja/kmsrvice_kamui_lib.c, sdk/ninja/kmsurfac_kamui_lib.c, sdk/ninja/kmvtxbuf_kamui_lib.c, sdk/ninja/kmvtxlst_kamui_lib.c, sdk/ninja/tactrl_kamui_lib.c, sdk/ninja/video_kamui_lib.c, sdk/sound/sd_arm7_reset_keep.c, sdk/sound/sd_arm7_reset_rel.c, sdk/sound/sd_bank_download.c, sdk/sound/sd_buffer.c, sdk/sound/sd_drv_check_execute.c, sdk/sound/sd_drv_finish.c, sdk/sound/sd_drv_get_execute_counter.c, sdk/sound/sd_drv_get_info.c, sdk/sound/sd_drv_init.c, sdk/sound/sd_drv_midi_set_pan.c, sdk/sound/sd_drv_midi_set_pitch.c, sdk/sound/sd_drv_midi_set_speed.c, sdk/sound/sd_drv_midi_set_vol.c, sdk/sound/sd_drv_pstm_set_pan.c, sdk/sound/sd_drv_pstm_set_pitch.c, sdk/sound/sd_drv_pstm_set_vol.c, sdk/sound/sd_drv_shot_set_pan.c, sdk/sound/sd_drv_shot_set_pitch.c, sdk/sound/sd_drv_shot_set_vol.c, sdk/sound/sd_global_variable.c, sdk/sound/sd_host_cmd_2nd_buf_init.c, sdk/sound/sd_host_cmd_2nd_buf_send.c, sdk/sound/sd_host_cmd_prim_buf_flush.c, sdk/sound/sd_host_cmd_prim_buf_init.c, sdk/sound/sd_host_cmd_prim_buf_set.c, sdk/sound/sd_host_cmd_server.c, sdk/sound/sd_host_cmd_set.c, sdk/sound/sd_lib_init.c, sdk/sound/sd_memblk_check.c, sdk/sound/sd_memblk_cpu_transfer.c, sdk/sound/sd_memblk_create.c, sdk/sound/sd_memblk_destroy.c, sdk/sound/sd_memblk_dma_transfer.c, sdk/sound/sd_memblk_end_transfer_handller.c, sdk/sound/sd_memblk_execute_callback.c, sdk/sound/sd_memblk_get_stat.c, sdk/sound/sd_memblk_get_transfer_mode.c, sdk/sound/sd_memblk_init.c, sdk/sound/sd_memblk_queue_get_push_num.c, sdk/sound/sd_memblk_queue_init.c, sdk/sound/sd_memblk_queue_pop.c, sdk/sound/sd_memblk_queue_push.c, sdk/sound/sd_memblk_server.c, sdk/sound/sd_memblk_set_prm.c, sdk/sound/sd_memblk_set_real_use_adr.c, sdk/sound/sd_memblk_set_real_use_callback.c, sdk/sound/sd_memblk_set_real_use_prm.c, sdk/sound/sd_memblk_set_real_use_sz.c, sdk/sound/sd_memblk_set_stat.c, sdk/sound/sd_memblk_set_transfer_mode.c, sdk/sound/sd_memblk_set_user_set_adr.c, sdk/sound/sd_memblk_set_user_set_callback.c, sdk/sound/sd_memblk_set_user_set_prm.c, sdk/sound/sd_memblk_set_user_set_sz.c, sdk/sound/sd_memblk_transfer.c, sdk/sound/sd_midi_continue.c, sdk/sound/sd_midi_get_cur_adr.c, sdk/sound/sd_midi_get_drct_lev.c, sdk/sound/sd_midi_get_err.c, sdk/sound/sd_midi_get_flg.c, sdk/sound/sd_midi_get_fx_lev.c, sdk/sound/sd_midi_get_pan.c, sdk/sound/sd_midi_get_pitch.c, sdk/sound/sd_midi_get_speed.c, sdk/sound/sd_midi_get_stat.c, sdk/sound/sd_midi_get_total_beat_time.c, sdk/sound/sd_midi_get_vol.c, sdk/sound/sd_midi_open_port.c, sdk/sound/sd_midi_pause.c, sdk/sound/sd_midi_play.c, sdk/sound/sd_midi_reset_all_prm.c, sdk/sound/sd_midi_reset_prm_wrk.c, sdk/sound/sd_midi_send_mes.c, sdk/sound/sd_midi_server.c, sdk/sound/sd_midi_set_fx_lev.c, sdk/sound/sd_midi_set_mes.c, sdk/sound/sd_midi_set_pan.c, sdk/sound/sd_midi_set_pitch.c, sdk/sound/sd_midi_set_vol.c, sdk/sound/sd_midi_stop.c, sdk/sound/sd_module_check_port.c, sdk/sound/sd_module_close_port.c, sdk/sound/sd_module_open_port.c, sdk/sound/sd_module_ref_init.c, sdk/sound/sd_move_snd_mem_to_wrk_mem.c, sdk/sound/sd_move_wrk_mem_to_snd_mem.c, sdk/sound/sd_multi_unit_download.c, sdk/sound/sd_pstm_close_port.c, sdk/sound/sd_pstm_close_port_mw.c, sdk/sound/sd_pstm_get_cur_adr.c, sdk/sound/sd_pstm_get_cur_adr_mw.c, sdk/sound/sd_pstm_get_flg.c, sdk/sound/sd_pstm_is_trans_wave_data.c, sdk/sound/sd_pstm_on_mem_server.c, sdk/sound/sd_pstm_on_mem_stop.c, sdk/sound/sd_pstm_open_port.c, sdk/sound/sd_pstm_open_port_mw.c, sdk/sound/sd_pstm_play.c, sdk/sound/sd_pstm_play_mw.c, sdk/sound/sd_pstm_reset_prm.c, sdk/sound/sd_pstm_reset_prm_mw.c, sdk/sound/sd_pstm_reset_prm_wrk.c, sdk/sound/sd_pstm_server.c, sdk/sound/sd_pstm_set_base_prm.c, sdk/sound/sd_pstm_set_base_prm_mw.c, sdk/sound/sd_pstm_set_drct_lev.c, sdk/sound/sd_pstm_set_drct_lev_mw.c, sdk/sound/sd_pstm_set_fx_ch.c, sdk/sound/sd_pstm_set_fx_ch_mw.c, sdk/sound/sd_pstm_set_pan.c, sdk/sound/sd_pstm_set_pan_mw.c, sdk/sound/sd_pstm_set_pitch.c, sdk/sound/sd_pstm_set_pitch_mw.c, sdk/sound/sd_pstm_set_use_ch_mw.c, sdk/sound/sd_pstm_set_use_slot_num.c, sdk/sound/sd_pstm_set_vol.c, sdk/sound/sd_pstm_set_vol_mw.c, sdk/sound/sd_pstm_stop.c, sdk/sound/sd_pstm_stop_mw.c, sdk/sound/sd_pstm_stop_wrk.c, sdk/sound/sd_pstm_trans_wave_data.c, sdk/sound/sd_shot_server.c, sdk/sound/sd_snd_clear_fx_prg.c, sdk/sound/sd_snd_mem_allocate_bank.c, sdk/sound/sd_snd_mem_clear.c, sdk/sound/sd_snd_mem_get_bank_stat.c, sdk/sound/sd_snd_mem_read_sint32.c, sdk/sound/sd_snd_mem_read_sint8.c, sdk/sound/sd_snd_mem_read_uint16.c, sdk/sound/sd_snd_mem_read_uint32.c, sdk/sound/sd_snd_mem_read_uint8.c, sdk/sound/sd_snd_mem_write_sint32.c, sdk/sound/sd_snd_mem_write_uint32.c, sdk/sound/sd_snd_mem_write_uint8.c, sdk/sound/sd_snd_set_fx_prg.c, sdk/sound/sd_snd_set_master_vol.c, sdk/sound/sd_snd_set_pan_mode.c, sdk/sound/sd_snd_stop_all.c, sdk/sound/sd_sys_err_trap.c, sdk/sound/sd_sys_finish.c, sdk/sound/sd_sys_flush_host_cmd.c, sdk/sound/sd_sys_host_cmd_buf_flush.c, sdk/sound/sd_sys_server.c, sdk/sound/sd_sys_set_err_callback.c, sdk/sound/sd_sys_set_slot_max.c, sdk/sound/sd_sys_vsync_server.c, sdk/sound/sd_sys_wrk_init.c, sdk/sound/sd_util_calculation_fade.c, sdk/sound/sd_version.c, sdk/backup/rfiber.c, sdk/backup/vms_rw.c, sdk/backup/vmsapi.c, sdk/backup/vmscmd.c, sdk/backup/vmsfib.c, sdk/backup/vmsio.c, sdk/backup/vmsphys.c, sdk/backup/vmsutil.c, sdk/sofdec/adx_amp.c, sdk/sofdec/adx_baif.c, sdk/sofdec/adx_bau.c, sdk/sofdec/adx_bsc.c, sdk/sofdec/adx_bsps.c, sdk/sofdec/adx_bwav.c, sdk/sofdec/adx_crs.c, sdk/sofdec/adx_dcd.c, sdk/sofdec/adx_dcd3.c, sdk/sofdec/adx_errs.c, sdk/sofdec/adx_fini.c, sdk/sofdec/adx_fs.c, sdk/sofdec/adx_inis.c, sdk/sofdec/adx_insh.c, sdk/sofdec/adx_qtbl.c, sdk/sofdec/adx_rnas.c, sdk/sofdec/adx_sfa.c, sdk/sofdec/adx_sjd.c, sdk/sofdec/adx_sje.c, sdk/sofdec/adx_stmc.c, sdk/sofdec/adx_tlk.c, sdk/sofdec/adx_tlk2.c, sdk/sofdec/adx_tsvr.c, sdk/sofdec/adx_xpnd.c, sdk/sofdec/adxahx.c, sdk/sofdec/ahx_header.c, sdk/sofdec/ahxbsr.c, sdk/sofdec/cmpint64.c, sdk/sofdec/cmptime.c, sdk/sofdec/dct_fz.c, sdk/sofdec/dct_ver.c, sdk/sofdec/lsc.c, sdk/sofdec/lsc_crs.c, sdk/sofdec/lsc_err.c, sdk/sofdec/lsc_ini.c, sdk/sofdec/lsc_svr.c, sdk/sofdec/memcpyb.c, sdk/sofdec/memcpyd.c, sdk/sofdec/memcpyw.c, sdk/sofdec/memsetd.c, sdk/sofdec/mpeg_alloc.c, sdk/sofdec/mpeg_audio.c, sdk/sofdec/mpeg_crs.c, sdk/sofdec/mpeg_synth.c, sdk/sofdec/mpeg_synth_tables.c, sdk/sofdec/mpeg_timer.c, sdk/sofdec/mps_dec.c, sdk/sofdec/mps_del.c, sdk/sofdec/mps_get.c, sdk/sofdec/mps_lib.c, sdk/sofdec/mpv_bdec.c, sdk/sofdec/mpv_cdec.c, sdk/sofdec/mpv_cmc.c, sdk/sofdec/mpv_deli.c, sdk/sofdec/mpv_emp.c, sdk/sofdec/mpv_err.c, sdk/sofdec/mpv_frm.c, sdk/sofdec/mpv_get.c, sdk/sofdec/mpv_lib.c, sdk/sofdec/mpv_mc.c, sdk/sofdec/mpv_mdec.c, sdk/sofdec/mpv_mmc.c, sdk/sofdec/mpv_vlc.c, sdk/sofdec/mpvadec.c, sdk/sofdec/muldiv.c, sdk/sofdec/mwsfdip.c, sdk/sofdec/sfd_adxt.c, sdk/sofdec/sfd_aoap.c, sdk/sofdec/sfd_buf.c, sdk/sofdec/sfd_con.c, sdk/sofdec/sfd_hds.c, sdk/sofdec/sfd_lib.c, sdk/sofdec/sfd_mem.c, sdk/sofdec/sfd_mps.c, sdk/sofdec/sfd_mpv.c, sdk/sofdec/sfd_mpvd.c, sdk/sofdec/sfd_mpvf.c, sdk/sofdec/sfd_pl2.c, sdk/sofdec/sfd_ply.c, sdk/sofdec/sfd_rna.c, sdk/sofdec/sfd_see.c, sdk/sofdec/sfd_set.c, sdk/sofdec/sfd_tim.c, sdk/sofdec/sfd_trn.c, sdk/sofdec/sfd_vom.c, sdk/sofdec/sfh_main.c, sdk/sofdec/yuv_conv.c, sdk/middleware/gdci.c, sdk/middleware/gsc_fsg.c, sdk/middleware/gsc_fsi.c, sdk/middleware/gsc_gd.c, sdk/middleware/gsc_gl.c, sdk/middleware/gsc_hn.c, sdk/middleware/gsc_if.c, sdk/middleware/gsc_sj.c, sdk/middleware/mw_rna.c, sdk/middleware/mw_rnacs.c, sdk/middleware/mw_rnaer.c, sdk/middleware/mw_sdbuf.c, sdk/middleware/mw_sdsb.c, sdk/middleware/mwlib.c, sdk/middleware/mwmng.c, sdk/middleware/mwply.c, sdk/middleware/mwrnv2.c, sdk/middleware/mwsfd.c, sdk/middleware/mwsfdifx.c, sdk/middleware/mwsfdinj.c, sdk/middleware/mwsfdsub.c, sdk/middleware/rnv2mvf.c, sdk/middleware/rnv2tex.c, sdk/middleware/rnv2vctx.c, sdk/middleware/rnv2vtx.c, sdk/middleware/sg_cvfs.c, sdk/middleware/sj_mem.c, sdk/middleware/sj_rbf.c, sdk/middleware/sj_uni.c, sdk/middleware/sj_utl.c */
 
 void zeebo_stub_hit(void *caller);
+void zeebo_stub_hit_n(const char *name, void *caller); /* shinobi_zeebo.c: counts by name */
 void zsd_hit(const char *name, void *caller); /* zsd_zeebo.c */ /* shinobi_zeebo.c: a spin on a stub shows there */
 
 char AdxQtblFloat[64] __attribute__((aligned(8)));
@@ -406,1679 +407,1679 @@ char vmsfs_stack7[1024] __attribute__((aligned(8)));
 char vmsio_sim_error[4] __attribute__((aligned(8)));
 char vsync_flag[4] __attribute__((aligned(8)));
 
-long long ADXAMP_Create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_ExecHndl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_ExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_GetExtractNumSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_GetFrmLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_GetFrmPrd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_GetSfreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_GetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_SetFrmLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_SetFrmPrd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_SetSfreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_Start(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXAMP_Stop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_CheckAiff(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_CheckAu(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_CheckSpsd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_CheckWav(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_Create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_DecodeHeader(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_DecodeHeaderAiff(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_DecodeHeaderAu(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_DecodeHeaderSpsd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_DecodeHeaderWav(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_EntryAddWrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_EntryData(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_EntryGetWrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_ExecHndl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_ExecOneAiff(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_ExecOneAu(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_ExecOneSpsd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_ExecOneWav(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_ExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetAdxpd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetBlkLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetBlkSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetCof(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetDecDtLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetDecNumSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetFmtBps(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetFormat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetLpEndOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetLpEndPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetLpInsNsmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetLpStartOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetLpStartPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetNumChan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetNumLoop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetOutBps(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetPcmBuf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetSfreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_GetTotalNumSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_Reset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_Start(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXB_Stop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXCRS_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXCRS_Lock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXCRS_Unlock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXERR_CallErrFunc1(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXERR_CallErrFunc2(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXERR_EntryErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXERR_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXERR_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXERR_ItoA(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXERR_ItoA2(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_AddPartition(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_Close(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_CloseAll(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_ExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_GetFnameRange(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_GetFnameRangeEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_GetFsizeByte(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_GetFsizeSct(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_GetNumReadSct(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_GetNumReqSct(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_GetPtStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_GetPtinfoSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_GetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_LoadPartitionEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_LoadPartitionNw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_Open(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_OpenAfs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_ReadNw32(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_ReadSj32(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_Seek(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_SetOcbiSw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_SetReqRdSct(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_Stop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_Tell(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXPD_Create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXPD_Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXPD_EntryMono(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXPD_EntrySte(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXPD_ExecHndl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXPD_ExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXPD_GetNumBlk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXPD_GetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXPD_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXPD_Reset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXPD_SetCoef(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXPD_SetMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXPD_Start(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXPD_Stop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_ClearBuf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_Create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_DiscardData(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_ExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_GetBitPerSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_GetNumData(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_GetNumRoom(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_GetOutPan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_GetOutVol(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_GetSfreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_GetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_GetTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_SetBitPerSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_SetNumChan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_SetOutPan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_SetOutVol(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_SetPcmType(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_SetPlaySw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_SetSfreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_SetStartSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_SetStmHdInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_SetTotalNumSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_SetTransSw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_SetWavFname(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_Start(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXRNA_Stop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_Create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_EntryFltFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_EntryTrapFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_ExecHndl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_ExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetBlkLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetBlkSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetCof(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetDecDtLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetDecNumSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetDecPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetFmtBps(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetFormat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetHdrLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetLpEndOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetLpEndPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetLpInsNsmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetLpStartOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetLpStartPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetNumChan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetNumLoop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetOutBps(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetSfreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetSpsdInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetTotalNumSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetTrapCnt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetTrapDtLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_GetTrapNumSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_SetDecPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_SetInSj(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_SetMaxDecSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_SetOutSj(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_SetTrapCnt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_SetTrapDtLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_SetTrapNumSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_Start(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJD_Stop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_Create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_ExecHndl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_ExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_GetEncDtLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_GetEncNumSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_GetEncPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_GetInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_GetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_GetVerStr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_GetVersion(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetBlkLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetBlkSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetCof(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetConfigSfa(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetEncPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetHdInfoSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetInSj(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetLpEndOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetLpEndPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetLpInsNsmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetLpStartOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetLpStartPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetNumChan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetNumLoop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetOutBps(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetOutSj(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetSfreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_SetTotalNumSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_Start(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSJE_Stop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTMF_CreateCvfs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTMF_CreateCvfsRt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTMF_Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTMF_ExecHndl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTMF_SetupHandleMember(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_Close(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_EntryEosFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_EntryErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_ExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_GetBufSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_GetCurOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_GetCvdfsStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_GetFad(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_GetFileLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_GetFsizeByte(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_GetFsizeSct(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_GetSj(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_GetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_OpenFileRange(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_OpenFileRangeEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_OpenFileRangeExRt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_OpenFname(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_OpenFnameEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_Reset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_Seek(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_SetBufSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_SetEos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_SetReqRdSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_Start(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_Stop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXSTM_Tell(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_ClearErrCode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_CloseAllHandles(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_ConfigVsyncSvr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_DestroyAll(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_DiscardSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_EntryFltFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_ExecErrChk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_ExecHndl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_ExecHndlAhx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_ExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetDrctLvl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetErrCode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetFilter(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetFmtBps(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetFx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetHdrLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetIbufRemainTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetInputSj(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetLnkSw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetLpCnt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetNumChan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetNumSctIbuf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetNumSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetOutPan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetSfreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetTimeReal(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetTimeSfreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_GetTranspose(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_InsertHdrSfa(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_InsertSilence(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_IsCompleted(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_IsEndcode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_IsHeader(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_IsIbufSafety(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_IsReadyPlayStart(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_ResetLibrary(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetDrctLvl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetFilter(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetFx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetLnkSw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetLpFlg(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetOutPan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetPauseBuf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetReloadSct(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetReloadTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetTimeMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetTimeOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetTranspose(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetWaitPlayStart(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetupNrmlNumStm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_SetupRtimeNumStm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_StartMem(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_StartMem2(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_StartMemIdx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_StartSj(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_StopWithoutLsc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXT_VsyncProc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADX_DecodeFooter(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADX_DecodeInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADX_DecodeInfoExADPCM2(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADX_DecodeInfoExLoop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADX_DecodeMonoFloat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADX_DecodeSteFloat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADX_GetCoefficient(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADX_ScanInfoCode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long AHXBSR_GetBitStm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long DCT_FzGetVerStr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long DCT_FzInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long DCT_FzInitPa(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long DCT_FzInitScanTbl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long DCT_FzTrans6Blk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long DCT_FzTransCbp(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_CallErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_CallStatFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_Create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_EntryChgStatFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_EntryErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_EntryFileRange(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_EntryFname(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_ExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_GetFlowLimit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_GetNumStm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_GetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_GetStmFname(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_GetStmId(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_GetStmRdSct(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_GetStmStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_LockCrs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_Pause(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_SetFlowLimit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_SetLpFlg(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_Start(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_Stop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long LSC_UnlockCrs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPSDEC_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPSDEC_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPSDEL_CheckDelim(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPSGET_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPSGET_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPSLIB_CheckHn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPSLIB_InitErrInf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPSLIB_SetErr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPS_Create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPS_DecHd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPS_Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPS_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPS_GetErrInf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPS_GetLastSysHd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPS_GetPackHd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPS_GetPketHd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPS_GetSysHd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPS_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPS_SetErrFn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPS_SetPketLenField(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVBDEC_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVCDEC_IntraBlocks(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVCDEC_NintraBlocks(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVCMC_Backward(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVCMC_BiDirect(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVCMC_BpicSkipped(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVCMC_ForwardRt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVCMC_ForwardTa(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVCMC_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVCMC_InitMcOiRt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVCMC_InitObj(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVCMC_IntraRt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVCMC_IntraTa(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVCMC_PpicSkipped(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVCMC_SetCcnt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVDEC_DecPicture(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVERR_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVERR_InitErrInf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVERR_SetCode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVFRM_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVLIB_CheckHn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVLIB_ConvIix(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVLIB_ConvOix(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVMC_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVMDEC_IntraBlocks(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVMDEC_NintraBlocks(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVMMC_Backward(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVMMC_BiDirect(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVMMC_BpicSkipped(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVMMC_Forward(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVMMC_Intra(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVMMC_PpicSkipped(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVVLC_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPVVLC_IsVlcSizErr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPV_BsearchDelim(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPV_CheckDelim(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPV_CopyStm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPV_GetErrInf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPV_IsEmptyBpic(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long MPV_SearchDelim(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFA_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFA_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_AringAddRead(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_AringAddWrite(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_AringGetRead(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_AringGetWrite(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_FixAringBuf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_GetPrepFlg(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_GetTermFlg(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_GetUoch(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_InitHn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_RingAddRead(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_RingAddWrite(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_RingGetDlm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_RingGetRead(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_RingGetWrite(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_RingSetDlm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_SetPrepFlg(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_SetTermFlg(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_SetUoch(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_TakeBuf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_VfrmAddRead(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_VfrmAddWrite(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_VfrmGetRead(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFBUF_VfrmGetWrite(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFCON_IsEndcodeSkip(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFCON_UpdateConcatTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_AddWritePtr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_CmpTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_CnvPosToTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_CnvTimeToPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_Create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_EntrySeek(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_ExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetCond(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetErrInf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetHnStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetMvInf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetNowTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetNumFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetPaStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetPlayFps(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetPlyInf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetSvrStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetTimeAfterSeek(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetTimePerFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetTrHn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetVersionStr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_GetWritePtr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_InitSeek(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_IsDispTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_IsDrawTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_IsHeadAnalyEnd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_IsSeekAble(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_OutDispSync(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_OutUsrFrmSync(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_Pause(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_RelFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_Seek(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_SetAdxtPara(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_SetAudioCh(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_SetConcatPlay(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_SetCond(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_SetErrFn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_SetMpvCond(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_SetMpvPara(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_SetSeekPosTbl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_SetSpeed(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_SetUsrIsSkipFn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_SetUsrTimeFn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_SetVideoCh(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_Standby(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_Start(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_StartHeadAnaly(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_Stop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_TermSupply(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_VbIn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFD_VbOut(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFHDS_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFHDS_FinishFhd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFHDS_GetColType(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFHDS_GetMuxVerNum(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFHDS_GetPketLenField(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFHDS_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFHDS_InitFhd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFHDS_ReprocessHdr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFHDS_SetHdr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnalyHdrComment(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyByteRate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyElemBitRate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyElemChNum(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyElemCodecAud(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyElemCodecVid(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyElemFname(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyElemLayer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyElemPicRate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyElemPicSz(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyElemSmpHz(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyElemTimStmp(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyFtrColType(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyFtrExpand(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyFtrFixFlg(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyFtrGopM(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyFtrGopN(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyFtrPicType(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyFtrShcFixFlg(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyHdrSiz(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyHdrToolInf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyHdrToolVer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyMaxFrmNum(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyMaxPlyLenAud(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyMaxPlyLenVid(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyNumElemAud(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyNumElemPrv(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyNumElemTot(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyNumElemVid(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyPackSiz(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyPackType(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlyPketSizLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlySfdFname(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_AnlySfdTimStmp(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_Create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_GetSbverStr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_IsEffFtrInf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_IsExistStmId(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFH_IsSfdHeader(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFLIB_CheckHn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFLIB_InitErrInf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFLIB_LockCs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFLIB_SetErr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFLIB_UnlockCs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFMPS_GetConcatCnt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFMPVD_IsShc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFMPVF_AllocFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFMPVF_FreeFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFMPVF_GetNumFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFMPVF_HoldFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFMPVF_InitRfb(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFMPVF_IsTermDec(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFMPVF_SetGopStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFMPVF_StbyFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFMPVF_TermDec(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFPL2_Standby(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFPLY_AddDecPic(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFPLY_AddSkipPic(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFPLY_DecideSvrStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFPLY_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFPLY_Stop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFRNA_SetSpeed(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFSEE_ExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFSEE_InitHn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFSET_GetCond(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFSET_GetTrHn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFSET_SetCond(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_ChkRegularTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_GetNextItime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_GetNowTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_GetSpeed(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_GetTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_GetTimeOneFrmVideo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_GetTimeSub(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_InitHn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_InitTcode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_InitTtu(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_IsExecTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_IsVideoTerm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_Pause(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_SetSpeed(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_SetStartTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_SetTimeFn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_Tc2Time(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_UpdateItime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTIM_VbIn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTRN_CallTrSetup(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTRN_CallTrtTrif(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTRN_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTRN_GetPrepFlg(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTRN_GetTermFlg(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTRN_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTRN_InitHn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTRN_IsSetup(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTRN_SetPrepFlg(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SFTRN_SetTermFlg(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_Create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_EntryErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_Error(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_GetBufPtr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_GetBufSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_GetChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_GetNumData(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_GetUuid(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_IsGetChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_Lock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_PutChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_Reset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_UngetChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJMEM_Unlock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_Create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_EntryErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_Error(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_GetBufPtr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_GetBufSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_GetChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_GetNumData(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_GetUuid(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_GetXtrSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_IsGetChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_Lock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_PutChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_Reset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_UngetChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJRBF_Unlock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_Create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_EntryErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_Error(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_GetChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_GetNumChainPool(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_GetNumChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_GetNumData(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_GetUuid(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_IsGetChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_Lock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_PutChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_Reset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_UngetChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJUNI_Unlock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long SJ_SplitChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long UTY_CmpEqSint64(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long UTY_CmpEqUint64(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long UTY_CmpLeSint64(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long UTY_CmpLeUint64(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long UTY_CmpLtSint64(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long UTY_CmpLtUint64(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long UTY_CmpPlSint64(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long UTY_CmpPzSint64(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long UTY_CmpTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long UTY_MemcpyByte(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long UTY_MemcpyDword(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long UTY_MemcpyWord(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long UTY_MemsetDword(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long UTY_MulAbDivC(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_block_samples(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_channels(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_cutoff(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_decoded_samples(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_direct_level(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_effect(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_format(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_input_bytes(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_loop_count(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_loop_end_offset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_loop_end_sample(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_loop_insert_samples(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_loop_start_offset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_loop_start_sample(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_max_channels(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_output_volume(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_pan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_position(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_sample_bits(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_sample_rate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_set_filter(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_set_input(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_set_output(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_set_position(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_set_sample_limit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_set_trap(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_set_trap_bytes(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_set_trap_count(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_set_trap_sample(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_start(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_state(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_step(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_step_all(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_stop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_total_samples(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_trap_bytes(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_trap_count(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxahx_trap_sample(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxamp_extract(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_AllocAdxFs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_ChkPrmGfr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_ChkPrmPt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_CloseLdptnwHn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_CloseSjStm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_CreateAdxFs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_ExecOne(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_LoadData(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_SetAfsFileInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_SetCmdHstry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_SetFileInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_SetFileInfoEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_read_sj32(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_stop_partition_load(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxf_wait_1ms(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxini_rnaerr_cbfn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxpd_error(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsjd_clear(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsjd_decexec_end(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsjd_decexec_start(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsjd_decode_exec(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsjd_decode_prep(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsjd_get_wr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsje_adjust_hdinfo_size(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsje_calc_rsig(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsje_encode_blk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsje_encode_data(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsje_encode_exec(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsje_encode_prep(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsje_get_pcm_data(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsje_output_header(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsje_output_sdata(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsje_set_rsig(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsje_write68(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxsje_write_end_code(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxstm_sj_internal_error(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxstmf_stat_exec(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxt_RcvrReplay(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxt_ahx_outpan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxt_eos_entry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxt_nlp_trap_entry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxt_set_outpan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxt_start_sj(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxt_start_stm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxt_stat_decend(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxt_stat_decinfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxt_stat_playend(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxt_stat_playing(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxt_stat_prep(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long adxt_trap_entry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ahx_read_header(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ahxbsr_create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ahxbsr_destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ahxbsr_empty(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ahxbsr_fill_word(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ahxbsr_fill_word_2(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ahxbsr_find_code(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ahxbsr_find_frame(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ahxbsr_finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ahxbsr_init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ahxbsr_make_mask(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ahxbsr_position(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buAnalyzeBackupFileImage(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buAnalyzeBackupFileImageSized(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buCalcBackupFileSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buCalcCRC(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buChangeBank(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buCloseFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buConnect(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buCreateExecFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buCreateFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buDefragDisk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buDeleteFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buDeleteFileEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buDisableServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buExit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buExitForce(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFbrCreateFiber(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFbrCreateServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFbrDestroyServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFbrEndFiber(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFbrExecFiberServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFbrExit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFbrInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFbrKillFiber(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFbrKillFiberLevel(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFbrSleepFiber(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFbrSleepVFiber(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFbrWakeupFiber(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFindExecFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFindFirstFileEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFindNextFileEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buFormatDisk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buGetBankInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buGetDiskInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buGetFileInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buGetFileSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buGetLastError(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buGetVersion(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buInterruptHandler(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buIsExistFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buIsFormat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buIsReady(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buLoadFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buLoadFileEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buLockBank(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buMakeBackupFileImage(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buMount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buMountDisk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buOpenFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buReadDiskImage(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buReadFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buRemount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buRenameFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buRewriteExecFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buRewriteFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buSaveExecFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buSaveFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buSetCallbackParam(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buSetCompleteCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buSetFileAttr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buSetFileParam(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buSetPrintFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buSetProgressCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buSetRetryCount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buUnmount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buUnmountDisk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buWriteDiskImage(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long buWriteFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsAddDev(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsCallUsrErrFn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsChangeDir(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsClose(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsDelDev(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsDeleteFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsEntryErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsError(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsFinish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsGetDefDev(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsGetDevName(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsGetFileSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsGetFileSizeEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsGetFreeSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsGetMaxByteRate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsGetNumFiles(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsGetNumTr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsGetSctLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsGetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsIsExistFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsLoadDirInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsMakeDir(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsOpen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsOptFn1(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsOptFn2(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsRemoveDir(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsReqRd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsReqWr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsSeek(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsSetDefDev(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsSetSctLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsStopTr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long cvFsTell(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiChangeDir(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiClose(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiEntryErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiGetFileSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiGetFileSizeEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiGetGdfsWork(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiGetInterface(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiGetMaxByteRate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiGetNumFiles(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiGetNumTr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiGetSctLen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiGetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiIsExistFile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiLoadDirInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiOpen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiReqRd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiSeek(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiStopTr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gdCiTell(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gscGdLock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gscGdUnlock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long gsc_exec_server_counted(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long iirflt_create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long iirflt_destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long iirflt_get_delay(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long iirflt_init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long iirflt_put_sig(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long iirflt_set_coef(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long iirflt_set_delay(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long is_multi_bank(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long is_vms(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdDevGetControllerInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdDevGetFD(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdDevGetGunInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdDevGetLCDInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdDevGetSIPInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdDevGetStorageInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdDevGetTimerInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdDevGetVibrationInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdDmaEndHandler0(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdDmaEndHandler1(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdExecGun(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdExitSystem(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdGetDevice(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdGetDeviceInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdGetDriverMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdGetGunLatchedPort(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdGetGunPosition(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdGetPortStatus(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdGetStatus(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdGetSystemInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdGetVersion(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdInitSystem(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdInitSystemEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdIsChanged(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdRecognizeChanged(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdRecvFrame(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSendFrame(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetARControl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetARControlEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetAllStatusRequest(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetAllStatusRequestEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetBlockRead(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetBlockReadEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetBlockWrite(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetBlockWriteEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetDeviceKill(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetDeviceKillEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetDeviceRequest(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetDeviceRequestEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetDeviceReset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetDeviceResetEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetDriverMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetFT4Control(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetFT4ControlEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetGetCondition(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetGetConditionEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetGetLastError(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetGetLastErrorEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetGetMediaInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetGetMediaInfoEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetGunCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetGunTrigger(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetHandler(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetResetPattern(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetSetCondition(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetSetConditionEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdSetTransmitAgain(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdVbInHandler(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kdVbOverHandler(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kd_dma_end_then_vblank(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmActivateFrameBuffer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmAdjustDisplayCenter(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmBlankScreen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmChangeDisplayFilterMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmChangeLatencyModel(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmChangeVertexOffset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmChangeVertexPCW(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmCreateFrameBufferSurface(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmCreateTABuffer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmCreateVertexBuffer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmFlushVertexBuffer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmGetCurrentScanline(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmGetCurrentVertexOffset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmGetGunTriggerPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmInitDevice(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmQueryFinishFlushVertexBuffer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmQueryFinishLastTextureDMA(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmRenderDirect(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmRenderTexture(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmRenderTextureDirect(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmResetPointer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmResetRenderer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetAlphaThreshold(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetAutoSortMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetBackGroundPlane(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetBackGroundRenderState(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetBorderColor(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetColorClampValue(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetCullingRegister(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetDisplayMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetEORCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetEndOfVertexCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetEndOfYUVCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetFogDensity(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetFogTable(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetFogTableColor(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetFogVertexColor(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetForwardClipping(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetFramebufferTexture(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetGlobalClipping(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetHSyncCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetHSyncLine(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetPALEXTCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetPaletteBankData(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetPaletteData(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetPaletteMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetPixelClipping(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetStripOverRunCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetTexOverflowCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetUserClipLevelAdjust(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetUserClipping(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetVSyncCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetVertex(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetWaitVsyncCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmSetWaitVsyncCount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmStartVertexStrip(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmStopDisplayFrameBuffer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmUseAnotherModifier(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmfGetInternalSystemMetrics(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmfInitializeYUVConverter(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmfSetCommonModifier(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmfSetFatalErrorCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmfSetNoWaitVSyncAtDisplayModeChange(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmfSetTimeOutCount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmfSetVertexBufferBaseAddress(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmfSetVirticalFilterMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiAddSysConfigFlag(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiAllocSysConfig(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiCBalloc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiCh2DMAtoTA(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiCheckRenderer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiChkActiveListType(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiCopyDummyGlobalData(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiCopyTextureToTexture(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiCopyToPVRMemory(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiCreateRegionArray(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiDACControl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiDMAHazardReset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiDiscardRenderPipeline(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiEnableHSyncInterrupt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiEnableVSyncInterrupt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiExecuteDMAChain(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiFBControl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiFBalloc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiFBallocEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiFBfreeEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiFBgetfreememEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiFBinit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiFBreset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiFastTA(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiFastTADirect(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiFatalErrorEntry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiFinalizeRender(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiFlipVertexBuffer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiGetDisplayData(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiGetDstVertexBuffer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiGetNativeRegOBPSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiGetPackOBPParam(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiGetProfileInt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiGetSysConfigFlag(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiGetVertexBasePointer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInitCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInitInterrupt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInitNTSC(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInitPAL(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInitRenderer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInitTimer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInitVGA(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInitializeBackGroundPlane(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInitializeDMA(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInitializeDevice(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInitializeDriver(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInitializeFog(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInitializeHardware(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInitializeTA(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiInterruptHandlerSH(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiMIPalloc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiModuleInitialize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_00(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_01(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_02(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_03(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_04(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_05(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_06(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_07(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_08(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_09(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_10(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_11(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_12(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_13(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_14(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_15(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_16(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiProcessVertex_17(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiPurgeMemory(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiQueryFinishDMA(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiRegisterCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiRegisterPhIntHandler(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiReleaseHardware(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiReqRestOfDMA(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiResetBoard(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiResetTA(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiSetOpaqueDummy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiSetSysConfigFlag(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiSetTAEnvironment(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiStartRenderTextureEntry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiTAallocEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiUnloadDevice(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiVerifyWriteRegister(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiVertexTransferTADirect(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiWaitAccurate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiWaitVlank(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long kmiWriteRegisters(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long lsc_Alloc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long lsc_DeleteSvrInt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long lsc_EntrySvrInt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long lsc_ExecHndl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long lsc_StatEnd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long lsc_StatRead(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long lsc_StatWait(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_check_port(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_hreset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_init_globals(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_insertnop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_make_devicedata(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_memset_l(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_p2v(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_sdckbdisable(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_sdckbenable(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_allstatreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_allstatreq_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_arctrl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_arctrl_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_bread(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_bread_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_bwrite(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_bwrite_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_dkill(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_dkill_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_dreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_dreq_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_dreset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_dreset_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_end(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_end_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_ft4ctrl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_ft4ctrl_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_getcond(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_getcond_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_getlerr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_getlerr_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_getminfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_getminfo_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_hreset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_hreset_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_setcond(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_setcond_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_transagain(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_set_transagain_ns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_setcmd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_setcmd_force(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpdrv_v2p(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_block_samples(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_buffer_sample(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_buffer_sample_args(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_channel_pan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_channels(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_crs_init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_crs_lock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_crs_unlock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_decode_bitalloc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_decode_bitalloc_args(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_decode_granule(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_decode_info(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_decode_samples(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_decode_scale(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_decode_scale_args(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_denormalize_sample(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_denormalize_sample_args(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_dequantize_sample(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_dequantize_sample_args(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_dequantize_scale_sample(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_drct_lvl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_frame_done(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_frame_samples(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_fx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_granule_samples(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_out_vol(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_pick_table(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_read_bit_alloc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_read_frame_header(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_read_stream_header(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_reset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_sample_bits(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_sample_rate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_set_frame(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_set_stream(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_timer_count(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_timer_elapsed(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_timer_microseconds(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpeg_total_samples(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvbdec_SetupIxa(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvdec_InitIqm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvdec_InitNqm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpverr_SetCodeSub(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvlib_InitUseLib(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvmdec_AwayIntraCblock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvmdec_AwayIntraYblock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvmdec_AwayNintraBlock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitCbp(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitCbpSub1(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitCbpSub2(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitDcSiz(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitDcSizC(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitDcSizY(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitIntRunLevel(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitMbType(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitMbTypeBpic(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitMbTypePpic(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitMbai(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitMbaiBpic(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitMbaiIpic(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitMbaiPpic(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitMotion(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_InitRunLevel(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_SetDflPtr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_SetVlcDcSiz(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_SetVlcMbType(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_SetVlcMotion(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_SetVlcRunLevel(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mpvvlc_SetupVlc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwEntryErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwExecIdleSvr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwExecMainServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwExitSystem(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscClose(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscCloseG(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscEntryErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscExecServerG(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFinish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFinishG(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFinishStatic(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgChangeDir(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgCheckEof(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgClose(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgCreateDirhn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgEntryErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgFinish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgGetErrStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgGetFileSctSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgGetFileSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgGetNumRd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgGetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgLoadDir(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgOpen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgOpenRange(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgReinit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgReqRd32(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgSeek(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgSetDir(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgStopRd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsgTell(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiChangeDir(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiCheckEof(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiClose(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiCreateDirhn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiEntryErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiFinish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiGetErrStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiGetFileSctSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiGetFileSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiGetNumRd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiGetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiLoadDir(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiOpen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiOpenRange(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiReinit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiReqRd32(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiSeek(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiSetDir(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiStopRd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscFsiTell(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGdClose(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGdExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGdFinish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGdGetFsiStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGdGetNumRd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGdInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGdIsComplete(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGdIsFsiStatErr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGdOpenFname(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGdOpenRange(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGdReqRd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGdReset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGdSeek(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGdStop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGetCurOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGetFlowLimit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGetFsHn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGetRdSct(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGetSjHn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGetStmSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscGetTrSct(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscInitG(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscInitOvl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscInitStatic(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscIsFsStatErr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscIsHnNull(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscOpenFname(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscOpenFnameG(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscOpenRange(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscOpenRangeG(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscReset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSeekSct(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSetErrCode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSetFlowLimit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSetOfstRange(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSetRdSct(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSetTrSct(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSjChkBuf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSjGetDataBsize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSjGetFreeBsize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSjGetFreeChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSjGetTotBufSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSjIsGetFreeChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSjPutDataChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSjReset(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscSjUngetFreeChunk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscStart(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwGscStop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwInitSystem(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngConfigUsingKmWaitVsyncCb(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngDelayedSwitchToMain(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngDeleteIdleFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngDeleteServerFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngDeleteStartFrameFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngDeleteVsyncFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngEntryErrFn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngEntryIdleFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngEntryServerFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngEntryStartFrameFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngEntryVsyncFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngError(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngFinish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngIdle(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngIdleThread(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngPreInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngSleepIdle(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngStartFrame(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngSwitchToIdle(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMngVsync(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMvfCalcImgSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMvfGetDispFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMvfGetFmt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMvfGetFreeFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMvfGetTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMvfLock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMvfRelDispFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMvfRelFreeFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMvfSetFmt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMvfSetSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMvfSetTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMvfUngetDispFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMvfUngetFreeFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwMvfUnlock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyCalcCompoBufSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyCalcWorkCompo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyCalcWorkCprmSfd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyCalcWorkSfd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyCalcWorkSofdec(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyCreateSofdec(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyEntryDecExecCb(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyEntryDecSkipCb(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyEntryErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyEntryFxCb(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyExecDrawSvr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyExecTexSvr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyExitSystem(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyFinishNj2(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyFinishSfdFx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyFinishSofdec(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetBright(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetBrightOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetDispZ(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetInputSj(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetMskFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetMvFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetNumDecPool(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetNumDispWait(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetNumDropFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetNumIbufRoom(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetNumLoadFrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetNumRend(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetNumTotalDec(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetNumTotalSkip(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetRnvImg(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetRnvMsk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyGetVideoSw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyInitSfdFx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyInitSfdNj2(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyInitSofdec(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyInitSystem(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyLinkStm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyLock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyPreInitSofdec(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyResetSfdFx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetAdjustY16(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetAlphTbl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetAsync(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetAudioSw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetBright(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetBrightOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetCompoMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetDispMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetDispPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetDispSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetDispZ(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetFastHalfpel(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetIpicOnly(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetMat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetNeverSkip(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetVertexBuffer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySetVideoSw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySfdAddWritePtr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySfdCalcWorkStmBuf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySfdCreate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySfdCreateSj(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySfdDestroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySfdFinish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySfdGetWritePtr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySfdInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySfdIsEndDec(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySfdSetCond(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySfdSjCopyToSfd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySfdStandby(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySfdStart(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlySfdStop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyStartFrame(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwPlyUnlock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwReturnToMain(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwReturnToMainFromIntr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaAdjustBuf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaClearOvrflwFlg(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaContinue(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaCreate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaDestroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaDiscardData(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaEntryErrFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaErrCallFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaErrEntryFunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaFinish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaFinishCs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaFlush(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetAutoSw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetBitPerSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetDrctLvl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetFilter(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetFx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetNumData(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetNumRoom(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetOutPan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetOutVol(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetPitch(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetPlaySw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetSfreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetTime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaGetTransSw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaInitCs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaIsOvrflw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaIsPause(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaLockCs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaPause(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaSetBitPerSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaSetDrctLvl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaSetFilter(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaSetFx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaSetNumChan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaSetOutPan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaSetOutVol(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaSetPitch(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaSetPlaySw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaSetSfreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaSetStartSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaSetStmHdInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaSetTransSw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaSetupSnd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaStart(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaStop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnaUnlockCs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2AllocTex(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2CalcMvfWork(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2CalcSrfBufSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2CalcWork(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2ChangeTex(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2Create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2Destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2DispTex(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2Draw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2EntryDispCallbackFn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2EntryDrawCallbackFn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2ExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2Finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2FreeTex(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2GetCurSrf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2GetDispSw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2GetImgPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2GetImgSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2GetNumRoomTex(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2GetNumTxfrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2GetSrf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2GetSrfBright(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2GetSrfBrightOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2GetSrfCtrl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2GetSrfPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2GetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2GetWndBright(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2GetWndBrightOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2InitDisp(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2InitVertexContextOpaq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2Load(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2LoadPltARGB8888(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2LoadTex(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2LoadTexYuv420(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2LoadTexYuv422(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2LockCs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetCompoMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetDispSw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetImgPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetImgSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetLatency(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetSrfBright(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetSrfBrightOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetSrfCtrl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetSrfPntBuf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetSrfPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetVctxBlendingMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetVctxFilterMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetVertexBuffer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetVertexContextPlt8(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetVtex(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetWndBright(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetWndBrightOfst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetWndDefConf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetWndExpand(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetWndImgPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetWndImgSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetWndPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetWndSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SetWndZ(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SrfToVtex(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2SrfToVtexAll(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2Start(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2Stop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2Transfer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2UnlockCs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwRnv2WndToSrf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbAdjstBufDscrd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbAdjstBufPause(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbClosePort(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbFinish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbGetBitPerSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbGetBufSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbGetExPrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbGetPan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbGetPlayPos(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbGetSfreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbGetTrnsStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbGetVol(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbOpenPort(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbPlay(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbSetBitPerSmpl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbSetExPrm(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbSetNumChan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbSetPan(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbSetSfreq(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbSetVol(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbStop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbStopTrns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSbTrns(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSfdDestroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSfdExecDecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSfdExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSfdSetErrCode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSfdStartFrame(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSfdVsync(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSndBufCreate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSndBufDestroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSndBufGetNo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSndBufInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSndBufSetNo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwSndGetLibHn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwStartFrame(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwYuvConvMblkToTwdl256(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwYuvConvMblkToTwdlRctngl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwYuvConvMblkToTwdlRctngl2(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwYuvGetPltTbl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwYuvSetPltTbl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlMngLockCs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlMngUnlockCs(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlRnv2ExecOne(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlSbAlign256(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlSbAlloc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlSbCalcNumTrans(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlSbCopySndToWrk(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlSbFlushCmd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlSbGetDrctLvl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlSbGetFx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlSbGetPitch(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlSbReplaceDat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlSbSetDrctLvl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlSbSetFx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlSbSetPitch(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlSbTrnsDat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlSbTrnsEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwl_sfd_dmy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwl_sfd_wait_vsync(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long mwlrnv2_calc_texsize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdExecPeripheralServerUser(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdExitPeripheral(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdGetMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdGetOptimize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdGetPeripheralInfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdGunCheck(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdGunEnter(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdGunGetFlashColor(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdGunGetLatchedPort(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdGunGetPosition(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdGunLeave(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdGunSetCallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdGunSetFlashColor(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdGunSetTrigger(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdInitPeripheralEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdSetMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdSetOptimize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pdSetThreshold(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pflt_calc_coef(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pflt_calc_gain(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pflt_create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pflt_destroy(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pflt_get_rsig(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pflt_get_rsig_q(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pflt_put_sig(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pflt_set_coef(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pflt_set_delay(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long pflt_set_rsig_q(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
+long long ADXAMP_Create(void) { zeebo_stub_hit_n("ADXAMP_Create", __builtin_return_address(0)); return 0; }
+long long ADXAMP_Destroy(void) { zeebo_stub_hit_n("ADXAMP_Destroy", __builtin_return_address(0)); return 0; }
+long long ADXAMP_ExecHndl(void) { zeebo_stub_hit_n("ADXAMP_ExecHndl", __builtin_return_address(0)); return 0; }
+long long ADXAMP_ExecServer(void) { zeebo_stub_hit_n("ADXAMP_ExecServer", __builtin_return_address(0)); return 0; }
+long long ADXAMP_Finish(void) { zeebo_stub_hit_n("ADXAMP_Finish", __builtin_return_address(0)); return 0; }
+long long ADXAMP_GetExtractNumSmpl(void) { zeebo_stub_hit_n("ADXAMP_GetExtractNumSmpl", __builtin_return_address(0)); return 0; }
+long long ADXAMP_GetFrmLen(void) { zeebo_stub_hit_n("ADXAMP_GetFrmLen", __builtin_return_address(0)); return 0; }
+long long ADXAMP_GetFrmPrd(void) { zeebo_stub_hit_n("ADXAMP_GetFrmPrd", __builtin_return_address(0)); return 0; }
+long long ADXAMP_GetSfreq(void) { zeebo_stub_hit_n("ADXAMP_GetSfreq", __builtin_return_address(0)); return 0; }
+long long ADXAMP_GetStat(void) { zeebo_stub_hit_n("ADXAMP_GetStat", __builtin_return_address(0)); return 0; }
+long long ADXAMP_Init(void) { zeebo_stub_hit_n("ADXAMP_Init", __builtin_return_address(0)); return 0; }
+long long ADXAMP_SetFrmLen(void) { zeebo_stub_hit_n("ADXAMP_SetFrmLen", __builtin_return_address(0)); return 0; }
+long long ADXAMP_SetFrmPrd(void) { zeebo_stub_hit_n("ADXAMP_SetFrmPrd", __builtin_return_address(0)); return 0; }
+long long ADXAMP_SetSfreq(void) { zeebo_stub_hit_n("ADXAMP_SetSfreq", __builtin_return_address(0)); return 0; }
+long long ADXAMP_Start(void) { zeebo_stub_hit_n("ADXAMP_Start", __builtin_return_address(0)); return 0; }
+long long ADXAMP_Stop(void) { zeebo_stub_hit_n("ADXAMP_Stop", __builtin_return_address(0)); return 0; }
+long long ADXB_CheckAiff(void) { zeebo_stub_hit_n("ADXB_CheckAiff", __builtin_return_address(0)); return 0; }
+long long ADXB_CheckAu(void) { zeebo_stub_hit_n("ADXB_CheckAu", __builtin_return_address(0)); return 0; }
+long long ADXB_CheckSpsd(void) { zeebo_stub_hit_n("ADXB_CheckSpsd", __builtin_return_address(0)); return 0; }
+long long ADXB_CheckWav(void) { zeebo_stub_hit_n("ADXB_CheckWav", __builtin_return_address(0)); return 0; }
+long long ADXB_Create(void) { zeebo_stub_hit_n("ADXB_Create", __builtin_return_address(0)); return 0; }
+long long ADXB_DecodeHeader(void) { zeebo_stub_hit_n("ADXB_DecodeHeader", __builtin_return_address(0)); return 0; }
+long long ADXB_DecodeHeaderAiff(void) { zeebo_stub_hit_n("ADXB_DecodeHeaderAiff", __builtin_return_address(0)); return 0; }
+long long ADXB_DecodeHeaderAu(void) { zeebo_stub_hit_n("ADXB_DecodeHeaderAu", __builtin_return_address(0)); return 0; }
+long long ADXB_DecodeHeaderSpsd(void) { zeebo_stub_hit_n("ADXB_DecodeHeaderSpsd", __builtin_return_address(0)); return 0; }
+long long ADXB_DecodeHeaderWav(void) { zeebo_stub_hit_n("ADXB_DecodeHeaderWav", __builtin_return_address(0)); return 0; }
+long long ADXB_Destroy(void) { zeebo_stub_hit_n("ADXB_Destroy", __builtin_return_address(0)); return 0; }
+long long ADXB_EntryAddWrFunc(void) { zeebo_stub_hit_n("ADXB_EntryAddWrFunc", __builtin_return_address(0)); return 0; }
+long long ADXB_EntryData(void) { zeebo_stub_hit_n("ADXB_EntryData", __builtin_return_address(0)); return 0; }
+long long ADXB_EntryGetWrFunc(void) { zeebo_stub_hit_n("ADXB_EntryGetWrFunc", __builtin_return_address(0)); return 0; }
+long long ADXB_ExecHndl(void) { zeebo_stub_hit_n("ADXB_ExecHndl", __builtin_return_address(0)); return 0; }
+long long ADXB_ExecOneAiff(void) { zeebo_stub_hit_n("ADXB_ExecOneAiff", __builtin_return_address(0)); return 0; }
+long long ADXB_ExecOneAu(void) { zeebo_stub_hit_n("ADXB_ExecOneAu", __builtin_return_address(0)); return 0; }
+long long ADXB_ExecOneSpsd(void) { zeebo_stub_hit_n("ADXB_ExecOneSpsd", __builtin_return_address(0)); return 0; }
+long long ADXB_ExecOneWav(void) { zeebo_stub_hit_n("ADXB_ExecOneWav", __builtin_return_address(0)); return 0; }
+long long ADXB_ExecServer(void) { zeebo_stub_hit_n("ADXB_ExecServer", __builtin_return_address(0)); return 0; }
+long long ADXB_GetAdxpd(void) { zeebo_stub_hit_n("ADXB_GetAdxpd", __builtin_return_address(0)); return 0; }
+long long ADXB_GetBlkLen(void) { zeebo_stub_hit_n("ADXB_GetBlkLen", __builtin_return_address(0)); return 0; }
+long long ADXB_GetBlkSmpl(void) { zeebo_stub_hit_n("ADXB_GetBlkSmpl", __builtin_return_address(0)); return 0; }
+long long ADXB_GetCof(void) { zeebo_stub_hit_n("ADXB_GetCof", __builtin_return_address(0)); return 0; }
+long long ADXB_GetDecDtLen(void) { zeebo_stub_hit_n("ADXB_GetDecDtLen", __builtin_return_address(0)); return 0; }
+long long ADXB_GetDecNumSmpl(void) { zeebo_stub_hit_n("ADXB_GetDecNumSmpl", __builtin_return_address(0)); return 0; }
+long long ADXB_GetFmtBps(void) { zeebo_stub_hit_n("ADXB_GetFmtBps", __builtin_return_address(0)); return 0; }
+long long ADXB_GetFormat(void) { zeebo_stub_hit_n("ADXB_GetFormat", __builtin_return_address(0)); return 0; }
+long long ADXB_GetLpEndOfst(void) { zeebo_stub_hit_n("ADXB_GetLpEndOfst", __builtin_return_address(0)); return 0; }
+long long ADXB_GetLpEndPos(void) { zeebo_stub_hit_n("ADXB_GetLpEndPos", __builtin_return_address(0)); return 0; }
+long long ADXB_GetLpInsNsmpl(void) { zeebo_stub_hit_n("ADXB_GetLpInsNsmpl", __builtin_return_address(0)); return 0; }
+long long ADXB_GetLpStartOfst(void) { zeebo_stub_hit_n("ADXB_GetLpStartOfst", __builtin_return_address(0)); return 0; }
+long long ADXB_GetLpStartPos(void) { zeebo_stub_hit_n("ADXB_GetLpStartPos", __builtin_return_address(0)); return 0; }
+long long ADXB_GetNumChan(void) { zeebo_stub_hit_n("ADXB_GetNumChan", __builtin_return_address(0)); return 0; }
+long long ADXB_GetNumLoop(void) { zeebo_stub_hit_n("ADXB_GetNumLoop", __builtin_return_address(0)); return 0; }
+long long ADXB_GetOutBps(void) { zeebo_stub_hit_n("ADXB_GetOutBps", __builtin_return_address(0)); return 0; }
+long long ADXB_GetPcmBuf(void) { zeebo_stub_hit_n("ADXB_GetPcmBuf", __builtin_return_address(0)); return 0; }
+long long ADXB_GetSfreq(void) { zeebo_stub_hit_n("ADXB_GetSfreq", __builtin_return_address(0)); return 0; }
+long long ADXB_GetStat(void) { zeebo_stub_hit_n("ADXB_GetStat", __builtin_return_address(0)); return 0; }
+long long ADXB_GetTotalNumSmpl(void) { zeebo_stub_hit_n("ADXB_GetTotalNumSmpl", __builtin_return_address(0)); return 0; }
+long long ADXB_Init(void) { zeebo_stub_hit_n("ADXB_Init", __builtin_return_address(0)); return 0; }
+long long ADXB_Reset(void) { zeebo_stub_hit_n("ADXB_Reset", __builtin_return_address(0)); return 0; }
+long long ADXB_Start(void) { zeebo_stub_hit_n("ADXB_Start", __builtin_return_address(0)); return 0; }
+long long ADXB_Stop(void) { zeebo_stub_hit_n("ADXB_Stop", __builtin_return_address(0)); return 0; }
+long long ADXCRS_Init(void) { zeebo_stub_hit_n("ADXCRS_Init", __builtin_return_address(0)); return 0; }
+long long ADXCRS_Lock(void) { zeebo_stub_hit_n("ADXCRS_Lock", __builtin_return_address(0)); return 0; }
+long long ADXCRS_Unlock(void) { zeebo_stub_hit_n("ADXCRS_Unlock", __builtin_return_address(0)); return 0; }
+long long ADXERR_CallErrFunc1(void) { zeebo_stub_hit_n("ADXERR_CallErrFunc1", __builtin_return_address(0)); return 0; }
+long long ADXERR_CallErrFunc2(void) { zeebo_stub_hit_n("ADXERR_CallErrFunc2", __builtin_return_address(0)); return 0; }
+long long ADXERR_EntryErrFunc(void) { zeebo_stub_hit_n("ADXERR_EntryErrFunc", __builtin_return_address(0)); return 0; }
+long long ADXERR_Finish(void) { zeebo_stub_hit_n("ADXERR_Finish", __builtin_return_address(0)); return 0; }
+long long ADXERR_Init(void) { zeebo_stub_hit_n("ADXERR_Init", __builtin_return_address(0)); return 0; }
+long long ADXERR_ItoA(void) { zeebo_stub_hit_n("ADXERR_ItoA", __builtin_return_address(0)); return 0; }
+long long ADXERR_ItoA2(void) { zeebo_stub_hit_n("ADXERR_ItoA2", __builtin_return_address(0)); return 0; }
+long long ADXF_AddPartition(void) { zeebo_stub_hit_n("ADXF_AddPartition", __builtin_return_address(0)); return 0; }
+long long ADXF_Close(void) { zeebo_stub_hit_n("ADXF_Close", __builtin_return_address(0)); return 0; }
+long long ADXF_CloseAll(void) { zeebo_stub_hit_n("ADXF_CloseAll", __builtin_return_address(0)); return 0; }
+long long ADXF_ExecServer(void) { zeebo_stub_hit_n("ADXF_ExecServer", __builtin_return_address(0)); return 0; }
+long long ADXF_Finish(void) { zeebo_stub_hit_n("ADXF_Finish", __builtin_return_address(0)); return 0; }
+long long ADXF_GetFnameRange(void) { zeebo_stub_hit_n("ADXF_GetFnameRange", __builtin_return_address(0)); return 0; }
+long long ADXF_GetFnameRangeEx(void) { zeebo_stub_hit_n("ADXF_GetFnameRangeEx", __builtin_return_address(0)); return 0; }
+long long ADXF_GetFsizeByte(void) { zeebo_stub_hit_n("ADXF_GetFsizeByte", __builtin_return_address(0)); return 0; }
+long long ADXF_GetFsizeSct(void) { zeebo_stub_hit_n("ADXF_GetFsizeSct", __builtin_return_address(0)); return 0; }
+long long ADXF_GetNumReadSct(void) { zeebo_stub_hit_n("ADXF_GetNumReadSct", __builtin_return_address(0)); return 0; }
+long long ADXF_GetNumReqSct(void) { zeebo_stub_hit_n("ADXF_GetNumReqSct", __builtin_return_address(0)); return 0; }
+long long ADXF_GetPtStat(void) { zeebo_stub_hit_n("ADXF_GetPtStat", __builtin_return_address(0)); return 0; }
+long long ADXF_GetPtinfoSize(void) { zeebo_stub_hit_n("ADXF_GetPtinfoSize", __builtin_return_address(0)); return 0; }
+long long ADXF_GetStat(void) { zeebo_stub_hit_n("ADXF_GetStat", __builtin_return_address(0)); return 0; }
+long long ADXF_Init(void) { zeebo_stub_hit_n("ADXF_Init", __builtin_return_address(0)); return 0; }
+long long ADXF_LoadPartitionEx(void) { zeebo_stub_hit_n("ADXF_LoadPartitionEx", __builtin_return_address(0)); return 0; }
+long long ADXF_LoadPartitionNw(void) { zeebo_stub_hit_n("ADXF_LoadPartitionNw", __builtin_return_address(0)); return 0; }
+long long ADXF_Open(void) { zeebo_stub_hit_n("ADXF_Open", __builtin_return_address(0)); return 0; }
+long long ADXF_OpenAfs(void) { zeebo_stub_hit_n("ADXF_OpenAfs", __builtin_return_address(0)); return 0; }
+long long ADXF_ReadNw32(void) { zeebo_stub_hit_n("ADXF_ReadNw32", __builtin_return_address(0)); return 0; }
+long long ADXF_ReadSj32(void) { zeebo_stub_hit_n("ADXF_ReadSj32", __builtin_return_address(0)); return 0; }
+long long ADXF_Seek(void) { zeebo_stub_hit_n("ADXF_Seek", __builtin_return_address(0)); return 0; }
+long long ADXF_SetOcbiSw(void) { zeebo_stub_hit_n("ADXF_SetOcbiSw", __builtin_return_address(0)); return 0; }
+long long ADXF_SetReqRdSct(void) { zeebo_stub_hit_n("ADXF_SetReqRdSct", __builtin_return_address(0)); return 0; }
+long long ADXF_Stop(void) { zeebo_stub_hit_n("ADXF_Stop", __builtin_return_address(0)); return 0; }
+long long ADXF_Tell(void) { zeebo_stub_hit_n("ADXF_Tell", __builtin_return_address(0)); return 0; }
+long long ADXPD_Create(void) { zeebo_stub_hit_n("ADXPD_Create", __builtin_return_address(0)); return 0; }
+long long ADXPD_Destroy(void) { zeebo_stub_hit_n("ADXPD_Destroy", __builtin_return_address(0)); return 0; }
+long long ADXPD_EntryMono(void) { zeebo_stub_hit_n("ADXPD_EntryMono", __builtin_return_address(0)); return 0; }
+long long ADXPD_EntrySte(void) { zeebo_stub_hit_n("ADXPD_EntrySte", __builtin_return_address(0)); return 0; }
+long long ADXPD_ExecHndl(void) { zeebo_stub_hit_n("ADXPD_ExecHndl", __builtin_return_address(0)); return 0; }
+long long ADXPD_ExecServer(void) { zeebo_stub_hit_n("ADXPD_ExecServer", __builtin_return_address(0)); return 0; }
+long long ADXPD_GetNumBlk(void) { zeebo_stub_hit_n("ADXPD_GetNumBlk", __builtin_return_address(0)); return 0; }
+long long ADXPD_GetStat(void) { zeebo_stub_hit_n("ADXPD_GetStat", __builtin_return_address(0)); return 0; }
+long long ADXPD_Init(void) { zeebo_stub_hit_n("ADXPD_Init", __builtin_return_address(0)); return 0; }
+long long ADXPD_Reset(void) { zeebo_stub_hit_n("ADXPD_Reset", __builtin_return_address(0)); return 0; }
+long long ADXPD_SetCoef(void) { zeebo_stub_hit_n("ADXPD_SetCoef", __builtin_return_address(0)); return 0; }
+long long ADXPD_SetMode(void) { zeebo_stub_hit_n("ADXPD_SetMode", __builtin_return_address(0)); return 0; }
+long long ADXPD_Start(void) { zeebo_stub_hit_n("ADXPD_Start", __builtin_return_address(0)); return 0; }
+long long ADXPD_Stop(void) { zeebo_stub_hit_n("ADXPD_Stop", __builtin_return_address(0)); return 0; }
+long long ADXRNA_ClearBuf(void) { zeebo_stub_hit_n("ADXRNA_ClearBuf", __builtin_return_address(0)); return 0; }
+long long ADXRNA_Create(void) { zeebo_stub_hit_n("ADXRNA_Create", __builtin_return_address(0)); return 0; }
+long long ADXRNA_Destroy(void) { zeebo_stub_hit_n("ADXRNA_Destroy", __builtin_return_address(0)); return 0; }
+long long ADXRNA_DiscardData(void) { zeebo_stub_hit_n("ADXRNA_DiscardData", __builtin_return_address(0)); return 0; }
+long long ADXRNA_ExecServer(void) { zeebo_stub_hit_n("ADXRNA_ExecServer", __builtin_return_address(0)); return 0; }
+long long ADXRNA_Finish(void) { zeebo_stub_hit_n("ADXRNA_Finish", __builtin_return_address(0)); return 0; }
+long long ADXRNA_GetBitPerSmpl(void) { zeebo_stub_hit_n("ADXRNA_GetBitPerSmpl", __builtin_return_address(0)); return 0; }
+long long ADXRNA_GetNumData(void) { zeebo_stub_hit_n("ADXRNA_GetNumData", __builtin_return_address(0)); return 0; }
+long long ADXRNA_GetNumRoom(void) { zeebo_stub_hit_n("ADXRNA_GetNumRoom", __builtin_return_address(0)); return 0; }
+long long ADXRNA_GetOutPan(void) { zeebo_stub_hit_n("ADXRNA_GetOutPan", __builtin_return_address(0)); return 0; }
+long long ADXRNA_GetOutVol(void) { zeebo_stub_hit_n("ADXRNA_GetOutVol", __builtin_return_address(0)); return 0; }
+long long ADXRNA_GetSfreq(void) { zeebo_stub_hit_n("ADXRNA_GetSfreq", __builtin_return_address(0)); return 0; }
+long long ADXRNA_GetStat(void) { zeebo_stub_hit_n("ADXRNA_GetStat", __builtin_return_address(0)); return 0; }
+long long ADXRNA_GetTime(void) { zeebo_stub_hit_n("ADXRNA_GetTime", __builtin_return_address(0)); return 0; }
+long long ADXRNA_Init(void) { zeebo_stub_hit_n("ADXRNA_Init", __builtin_return_address(0)); return 0; }
+long long ADXRNA_SetBitPerSmpl(void) { zeebo_stub_hit_n("ADXRNA_SetBitPerSmpl", __builtin_return_address(0)); return 0; }
+long long ADXRNA_SetNumChan(void) { zeebo_stub_hit_n("ADXRNA_SetNumChan", __builtin_return_address(0)); return 0; }
+long long ADXRNA_SetOutPan(void) { zeebo_stub_hit_n("ADXRNA_SetOutPan", __builtin_return_address(0)); return 0; }
+long long ADXRNA_SetOutVol(void) { zeebo_stub_hit_n("ADXRNA_SetOutVol", __builtin_return_address(0)); return 0; }
+long long ADXRNA_SetPcmType(void) { zeebo_stub_hit_n("ADXRNA_SetPcmType", __builtin_return_address(0)); return 0; }
+long long ADXRNA_SetPlaySw(void) { zeebo_stub_hit_n("ADXRNA_SetPlaySw", __builtin_return_address(0)); return 0; }
+long long ADXRNA_SetSfreq(void) { zeebo_stub_hit_n("ADXRNA_SetSfreq", __builtin_return_address(0)); return 0; }
+long long ADXRNA_SetStartSmpl(void) { zeebo_stub_hit_n("ADXRNA_SetStartSmpl", __builtin_return_address(0)); return 0; }
+long long ADXRNA_SetStmHdInfo(void) { zeebo_stub_hit_n("ADXRNA_SetStmHdInfo", __builtin_return_address(0)); return 0; }
+long long ADXRNA_SetTotalNumSmpl(void) { zeebo_stub_hit_n("ADXRNA_SetTotalNumSmpl", __builtin_return_address(0)); return 0; }
+long long ADXRNA_SetTransSw(void) { zeebo_stub_hit_n("ADXRNA_SetTransSw", __builtin_return_address(0)); return 0; }
+long long ADXRNA_SetWavFname(void) { zeebo_stub_hit_n("ADXRNA_SetWavFname", __builtin_return_address(0)); return 0; }
+long long ADXRNA_Start(void) { zeebo_stub_hit_n("ADXRNA_Start", __builtin_return_address(0)); return 0; }
+long long ADXRNA_Stop(void) { zeebo_stub_hit_n("ADXRNA_Stop", __builtin_return_address(0)); return 0; }
+long long ADXSJD_Create(void) { zeebo_stub_hit_n("ADXSJD_Create", __builtin_return_address(0)); return 0; }
+long long ADXSJD_Destroy(void) { zeebo_stub_hit_n("ADXSJD_Destroy", __builtin_return_address(0)); return 0; }
+long long ADXSJD_EntryFltFunc(void) { zeebo_stub_hit_n("ADXSJD_EntryFltFunc", __builtin_return_address(0)); return 0; }
+long long ADXSJD_EntryTrapFunc(void) { zeebo_stub_hit_n("ADXSJD_EntryTrapFunc", __builtin_return_address(0)); return 0; }
+long long ADXSJD_ExecHndl(void) { zeebo_stub_hit_n("ADXSJD_ExecHndl", __builtin_return_address(0)); return 0; }
+long long ADXSJD_ExecServer(void) { zeebo_stub_hit_n("ADXSJD_ExecServer", __builtin_return_address(0)); return 0; }
+long long ADXSJD_Finish(void) { zeebo_stub_hit_n("ADXSJD_Finish", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetBlkLen(void) { zeebo_stub_hit_n("ADXSJD_GetBlkLen", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetBlkSmpl(void) { zeebo_stub_hit_n("ADXSJD_GetBlkSmpl", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetCof(void) { zeebo_stub_hit_n("ADXSJD_GetCof", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetDecDtLen(void) { zeebo_stub_hit_n("ADXSJD_GetDecDtLen", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetDecNumSmpl(void) { zeebo_stub_hit_n("ADXSJD_GetDecNumSmpl", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetDecPos(void) { zeebo_stub_hit_n("ADXSJD_GetDecPos", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetFmtBps(void) { zeebo_stub_hit_n("ADXSJD_GetFmtBps", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetFormat(void) { zeebo_stub_hit_n("ADXSJD_GetFormat", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetHdrLen(void) { zeebo_stub_hit_n("ADXSJD_GetHdrLen", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetLpEndOfst(void) { zeebo_stub_hit_n("ADXSJD_GetLpEndOfst", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetLpEndPos(void) { zeebo_stub_hit_n("ADXSJD_GetLpEndPos", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetLpInsNsmpl(void) { zeebo_stub_hit_n("ADXSJD_GetLpInsNsmpl", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetLpStartOfst(void) { zeebo_stub_hit_n("ADXSJD_GetLpStartOfst", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetLpStartPos(void) { zeebo_stub_hit_n("ADXSJD_GetLpStartPos", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetNumChan(void) { zeebo_stub_hit_n("ADXSJD_GetNumChan", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetNumLoop(void) { zeebo_stub_hit_n("ADXSJD_GetNumLoop", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetOutBps(void) { zeebo_stub_hit_n("ADXSJD_GetOutBps", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetSfreq(void) { zeebo_stub_hit_n("ADXSJD_GetSfreq", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetSpsdInfo(void) { zeebo_stub_hit_n("ADXSJD_GetSpsdInfo", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetStat(void) { zeebo_stub_hit_n("ADXSJD_GetStat", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetTotalNumSmpl(void) { zeebo_stub_hit_n("ADXSJD_GetTotalNumSmpl", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetTrapCnt(void) { zeebo_stub_hit_n("ADXSJD_GetTrapCnt", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetTrapDtLen(void) { zeebo_stub_hit_n("ADXSJD_GetTrapDtLen", __builtin_return_address(0)); return 0; }
+long long ADXSJD_GetTrapNumSmpl(void) { zeebo_stub_hit_n("ADXSJD_GetTrapNumSmpl", __builtin_return_address(0)); return 0; }
+long long ADXSJD_Init(void) { zeebo_stub_hit_n("ADXSJD_Init", __builtin_return_address(0)); return 0; }
+long long ADXSJD_SetDecPos(void) { zeebo_stub_hit_n("ADXSJD_SetDecPos", __builtin_return_address(0)); return 0; }
+long long ADXSJD_SetInSj(void) { zeebo_stub_hit_n("ADXSJD_SetInSj", __builtin_return_address(0)); return 0; }
+long long ADXSJD_SetMaxDecSmpl(void) { zeebo_stub_hit_n("ADXSJD_SetMaxDecSmpl", __builtin_return_address(0)); return 0; }
+long long ADXSJD_SetOutSj(void) { zeebo_stub_hit_n("ADXSJD_SetOutSj", __builtin_return_address(0)); return 0; }
+long long ADXSJD_SetTrapCnt(void) { zeebo_stub_hit_n("ADXSJD_SetTrapCnt", __builtin_return_address(0)); return 0; }
+long long ADXSJD_SetTrapDtLen(void) { zeebo_stub_hit_n("ADXSJD_SetTrapDtLen", __builtin_return_address(0)); return 0; }
+long long ADXSJD_SetTrapNumSmpl(void) { zeebo_stub_hit_n("ADXSJD_SetTrapNumSmpl", __builtin_return_address(0)); return 0; }
+long long ADXSJD_Start(void) { zeebo_stub_hit_n("ADXSJD_Start", __builtin_return_address(0)); return 0; }
+long long ADXSJD_Stop(void) { zeebo_stub_hit_n("ADXSJD_Stop", __builtin_return_address(0)); return 0; }
+long long ADXSJE_Create(void) { zeebo_stub_hit_n("ADXSJE_Create", __builtin_return_address(0)); return 0; }
+long long ADXSJE_Destroy(void) { zeebo_stub_hit_n("ADXSJE_Destroy", __builtin_return_address(0)); return 0; }
+long long ADXSJE_ExecHndl(void) { zeebo_stub_hit_n("ADXSJE_ExecHndl", __builtin_return_address(0)); return 0; }
+long long ADXSJE_ExecServer(void) { zeebo_stub_hit_n("ADXSJE_ExecServer", __builtin_return_address(0)); return 0; }
+long long ADXSJE_Finish(void) { zeebo_stub_hit_n("ADXSJE_Finish", __builtin_return_address(0)); return 0; }
+long long ADXSJE_GetEncDtLen(void) { zeebo_stub_hit_n("ADXSJE_GetEncDtLen", __builtin_return_address(0)); return 0; }
+long long ADXSJE_GetEncNumSmpl(void) { zeebo_stub_hit_n("ADXSJE_GetEncNumSmpl", __builtin_return_address(0)); return 0; }
+long long ADXSJE_GetEncPos(void) { zeebo_stub_hit_n("ADXSJE_GetEncPos", __builtin_return_address(0)); return 0; }
+long long ADXSJE_GetInfo(void) { zeebo_stub_hit_n("ADXSJE_GetInfo", __builtin_return_address(0)); return 0; }
+long long ADXSJE_GetStat(void) { zeebo_stub_hit_n("ADXSJE_GetStat", __builtin_return_address(0)); return 0; }
+long long ADXSJE_GetVerStr(void) { zeebo_stub_hit_n("ADXSJE_GetVerStr", __builtin_return_address(0)); return 0; }
+long long ADXSJE_GetVersion(void) { zeebo_stub_hit_n("ADXSJE_GetVersion", __builtin_return_address(0)); return 0; }
+long long ADXSJE_Init(void) { zeebo_stub_hit_n("ADXSJE_Init", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetBlkLen(void) { zeebo_stub_hit_n("ADXSJE_SetBlkLen", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetBlkSmpl(void) { zeebo_stub_hit_n("ADXSJE_SetBlkSmpl", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetCof(void) { zeebo_stub_hit_n("ADXSJE_SetCof", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetConfigSfa(void) { zeebo_stub_hit_n("ADXSJE_SetConfigSfa", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetEncPos(void) { zeebo_stub_hit_n("ADXSJE_SetEncPos", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetHdInfoSize(void) { zeebo_stub_hit_n("ADXSJE_SetHdInfoSize", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetInSj(void) { zeebo_stub_hit_n("ADXSJE_SetInSj", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetLpEndOfst(void) { zeebo_stub_hit_n("ADXSJE_SetLpEndOfst", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetLpEndPos(void) { zeebo_stub_hit_n("ADXSJE_SetLpEndPos", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetLpInsNsmpl(void) { zeebo_stub_hit_n("ADXSJE_SetLpInsNsmpl", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetLpStartOfst(void) { zeebo_stub_hit_n("ADXSJE_SetLpStartOfst", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetLpStartPos(void) { zeebo_stub_hit_n("ADXSJE_SetLpStartPos", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetNumChan(void) { zeebo_stub_hit_n("ADXSJE_SetNumChan", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetNumLoop(void) { zeebo_stub_hit_n("ADXSJE_SetNumLoop", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetOutBps(void) { zeebo_stub_hit_n("ADXSJE_SetOutBps", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetOutSj(void) { zeebo_stub_hit_n("ADXSJE_SetOutSj", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetSfreq(void) { zeebo_stub_hit_n("ADXSJE_SetSfreq", __builtin_return_address(0)); return 0; }
+long long ADXSJE_SetTotalNumSmpl(void) { zeebo_stub_hit_n("ADXSJE_SetTotalNumSmpl", __builtin_return_address(0)); return 0; }
+long long ADXSJE_Start(void) { zeebo_stub_hit_n("ADXSJE_Start", __builtin_return_address(0)); return 0; }
+long long ADXSJE_Stop(void) { zeebo_stub_hit_n("ADXSJE_Stop", __builtin_return_address(0)); return 0; }
+long long ADXSTMF_CreateCvfs(void) { zeebo_stub_hit_n("ADXSTMF_CreateCvfs", __builtin_return_address(0)); return 0; }
+long long ADXSTMF_CreateCvfsRt(void) { zeebo_stub_hit_n("ADXSTMF_CreateCvfsRt", __builtin_return_address(0)); return 0; }
+long long ADXSTMF_Destroy(void) { zeebo_stub_hit_n("ADXSTMF_Destroy", __builtin_return_address(0)); return 0; }
+long long ADXSTMF_ExecHndl(void) { zeebo_stub_hit_n("ADXSTMF_ExecHndl", __builtin_return_address(0)); return 0; }
+long long ADXSTMF_SetupHandleMember(void) { zeebo_stub_hit_n("ADXSTMF_SetupHandleMember", __builtin_return_address(0)); return 0; }
+long long ADXSTM_Close(void) { zeebo_stub_hit_n("ADXSTM_Close", __builtin_return_address(0)); return 0; }
+long long ADXSTM_EntryEosFunc(void) { zeebo_stub_hit_n("ADXSTM_EntryEosFunc", __builtin_return_address(0)); return 0; }
+long long ADXSTM_EntryErrFunc(void) { zeebo_stub_hit_n("ADXSTM_EntryErrFunc", __builtin_return_address(0)); return 0; }
+long long ADXSTM_ExecServer(void) { zeebo_stub_hit_n("ADXSTM_ExecServer", __builtin_return_address(0)); return 0; }
+long long ADXSTM_Finish(void) { zeebo_stub_hit_n("ADXSTM_Finish", __builtin_return_address(0)); return 0; }
+long long ADXSTM_GetBufSize(void) { zeebo_stub_hit_n("ADXSTM_GetBufSize", __builtin_return_address(0)); return 0; }
+long long ADXSTM_GetCurOfst(void) { zeebo_stub_hit_n("ADXSTM_GetCurOfst", __builtin_return_address(0)); return 0; }
+long long ADXSTM_GetCvdfsStat(void) { zeebo_stub_hit_n("ADXSTM_GetCvdfsStat", __builtin_return_address(0)); return 0; }
+long long ADXSTM_GetFad(void) { zeebo_stub_hit_n("ADXSTM_GetFad", __builtin_return_address(0)); return 0; }
+long long ADXSTM_GetFileLen(void) { zeebo_stub_hit_n("ADXSTM_GetFileLen", __builtin_return_address(0)); return 0; }
+long long ADXSTM_GetFsizeByte(void) { zeebo_stub_hit_n("ADXSTM_GetFsizeByte", __builtin_return_address(0)); return 0; }
+long long ADXSTM_GetFsizeSct(void) { zeebo_stub_hit_n("ADXSTM_GetFsizeSct", __builtin_return_address(0)); return 0; }
+long long ADXSTM_GetSj(void) { zeebo_stub_hit_n("ADXSTM_GetSj", __builtin_return_address(0)); return 0; }
+long long ADXSTM_GetStat(void) { zeebo_stub_hit_n("ADXSTM_GetStat", __builtin_return_address(0)); return 0; }
+long long ADXSTM_Init(void) { zeebo_stub_hit_n("ADXSTM_Init", __builtin_return_address(0)); return 0; }
+long long ADXSTM_OpenFileRange(void) { zeebo_stub_hit_n("ADXSTM_OpenFileRange", __builtin_return_address(0)); return 0; }
+long long ADXSTM_OpenFileRangeEx(void) { zeebo_stub_hit_n("ADXSTM_OpenFileRangeEx", __builtin_return_address(0)); return 0; }
+long long ADXSTM_OpenFileRangeExRt(void) { zeebo_stub_hit_n("ADXSTM_OpenFileRangeExRt", __builtin_return_address(0)); return 0; }
+long long ADXSTM_OpenFname(void) { zeebo_stub_hit_n("ADXSTM_OpenFname", __builtin_return_address(0)); return 0; }
+long long ADXSTM_OpenFnameEx(void) { zeebo_stub_hit_n("ADXSTM_OpenFnameEx", __builtin_return_address(0)); return 0; }
+long long ADXSTM_Reset(void) { zeebo_stub_hit_n("ADXSTM_Reset", __builtin_return_address(0)); return 0; }
+long long ADXSTM_Seek(void) { zeebo_stub_hit_n("ADXSTM_Seek", __builtin_return_address(0)); return 0; }
+long long ADXSTM_SetBufSize(void) { zeebo_stub_hit_n("ADXSTM_SetBufSize", __builtin_return_address(0)); return 0; }
+long long ADXSTM_SetEos(void) { zeebo_stub_hit_n("ADXSTM_SetEos", __builtin_return_address(0)); return 0; }
+long long ADXSTM_SetReqRdSize(void) { zeebo_stub_hit_n("ADXSTM_SetReqRdSize", __builtin_return_address(0)); return 0; }
+long long ADXSTM_Start(void) { zeebo_stub_hit_n("ADXSTM_Start", __builtin_return_address(0)); return 0; }
+long long ADXSTM_Stop(void) { zeebo_stub_hit_n("ADXSTM_Stop", __builtin_return_address(0)); return 0; }
+long long ADXSTM_Tell(void) { zeebo_stub_hit_n("ADXSTM_Tell", __builtin_return_address(0)); return 0; }
+long long ADXT_ClearErrCode(void) { zeebo_stub_hit_n("ADXT_ClearErrCode", __builtin_return_address(0)); return 0; }
+long long ADXT_CloseAllHandles(void) { zeebo_stub_hit_n("ADXT_CloseAllHandles", __builtin_return_address(0)); return 0; }
+long long ADXT_ConfigVsyncSvr(void) { zeebo_stub_hit_n("ADXT_ConfigVsyncSvr", __builtin_return_address(0)); return 0; }
+long long ADXT_DestroyAll(void) { zeebo_stub_hit_n("ADXT_DestroyAll", __builtin_return_address(0)); return 0; }
+long long ADXT_DiscardSmpl(void) { zeebo_stub_hit_n("ADXT_DiscardSmpl", __builtin_return_address(0)); return 0; }
+long long ADXT_EntryFltFunc(void) { zeebo_stub_hit_n("ADXT_EntryFltFunc", __builtin_return_address(0)); return 0; }
+long long ADXT_ExecErrChk(void) { zeebo_stub_hit_n("ADXT_ExecErrChk", __builtin_return_address(0)); return 0; }
+long long ADXT_ExecHndl(void) { zeebo_stub_hit_n("ADXT_ExecHndl", __builtin_return_address(0)); return 0; }
+long long ADXT_ExecHndlAhx(void) { zeebo_stub_hit_n("ADXT_ExecHndlAhx", __builtin_return_address(0)); return 0; }
+long long ADXT_ExecServer(void) { zeebo_stub_hit_n("ADXT_ExecServer", __builtin_return_address(0)); return 0; }
+long long ADXT_GetDrctLvl(void) { zeebo_stub_hit_n("ADXT_GetDrctLvl", __builtin_return_address(0)); return 0; }
+long long ADXT_GetErrCode(void) { zeebo_stub_hit_n("ADXT_GetErrCode", __builtin_return_address(0)); return 0; }
+long long ADXT_GetFilter(void) { zeebo_stub_hit_n("ADXT_GetFilter", __builtin_return_address(0)); return 0; }
+long long ADXT_GetFmtBps(void) { zeebo_stub_hit_n("ADXT_GetFmtBps", __builtin_return_address(0)); return 0; }
+long long ADXT_GetFx(void) { zeebo_stub_hit_n("ADXT_GetFx", __builtin_return_address(0)); return 0; }
+long long ADXT_GetHdrLen(void) { zeebo_stub_hit_n("ADXT_GetHdrLen", __builtin_return_address(0)); return 0; }
+long long ADXT_GetIbufRemainTime(void) { zeebo_stub_hit_n("ADXT_GetIbufRemainTime", __builtin_return_address(0)); return 0; }
+long long ADXT_GetInputSj(void) { zeebo_stub_hit_n("ADXT_GetInputSj", __builtin_return_address(0)); return 0; }
+long long ADXT_GetLnkSw(void) { zeebo_stub_hit_n("ADXT_GetLnkSw", __builtin_return_address(0)); return 0; }
+long long ADXT_GetLpCnt(void) { zeebo_stub_hit_n("ADXT_GetLpCnt", __builtin_return_address(0)); return 0; }
+long long ADXT_GetNumChan(void) { zeebo_stub_hit_n("ADXT_GetNumChan", __builtin_return_address(0)); return 0; }
+long long ADXT_GetNumSctIbuf(void) { zeebo_stub_hit_n("ADXT_GetNumSctIbuf", __builtin_return_address(0)); return 0; }
+long long ADXT_GetNumSmpl(void) { zeebo_stub_hit_n("ADXT_GetNumSmpl", __builtin_return_address(0)); return 0; }
+long long ADXT_GetOutPan(void) { zeebo_stub_hit_n("ADXT_GetOutPan", __builtin_return_address(0)); return 0; }
+long long ADXT_GetSfreq(void) { zeebo_stub_hit_n("ADXT_GetSfreq", __builtin_return_address(0)); return 0; }
+long long ADXT_GetTimeReal(void) { zeebo_stub_hit_n("ADXT_GetTimeReal", __builtin_return_address(0)); return 0; }
+long long ADXT_GetTimeSfreq(void) { zeebo_stub_hit_n("ADXT_GetTimeSfreq", __builtin_return_address(0)); return 0; }
+long long ADXT_GetTranspose(void) { zeebo_stub_hit_n("ADXT_GetTranspose", __builtin_return_address(0)); return 0; }
+long long ADXT_InsertHdrSfa(void) { zeebo_stub_hit_n("ADXT_InsertHdrSfa", __builtin_return_address(0)); return 0; }
+long long ADXT_InsertSilence(void) { zeebo_stub_hit_n("ADXT_InsertSilence", __builtin_return_address(0)); return 0; }
+long long ADXT_IsCompleted(void) { zeebo_stub_hit_n("ADXT_IsCompleted", __builtin_return_address(0)); return 0; }
+long long ADXT_IsEndcode(void) { zeebo_stub_hit_n("ADXT_IsEndcode", __builtin_return_address(0)); return 0; }
+long long ADXT_IsHeader(void) { zeebo_stub_hit_n("ADXT_IsHeader", __builtin_return_address(0)); return 0; }
+long long ADXT_IsIbufSafety(void) { zeebo_stub_hit_n("ADXT_IsIbufSafety", __builtin_return_address(0)); return 0; }
+long long ADXT_IsReadyPlayStart(void) { zeebo_stub_hit_n("ADXT_IsReadyPlayStart", __builtin_return_address(0)); return 0; }
+long long ADXT_ResetLibrary(void) { zeebo_stub_hit_n("ADXT_ResetLibrary", __builtin_return_address(0)); return 0; }
+long long ADXT_SetDrctLvl(void) { zeebo_stub_hit_n("ADXT_SetDrctLvl", __builtin_return_address(0)); return 0; }
+long long ADXT_SetFilter(void) { zeebo_stub_hit_n("ADXT_SetFilter", __builtin_return_address(0)); return 0; }
+long long ADXT_SetFx(void) { zeebo_stub_hit_n("ADXT_SetFx", __builtin_return_address(0)); return 0; }
+long long ADXT_SetLnkSw(void) { zeebo_stub_hit_n("ADXT_SetLnkSw", __builtin_return_address(0)); return 0; }
+long long ADXT_SetLpFlg(void) { zeebo_stub_hit_n("ADXT_SetLpFlg", __builtin_return_address(0)); return 0; }
+long long ADXT_SetOutPan(void) { zeebo_stub_hit_n("ADXT_SetOutPan", __builtin_return_address(0)); return 0; }
+long long ADXT_SetPauseBuf(void) { zeebo_stub_hit_n("ADXT_SetPauseBuf", __builtin_return_address(0)); return 0; }
+long long ADXT_SetReloadSct(void) { zeebo_stub_hit_n("ADXT_SetReloadSct", __builtin_return_address(0)); return 0; }
+long long ADXT_SetReloadTime(void) { zeebo_stub_hit_n("ADXT_SetReloadTime", __builtin_return_address(0)); return 0; }
+long long ADXT_SetTimeMode(void) { zeebo_stub_hit_n("ADXT_SetTimeMode", __builtin_return_address(0)); return 0; }
+long long ADXT_SetTimeOfst(void) { zeebo_stub_hit_n("ADXT_SetTimeOfst", __builtin_return_address(0)); return 0; }
+long long ADXT_SetTranspose(void) { zeebo_stub_hit_n("ADXT_SetTranspose", __builtin_return_address(0)); return 0; }
+long long ADXT_SetWaitPlayStart(void) { zeebo_stub_hit_n("ADXT_SetWaitPlayStart", __builtin_return_address(0)); return 0; }
+long long ADXT_SetupNrmlNumStm(void) { zeebo_stub_hit_n("ADXT_SetupNrmlNumStm", __builtin_return_address(0)); return 0; }
+long long ADXT_SetupRtimeNumStm(void) { zeebo_stub_hit_n("ADXT_SetupRtimeNumStm", __builtin_return_address(0)); return 0; }
+long long ADXT_StartMem(void) { zeebo_stub_hit_n("ADXT_StartMem", __builtin_return_address(0)); return 0; }
+long long ADXT_StartMem2(void) { zeebo_stub_hit_n("ADXT_StartMem2", __builtin_return_address(0)); return 0; }
+long long ADXT_StartMemIdx(void) { zeebo_stub_hit_n("ADXT_StartMemIdx", __builtin_return_address(0)); return 0; }
+long long ADXT_StartSj(void) { zeebo_stub_hit_n("ADXT_StartSj", __builtin_return_address(0)); return 0; }
+long long ADXT_StopWithoutLsc(void) { zeebo_stub_hit_n("ADXT_StopWithoutLsc", __builtin_return_address(0)); return 0; }
+long long ADXT_VsyncProc(void) { zeebo_stub_hit_n("ADXT_VsyncProc", __builtin_return_address(0)); return 0; }
+long long ADX_DecodeFooter(void) { zeebo_stub_hit_n("ADX_DecodeFooter", __builtin_return_address(0)); return 0; }
+long long ADX_DecodeInfo(void) { zeebo_stub_hit_n("ADX_DecodeInfo", __builtin_return_address(0)); return 0; }
+long long ADX_DecodeInfoExADPCM2(void) { zeebo_stub_hit_n("ADX_DecodeInfoExADPCM2", __builtin_return_address(0)); return 0; }
+long long ADX_DecodeInfoExLoop(void) { zeebo_stub_hit_n("ADX_DecodeInfoExLoop", __builtin_return_address(0)); return 0; }
+long long ADX_DecodeMonoFloat(void) { zeebo_stub_hit_n("ADX_DecodeMonoFloat", __builtin_return_address(0)); return 0; }
+long long ADX_DecodeSteFloat(void) { zeebo_stub_hit_n("ADX_DecodeSteFloat", __builtin_return_address(0)); return 0; }
+long long ADX_GetCoefficient(void) { zeebo_stub_hit_n("ADX_GetCoefficient", __builtin_return_address(0)); return 0; }
+long long ADX_ScanInfoCode(void) { zeebo_stub_hit_n("ADX_ScanInfoCode", __builtin_return_address(0)); return 0; }
+long long AHXBSR_GetBitStm(void) { zeebo_stub_hit_n("AHXBSR_GetBitStm", __builtin_return_address(0)); return 0; }
+long long DCT_FzGetVerStr(void) { zeebo_stub_hit_n("DCT_FzGetVerStr", __builtin_return_address(0)); return 0; }
+long long DCT_FzInit(void) { zeebo_stub_hit_n("DCT_FzInit", __builtin_return_address(0)); return 0; }
+long long DCT_FzInitPa(void) { zeebo_stub_hit_n("DCT_FzInitPa", __builtin_return_address(0)); return 0; }
+long long DCT_FzInitScanTbl(void) { zeebo_stub_hit_n("DCT_FzInitScanTbl", __builtin_return_address(0)); return 0; }
+long long DCT_FzTrans6Blk(void) { zeebo_stub_hit_n("DCT_FzTrans6Blk", __builtin_return_address(0)); return 0; }
+long long DCT_FzTransCbp(void) { zeebo_stub_hit_n("DCT_FzTransCbp", __builtin_return_address(0)); return 0; }
+long long LSC_CallErrFunc(void) { zeebo_stub_hit_n("LSC_CallErrFunc", __builtin_return_address(0)); return 0; }
+long long LSC_CallStatFunc(void) { zeebo_stub_hit_n("LSC_CallStatFunc", __builtin_return_address(0)); return 0; }
+long long LSC_Create(void) { zeebo_stub_hit_n("LSC_Create", __builtin_return_address(0)); return 0; }
+long long LSC_Destroy(void) { zeebo_stub_hit_n("LSC_Destroy", __builtin_return_address(0)); return 0; }
+long long LSC_EntryChgStatFunc(void) { zeebo_stub_hit_n("LSC_EntryChgStatFunc", __builtin_return_address(0)); return 0; }
+long long LSC_EntryErrFunc(void) { zeebo_stub_hit_n("LSC_EntryErrFunc", __builtin_return_address(0)); return 0; }
+long long LSC_EntryFileRange(void) { zeebo_stub_hit_n("LSC_EntryFileRange", __builtin_return_address(0)); return 0; }
+long long LSC_EntryFname(void) { zeebo_stub_hit_n("LSC_EntryFname", __builtin_return_address(0)); return 0; }
+long long LSC_ExecServer(void) { zeebo_stub_hit_n("LSC_ExecServer", __builtin_return_address(0)); return 0; }
+long long LSC_Finish(void) { zeebo_stub_hit_n("LSC_Finish", __builtin_return_address(0)); return 0; }
+long long LSC_GetFlowLimit(void) { zeebo_stub_hit_n("LSC_GetFlowLimit", __builtin_return_address(0)); return 0; }
+long long LSC_GetNumStm(void) { zeebo_stub_hit_n("LSC_GetNumStm", __builtin_return_address(0)); return 0; }
+long long LSC_GetStat(void) { zeebo_stub_hit_n("LSC_GetStat", __builtin_return_address(0)); return 0; }
+long long LSC_GetStmFname(void) { zeebo_stub_hit_n("LSC_GetStmFname", __builtin_return_address(0)); return 0; }
+long long LSC_GetStmId(void) { zeebo_stub_hit_n("LSC_GetStmId", __builtin_return_address(0)); return 0; }
+long long LSC_GetStmRdSct(void) { zeebo_stub_hit_n("LSC_GetStmRdSct", __builtin_return_address(0)); return 0; }
+long long LSC_GetStmStat(void) { zeebo_stub_hit_n("LSC_GetStmStat", __builtin_return_address(0)); return 0; }
+long long LSC_Init(void) { zeebo_stub_hit_n("LSC_Init", __builtin_return_address(0)); return 0; }
+long long LSC_LockCrs(void) { zeebo_stub_hit_n("LSC_LockCrs", __builtin_return_address(0)); return 0; }
+long long LSC_Pause(void) { zeebo_stub_hit_n("LSC_Pause", __builtin_return_address(0)); return 0; }
+long long LSC_SetFlowLimit(void) { zeebo_stub_hit_n("LSC_SetFlowLimit", __builtin_return_address(0)); return 0; }
+long long LSC_SetLpFlg(void) { zeebo_stub_hit_n("LSC_SetLpFlg", __builtin_return_address(0)); return 0; }
+long long LSC_Start(void) { zeebo_stub_hit_n("LSC_Start", __builtin_return_address(0)); return 0; }
+long long LSC_Stop(void) { zeebo_stub_hit_n("LSC_Stop", __builtin_return_address(0)); return 0; }
+long long LSC_UnlockCrs(void) { zeebo_stub_hit_n("LSC_UnlockCrs", __builtin_return_address(0)); return 0; }
+long long MPSDEC_Finish(void) { zeebo_stub_hit_n("MPSDEC_Finish", __builtin_return_address(0)); return 0; }
+long long MPSDEC_Init(void) { zeebo_stub_hit_n("MPSDEC_Init", __builtin_return_address(0)); return 0; }
+long long MPSDEL_CheckDelim(void) { zeebo_stub_hit_n("MPSDEL_CheckDelim", __builtin_return_address(0)); return 0; }
+long long MPSGET_Finish(void) { zeebo_stub_hit_n("MPSGET_Finish", __builtin_return_address(0)); return 0; }
+long long MPSGET_Init(void) { zeebo_stub_hit_n("MPSGET_Init", __builtin_return_address(0)); return 0; }
+long long MPSLIB_CheckHn(void) { zeebo_stub_hit_n("MPSLIB_CheckHn", __builtin_return_address(0)); return 0; }
+long long MPSLIB_InitErrInf(void) { zeebo_stub_hit_n("MPSLIB_InitErrInf", __builtin_return_address(0)); return 0; }
+long long MPSLIB_SetErr(void) { zeebo_stub_hit_n("MPSLIB_SetErr", __builtin_return_address(0)); return 0; }
+long long MPS_Create(void) { zeebo_stub_hit_n("MPS_Create", __builtin_return_address(0)); return 0; }
+long long MPS_DecHd(void) { zeebo_stub_hit_n("MPS_DecHd", __builtin_return_address(0)); return 0; }
+long long MPS_Destroy(void) { zeebo_stub_hit_n("MPS_Destroy", __builtin_return_address(0)); return 0; }
+long long MPS_Finish(void) { zeebo_stub_hit_n("MPS_Finish", __builtin_return_address(0)); return 0; }
+long long MPS_GetErrInf(void) { zeebo_stub_hit_n("MPS_GetErrInf", __builtin_return_address(0)); return 0; }
+long long MPS_GetLastSysHd(void) { zeebo_stub_hit_n("MPS_GetLastSysHd", __builtin_return_address(0)); return 0; }
+long long MPS_GetPackHd(void) { zeebo_stub_hit_n("MPS_GetPackHd", __builtin_return_address(0)); return 0; }
+long long MPS_GetPketHd(void) { zeebo_stub_hit_n("MPS_GetPketHd", __builtin_return_address(0)); return 0; }
+long long MPS_GetSysHd(void) { zeebo_stub_hit_n("MPS_GetSysHd", __builtin_return_address(0)); return 0; }
+long long MPS_Init(void) { zeebo_stub_hit_n("MPS_Init", __builtin_return_address(0)); return 0; }
+long long MPS_SetErrFn(void) { zeebo_stub_hit_n("MPS_SetErrFn", __builtin_return_address(0)); return 0; }
+long long MPS_SetPketLenField(void) { zeebo_stub_hit_n("MPS_SetPketLenField", __builtin_return_address(0)); return 0; }
+long long MPVBDEC_Init(void) { zeebo_stub_hit_n("MPVBDEC_Init", __builtin_return_address(0)); return 0; }
+long long MPVCDEC_IntraBlocks(void) { zeebo_stub_hit_n("MPVCDEC_IntraBlocks", __builtin_return_address(0)); return 0; }
+long long MPVCDEC_NintraBlocks(void) { zeebo_stub_hit_n("MPVCDEC_NintraBlocks", __builtin_return_address(0)); return 0; }
+long long MPVCMC_Backward(void) { zeebo_stub_hit_n("MPVCMC_Backward", __builtin_return_address(0)); return 0; }
+long long MPVCMC_BiDirect(void) { zeebo_stub_hit_n("MPVCMC_BiDirect", __builtin_return_address(0)); return 0; }
+long long MPVCMC_BpicSkipped(void) { zeebo_stub_hit_n("MPVCMC_BpicSkipped", __builtin_return_address(0)); return 0; }
+long long MPVCMC_ForwardRt(void) { zeebo_stub_hit_n("MPVCMC_ForwardRt", __builtin_return_address(0)); return 0; }
+long long MPVCMC_ForwardTa(void) { zeebo_stub_hit_n("MPVCMC_ForwardTa", __builtin_return_address(0)); return 0; }
+long long MPVCMC_Init(void) { zeebo_stub_hit_n("MPVCMC_Init", __builtin_return_address(0)); return 0; }
+long long MPVCMC_InitMcOiRt(void) { zeebo_stub_hit_n("MPVCMC_InitMcOiRt", __builtin_return_address(0)); return 0; }
+long long MPVCMC_InitObj(void) { zeebo_stub_hit_n("MPVCMC_InitObj", __builtin_return_address(0)); return 0; }
+long long MPVCMC_IntraRt(void) { zeebo_stub_hit_n("MPVCMC_IntraRt", __builtin_return_address(0)); return 0; }
+long long MPVCMC_IntraTa(void) { zeebo_stub_hit_n("MPVCMC_IntraTa", __builtin_return_address(0)); return 0; }
+long long MPVCMC_PpicSkipped(void) { zeebo_stub_hit_n("MPVCMC_PpicSkipped", __builtin_return_address(0)); return 0; }
+long long MPVCMC_SetCcnt(void) { zeebo_stub_hit_n("MPVCMC_SetCcnt", __builtin_return_address(0)); return 0; }
+long long MPVDEC_DecPicture(void) { zeebo_stub_hit_n("MPVDEC_DecPicture", __builtin_return_address(0)); return 0; }
+long long MPVERR_Init(void) { zeebo_stub_hit_n("MPVERR_Init", __builtin_return_address(0)); return 0; }
+long long MPVERR_InitErrInf(void) { zeebo_stub_hit_n("MPVERR_InitErrInf", __builtin_return_address(0)); return 0; }
+long long MPVERR_SetCode(void) { zeebo_stub_hit_n("MPVERR_SetCode", __builtin_return_address(0)); return 0; }
+long long MPVFRM_Init(void) { zeebo_stub_hit_n("MPVFRM_Init", __builtin_return_address(0)); return 0; }
+long long MPVLIB_CheckHn(void) { zeebo_stub_hit_n("MPVLIB_CheckHn", __builtin_return_address(0)); return 0; }
+long long MPVLIB_ConvIix(void) { zeebo_stub_hit_n("MPVLIB_ConvIix", __builtin_return_address(0)); return 0; }
+long long MPVLIB_ConvOix(void) { zeebo_stub_hit_n("MPVLIB_ConvOix", __builtin_return_address(0)); return 0; }
+long long MPVMC_Init(void) { zeebo_stub_hit_n("MPVMC_Init", __builtin_return_address(0)); return 0; }
+long long MPVMDEC_IntraBlocks(void) { zeebo_stub_hit_n("MPVMDEC_IntraBlocks", __builtin_return_address(0)); return 0; }
+long long MPVMDEC_NintraBlocks(void) { zeebo_stub_hit_n("MPVMDEC_NintraBlocks", __builtin_return_address(0)); return 0; }
+long long MPVMMC_Backward(void) { zeebo_stub_hit_n("MPVMMC_Backward", __builtin_return_address(0)); return 0; }
+long long MPVMMC_BiDirect(void) { zeebo_stub_hit_n("MPVMMC_BiDirect", __builtin_return_address(0)); return 0; }
+long long MPVMMC_BpicSkipped(void) { zeebo_stub_hit_n("MPVMMC_BpicSkipped", __builtin_return_address(0)); return 0; }
+long long MPVMMC_Forward(void) { zeebo_stub_hit_n("MPVMMC_Forward", __builtin_return_address(0)); return 0; }
+long long MPVMMC_Intra(void) { zeebo_stub_hit_n("MPVMMC_Intra", __builtin_return_address(0)); return 0; }
+long long MPVMMC_PpicSkipped(void) { zeebo_stub_hit_n("MPVMMC_PpicSkipped", __builtin_return_address(0)); return 0; }
+long long MPVVLC_Init(void) { zeebo_stub_hit_n("MPVVLC_Init", __builtin_return_address(0)); return 0; }
+long long MPVVLC_IsVlcSizErr(void) { zeebo_stub_hit_n("MPVVLC_IsVlcSizErr", __builtin_return_address(0)); return 0; }
+long long MPV_BsearchDelim(void) { zeebo_stub_hit_n("MPV_BsearchDelim", __builtin_return_address(0)); return 0; }
+long long MPV_CheckDelim(void) { zeebo_stub_hit_n("MPV_CheckDelim", __builtin_return_address(0)); return 0; }
+long long MPV_CopyStm(void) { zeebo_stub_hit_n("MPV_CopyStm", __builtin_return_address(0)); return 0; }
+long long MPV_GetErrInf(void) { zeebo_stub_hit_n("MPV_GetErrInf", __builtin_return_address(0)); return 0; }
+long long MPV_IsEmptyBpic(void) { zeebo_stub_hit_n("MPV_IsEmptyBpic", __builtin_return_address(0)); return 0; }
+long long MPV_SearchDelim(void) { zeebo_stub_hit_n("MPV_SearchDelim", __builtin_return_address(0)); return 0; }
+long long SFA_Finish(void) { zeebo_stub_hit_n("SFA_Finish", __builtin_return_address(0)); return 0; }
+long long SFA_Init(void) { zeebo_stub_hit_n("SFA_Init", __builtin_return_address(0)); return 0; }
+long long SFBUF_AringAddRead(void) { zeebo_stub_hit_n("SFBUF_AringAddRead", __builtin_return_address(0)); return 0; }
+long long SFBUF_AringAddWrite(void) { zeebo_stub_hit_n("SFBUF_AringAddWrite", __builtin_return_address(0)); return 0; }
+long long SFBUF_AringGetRead(void) { zeebo_stub_hit_n("SFBUF_AringGetRead", __builtin_return_address(0)); return 0; }
+long long SFBUF_AringGetWrite(void) { zeebo_stub_hit_n("SFBUF_AringGetWrite", __builtin_return_address(0)); return 0; }
+long long SFBUF_Finish(void) { zeebo_stub_hit_n("SFBUF_Finish", __builtin_return_address(0)); return 0; }
+long long SFBUF_FixAringBuf(void) { zeebo_stub_hit_n("SFBUF_FixAringBuf", __builtin_return_address(0)); return 0; }
+long long SFBUF_GetPrepFlg(void) { zeebo_stub_hit_n("SFBUF_GetPrepFlg", __builtin_return_address(0)); return 0; }
+long long SFBUF_GetTermFlg(void) { zeebo_stub_hit_n("SFBUF_GetTermFlg", __builtin_return_address(0)); return 0; }
+long long SFBUF_GetUoch(void) { zeebo_stub_hit_n("SFBUF_GetUoch", __builtin_return_address(0)); return 0; }
+long long SFBUF_Init(void) { zeebo_stub_hit_n("SFBUF_Init", __builtin_return_address(0)); return 0; }
+long long SFBUF_InitHn(void) { zeebo_stub_hit_n("SFBUF_InitHn", __builtin_return_address(0)); return 0; }
+long long SFBUF_RingAddRead(void) { zeebo_stub_hit_n("SFBUF_RingAddRead", __builtin_return_address(0)); return 0; }
+long long SFBUF_RingAddWrite(void) { zeebo_stub_hit_n("SFBUF_RingAddWrite", __builtin_return_address(0)); return 0; }
+long long SFBUF_RingGetDlm(void) { zeebo_stub_hit_n("SFBUF_RingGetDlm", __builtin_return_address(0)); return 0; }
+long long SFBUF_RingGetRead(void) { zeebo_stub_hit_n("SFBUF_RingGetRead", __builtin_return_address(0)); return 0; }
+long long SFBUF_RingGetWrite(void) { zeebo_stub_hit_n("SFBUF_RingGetWrite", __builtin_return_address(0)); return 0; }
+long long SFBUF_RingSetDlm(void) { zeebo_stub_hit_n("SFBUF_RingSetDlm", __builtin_return_address(0)); return 0; }
+long long SFBUF_SetPrepFlg(void) { zeebo_stub_hit_n("SFBUF_SetPrepFlg", __builtin_return_address(0)); return 0; }
+long long SFBUF_SetTermFlg(void) { zeebo_stub_hit_n("SFBUF_SetTermFlg", __builtin_return_address(0)); return 0; }
+long long SFBUF_SetUoch(void) { zeebo_stub_hit_n("SFBUF_SetUoch", __builtin_return_address(0)); return 0; }
+long long SFBUF_TakeBuf(void) { zeebo_stub_hit_n("SFBUF_TakeBuf", __builtin_return_address(0)); return 0; }
+long long SFBUF_VfrmAddRead(void) { zeebo_stub_hit_n("SFBUF_VfrmAddRead", __builtin_return_address(0)); return 0; }
+long long SFBUF_VfrmAddWrite(void) { zeebo_stub_hit_n("SFBUF_VfrmAddWrite", __builtin_return_address(0)); return 0; }
+long long SFBUF_VfrmGetRead(void) { zeebo_stub_hit_n("SFBUF_VfrmGetRead", __builtin_return_address(0)); return 0; }
+long long SFBUF_VfrmGetWrite(void) { zeebo_stub_hit_n("SFBUF_VfrmGetWrite", __builtin_return_address(0)); return 0; }
+long long SFCON_IsEndcodeSkip(void) { zeebo_stub_hit_n("SFCON_IsEndcodeSkip", __builtin_return_address(0)); return 0; }
+long long SFCON_UpdateConcatTime(void) { zeebo_stub_hit_n("SFCON_UpdateConcatTime", __builtin_return_address(0)); return 0; }
+long long SFD_AddWritePtr(void) { zeebo_stub_hit_n("SFD_AddWritePtr", __builtin_return_address(0)); return 0; }
+long long SFD_CmpTime(void) { zeebo_stub_hit_n("SFD_CmpTime", __builtin_return_address(0)); return 0; }
+long long SFD_CnvPosToTime(void) { zeebo_stub_hit_n("SFD_CnvPosToTime", __builtin_return_address(0)); return 0; }
+long long SFD_CnvTimeToPos(void) { zeebo_stub_hit_n("SFD_CnvTimeToPos", __builtin_return_address(0)); return 0; }
+long long SFD_Create(void) { zeebo_stub_hit_n("SFD_Create", __builtin_return_address(0)); return 0; }
+long long SFD_Destroy(void) { zeebo_stub_hit_n("SFD_Destroy", __builtin_return_address(0)); return 0; }
+long long SFD_EntrySeek(void) { zeebo_stub_hit_n("SFD_EntrySeek", __builtin_return_address(0)); return 0; }
+long long SFD_ExecServer(void) { zeebo_stub_hit_n("SFD_ExecServer", __builtin_return_address(0)); return 0; }
+long long SFD_Finish(void) { zeebo_stub_hit_n("SFD_Finish", __builtin_return_address(0)); return 0; }
+long long SFD_GetCond(void) { zeebo_stub_hit_n("SFD_GetCond", __builtin_return_address(0)); return 0; }
+long long SFD_GetErrInf(void) { zeebo_stub_hit_n("SFD_GetErrInf", __builtin_return_address(0)); return 0; }
+long long SFD_GetFrm(void) { zeebo_stub_hit_n("SFD_GetFrm", __builtin_return_address(0)); return 0; }
+long long SFD_GetHnStat(void) { zeebo_stub_hit_n("SFD_GetHnStat", __builtin_return_address(0)); return 0; }
+long long SFD_GetMvInf(void) { zeebo_stub_hit_n("SFD_GetMvInf", __builtin_return_address(0)); return 0; }
+long long SFD_GetNowTime(void) { zeebo_stub_hit_n("SFD_GetNowTime", __builtin_return_address(0)); return 0; }
+long long SFD_GetNumFrm(void) { zeebo_stub_hit_n("SFD_GetNumFrm", __builtin_return_address(0)); return 0; }
+long long SFD_GetPaStat(void) { zeebo_stub_hit_n("SFD_GetPaStat", __builtin_return_address(0)); return 0; }
+long long SFD_GetPlayFps(void) { zeebo_stub_hit_n("SFD_GetPlayFps", __builtin_return_address(0)); return 0; }
+long long SFD_GetPlyInf(void) { zeebo_stub_hit_n("SFD_GetPlyInf", __builtin_return_address(0)); return 0; }
+long long SFD_GetSvrStat(void) { zeebo_stub_hit_n("SFD_GetSvrStat", __builtin_return_address(0)); return 0; }
+long long SFD_GetTime(void) { zeebo_stub_hit_n("SFD_GetTime", __builtin_return_address(0)); return 0; }
+long long SFD_GetTimeAfterSeek(void) { zeebo_stub_hit_n("SFD_GetTimeAfterSeek", __builtin_return_address(0)); return 0; }
+long long SFD_GetTimePerFile(void) { zeebo_stub_hit_n("SFD_GetTimePerFile", __builtin_return_address(0)); return 0; }
+long long SFD_GetTrHn(void) { zeebo_stub_hit_n("SFD_GetTrHn", __builtin_return_address(0)); return 0; }
+long long SFD_GetVersionStr(void) { zeebo_stub_hit_n("SFD_GetVersionStr", __builtin_return_address(0)); return 0; }
+long long SFD_GetWritePtr(void) { zeebo_stub_hit_n("SFD_GetWritePtr", __builtin_return_address(0)); return 0; }
+long long SFD_Init(void) { zeebo_stub_hit_n("SFD_Init", __builtin_return_address(0)); return 0; }
+long long SFD_InitSeek(void) { zeebo_stub_hit_n("SFD_InitSeek", __builtin_return_address(0)); return 0; }
+long long SFD_IsDispTime(void) { zeebo_stub_hit_n("SFD_IsDispTime", __builtin_return_address(0)); return 0; }
+long long SFD_IsDrawTime(void) { zeebo_stub_hit_n("SFD_IsDrawTime", __builtin_return_address(0)); return 0; }
+long long SFD_IsHeadAnalyEnd(void) { zeebo_stub_hit_n("SFD_IsHeadAnalyEnd", __builtin_return_address(0)); return 0; }
+long long SFD_IsSeekAble(void) { zeebo_stub_hit_n("SFD_IsSeekAble", __builtin_return_address(0)); return 0; }
+long long SFD_OutDispSync(void) { zeebo_stub_hit_n("SFD_OutDispSync", __builtin_return_address(0)); return 0; }
+long long SFD_OutUsrFrmSync(void) { zeebo_stub_hit_n("SFD_OutUsrFrmSync", __builtin_return_address(0)); return 0; }
+long long SFD_Pause(void) { zeebo_stub_hit_n("SFD_Pause", __builtin_return_address(0)); return 0; }
+long long SFD_RelFrm(void) { zeebo_stub_hit_n("SFD_RelFrm", __builtin_return_address(0)); return 0; }
+long long SFD_Seek(void) { zeebo_stub_hit_n("SFD_Seek", __builtin_return_address(0)); return 0; }
+long long SFD_SetAdxtPara(void) { zeebo_stub_hit_n("SFD_SetAdxtPara", __builtin_return_address(0)); return 0; }
+long long SFD_SetAudioCh(void) { zeebo_stub_hit_n("SFD_SetAudioCh", __builtin_return_address(0)); return 0; }
+long long SFD_SetConcatPlay(void) { zeebo_stub_hit_n("SFD_SetConcatPlay", __builtin_return_address(0)); return 0; }
+long long SFD_SetCond(void) { zeebo_stub_hit_n("SFD_SetCond", __builtin_return_address(0)); return 0; }
+long long SFD_SetErrFn(void) { zeebo_stub_hit_n("SFD_SetErrFn", __builtin_return_address(0)); return 0; }
+long long SFD_SetMpvCond(void) { zeebo_stub_hit_n("SFD_SetMpvCond", __builtin_return_address(0)); return 0; }
+long long SFD_SetMpvPara(void) { zeebo_stub_hit_n("SFD_SetMpvPara", __builtin_return_address(0)); return 0; }
+long long SFD_SetSeekPosTbl(void) { zeebo_stub_hit_n("SFD_SetSeekPosTbl", __builtin_return_address(0)); return 0; }
+long long SFD_SetSpeed(void) { zeebo_stub_hit_n("SFD_SetSpeed", __builtin_return_address(0)); return 0; }
+long long SFD_SetUsrIsSkipFn(void) { zeebo_stub_hit_n("SFD_SetUsrIsSkipFn", __builtin_return_address(0)); return 0; }
+long long SFD_SetUsrTimeFn(void) { zeebo_stub_hit_n("SFD_SetUsrTimeFn", __builtin_return_address(0)); return 0; }
+long long SFD_SetVideoCh(void) { zeebo_stub_hit_n("SFD_SetVideoCh", __builtin_return_address(0)); return 0; }
+long long SFD_Standby(void) { zeebo_stub_hit_n("SFD_Standby", __builtin_return_address(0)); return 0; }
+long long SFD_Start(void) { zeebo_stub_hit_n("SFD_Start", __builtin_return_address(0)); return 0; }
+long long SFD_StartHeadAnaly(void) { zeebo_stub_hit_n("SFD_StartHeadAnaly", __builtin_return_address(0)); return 0; }
+long long SFD_Stop(void) { zeebo_stub_hit_n("SFD_Stop", __builtin_return_address(0)); return 0; }
+long long SFD_TermSupply(void) { zeebo_stub_hit_n("SFD_TermSupply", __builtin_return_address(0)); return 0; }
+long long SFD_VbIn(void) { zeebo_stub_hit_n("SFD_VbIn", __builtin_return_address(0)); return 0; }
+long long SFD_VbOut(void) { zeebo_stub_hit_n("SFD_VbOut", __builtin_return_address(0)); return 0; }
+long long SFHDS_Finish(void) { zeebo_stub_hit_n("SFHDS_Finish", __builtin_return_address(0)); return 0; }
+long long SFHDS_FinishFhd(void) { zeebo_stub_hit_n("SFHDS_FinishFhd", __builtin_return_address(0)); return 0; }
+long long SFHDS_GetColType(void) { zeebo_stub_hit_n("SFHDS_GetColType", __builtin_return_address(0)); return 0; }
+long long SFHDS_GetMuxVerNum(void) { zeebo_stub_hit_n("SFHDS_GetMuxVerNum", __builtin_return_address(0)); return 0; }
+long long SFHDS_GetPketLenField(void) { zeebo_stub_hit_n("SFHDS_GetPketLenField", __builtin_return_address(0)); return 0; }
+long long SFHDS_Init(void) { zeebo_stub_hit_n("SFHDS_Init", __builtin_return_address(0)); return 0; }
+long long SFHDS_InitFhd(void) { zeebo_stub_hit_n("SFHDS_InitFhd", __builtin_return_address(0)); return 0; }
+long long SFHDS_ReprocessHdr(void) { zeebo_stub_hit_n("SFHDS_ReprocessHdr", __builtin_return_address(0)); return 0; }
+long long SFHDS_SetHdr(void) { zeebo_stub_hit_n("SFHDS_SetHdr", __builtin_return_address(0)); return 0; }
+long long SFH_AnalyHdrComment(void) { zeebo_stub_hit_n("SFH_AnalyHdrComment", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyByteRate(void) { zeebo_stub_hit_n("SFH_AnlyByteRate", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyElemBitRate(void) { zeebo_stub_hit_n("SFH_AnlyElemBitRate", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyElemChNum(void) { zeebo_stub_hit_n("SFH_AnlyElemChNum", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyElemCodecAud(void) { zeebo_stub_hit_n("SFH_AnlyElemCodecAud", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyElemCodecVid(void) { zeebo_stub_hit_n("SFH_AnlyElemCodecVid", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyElemFname(void) { zeebo_stub_hit_n("SFH_AnlyElemFname", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyElemLayer(void) { zeebo_stub_hit_n("SFH_AnlyElemLayer", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyElemPicRate(void) { zeebo_stub_hit_n("SFH_AnlyElemPicRate", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyElemPicSz(void) { zeebo_stub_hit_n("SFH_AnlyElemPicSz", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyElemSmpHz(void) { zeebo_stub_hit_n("SFH_AnlyElemSmpHz", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyElemTimStmp(void) { zeebo_stub_hit_n("SFH_AnlyElemTimStmp", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyFtrColType(void) { zeebo_stub_hit_n("SFH_AnlyFtrColType", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyFtrExpand(void) { zeebo_stub_hit_n("SFH_AnlyFtrExpand", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyFtrFixFlg(void) { zeebo_stub_hit_n("SFH_AnlyFtrFixFlg", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyFtrGopM(void) { zeebo_stub_hit_n("SFH_AnlyFtrGopM", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyFtrGopN(void) { zeebo_stub_hit_n("SFH_AnlyFtrGopN", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyFtrPicType(void) { zeebo_stub_hit_n("SFH_AnlyFtrPicType", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyFtrShcFixFlg(void) { zeebo_stub_hit_n("SFH_AnlyFtrShcFixFlg", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyHdrSiz(void) { zeebo_stub_hit_n("SFH_AnlyHdrSiz", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyHdrToolInf(void) { zeebo_stub_hit_n("SFH_AnlyHdrToolInf", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyHdrToolVer(void) { zeebo_stub_hit_n("SFH_AnlyHdrToolVer", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyMaxFrmNum(void) { zeebo_stub_hit_n("SFH_AnlyMaxFrmNum", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyMaxPlyLenAud(void) { zeebo_stub_hit_n("SFH_AnlyMaxPlyLenAud", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyMaxPlyLenVid(void) { zeebo_stub_hit_n("SFH_AnlyMaxPlyLenVid", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyNumElemAud(void) { zeebo_stub_hit_n("SFH_AnlyNumElemAud", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyNumElemPrv(void) { zeebo_stub_hit_n("SFH_AnlyNumElemPrv", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyNumElemTot(void) { zeebo_stub_hit_n("SFH_AnlyNumElemTot", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyNumElemVid(void) { zeebo_stub_hit_n("SFH_AnlyNumElemVid", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyPackSiz(void) { zeebo_stub_hit_n("SFH_AnlyPackSiz", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyPackType(void) { zeebo_stub_hit_n("SFH_AnlyPackType", __builtin_return_address(0)); return 0; }
+long long SFH_AnlyPketSizLen(void) { zeebo_stub_hit_n("SFH_AnlyPketSizLen", __builtin_return_address(0)); return 0; }
+long long SFH_AnlySfdFname(void) { zeebo_stub_hit_n("SFH_AnlySfdFname", __builtin_return_address(0)); return 0; }
+long long SFH_AnlySfdTimStmp(void) { zeebo_stub_hit_n("SFH_AnlySfdTimStmp", __builtin_return_address(0)); return 0; }
+long long SFH_Create(void) { zeebo_stub_hit_n("SFH_Create", __builtin_return_address(0)); return 0; }
+long long SFH_Destroy(void) { zeebo_stub_hit_n("SFH_Destroy", __builtin_return_address(0)); return 0; }
+long long SFH_Finish(void) { zeebo_stub_hit_n("SFH_Finish", __builtin_return_address(0)); return 0; }
+long long SFH_GetSbverStr(void) { zeebo_stub_hit_n("SFH_GetSbverStr", __builtin_return_address(0)); return 0; }
+long long SFH_Init(void) { zeebo_stub_hit_n("SFH_Init", __builtin_return_address(0)); return 0; }
+long long SFH_IsEffFtrInf(void) { zeebo_stub_hit_n("SFH_IsEffFtrInf", __builtin_return_address(0)); return 0; }
+long long SFH_IsExistStmId(void) { zeebo_stub_hit_n("SFH_IsExistStmId", __builtin_return_address(0)); return 0; }
+long long SFH_IsSfdHeader(void) { zeebo_stub_hit_n("SFH_IsSfdHeader", __builtin_return_address(0)); return 0; }
+long long SFLIB_CheckHn(void) { zeebo_stub_hit_n("SFLIB_CheckHn", __builtin_return_address(0)); return 0; }
+long long SFLIB_InitErrInf(void) { zeebo_stub_hit_n("SFLIB_InitErrInf", __builtin_return_address(0)); return 0; }
+long long SFLIB_LockCs(void) { zeebo_stub_hit_n("SFLIB_LockCs", __builtin_return_address(0)); return 0; }
+long long SFLIB_SetErr(void) { zeebo_stub_hit_n("SFLIB_SetErr", __builtin_return_address(0)); return 0; }
+long long SFLIB_UnlockCs(void) { zeebo_stub_hit_n("SFLIB_UnlockCs", __builtin_return_address(0)); return 0; }
+long long SFMPS_GetConcatCnt(void) { zeebo_stub_hit_n("SFMPS_GetConcatCnt", __builtin_return_address(0)); return 0; }
+long long SFMPVD_IsShc(void) { zeebo_stub_hit_n("SFMPVD_IsShc", __builtin_return_address(0)); return 0; }
+long long SFMPVF_AllocFrm(void) { zeebo_stub_hit_n("SFMPVF_AllocFrm", __builtin_return_address(0)); return 0; }
+long long SFMPVF_FreeFrm(void) { zeebo_stub_hit_n("SFMPVF_FreeFrm", __builtin_return_address(0)); return 0; }
+long long SFMPVF_GetNumFrm(void) { zeebo_stub_hit_n("SFMPVF_GetNumFrm", __builtin_return_address(0)); return 0; }
+long long SFMPVF_HoldFrm(void) { zeebo_stub_hit_n("SFMPVF_HoldFrm", __builtin_return_address(0)); return 0; }
+long long SFMPVF_InitRfb(void) { zeebo_stub_hit_n("SFMPVF_InitRfb", __builtin_return_address(0)); return 0; }
+long long SFMPVF_IsTermDec(void) { zeebo_stub_hit_n("SFMPVF_IsTermDec", __builtin_return_address(0)); return 0; }
+long long SFMPVF_SetGopStat(void) { zeebo_stub_hit_n("SFMPVF_SetGopStat", __builtin_return_address(0)); return 0; }
+long long SFMPVF_StbyFrm(void) { zeebo_stub_hit_n("SFMPVF_StbyFrm", __builtin_return_address(0)); return 0; }
+long long SFMPVF_TermDec(void) { zeebo_stub_hit_n("SFMPVF_TermDec", __builtin_return_address(0)); return 0; }
+long long SFPL2_Standby(void) { zeebo_stub_hit_n("SFPL2_Standby", __builtin_return_address(0)); return 0; }
+long long SFPLY_AddDecPic(void) { zeebo_stub_hit_n("SFPLY_AddDecPic", __builtin_return_address(0)); return 0; }
+long long SFPLY_AddSkipPic(void) { zeebo_stub_hit_n("SFPLY_AddSkipPic", __builtin_return_address(0)); return 0; }
+long long SFPLY_DecideSvrStat(void) { zeebo_stub_hit_n("SFPLY_DecideSvrStat", __builtin_return_address(0)); return 0; }
+long long SFPLY_Init(void) { zeebo_stub_hit_n("SFPLY_Init", __builtin_return_address(0)); return 0; }
+long long SFPLY_Stop(void) { zeebo_stub_hit_n("SFPLY_Stop", __builtin_return_address(0)); return 0; }
+long long SFRNA_SetSpeed(void) { zeebo_stub_hit_n("SFRNA_SetSpeed", __builtin_return_address(0)); return 0; }
+long long SFSEE_ExecServer(void) { zeebo_stub_hit_n("SFSEE_ExecServer", __builtin_return_address(0)); return 0; }
+long long SFSEE_InitHn(void) { zeebo_stub_hit_n("SFSEE_InitHn", __builtin_return_address(0)); return 0; }
+long long SFSET_GetCond(void) { zeebo_stub_hit_n("SFSET_GetCond", __builtin_return_address(0)); return 0; }
+long long SFSET_GetTrHn(void) { zeebo_stub_hit_n("SFSET_GetTrHn", __builtin_return_address(0)); return 0; }
+long long SFSET_SetCond(void) { zeebo_stub_hit_n("SFSET_SetCond", __builtin_return_address(0)); return 0; }
+long long SFTIM_ChkRegularTime(void) { zeebo_stub_hit_n("SFTIM_ChkRegularTime", __builtin_return_address(0)); return 0; }
+long long SFTIM_Finish(void) { zeebo_stub_hit_n("SFTIM_Finish", __builtin_return_address(0)); return 0; }
+long long SFTIM_GetNextItime(void) { zeebo_stub_hit_n("SFTIM_GetNextItime", __builtin_return_address(0)); return 0; }
+long long SFTIM_GetNowTime(void) { zeebo_stub_hit_n("SFTIM_GetNowTime", __builtin_return_address(0)); return 0; }
+long long SFTIM_GetSpeed(void) { zeebo_stub_hit_n("SFTIM_GetSpeed", __builtin_return_address(0)); return 0; }
+long long SFTIM_GetTime(void) { zeebo_stub_hit_n("SFTIM_GetTime", __builtin_return_address(0)); return 0; }
+long long SFTIM_GetTimeOneFrmVideo(void) { zeebo_stub_hit_n("SFTIM_GetTimeOneFrmVideo", __builtin_return_address(0)); return 0; }
+long long SFTIM_GetTimeSub(void) { zeebo_stub_hit_n("SFTIM_GetTimeSub", __builtin_return_address(0)); return 0; }
+long long SFTIM_Init(void) { zeebo_stub_hit_n("SFTIM_Init", __builtin_return_address(0)); return 0; }
+long long SFTIM_InitHn(void) { zeebo_stub_hit_n("SFTIM_InitHn", __builtin_return_address(0)); return 0; }
+long long SFTIM_InitTcode(void) { zeebo_stub_hit_n("SFTIM_InitTcode", __builtin_return_address(0)); return 0; }
+long long SFTIM_InitTtu(void) { zeebo_stub_hit_n("SFTIM_InitTtu", __builtin_return_address(0)); return 0; }
+long long SFTIM_IsExecTime(void) { zeebo_stub_hit_n("SFTIM_IsExecTime", __builtin_return_address(0)); return 0; }
+long long SFTIM_IsVideoTerm(void) { zeebo_stub_hit_n("SFTIM_IsVideoTerm", __builtin_return_address(0)); return 0; }
+long long SFTIM_Pause(void) { zeebo_stub_hit_n("SFTIM_Pause", __builtin_return_address(0)); return 0; }
+long long SFTIM_SetSpeed(void) { zeebo_stub_hit_n("SFTIM_SetSpeed", __builtin_return_address(0)); return 0; }
+long long SFTIM_SetStartTime(void) { zeebo_stub_hit_n("SFTIM_SetStartTime", __builtin_return_address(0)); return 0; }
+long long SFTIM_SetTimeFn(void) { zeebo_stub_hit_n("SFTIM_SetTimeFn", __builtin_return_address(0)); return 0; }
+long long SFTIM_Tc2Time(void) { zeebo_stub_hit_n("SFTIM_Tc2Time", __builtin_return_address(0)); return 0; }
+long long SFTIM_UpdateItime(void) { zeebo_stub_hit_n("SFTIM_UpdateItime", __builtin_return_address(0)); return 0; }
+long long SFTIM_VbIn(void) { zeebo_stub_hit_n("SFTIM_VbIn", __builtin_return_address(0)); return 0; }
+long long SFTRN_CallTrSetup(void) { zeebo_stub_hit_n("SFTRN_CallTrSetup", __builtin_return_address(0)); return 0; }
+long long SFTRN_CallTrtTrif(void) { zeebo_stub_hit_n("SFTRN_CallTrtTrif", __builtin_return_address(0)); return 0; }
+long long SFTRN_Finish(void) { zeebo_stub_hit_n("SFTRN_Finish", __builtin_return_address(0)); return 0; }
+long long SFTRN_GetPrepFlg(void) { zeebo_stub_hit_n("SFTRN_GetPrepFlg", __builtin_return_address(0)); return 0; }
+long long SFTRN_GetTermFlg(void) { zeebo_stub_hit_n("SFTRN_GetTermFlg", __builtin_return_address(0)); return 0; }
+long long SFTRN_Init(void) { zeebo_stub_hit_n("SFTRN_Init", __builtin_return_address(0)); return 0; }
+long long SFTRN_InitHn(void) { zeebo_stub_hit_n("SFTRN_InitHn", __builtin_return_address(0)); return 0; }
+long long SFTRN_IsSetup(void) { zeebo_stub_hit_n("SFTRN_IsSetup", __builtin_return_address(0)); return 0; }
+long long SFTRN_SetPrepFlg(void) { zeebo_stub_hit_n("SFTRN_SetPrepFlg", __builtin_return_address(0)); return 0; }
+long long SFTRN_SetTermFlg(void) { zeebo_stub_hit_n("SFTRN_SetTermFlg", __builtin_return_address(0)); return 0; }
+long long SJMEM_Create(void) { zeebo_stub_hit_n("SJMEM_Create", __builtin_return_address(0)); return 0; }
+long long SJMEM_Destroy(void) { zeebo_stub_hit_n("SJMEM_Destroy", __builtin_return_address(0)); return 0; }
+long long SJMEM_EntryErrFunc(void) { zeebo_stub_hit_n("SJMEM_EntryErrFunc", __builtin_return_address(0)); return 0; }
+long long SJMEM_Error(void) { zeebo_stub_hit_n("SJMEM_Error", __builtin_return_address(0)); return 0; }
+long long SJMEM_Finish(void) { zeebo_stub_hit_n("SJMEM_Finish", __builtin_return_address(0)); return 0; }
+long long SJMEM_GetBufPtr(void) { zeebo_stub_hit_n("SJMEM_GetBufPtr", __builtin_return_address(0)); return 0; }
+long long SJMEM_GetBufSize(void) { zeebo_stub_hit_n("SJMEM_GetBufSize", __builtin_return_address(0)); return 0; }
+long long SJMEM_GetChunk(void) { zeebo_stub_hit_n("SJMEM_GetChunk", __builtin_return_address(0)); return 0; }
+long long SJMEM_GetNumData(void) { zeebo_stub_hit_n("SJMEM_GetNumData", __builtin_return_address(0)); return 0; }
+long long SJMEM_GetUuid(void) { zeebo_stub_hit_n("SJMEM_GetUuid", __builtin_return_address(0)); return 0; }
+long long SJMEM_Init(void) { zeebo_stub_hit_n("SJMEM_Init", __builtin_return_address(0)); return 0; }
+long long SJMEM_IsGetChunk(void) { zeebo_stub_hit_n("SJMEM_IsGetChunk", __builtin_return_address(0)); return 0; }
+long long SJMEM_Lock(void) { zeebo_stub_hit_n("SJMEM_Lock", __builtin_return_address(0)); return 0; }
+long long SJMEM_PutChunk(void) { zeebo_stub_hit_n("SJMEM_PutChunk", __builtin_return_address(0)); return 0; }
+long long SJMEM_Reset(void) { zeebo_stub_hit_n("SJMEM_Reset", __builtin_return_address(0)); return 0; }
+long long SJMEM_UngetChunk(void) { zeebo_stub_hit_n("SJMEM_UngetChunk", __builtin_return_address(0)); return 0; }
+long long SJMEM_Unlock(void) { zeebo_stub_hit_n("SJMEM_Unlock", __builtin_return_address(0)); return 0; }
+long long SJRBF_Create(void) { zeebo_stub_hit_n("SJRBF_Create", __builtin_return_address(0)); return 0; }
+long long SJRBF_Destroy(void) { zeebo_stub_hit_n("SJRBF_Destroy", __builtin_return_address(0)); return 0; }
+long long SJRBF_EntryErrFunc(void) { zeebo_stub_hit_n("SJRBF_EntryErrFunc", __builtin_return_address(0)); return 0; }
+long long SJRBF_Error(void) { zeebo_stub_hit_n("SJRBF_Error", __builtin_return_address(0)); return 0; }
+long long SJRBF_Finish(void) { zeebo_stub_hit_n("SJRBF_Finish", __builtin_return_address(0)); return 0; }
+long long SJRBF_GetBufPtr(void) { zeebo_stub_hit_n("SJRBF_GetBufPtr", __builtin_return_address(0)); return 0; }
+long long SJRBF_GetBufSize(void) { zeebo_stub_hit_n("SJRBF_GetBufSize", __builtin_return_address(0)); return 0; }
+long long SJRBF_GetChunk(void) { zeebo_stub_hit_n("SJRBF_GetChunk", __builtin_return_address(0)); return 0; }
+long long SJRBF_GetNumData(void) { zeebo_stub_hit_n("SJRBF_GetNumData", __builtin_return_address(0)); return 0; }
+long long SJRBF_GetUuid(void) { zeebo_stub_hit_n("SJRBF_GetUuid", __builtin_return_address(0)); return 0; }
+long long SJRBF_GetXtrSize(void) { zeebo_stub_hit_n("SJRBF_GetXtrSize", __builtin_return_address(0)); return 0; }
+long long SJRBF_Init(void) { zeebo_stub_hit_n("SJRBF_Init", __builtin_return_address(0)); return 0; }
+long long SJRBF_IsGetChunk(void) { zeebo_stub_hit_n("SJRBF_IsGetChunk", __builtin_return_address(0)); return 0; }
+long long SJRBF_Lock(void) { zeebo_stub_hit_n("SJRBF_Lock", __builtin_return_address(0)); return 0; }
+long long SJRBF_PutChunk(void) { zeebo_stub_hit_n("SJRBF_PutChunk", __builtin_return_address(0)); return 0; }
+long long SJRBF_Reset(void) { zeebo_stub_hit_n("SJRBF_Reset", __builtin_return_address(0)); return 0; }
+long long SJRBF_UngetChunk(void) { zeebo_stub_hit_n("SJRBF_UngetChunk", __builtin_return_address(0)); return 0; }
+long long SJRBF_Unlock(void) { zeebo_stub_hit_n("SJRBF_Unlock", __builtin_return_address(0)); return 0; }
+long long SJUNI_Create(void) { zeebo_stub_hit_n("SJUNI_Create", __builtin_return_address(0)); return 0; }
+long long SJUNI_Destroy(void) { zeebo_stub_hit_n("SJUNI_Destroy", __builtin_return_address(0)); return 0; }
+long long SJUNI_EntryErrFunc(void) { zeebo_stub_hit_n("SJUNI_EntryErrFunc", __builtin_return_address(0)); return 0; }
+long long SJUNI_Error(void) { zeebo_stub_hit_n("SJUNI_Error", __builtin_return_address(0)); return 0; }
+long long SJUNI_Finish(void) { zeebo_stub_hit_n("SJUNI_Finish", __builtin_return_address(0)); return 0; }
+long long SJUNI_GetChunk(void) { zeebo_stub_hit_n("SJUNI_GetChunk", __builtin_return_address(0)); return 0; }
+long long SJUNI_GetNumChainPool(void) { zeebo_stub_hit_n("SJUNI_GetNumChainPool", __builtin_return_address(0)); return 0; }
+long long SJUNI_GetNumChunk(void) { zeebo_stub_hit_n("SJUNI_GetNumChunk", __builtin_return_address(0)); return 0; }
+long long SJUNI_GetNumData(void) { zeebo_stub_hit_n("SJUNI_GetNumData", __builtin_return_address(0)); return 0; }
+long long SJUNI_GetUuid(void) { zeebo_stub_hit_n("SJUNI_GetUuid", __builtin_return_address(0)); return 0; }
+long long SJUNI_Init(void) { zeebo_stub_hit_n("SJUNI_Init", __builtin_return_address(0)); return 0; }
+long long SJUNI_IsGetChunk(void) { zeebo_stub_hit_n("SJUNI_IsGetChunk", __builtin_return_address(0)); return 0; }
+long long SJUNI_Lock(void) { zeebo_stub_hit_n("SJUNI_Lock", __builtin_return_address(0)); return 0; }
+long long SJUNI_PutChunk(void) { zeebo_stub_hit_n("SJUNI_PutChunk", __builtin_return_address(0)); return 0; }
+long long SJUNI_Reset(void) { zeebo_stub_hit_n("SJUNI_Reset", __builtin_return_address(0)); return 0; }
+long long SJUNI_UngetChunk(void) { zeebo_stub_hit_n("SJUNI_UngetChunk", __builtin_return_address(0)); return 0; }
+long long SJUNI_Unlock(void) { zeebo_stub_hit_n("SJUNI_Unlock", __builtin_return_address(0)); return 0; }
+long long SJ_SplitChunk(void) { zeebo_stub_hit_n("SJ_SplitChunk", __builtin_return_address(0)); return 0; }
+long long UTY_CmpEqSint64(void) { zeebo_stub_hit_n("UTY_CmpEqSint64", __builtin_return_address(0)); return 0; }
+long long UTY_CmpEqUint64(void) { zeebo_stub_hit_n("UTY_CmpEqUint64", __builtin_return_address(0)); return 0; }
+long long UTY_CmpLeSint64(void) { zeebo_stub_hit_n("UTY_CmpLeSint64", __builtin_return_address(0)); return 0; }
+long long UTY_CmpLeUint64(void) { zeebo_stub_hit_n("UTY_CmpLeUint64", __builtin_return_address(0)); return 0; }
+long long UTY_CmpLtSint64(void) { zeebo_stub_hit_n("UTY_CmpLtSint64", __builtin_return_address(0)); return 0; }
+long long UTY_CmpLtUint64(void) { zeebo_stub_hit_n("UTY_CmpLtUint64", __builtin_return_address(0)); return 0; }
+long long UTY_CmpPlSint64(void) { zeebo_stub_hit_n("UTY_CmpPlSint64", __builtin_return_address(0)); return 0; }
+long long UTY_CmpPzSint64(void) { zeebo_stub_hit_n("UTY_CmpPzSint64", __builtin_return_address(0)); return 0; }
+long long UTY_CmpTime(void) { zeebo_stub_hit_n("UTY_CmpTime", __builtin_return_address(0)); return 0; }
+long long UTY_MemcpyByte(void) { zeebo_stub_hit_n("UTY_MemcpyByte", __builtin_return_address(0)); return 0; }
+long long UTY_MemcpyDword(void) { zeebo_stub_hit_n("UTY_MemcpyDword", __builtin_return_address(0)); return 0; }
+long long UTY_MemcpyWord(void) { zeebo_stub_hit_n("UTY_MemcpyWord", __builtin_return_address(0)); return 0; }
+long long UTY_MemsetDword(void) { zeebo_stub_hit_n("UTY_MemsetDword", __builtin_return_address(0)); return 0; }
+long long UTY_MulAbDivC(void) { zeebo_stub_hit_n("UTY_MulAbDivC", __builtin_return_address(0)); return 0; }
+long long adxahx_block_samples(void) { zeebo_stub_hit_n("adxahx_block_samples", __builtin_return_address(0)); return 0; }
+long long adxahx_channels(void) { zeebo_stub_hit_n("adxahx_channels", __builtin_return_address(0)); return 0; }
+long long adxahx_create(void) { zeebo_stub_hit_n("adxahx_create", __builtin_return_address(0)); return 0; }
+long long adxahx_cutoff(void) { zeebo_stub_hit_n("adxahx_cutoff", __builtin_return_address(0)); return 0; }
+long long adxahx_decoded_samples(void) { zeebo_stub_hit_n("adxahx_decoded_samples", __builtin_return_address(0)); return 0; }
+long long adxahx_destroy(void) { zeebo_stub_hit_n("adxahx_destroy", __builtin_return_address(0)); return 0; }
+long long adxahx_direct_level(void) { zeebo_stub_hit_n("adxahx_direct_level", __builtin_return_address(0)); return 0; }
+long long adxahx_effect(void) { zeebo_stub_hit_n("adxahx_effect", __builtin_return_address(0)); return 0; }
+long long adxahx_finish(void) { zeebo_stub_hit_n("adxahx_finish", __builtin_return_address(0)); return 0; }
+long long adxahx_format(void) { zeebo_stub_hit_n("adxahx_format", __builtin_return_address(0)); return 0; }
+long long adxahx_init(void) { zeebo_stub_hit_n("adxahx_init", __builtin_return_address(0)); return 0; }
+long long adxahx_input_bytes(void) { zeebo_stub_hit_n("adxahx_input_bytes", __builtin_return_address(0)); return 0; }
+long long adxahx_loop_count(void) { zeebo_stub_hit_n("adxahx_loop_count", __builtin_return_address(0)); return 0; }
+long long adxahx_loop_end_offset(void) { zeebo_stub_hit_n("adxahx_loop_end_offset", __builtin_return_address(0)); return 0; }
+long long adxahx_loop_end_sample(void) { zeebo_stub_hit_n("adxahx_loop_end_sample", __builtin_return_address(0)); return 0; }
+long long adxahx_loop_insert_samples(void) { zeebo_stub_hit_n("adxahx_loop_insert_samples", __builtin_return_address(0)); return 0; }
+long long adxahx_loop_start_offset(void) { zeebo_stub_hit_n("adxahx_loop_start_offset", __builtin_return_address(0)); return 0; }
+long long adxahx_loop_start_sample(void) { zeebo_stub_hit_n("adxahx_loop_start_sample", __builtin_return_address(0)); return 0; }
+long long adxahx_max_channels(void) { zeebo_stub_hit_n("adxahx_max_channels", __builtin_return_address(0)); return 0; }
+long long adxahx_output_volume(void) { zeebo_stub_hit_n("adxahx_output_volume", __builtin_return_address(0)); return 0; }
+long long adxahx_pan(void) { zeebo_stub_hit_n("adxahx_pan", __builtin_return_address(0)); return 0; }
+long long adxahx_position(void) { zeebo_stub_hit_n("adxahx_position", __builtin_return_address(0)); return 0; }
+long long adxahx_sample_bits(void) { zeebo_stub_hit_n("adxahx_sample_bits", __builtin_return_address(0)); return 0; }
+long long adxahx_sample_rate(void) { zeebo_stub_hit_n("adxahx_sample_rate", __builtin_return_address(0)); return 0; }
+long long adxahx_set_filter(void) { zeebo_stub_hit_n("adxahx_set_filter", __builtin_return_address(0)); return 0; }
+long long adxahx_set_input(void) { zeebo_stub_hit_n("adxahx_set_input", __builtin_return_address(0)); return 0; }
+long long adxahx_set_output(void) { zeebo_stub_hit_n("adxahx_set_output", __builtin_return_address(0)); return 0; }
+long long adxahx_set_position(void) { zeebo_stub_hit_n("adxahx_set_position", __builtin_return_address(0)); return 0; }
+long long adxahx_set_sample_limit(void) { zeebo_stub_hit_n("adxahx_set_sample_limit", __builtin_return_address(0)); return 0; }
+long long adxahx_set_trap(void) { zeebo_stub_hit_n("adxahx_set_trap", __builtin_return_address(0)); return 0; }
+long long adxahx_set_trap_bytes(void) { zeebo_stub_hit_n("adxahx_set_trap_bytes", __builtin_return_address(0)); return 0; }
+long long adxahx_set_trap_count(void) { zeebo_stub_hit_n("adxahx_set_trap_count", __builtin_return_address(0)); return 0; }
+long long adxahx_set_trap_sample(void) { zeebo_stub_hit_n("adxahx_set_trap_sample", __builtin_return_address(0)); return 0; }
+long long adxahx_start(void) { zeebo_stub_hit_n("adxahx_start", __builtin_return_address(0)); return 0; }
+long long adxahx_state(void) { zeebo_stub_hit_n("adxahx_state", __builtin_return_address(0)); return 0; }
+long long adxahx_step(void) { zeebo_stub_hit_n("adxahx_step", __builtin_return_address(0)); return 0; }
+long long adxahx_step_all(void) { zeebo_stub_hit_n("adxahx_step_all", __builtin_return_address(0)); return 0; }
+long long adxahx_stop(void) { zeebo_stub_hit_n("adxahx_stop", __builtin_return_address(0)); return 0; }
+long long adxahx_total_samples(void) { zeebo_stub_hit_n("adxahx_total_samples", __builtin_return_address(0)); return 0; }
+long long adxahx_trap_bytes(void) { zeebo_stub_hit_n("adxahx_trap_bytes", __builtin_return_address(0)); return 0; }
+long long adxahx_trap_count(void) { zeebo_stub_hit_n("adxahx_trap_count", __builtin_return_address(0)); return 0; }
+long long adxahx_trap_sample(void) { zeebo_stub_hit_n("adxahx_trap_sample", __builtin_return_address(0)); return 0; }
+long long adxamp_extract(void) { zeebo_stub_hit_n("adxamp_extract", __builtin_return_address(0)); return 0; }
+long long adxf_AllocAdxFs(void) { zeebo_stub_hit_n("adxf_AllocAdxFs", __builtin_return_address(0)); return 0; }
+long long adxf_ChkPrmGfr(void) { zeebo_stub_hit_n("adxf_ChkPrmGfr", __builtin_return_address(0)); return 0; }
+long long adxf_ChkPrmPt(void) { zeebo_stub_hit_n("adxf_ChkPrmPt", __builtin_return_address(0)); return 0; }
+long long adxf_CloseLdptnwHn(void) { zeebo_stub_hit_n("adxf_CloseLdptnwHn", __builtin_return_address(0)); return 0; }
+long long adxf_CloseSjStm(void) { zeebo_stub_hit_n("adxf_CloseSjStm", __builtin_return_address(0)); return 0; }
+long long adxf_CreateAdxFs(void) { zeebo_stub_hit_n("adxf_CreateAdxFs", __builtin_return_address(0)); return 0; }
+long long adxf_ExecOne(void) { zeebo_stub_hit_n("adxf_ExecOne", __builtin_return_address(0)); return 0; }
+long long adxf_LoadData(void) { zeebo_stub_hit_n("adxf_LoadData", __builtin_return_address(0)); return 0; }
+long long adxf_SetAfsFileInfo(void) { zeebo_stub_hit_n("adxf_SetAfsFileInfo", __builtin_return_address(0)); return 0; }
+long long adxf_SetCmdHstry(void) { zeebo_stub_hit_n("adxf_SetCmdHstry", __builtin_return_address(0)); return 0; }
+long long adxf_SetFileInfo(void) { zeebo_stub_hit_n("adxf_SetFileInfo", __builtin_return_address(0)); return 0; }
+long long adxf_SetFileInfoEx(void) { zeebo_stub_hit_n("adxf_SetFileInfoEx", __builtin_return_address(0)); return 0; }
+long long adxf_read_sj32(void) { zeebo_stub_hit_n("adxf_read_sj32", __builtin_return_address(0)); return 0; }
+long long adxf_stop_partition_load(void) { zeebo_stub_hit_n("adxf_stop_partition_load", __builtin_return_address(0)); return 0; }
+long long adxf_wait_1ms(void) { zeebo_stub_hit_n("adxf_wait_1ms", __builtin_return_address(0)); return 0; }
+long long adxini_rnaerr_cbfn(void) { zeebo_stub_hit_n("adxini_rnaerr_cbfn", __builtin_return_address(0)); return 0; }
+long long adxpd_error(void) { zeebo_stub_hit_n("adxpd_error", __builtin_return_address(0)); return 0; }
+long long adxsjd_clear(void) { zeebo_stub_hit_n("adxsjd_clear", __builtin_return_address(0)); return 0; }
+long long adxsjd_decexec_end(void) { zeebo_stub_hit_n("adxsjd_decexec_end", __builtin_return_address(0)); return 0; }
+long long adxsjd_decexec_start(void) { zeebo_stub_hit_n("adxsjd_decexec_start", __builtin_return_address(0)); return 0; }
+long long adxsjd_decode_exec(void) { zeebo_stub_hit_n("adxsjd_decode_exec", __builtin_return_address(0)); return 0; }
+long long adxsjd_decode_prep(void) { zeebo_stub_hit_n("adxsjd_decode_prep", __builtin_return_address(0)); return 0; }
+long long adxsjd_get_wr(void) { zeebo_stub_hit_n("adxsjd_get_wr", __builtin_return_address(0)); return 0; }
+long long adxsje_adjust_hdinfo_size(void) { zeebo_stub_hit_n("adxsje_adjust_hdinfo_size", __builtin_return_address(0)); return 0; }
+long long adxsje_calc_rsig(void) { zeebo_stub_hit_n("adxsje_calc_rsig", __builtin_return_address(0)); return 0; }
+long long adxsje_encode_blk(void) { zeebo_stub_hit_n("adxsje_encode_blk", __builtin_return_address(0)); return 0; }
+long long adxsje_encode_data(void) { zeebo_stub_hit_n("adxsje_encode_data", __builtin_return_address(0)); return 0; }
+long long adxsje_encode_exec(void) { zeebo_stub_hit_n("adxsje_encode_exec", __builtin_return_address(0)); return 0; }
+long long adxsje_encode_prep(void) { zeebo_stub_hit_n("adxsje_encode_prep", __builtin_return_address(0)); return 0; }
+long long adxsje_get_pcm_data(void) { zeebo_stub_hit_n("adxsje_get_pcm_data", __builtin_return_address(0)); return 0; }
+long long adxsje_output_header(void) { zeebo_stub_hit_n("adxsje_output_header", __builtin_return_address(0)); return 0; }
+long long adxsje_output_sdata(void) { zeebo_stub_hit_n("adxsje_output_sdata", __builtin_return_address(0)); return 0; }
+long long adxsje_set_rsig(void) { zeebo_stub_hit_n("adxsje_set_rsig", __builtin_return_address(0)); return 0; }
+long long adxsje_write68(void) { zeebo_stub_hit_n("adxsje_write68", __builtin_return_address(0)); return 0; }
+long long adxsje_write_end_code(void) { zeebo_stub_hit_n("adxsje_write_end_code", __builtin_return_address(0)); return 0; }
+long long adxstm_sj_internal_error(void) { zeebo_stub_hit_n("adxstm_sj_internal_error", __builtin_return_address(0)); return 0; }
+long long adxstmf_stat_exec(void) { zeebo_stub_hit_n("adxstmf_stat_exec", __builtin_return_address(0)); return 0; }
+long long adxt_RcvrReplay(void) { zeebo_stub_hit_n("adxt_RcvrReplay", __builtin_return_address(0)); return 0; }
+long long adxt_ahx_outpan(void) { zeebo_stub_hit_n("adxt_ahx_outpan", __builtin_return_address(0)); return 0; }
+long long adxt_eos_entry(void) { zeebo_stub_hit_n("adxt_eos_entry", __builtin_return_address(0)); return 0; }
+long long adxt_nlp_trap_entry(void) { zeebo_stub_hit_n("adxt_nlp_trap_entry", __builtin_return_address(0)); return 0; }
+long long adxt_set_outpan(void) { zeebo_stub_hit_n("adxt_set_outpan", __builtin_return_address(0)); return 0; }
+long long adxt_start_sj(void) { zeebo_stub_hit_n("adxt_start_sj", __builtin_return_address(0)); return 0; }
+long long adxt_start_stm(void) { zeebo_stub_hit_n("adxt_start_stm", __builtin_return_address(0)); return 0; }
+long long adxt_stat_decend(void) { zeebo_stub_hit_n("adxt_stat_decend", __builtin_return_address(0)); return 0; }
+long long adxt_stat_decinfo(void) { zeebo_stub_hit_n("adxt_stat_decinfo", __builtin_return_address(0)); return 0; }
+long long adxt_stat_playend(void) { zeebo_stub_hit_n("adxt_stat_playend", __builtin_return_address(0)); return 0; }
+long long adxt_stat_playing(void) { zeebo_stub_hit_n("adxt_stat_playing", __builtin_return_address(0)); return 0; }
+long long adxt_stat_prep(void) { zeebo_stub_hit_n("adxt_stat_prep", __builtin_return_address(0)); return 0; }
+long long adxt_trap_entry(void) { zeebo_stub_hit_n("adxt_trap_entry", __builtin_return_address(0)); return 0; }
+long long ahx_read_header(void) { zeebo_stub_hit_n("ahx_read_header", __builtin_return_address(0)); return 0; }
+long long ahxbsr_create(void) { zeebo_stub_hit_n("ahxbsr_create", __builtin_return_address(0)); return 0; }
+long long ahxbsr_destroy(void) { zeebo_stub_hit_n("ahxbsr_destroy", __builtin_return_address(0)); return 0; }
+long long ahxbsr_empty(void) { zeebo_stub_hit_n("ahxbsr_empty", __builtin_return_address(0)); return 0; }
+long long ahxbsr_fill_word(void) { zeebo_stub_hit_n("ahxbsr_fill_word", __builtin_return_address(0)); return 0; }
+long long ahxbsr_fill_word_2(void) { zeebo_stub_hit_n("ahxbsr_fill_word_2", __builtin_return_address(0)); return 0; }
+long long ahxbsr_find_code(void) { zeebo_stub_hit_n("ahxbsr_find_code", __builtin_return_address(0)); return 0; }
+long long ahxbsr_find_frame(void) { zeebo_stub_hit_n("ahxbsr_find_frame", __builtin_return_address(0)); return 0; }
+long long ahxbsr_finish(void) { zeebo_stub_hit_n("ahxbsr_finish", __builtin_return_address(0)); return 0; }
+long long ahxbsr_init(void) { zeebo_stub_hit_n("ahxbsr_init", __builtin_return_address(0)); return 0; }
+long long ahxbsr_make_mask(void) { zeebo_stub_hit_n("ahxbsr_make_mask", __builtin_return_address(0)); return 0; }
+long long ahxbsr_position(void) { zeebo_stub_hit_n("ahxbsr_position", __builtin_return_address(0)); return 0; }
+long long buAnalyzeBackupFileImage(void) { zeebo_stub_hit_n("buAnalyzeBackupFileImage", __builtin_return_address(0)); return 0; }
+long long buAnalyzeBackupFileImageSized(void) { zeebo_stub_hit_n("buAnalyzeBackupFileImageSized", __builtin_return_address(0)); return 0; }
+long long buCalcBackupFileSize(void) { zeebo_stub_hit_n("buCalcBackupFileSize", __builtin_return_address(0)); return 0; }
+long long buCalcCRC(void) { zeebo_stub_hit_n("buCalcCRC", __builtin_return_address(0)); return 0; }
+long long buChangeBank(void) { zeebo_stub_hit_n("buChangeBank", __builtin_return_address(0)); return 0; }
+long long buCloseFile(void) { zeebo_stub_hit_n("buCloseFile", __builtin_return_address(0)); return 0; }
+long long buConnect(void) { zeebo_stub_hit_n("buConnect", __builtin_return_address(0)); return 0; }
+long long buCreateExecFile(void) { zeebo_stub_hit_n("buCreateExecFile", __builtin_return_address(0)); return 0; }
+long long buCreateFile(void) { zeebo_stub_hit_n("buCreateFile", __builtin_return_address(0)); return 0; }
+long long buDefragDisk(void) { zeebo_stub_hit_n("buDefragDisk", __builtin_return_address(0)); return 0; }
+long long buDeleteFile(void) { zeebo_stub_hit_n("buDeleteFile", __builtin_return_address(0)); return 0; }
+long long buDeleteFileEx(void) { zeebo_stub_hit_n("buDeleteFileEx", __builtin_return_address(0)); return 0; }
+long long buDisableServer(void) { zeebo_stub_hit_n("buDisableServer", __builtin_return_address(0)); return 0; }
+long long buExecServer(void) { zeebo_stub_hit_n("buExecServer", __builtin_return_address(0)); return 0; }
+long long buExit(void) { zeebo_stub_hit_n("buExit", __builtin_return_address(0)); return 0; }
+long long buExitForce(void) { zeebo_stub_hit_n("buExitForce", __builtin_return_address(0)); return 0; }
+long long buFbrCreateFiber(void) { zeebo_stub_hit_n("buFbrCreateFiber", __builtin_return_address(0)); return 0; }
+long long buFbrCreateServer(void) { zeebo_stub_hit_n("buFbrCreateServer", __builtin_return_address(0)); return 0; }
+long long buFbrDestroyServer(void) { zeebo_stub_hit_n("buFbrDestroyServer", __builtin_return_address(0)); return 0; }
+long long buFbrEndFiber(void) { zeebo_stub_hit_n("buFbrEndFiber", __builtin_return_address(0)); return 0; }
+long long buFbrExecFiberServer(void) { zeebo_stub_hit_n("buFbrExecFiberServer", __builtin_return_address(0)); return 0; }
+long long buFbrExit(void) { zeebo_stub_hit_n("buFbrExit", __builtin_return_address(0)); return 0; }
+long long buFbrInit(void) { zeebo_stub_hit_n("buFbrInit", __builtin_return_address(0)); return 0; }
+long long buFbrKillFiber(void) { zeebo_stub_hit_n("buFbrKillFiber", __builtin_return_address(0)); return 0; }
+long long buFbrKillFiberLevel(void) { zeebo_stub_hit_n("buFbrKillFiberLevel", __builtin_return_address(0)); return 0; }
+long long buFbrSleepFiber(void) { zeebo_stub_hit_n("buFbrSleepFiber", __builtin_return_address(0)); return 0; }
+long long buFbrSleepVFiber(void) { zeebo_stub_hit_n("buFbrSleepVFiber", __builtin_return_address(0)); return 0; }
+long long buFbrWakeupFiber(void) { zeebo_stub_hit_n("buFbrWakeupFiber", __builtin_return_address(0)); return 0; }
+long long buFindExecFile(void) { zeebo_stub_hit_n("buFindExecFile", __builtin_return_address(0)); return 0; }
+long long buFindFirstFileEx(void) { zeebo_stub_hit_n("buFindFirstFileEx", __builtin_return_address(0)); return 0; }
+long long buFindNextFileEx(void) { zeebo_stub_hit_n("buFindNextFileEx", __builtin_return_address(0)); return 0; }
+long long buFormatDisk(void) { zeebo_stub_hit_n("buFormatDisk", __builtin_return_address(0)); return 0; }
+long long buGetBankInfo(void) { zeebo_stub_hit_n("buGetBankInfo", __builtin_return_address(0)); return 0; }
+long long buGetDiskInfo(void) { zeebo_stub_hit_n("buGetDiskInfo", __builtin_return_address(0)); return 0; }
+long long buGetFileInfo(void) { zeebo_stub_hit_n("buGetFileInfo", __builtin_return_address(0)); return 0; }
+long long buGetFileSize(void) { zeebo_stub_hit_n("buGetFileSize", __builtin_return_address(0)); return 0; }
+long long buGetLastError(void) { zeebo_stub_hit_n("buGetLastError", __builtin_return_address(0)); return 0; }
+long long buGetVersion(void) { zeebo_stub_hit_n("buGetVersion", __builtin_return_address(0)); return 0; }
+long long buInterruptHandler(void) { zeebo_stub_hit_n("buInterruptHandler", __builtin_return_address(0)); return 0; }
+long long buIsExistFile(void) { zeebo_stub_hit_n("buIsExistFile", __builtin_return_address(0)); return 0; }
+long long buIsFormat(void) { zeebo_stub_hit_n("buIsFormat", __builtin_return_address(0)); return 0; }
+long long buIsReady(void) { zeebo_stub_hit_n("buIsReady", __builtin_return_address(0)); return 0; }
+long long buLoadFile(void) { zeebo_stub_hit_n("buLoadFile", __builtin_return_address(0)); return 0; }
+long long buLoadFileEx(void) { zeebo_stub_hit_n("buLoadFileEx", __builtin_return_address(0)); return 0; }
+long long buLockBank(void) { zeebo_stub_hit_n("buLockBank", __builtin_return_address(0)); return 0; }
+long long buMakeBackupFileImage(void) { zeebo_stub_hit_n("buMakeBackupFileImage", __builtin_return_address(0)); return 0; }
+long long buMount(void) { zeebo_stub_hit_n("buMount", __builtin_return_address(0)); return 0; }
+long long buMountDisk(void) { zeebo_stub_hit_n("buMountDisk", __builtin_return_address(0)); return 0; }
+long long buOpenFile(void) { zeebo_stub_hit_n("buOpenFile", __builtin_return_address(0)); return 0; }
+long long buReadDiskImage(void) { zeebo_stub_hit_n("buReadDiskImage", __builtin_return_address(0)); return 0; }
+long long buReadFile(void) { zeebo_stub_hit_n("buReadFile", __builtin_return_address(0)); return 0; }
+long long buRemount(void) { zeebo_stub_hit_n("buRemount", __builtin_return_address(0)); return 0; }
+long long buRenameFile(void) { zeebo_stub_hit_n("buRenameFile", __builtin_return_address(0)); return 0; }
+long long buRewriteExecFile(void) { zeebo_stub_hit_n("buRewriteExecFile", __builtin_return_address(0)); return 0; }
+long long buRewriteFile(void) { zeebo_stub_hit_n("buRewriteFile", __builtin_return_address(0)); return 0; }
+long long buSaveExecFile(void) { zeebo_stub_hit_n("buSaveExecFile", __builtin_return_address(0)); return 0; }
+long long buSaveFile(void) { zeebo_stub_hit_n("buSaveFile", __builtin_return_address(0)); return 0; }
+long long buSetCallbackParam(void) { zeebo_stub_hit_n("buSetCallbackParam", __builtin_return_address(0)); return 0; }
+long long buSetCompleteCallback(void) { zeebo_stub_hit_n("buSetCompleteCallback", __builtin_return_address(0)); return 0; }
+long long buSetFileAttr(void) { zeebo_stub_hit_n("buSetFileAttr", __builtin_return_address(0)); return 0; }
+long long buSetFileParam(void) { zeebo_stub_hit_n("buSetFileParam", __builtin_return_address(0)); return 0; }
+long long buSetPrintFunc(void) { zeebo_stub_hit_n("buSetPrintFunc", __builtin_return_address(0)); return 0; }
+long long buSetProgressCallback(void) { zeebo_stub_hit_n("buSetProgressCallback", __builtin_return_address(0)); return 0; }
+long long buSetRetryCount(void) { zeebo_stub_hit_n("buSetRetryCount", __builtin_return_address(0)); return 0; }
+long long buStat(void) { zeebo_stub_hit_n("buStat", __builtin_return_address(0)); return 0; }
+long long buUnmount(void) { zeebo_stub_hit_n("buUnmount", __builtin_return_address(0)); return 0; }
+long long buUnmountDisk(void) { zeebo_stub_hit_n("buUnmountDisk", __builtin_return_address(0)); return 0; }
+long long buWriteDiskImage(void) { zeebo_stub_hit_n("buWriteDiskImage", __builtin_return_address(0)); return 0; }
+long long buWriteFile(void) { zeebo_stub_hit_n("buWriteFile", __builtin_return_address(0)); return 0; }
+long long cvFsAddDev(void) { zeebo_stub_hit_n("cvFsAddDev", __builtin_return_address(0)); return 0; }
+long long cvFsCallUsrErrFn(void) { zeebo_stub_hit_n("cvFsCallUsrErrFn", __builtin_return_address(0)); return 0; }
+long long cvFsChangeDir(void) { zeebo_stub_hit_n("cvFsChangeDir", __builtin_return_address(0)); return 0; }
+long long cvFsClose(void) { zeebo_stub_hit_n("cvFsClose", __builtin_return_address(0)); return 0; }
+long long cvFsDelDev(void) { zeebo_stub_hit_n("cvFsDelDev", __builtin_return_address(0)); return 0; }
+long long cvFsDeleteFile(void) { zeebo_stub_hit_n("cvFsDeleteFile", __builtin_return_address(0)); return 0; }
+long long cvFsEntryErrFunc(void) { zeebo_stub_hit_n("cvFsEntryErrFunc", __builtin_return_address(0)); return 0; }
+long long cvFsError(void) { zeebo_stub_hit_n("cvFsError", __builtin_return_address(0)); return 0; }
+long long cvFsExecServer(void) { zeebo_stub_hit_n("cvFsExecServer", __builtin_return_address(0)); return 0; }
+long long cvFsFinish(void) { zeebo_stub_hit_n("cvFsFinish", __builtin_return_address(0)); return 0; }
+long long cvFsGetDefDev(void) { zeebo_stub_hit_n("cvFsGetDefDev", __builtin_return_address(0)); return 0; }
+long long cvFsGetDevName(void) { zeebo_stub_hit_n("cvFsGetDevName", __builtin_return_address(0)); return 0; }
+long long cvFsGetFileSize(void) { zeebo_stub_hit_n("cvFsGetFileSize", __builtin_return_address(0)); return 0; }
+long long cvFsGetFileSizeEx(void) { zeebo_stub_hit_n("cvFsGetFileSizeEx", __builtin_return_address(0)); return 0; }
+long long cvFsGetFreeSize(void) { zeebo_stub_hit_n("cvFsGetFreeSize", __builtin_return_address(0)); return 0; }
+long long cvFsGetMaxByteRate(void) { zeebo_stub_hit_n("cvFsGetMaxByteRate", __builtin_return_address(0)); return 0; }
+long long cvFsGetNumFiles(void) { zeebo_stub_hit_n("cvFsGetNumFiles", __builtin_return_address(0)); return 0; }
+long long cvFsGetNumTr(void) { zeebo_stub_hit_n("cvFsGetNumTr", __builtin_return_address(0)); return 0; }
+long long cvFsGetSctLen(void) { zeebo_stub_hit_n("cvFsGetSctLen", __builtin_return_address(0)); return 0; }
+long long cvFsGetStat(void) { zeebo_stub_hit_n("cvFsGetStat", __builtin_return_address(0)); return 0; }
+long long cvFsInit(void) { zeebo_stub_hit_n("cvFsInit", __builtin_return_address(0)); return 0; }
+long long cvFsIsExistFile(void) { zeebo_stub_hit_n("cvFsIsExistFile", __builtin_return_address(0)); return 0; }
+long long cvFsLoadDirInfo(void) { zeebo_stub_hit_n("cvFsLoadDirInfo", __builtin_return_address(0)); return 0; }
+long long cvFsMakeDir(void) { zeebo_stub_hit_n("cvFsMakeDir", __builtin_return_address(0)); return 0; }
+long long cvFsOpen(void) { zeebo_stub_hit_n("cvFsOpen", __builtin_return_address(0)); return 0; }
+long long cvFsOptFn1(void) { zeebo_stub_hit_n("cvFsOptFn1", __builtin_return_address(0)); return 0; }
+long long cvFsOptFn2(void) { zeebo_stub_hit_n("cvFsOptFn2", __builtin_return_address(0)); return 0; }
+long long cvFsRemoveDir(void) { zeebo_stub_hit_n("cvFsRemoveDir", __builtin_return_address(0)); return 0; }
+long long cvFsReqRd(void) { zeebo_stub_hit_n("cvFsReqRd", __builtin_return_address(0)); return 0; }
+long long cvFsReqWr(void) { zeebo_stub_hit_n("cvFsReqWr", __builtin_return_address(0)); return 0; }
+long long cvFsSeek(void) { zeebo_stub_hit_n("cvFsSeek", __builtin_return_address(0)); return 0; }
+long long cvFsSetDefDev(void) { zeebo_stub_hit_n("cvFsSetDefDev", __builtin_return_address(0)); return 0; }
+long long cvFsSetSctLen(void) { zeebo_stub_hit_n("cvFsSetSctLen", __builtin_return_address(0)); return 0; }
+long long cvFsStopTr(void) { zeebo_stub_hit_n("cvFsStopTr", __builtin_return_address(0)); return 0; }
+long long cvFsTell(void) { zeebo_stub_hit_n("cvFsTell", __builtin_return_address(0)); return 0; }
+long long gdCiChangeDir(void) { zeebo_stub_hit_n("gdCiChangeDir", __builtin_return_address(0)); return 0; }
+long long gdCiClose(void) { zeebo_stub_hit_n("gdCiClose", __builtin_return_address(0)); return 0; }
+long long gdCiEntryErrFunc(void) { zeebo_stub_hit_n("gdCiEntryErrFunc", __builtin_return_address(0)); return 0; }
+long long gdCiExecServer(void) { zeebo_stub_hit_n("gdCiExecServer", __builtin_return_address(0)); return 0; }
+long long gdCiGetFileSize(void) { zeebo_stub_hit_n("gdCiGetFileSize", __builtin_return_address(0)); return 0; }
+long long gdCiGetFileSizeEx(void) { zeebo_stub_hit_n("gdCiGetFileSizeEx", __builtin_return_address(0)); return 0; }
+long long gdCiGetGdfsWork(void) { zeebo_stub_hit_n("gdCiGetGdfsWork", __builtin_return_address(0)); return 0; }
+long long gdCiGetInterface(void) { zeebo_stub_hit_n("gdCiGetInterface", __builtin_return_address(0)); return 0; }
+long long gdCiGetMaxByteRate(void) { zeebo_stub_hit_n("gdCiGetMaxByteRate", __builtin_return_address(0)); return 0; }
+long long gdCiGetNumFiles(void) { zeebo_stub_hit_n("gdCiGetNumFiles", __builtin_return_address(0)); return 0; }
+long long gdCiGetNumTr(void) { zeebo_stub_hit_n("gdCiGetNumTr", __builtin_return_address(0)); return 0; }
+long long gdCiGetSctLen(void) { zeebo_stub_hit_n("gdCiGetSctLen", __builtin_return_address(0)); return 0; }
+long long gdCiGetStat(void) { zeebo_stub_hit_n("gdCiGetStat", __builtin_return_address(0)); return 0; }
+long long gdCiIsExistFile(void) { zeebo_stub_hit_n("gdCiIsExistFile", __builtin_return_address(0)); return 0; }
+long long gdCiLoadDirInfo(void) { zeebo_stub_hit_n("gdCiLoadDirInfo", __builtin_return_address(0)); return 0; }
+long long gdCiOpen(void) { zeebo_stub_hit_n("gdCiOpen", __builtin_return_address(0)); return 0; }
+long long gdCiReqRd(void) { zeebo_stub_hit_n("gdCiReqRd", __builtin_return_address(0)); return 0; }
+long long gdCiSeek(void) { zeebo_stub_hit_n("gdCiSeek", __builtin_return_address(0)); return 0; }
+long long gdCiStopTr(void) { zeebo_stub_hit_n("gdCiStopTr", __builtin_return_address(0)); return 0; }
+long long gdCiTell(void) { zeebo_stub_hit_n("gdCiTell", __builtin_return_address(0)); return 0; }
+long long gscGdLock(void) { zeebo_stub_hit_n("gscGdLock", __builtin_return_address(0)); return 0; }
+long long gscGdUnlock(void) { zeebo_stub_hit_n("gscGdUnlock", __builtin_return_address(0)); return 0; }
+long long gsc_exec_server_counted(void) { zeebo_stub_hit_n("gsc_exec_server_counted", __builtin_return_address(0)); return 0; }
+long long iirflt_create(void) { zeebo_stub_hit_n("iirflt_create", __builtin_return_address(0)); return 0; }
+long long iirflt_destroy(void) { zeebo_stub_hit_n("iirflt_destroy", __builtin_return_address(0)); return 0; }
+long long iirflt_get_delay(void) { zeebo_stub_hit_n("iirflt_get_delay", __builtin_return_address(0)); return 0; }
+long long iirflt_init(void) { zeebo_stub_hit_n("iirflt_init", __builtin_return_address(0)); return 0; }
+long long iirflt_put_sig(void) { zeebo_stub_hit_n("iirflt_put_sig", __builtin_return_address(0)); return 0; }
+long long iirflt_set_coef(void) { zeebo_stub_hit_n("iirflt_set_coef", __builtin_return_address(0)); return 0; }
+long long iirflt_set_delay(void) { zeebo_stub_hit_n("iirflt_set_delay", __builtin_return_address(0)); return 0; }
+long long is_multi_bank(void) { zeebo_stub_hit_n("is_multi_bank", __builtin_return_address(0)); return 0; }
+long long is_vms(void) { zeebo_stub_hit_n("is_vms", __builtin_return_address(0)); return 0; }
+long long kdDevGetControllerInfo(void) { zeebo_stub_hit_n("kdDevGetControllerInfo", __builtin_return_address(0)); return 0; }
+long long kdDevGetFD(void) { zeebo_stub_hit_n("kdDevGetFD", __builtin_return_address(0)); return 0; }
+long long kdDevGetGunInfo(void) { zeebo_stub_hit_n("kdDevGetGunInfo", __builtin_return_address(0)); return 0; }
+long long kdDevGetLCDInfo(void) { zeebo_stub_hit_n("kdDevGetLCDInfo", __builtin_return_address(0)); return 0; }
+long long kdDevGetSIPInfo(void) { zeebo_stub_hit_n("kdDevGetSIPInfo", __builtin_return_address(0)); return 0; }
+long long kdDevGetStorageInfo(void) { zeebo_stub_hit_n("kdDevGetStorageInfo", __builtin_return_address(0)); return 0; }
+long long kdDevGetTimerInfo(void) { zeebo_stub_hit_n("kdDevGetTimerInfo", __builtin_return_address(0)); return 0; }
+long long kdDevGetVibrationInfo(void) { zeebo_stub_hit_n("kdDevGetVibrationInfo", __builtin_return_address(0)); return 0; }
+long long kdDmaEndHandler0(void) { zeebo_stub_hit_n("kdDmaEndHandler0", __builtin_return_address(0)); return 0; }
+long long kdDmaEndHandler1(void) { zeebo_stub_hit_n("kdDmaEndHandler1", __builtin_return_address(0)); return 0; }
+long long kdExecGun(void) { zeebo_stub_hit_n("kdExecGun", __builtin_return_address(0)); return 0; }
+long long kdExitSystem(void) { zeebo_stub_hit_n("kdExitSystem", __builtin_return_address(0)); return 0; }
+long long kdGetDevice(void) { zeebo_stub_hit_n("kdGetDevice", __builtin_return_address(0)); return 0; }
+long long kdGetDeviceInfo(void) { zeebo_stub_hit_n("kdGetDeviceInfo", __builtin_return_address(0)); return 0; }
+long long kdGetDriverMode(void) { zeebo_stub_hit_n("kdGetDriverMode", __builtin_return_address(0)); return 0; }
+long long kdGetGunLatchedPort(void) { zeebo_stub_hit_n("kdGetGunLatchedPort", __builtin_return_address(0)); return 0; }
+long long kdGetGunPosition(void) { zeebo_stub_hit_n("kdGetGunPosition", __builtin_return_address(0)); return 0; }
+long long kdGetPortStatus(void) { zeebo_stub_hit_n("kdGetPortStatus", __builtin_return_address(0)); return 0; }
+long long kdGetStatus(void) { zeebo_stub_hit_n("kdGetStatus", __builtin_return_address(0)); return 0; }
+long long kdGetSystemInfo(void) { zeebo_stub_hit_n("kdGetSystemInfo", __builtin_return_address(0)); return 0; }
+long long kdGetVersion(void) { zeebo_stub_hit_n("kdGetVersion", __builtin_return_address(0)); return 0; }
+long long kdInitSystem(void) { zeebo_stub_hit_n("kdInitSystem", __builtin_return_address(0)); return 0; }
+long long kdInitSystemEx(void) { zeebo_stub_hit_n("kdInitSystemEx", __builtin_return_address(0)); return 0; }
+long long kdIsChanged(void) { zeebo_stub_hit_n("kdIsChanged", __builtin_return_address(0)); return 0; }
+long long kdRecognizeChanged(void) { zeebo_stub_hit_n("kdRecognizeChanged", __builtin_return_address(0)); return 0; }
+long long kdRecvFrame(void) { zeebo_stub_hit_n("kdRecvFrame", __builtin_return_address(0)); return 0; }
+long long kdSendFrame(void) { zeebo_stub_hit_n("kdSendFrame", __builtin_return_address(0)); return 0; }
+long long kdSetARControl(void) { zeebo_stub_hit_n("kdSetARControl", __builtin_return_address(0)); return 0; }
+long long kdSetARControlEx(void) { zeebo_stub_hit_n("kdSetARControlEx", __builtin_return_address(0)); return 0; }
+long long kdSetAllStatusRequest(void) { zeebo_stub_hit_n("kdSetAllStatusRequest", __builtin_return_address(0)); return 0; }
+long long kdSetAllStatusRequestEx(void) { zeebo_stub_hit_n("kdSetAllStatusRequestEx", __builtin_return_address(0)); return 0; }
+long long kdSetBlockRead(void) { zeebo_stub_hit_n("kdSetBlockRead", __builtin_return_address(0)); return 0; }
+long long kdSetBlockReadEx(void) { zeebo_stub_hit_n("kdSetBlockReadEx", __builtin_return_address(0)); return 0; }
+long long kdSetBlockWrite(void) { zeebo_stub_hit_n("kdSetBlockWrite", __builtin_return_address(0)); return 0; }
+long long kdSetBlockWriteEx(void) { zeebo_stub_hit_n("kdSetBlockWriteEx", __builtin_return_address(0)); return 0; }
+long long kdSetCallback(void) { zeebo_stub_hit_n("kdSetCallback", __builtin_return_address(0)); return 0; }
+long long kdSetDeviceKill(void) { zeebo_stub_hit_n("kdSetDeviceKill", __builtin_return_address(0)); return 0; }
+long long kdSetDeviceKillEx(void) { zeebo_stub_hit_n("kdSetDeviceKillEx", __builtin_return_address(0)); return 0; }
+long long kdSetDeviceRequest(void) { zeebo_stub_hit_n("kdSetDeviceRequest", __builtin_return_address(0)); return 0; }
+long long kdSetDeviceRequestEx(void) { zeebo_stub_hit_n("kdSetDeviceRequestEx", __builtin_return_address(0)); return 0; }
+long long kdSetDeviceReset(void) { zeebo_stub_hit_n("kdSetDeviceReset", __builtin_return_address(0)); return 0; }
+long long kdSetDeviceResetEx(void) { zeebo_stub_hit_n("kdSetDeviceResetEx", __builtin_return_address(0)); return 0; }
+long long kdSetDriverMode(void) { zeebo_stub_hit_n("kdSetDriverMode", __builtin_return_address(0)); return 0; }
+long long kdSetFT4Control(void) { zeebo_stub_hit_n("kdSetFT4Control", __builtin_return_address(0)); return 0; }
+long long kdSetFT4ControlEx(void) { zeebo_stub_hit_n("kdSetFT4ControlEx", __builtin_return_address(0)); return 0; }
+long long kdSetGetCondition(void) { zeebo_stub_hit_n("kdSetGetCondition", __builtin_return_address(0)); return 0; }
+long long kdSetGetConditionEx(void) { zeebo_stub_hit_n("kdSetGetConditionEx", __builtin_return_address(0)); return 0; }
+long long kdSetGetLastError(void) { zeebo_stub_hit_n("kdSetGetLastError", __builtin_return_address(0)); return 0; }
+long long kdSetGetLastErrorEx(void) { zeebo_stub_hit_n("kdSetGetLastErrorEx", __builtin_return_address(0)); return 0; }
+long long kdSetGetMediaInfo(void) { zeebo_stub_hit_n("kdSetGetMediaInfo", __builtin_return_address(0)); return 0; }
+long long kdSetGetMediaInfoEx(void) { zeebo_stub_hit_n("kdSetGetMediaInfoEx", __builtin_return_address(0)); return 0; }
+long long kdSetGunCallback(void) { zeebo_stub_hit_n("kdSetGunCallback", __builtin_return_address(0)); return 0; }
+long long kdSetGunTrigger(void) { zeebo_stub_hit_n("kdSetGunTrigger", __builtin_return_address(0)); return 0; }
+long long kdSetHandler(void) { zeebo_stub_hit_n("kdSetHandler", __builtin_return_address(0)); return 0; }
+long long kdSetResetPattern(void) { zeebo_stub_hit_n("kdSetResetPattern", __builtin_return_address(0)); return 0; }
+long long kdSetSetCondition(void) { zeebo_stub_hit_n("kdSetSetCondition", __builtin_return_address(0)); return 0; }
+long long kdSetSetConditionEx(void) { zeebo_stub_hit_n("kdSetSetConditionEx", __builtin_return_address(0)); return 0; }
+long long kdSetTransmitAgain(void) { zeebo_stub_hit_n("kdSetTransmitAgain", __builtin_return_address(0)); return 0; }
+long long kdVbInHandler(void) { zeebo_stub_hit_n("kdVbInHandler", __builtin_return_address(0)); return 0; }
+long long kdVbOverHandler(void) { zeebo_stub_hit_n("kdVbOverHandler", __builtin_return_address(0)); return 0; }
+long long kd_dma_end_then_vblank(void) { zeebo_stub_hit_n("kd_dma_end_then_vblank", __builtin_return_address(0)); return 0; }
+long long kmActivateFrameBuffer(void) { zeebo_stub_hit_n("kmActivateFrameBuffer", __builtin_return_address(0)); return 0; }
+long long kmAdjustDisplayCenter(void) { zeebo_stub_hit_n("kmAdjustDisplayCenter", __builtin_return_address(0)); return 0; }
+long long kmBlankScreen(void) { zeebo_stub_hit_n("kmBlankScreen", __builtin_return_address(0)); return 0; }
+long long kmChangeDisplayFilterMode(void) { zeebo_stub_hit_n("kmChangeDisplayFilterMode", __builtin_return_address(0)); return 0; }
+long long kmChangeLatencyModel(void) { zeebo_stub_hit_n("kmChangeLatencyModel", __builtin_return_address(0)); return 0; }
+long long kmChangeVertexOffset(void) { zeebo_stub_hit_n("kmChangeVertexOffset", __builtin_return_address(0)); return 0; }
+long long kmChangeVertexPCW(void) { zeebo_stub_hit_n("kmChangeVertexPCW", __builtin_return_address(0)); return 0; }
+long long kmCreateFrameBufferSurface(void) { zeebo_stub_hit_n("kmCreateFrameBufferSurface", __builtin_return_address(0)); return 0; }
+long long kmCreateTABuffer(void) { zeebo_stub_hit_n("kmCreateTABuffer", __builtin_return_address(0)); return 0; }
+long long kmCreateVertexBuffer(void) { zeebo_stub_hit_n("kmCreateVertexBuffer", __builtin_return_address(0)); return 0; }
+long long kmFlushVertexBuffer(void) { zeebo_stub_hit_n("kmFlushVertexBuffer", __builtin_return_address(0)); return 0; }
+long long kmGetCurrentScanline(void) { zeebo_stub_hit_n("kmGetCurrentScanline", __builtin_return_address(0)); return 0; }
+long long kmGetCurrentVertexOffset(void) { zeebo_stub_hit_n("kmGetCurrentVertexOffset", __builtin_return_address(0)); return 0; }
+long long kmGetGunTriggerPos(void) { zeebo_stub_hit_n("kmGetGunTriggerPos", __builtin_return_address(0)); return 0; }
+long long kmInitDevice(void) { zeebo_stub_hit_n("kmInitDevice", __builtin_return_address(0)); return 0; }
+long long kmQueryFinishFlushVertexBuffer(void) { zeebo_stub_hit_n("kmQueryFinishFlushVertexBuffer", __builtin_return_address(0)); return 0; }
+long long kmQueryFinishLastTextureDMA(void) { zeebo_stub_hit_n("kmQueryFinishLastTextureDMA", __builtin_return_address(0)); return 0; }
+long long kmRenderDirect(void) { zeebo_stub_hit_n("kmRenderDirect", __builtin_return_address(0)); return 0; }
+long long kmRenderTexture(void) { zeebo_stub_hit_n("kmRenderTexture", __builtin_return_address(0)); return 0; }
+long long kmRenderTextureDirect(void) { zeebo_stub_hit_n("kmRenderTextureDirect", __builtin_return_address(0)); return 0; }
+long long kmResetPointer(void) { zeebo_stub_hit_n("kmResetPointer", __builtin_return_address(0)); return 0; }
+long long kmResetRenderer(void) { zeebo_stub_hit_n("kmResetRenderer", __builtin_return_address(0)); return 0; }
+long long kmSetAlphaThreshold(void) { zeebo_stub_hit_n("kmSetAlphaThreshold", __builtin_return_address(0)); return 0; }
+long long kmSetAutoSortMode(void) { zeebo_stub_hit_n("kmSetAutoSortMode", __builtin_return_address(0)); return 0; }
+long long kmSetBackGroundPlane(void) { zeebo_stub_hit_n("kmSetBackGroundPlane", __builtin_return_address(0)); return 0; }
+long long kmSetBackGroundRenderState(void) { zeebo_stub_hit_n("kmSetBackGroundRenderState", __builtin_return_address(0)); return 0; }
+long long kmSetBorderColor(void) { zeebo_stub_hit_n("kmSetBorderColor", __builtin_return_address(0)); return 0; }
+long long kmSetColorClampValue(void) { zeebo_stub_hit_n("kmSetColorClampValue", __builtin_return_address(0)); return 0; }
+long long kmSetCullingRegister(void) { zeebo_stub_hit_n("kmSetCullingRegister", __builtin_return_address(0)); return 0; }
+long long kmSetDisplayMode(void) { zeebo_stub_hit_n("kmSetDisplayMode", __builtin_return_address(0)); return 0; }
+long long kmSetEORCallback(void) { zeebo_stub_hit_n("kmSetEORCallback", __builtin_return_address(0)); return 0; }
+long long kmSetEndOfVertexCallback(void) { zeebo_stub_hit_n("kmSetEndOfVertexCallback", __builtin_return_address(0)); return 0; }
+long long kmSetEndOfYUVCallback(void) { zeebo_stub_hit_n("kmSetEndOfYUVCallback", __builtin_return_address(0)); return 0; }
+long long kmSetFogDensity(void) { zeebo_stub_hit_n("kmSetFogDensity", __builtin_return_address(0)); return 0; }
+long long kmSetFogTable(void) { zeebo_stub_hit_n("kmSetFogTable", __builtin_return_address(0)); return 0; }
+long long kmSetFogTableColor(void) { zeebo_stub_hit_n("kmSetFogTableColor", __builtin_return_address(0)); return 0; }
+long long kmSetFogVertexColor(void) { zeebo_stub_hit_n("kmSetFogVertexColor", __builtin_return_address(0)); return 0; }
+long long kmSetForwardClipping(void) { zeebo_stub_hit_n("kmSetForwardClipping", __builtin_return_address(0)); return 0; }
+long long kmSetFramebufferTexture(void) { zeebo_stub_hit_n("kmSetFramebufferTexture", __builtin_return_address(0)); return 0; }
+long long kmSetGlobalClipping(void) { zeebo_stub_hit_n("kmSetGlobalClipping", __builtin_return_address(0)); return 0; }
+long long kmSetHSyncCallback(void) { zeebo_stub_hit_n("kmSetHSyncCallback", __builtin_return_address(0)); return 0; }
+long long kmSetHSyncLine(void) { zeebo_stub_hit_n("kmSetHSyncLine", __builtin_return_address(0)); return 0; }
+long long kmSetPALEXTCallback(void) { zeebo_stub_hit_n("kmSetPALEXTCallback", __builtin_return_address(0)); return 0; }
+long long kmSetPaletteBankData(void) { zeebo_stub_hit_n("kmSetPaletteBankData", __builtin_return_address(0)); return 0; }
+long long kmSetPaletteData(void) { zeebo_stub_hit_n("kmSetPaletteData", __builtin_return_address(0)); return 0; }
+long long kmSetPaletteMode(void) { zeebo_stub_hit_n("kmSetPaletteMode", __builtin_return_address(0)); return 0; }
+long long kmSetPixelClipping(void) { zeebo_stub_hit_n("kmSetPixelClipping", __builtin_return_address(0)); return 0; }
+long long kmSetStripOverRunCallback(void) { zeebo_stub_hit_n("kmSetStripOverRunCallback", __builtin_return_address(0)); return 0; }
+long long kmSetTexOverflowCallback(void) { zeebo_stub_hit_n("kmSetTexOverflowCallback", __builtin_return_address(0)); return 0; }
+long long kmSetUserClipLevelAdjust(void) { zeebo_stub_hit_n("kmSetUserClipLevelAdjust", __builtin_return_address(0)); return 0; }
+long long kmSetUserClipping(void) { zeebo_stub_hit_n("kmSetUserClipping", __builtin_return_address(0)); return 0; }
+long long kmSetVSyncCallback(void) { zeebo_stub_hit_n("kmSetVSyncCallback", __builtin_return_address(0)); return 0; }
+long long kmSetVertex(void) { zeebo_stub_hit_n("kmSetVertex", __builtin_return_address(0)); return 0; }
+long long kmSetWaitVsyncCallback(void) { zeebo_stub_hit_n("kmSetWaitVsyncCallback", __builtin_return_address(0)); return 0; }
+long long kmSetWaitVsyncCount(void) { zeebo_stub_hit_n("kmSetWaitVsyncCount", __builtin_return_address(0)); return 0; }
+long long kmStartVertexStrip(void) { zeebo_stub_hit_n("kmStartVertexStrip", __builtin_return_address(0)); return 0; }
+long long kmStopDisplayFrameBuffer(void) { zeebo_stub_hit_n("kmStopDisplayFrameBuffer", __builtin_return_address(0)); return 0; }
+long long kmUseAnotherModifier(void) { zeebo_stub_hit_n("kmUseAnotherModifier", __builtin_return_address(0)); return 0; }
+long long kmfGetInternalSystemMetrics(void) { zeebo_stub_hit_n("kmfGetInternalSystemMetrics", __builtin_return_address(0)); return 0; }
+long long kmfInitializeYUVConverter(void) { zeebo_stub_hit_n("kmfInitializeYUVConverter", __builtin_return_address(0)); return 0; }
+long long kmfSetCommonModifier(void) { zeebo_stub_hit_n("kmfSetCommonModifier", __builtin_return_address(0)); return 0; }
+long long kmfSetFatalErrorCallback(void) { zeebo_stub_hit_n("kmfSetFatalErrorCallback", __builtin_return_address(0)); return 0; }
+long long kmfSetNoWaitVSyncAtDisplayModeChange(void) { zeebo_stub_hit_n("kmfSetNoWaitVSyncAtDisplayModeChange", __builtin_return_address(0)); return 0; }
+long long kmfSetTimeOutCount(void) { zeebo_stub_hit_n("kmfSetTimeOutCount", __builtin_return_address(0)); return 0; }
+long long kmfSetVertexBufferBaseAddress(void) { zeebo_stub_hit_n("kmfSetVertexBufferBaseAddress", __builtin_return_address(0)); return 0; }
+long long kmfSetVirticalFilterMode(void) { zeebo_stub_hit_n("kmfSetVirticalFilterMode", __builtin_return_address(0)); return 0; }
+long long kmiAddSysConfigFlag(void) { zeebo_stub_hit_n("kmiAddSysConfigFlag", __builtin_return_address(0)); return 0; }
+long long kmiAllocSysConfig(void) { zeebo_stub_hit_n("kmiAllocSysConfig", __builtin_return_address(0)); return 0; }
+long long kmiCBalloc(void) { zeebo_stub_hit_n("kmiCBalloc", __builtin_return_address(0)); return 0; }
+long long kmiCh2DMAtoTA(void) { zeebo_stub_hit_n("kmiCh2DMAtoTA", __builtin_return_address(0)); return 0; }
+long long kmiCheckRenderer(void) { zeebo_stub_hit_n("kmiCheckRenderer", __builtin_return_address(0)); return 0; }
+long long kmiChkActiveListType(void) { zeebo_stub_hit_n("kmiChkActiveListType", __builtin_return_address(0)); return 0; }
+long long kmiCopyDummyGlobalData(void) { zeebo_stub_hit_n("kmiCopyDummyGlobalData", __builtin_return_address(0)); return 0; }
+long long kmiCopyTextureToTexture(void) { zeebo_stub_hit_n("kmiCopyTextureToTexture", __builtin_return_address(0)); return 0; }
+long long kmiCopyToPVRMemory(void) { zeebo_stub_hit_n("kmiCopyToPVRMemory", __builtin_return_address(0)); return 0; }
+long long kmiCreateRegionArray(void) { zeebo_stub_hit_n("kmiCreateRegionArray", __builtin_return_address(0)); return 0; }
+long long kmiDACControl(void) { zeebo_stub_hit_n("kmiDACControl", __builtin_return_address(0)); return 0; }
+long long kmiDMAHazardReset(void) { zeebo_stub_hit_n("kmiDMAHazardReset", __builtin_return_address(0)); return 0; }
+long long kmiDiscardRenderPipeline(void) { zeebo_stub_hit_n("kmiDiscardRenderPipeline", __builtin_return_address(0)); return 0; }
+long long kmiEnableHSyncInterrupt(void) { zeebo_stub_hit_n("kmiEnableHSyncInterrupt", __builtin_return_address(0)); return 0; }
+long long kmiEnableVSyncInterrupt(void) { zeebo_stub_hit_n("kmiEnableVSyncInterrupt", __builtin_return_address(0)); return 0; }
+long long kmiExecuteDMAChain(void) { zeebo_stub_hit_n("kmiExecuteDMAChain", __builtin_return_address(0)); return 0; }
+long long kmiFBControl(void) { zeebo_stub_hit_n("kmiFBControl", __builtin_return_address(0)); return 0; }
+long long kmiFBalloc(void) { zeebo_stub_hit_n("kmiFBalloc", __builtin_return_address(0)); return 0; }
+long long kmiFBallocEx(void) { zeebo_stub_hit_n("kmiFBallocEx", __builtin_return_address(0)); return 0; }
+long long kmiFBfreeEx(void) { zeebo_stub_hit_n("kmiFBfreeEx", __builtin_return_address(0)); return 0; }
+long long kmiFBgetfreememEx(void) { zeebo_stub_hit_n("kmiFBgetfreememEx", __builtin_return_address(0)); return 0; }
+long long kmiFBinit(void) { zeebo_stub_hit_n("kmiFBinit", __builtin_return_address(0)); return 0; }
+long long kmiFBreset(void) { zeebo_stub_hit_n("kmiFBreset", __builtin_return_address(0)); return 0; }
+long long kmiFastTA(void) { zeebo_stub_hit_n("kmiFastTA", __builtin_return_address(0)); return 0; }
+long long kmiFastTADirect(void) { zeebo_stub_hit_n("kmiFastTADirect", __builtin_return_address(0)); return 0; }
+long long kmiFatalErrorEntry(void) { zeebo_stub_hit_n("kmiFatalErrorEntry", __builtin_return_address(0)); return 0; }
+long long kmiFinalizeRender(void) { zeebo_stub_hit_n("kmiFinalizeRender", __builtin_return_address(0)); return 0; }
+long long kmiFlipVertexBuffer(void) { zeebo_stub_hit_n("kmiFlipVertexBuffer", __builtin_return_address(0)); return 0; }
+long long kmiGetDisplayData(void) { zeebo_stub_hit_n("kmiGetDisplayData", __builtin_return_address(0)); return 0; }
+long long kmiGetDstVertexBuffer(void) { zeebo_stub_hit_n("kmiGetDstVertexBuffer", __builtin_return_address(0)); return 0; }
+long long kmiGetNativeRegOBPSize(void) { zeebo_stub_hit_n("kmiGetNativeRegOBPSize", __builtin_return_address(0)); return 0; }
+long long kmiGetPackOBPParam(void) { zeebo_stub_hit_n("kmiGetPackOBPParam", __builtin_return_address(0)); return 0; }
+long long kmiGetProfileInt(void) { zeebo_stub_hit_n("kmiGetProfileInt", __builtin_return_address(0)); return 0; }
+long long kmiGetSysConfigFlag(void) { zeebo_stub_hit_n("kmiGetSysConfigFlag", __builtin_return_address(0)); return 0; }
+long long kmiGetVertexBasePointer(void) { zeebo_stub_hit_n("kmiGetVertexBasePointer", __builtin_return_address(0)); return 0; }
+long long kmiInitCallback(void) { zeebo_stub_hit_n("kmiInitCallback", __builtin_return_address(0)); return 0; }
+long long kmiInitInterrupt(void) { zeebo_stub_hit_n("kmiInitInterrupt", __builtin_return_address(0)); return 0; }
+long long kmiInitNTSC(void) { zeebo_stub_hit_n("kmiInitNTSC", __builtin_return_address(0)); return 0; }
+long long kmiInitPAL(void) { zeebo_stub_hit_n("kmiInitPAL", __builtin_return_address(0)); return 0; }
+long long kmiInitRenderer(void) { zeebo_stub_hit_n("kmiInitRenderer", __builtin_return_address(0)); return 0; }
+long long kmiInitTimer(void) { zeebo_stub_hit_n("kmiInitTimer", __builtin_return_address(0)); return 0; }
+long long kmiInitVGA(void) { zeebo_stub_hit_n("kmiInitVGA", __builtin_return_address(0)); return 0; }
+long long kmiInitializeBackGroundPlane(void) { zeebo_stub_hit_n("kmiInitializeBackGroundPlane", __builtin_return_address(0)); return 0; }
+long long kmiInitializeDMA(void) { zeebo_stub_hit_n("kmiInitializeDMA", __builtin_return_address(0)); return 0; }
+long long kmiInitializeDevice(void) { zeebo_stub_hit_n("kmiInitializeDevice", __builtin_return_address(0)); return 0; }
+long long kmiInitializeDriver(void) { zeebo_stub_hit_n("kmiInitializeDriver", __builtin_return_address(0)); return 0; }
+long long kmiInitializeFog(void) { zeebo_stub_hit_n("kmiInitializeFog", __builtin_return_address(0)); return 0; }
+long long kmiInitializeHardware(void) { zeebo_stub_hit_n("kmiInitializeHardware", __builtin_return_address(0)); return 0; }
+long long kmiInitializeTA(void) { zeebo_stub_hit_n("kmiInitializeTA", __builtin_return_address(0)); return 0; }
+long long kmiInterruptHandlerSH(void) { zeebo_stub_hit_n("kmiInterruptHandlerSH", __builtin_return_address(0)); return 0; }
+long long kmiMIPalloc(void) { zeebo_stub_hit_n("kmiMIPalloc", __builtin_return_address(0)); return 0; }
+long long kmiModuleInitialize(void) { zeebo_stub_hit_n("kmiModuleInitialize", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_00(void) { zeebo_stub_hit_n("kmiProcessVertex_00", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_01(void) { zeebo_stub_hit_n("kmiProcessVertex_01", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_02(void) { zeebo_stub_hit_n("kmiProcessVertex_02", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_03(void) { zeebo_stub_hit_n("kmiProcessVertex_03", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_04(void) { zeebo_stub_hit_n("kmiProcessVertex_04", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_05(void) { zeebo_stub_hit_n("kmiProcessVertex_05", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_06(void) { zeebo_stub_hit_n("kmiProcessVertex_06", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_07(void) { zeebo_stub_hit_n("kmiProcessVertex_07", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_08(void) { zeebo_stub_hit_n("kmiProcessVertex_08", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_09(void) { zeebo_stub_hit_n("kmiProcessVertex_09", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_10(void) { zeebo_stub_hit_n("kmiProcessVertex_10", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_11(void) { zeebo_stub_hit_n("kmiProcessVertex_11", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_12(void) { zeebo_stub_hit_n("kmiProcessVertex_12", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_13(void) { zeebo_stub_hit_n("kmiProcessVertex_13", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_14(void) { zeebo_stub_hit_n("kmiProcessVertex_14", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_15(void) { zeebo_stub_hit_n("kmiProcessVertex_15", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_16(void) { zeebo_stub_hit_n("kmiProcessVertex_16", __builtin_return_address(0)); return 0; }
+long long kmiProcessVertex_17(void) { zeebo_stub_hit_n("kmiProcessVertex_17", __builtin_return_address(0)); return 0; }
+long long kmiPurgeMemory(void) { zeebo_stub_hit_n("kmiPurgeMemory", __builtin_return_address(0)); return 0; }
+long long kmiQueryFinishDMA(void) { zeebo_stub_hit_n("kmiQueryFinishDMA", __builtin_return_address(0)); return 0; }
+long long kmiRegisterCallback(void) { zeebo_stub_hit_n("kmiRegisterCallback", __builtin_return_address(0)); return 0; }
+long long kmiRegisterPhIntHandler(void) { zeebo_stub_hit_n("kmiRegisterPhIntHandler", __builtin_return_address(0)); return 0; }
+long long kmiReleaseHardware(void) { zeebo_stub_hit_n("kmiReleaseHardware", __builtin_return_address(0)); return 0; }
+long long kmiReqRestOfDMA(void) { zeebo_stub_hit_n("kmiReqRestOfDMA", __builtin_return_address(0)); return 0; }
+long long kmiResetBoard(void) { zeebo_stub_hit_n("kmiResetBoard", __builtin_return_address(0)); return 0; }
+long long kmiResetTA(void) { zeebo_stub_hit_n("kmiResetTA", __builtin_return_address(0)); return 0; }
+long long kmiSetOpaqueDummy(void) { zeebo_stub_hit_n("kmiSetOpaqueDummy", __builtin_return_address(0)); return 0; }
+long long kmiSetSysConfigFlag(void) { zeebo_stub_hit_n("kmiSetSysConfigFlag", __builtin_return_address(0)); return 0; }
+long long kmiSetTAEnvironment(void) { zeebo_stub_hit_n("kmiSetTAEnvironment", __builtin_return_address(0)); return 0; }
+long long kmiStartRenderTextureEntry(void) { zeebo_stub_hit_n("kmiStartRenderTextureEntry", __builtin_return_address(0)); return 0; }
+long long kmiTAallocEx(void) { zeebo_stub_hit_n("kmiTAallocEx", __builtin_return_address(0)); return 0; }
+long long kmiUnloadDevice(void) { zeebo_stub_hit_n("kmiUnloadDevice", __builtin_return_address(0)); return 0; }
+long long kmiVerifyWriteRegister(void) { zeebo_stub_hit_n("kmiVerifyWriteRegister", __builtin_return_address(0)); return 0; }
+long long kmiVertexTransferTADirect(void) { zeebo_stub_hit_n("kmiVertexTransferTADirect", __builtin_return_address(0)); return 0; }
+long long kmiWaitAccurate(void) { zeebo_stub_hit_n("kmiWaitAccurate", __builtin_return_address(0)); return 0; }
+long long kmiWaitVlank(void) { zeebo_stub_hit_n("kmiWaitVlank", __builtin_return_address(0)); return 0; }
+long long kmiWriteRegisters(void) { zeebo_stub_hit_n("kmiWriteRegisters", __builtin_return_address(0)); return 0; }
+long long lsc_Alloc(void) { zeebo_stub_hit_n("lsc_Alloc", __builtin_return_address(0)); return 0; }
+long long lsc_DeleteSvrInt(void) { zeebo_stub_hit_n("lsc_DeleteSvrInt", __builtin_return_address(0)); return 0; }
+long long lsc_EntrySvrInt(void) { zeebo_stub_hit_n("lsc_EntrySvrInt", __builtin_return_address(0)); return 0; }
+long long lsc_ExecHndl(void) { zeebo_stub_hit_n("lsc_ExecHndl", __builtin_return_address(0)); return 0; }
+long long lsc_StatEnd(void) { zeebo_stub_hit_n("lsc_StatEnd", __builtin_return_address(0)); return 0; }
+long long lsc_StatRead(void) { zeebo_stub_hit_n("lsc_StatRead", __builtin_return_address(0)); return 0; }
+long long lsc_StatWait(void) { zeebo_stub_hit_n("lsc_StatWait", __builtin_return_address(0)); return 0; }
+long long mpdrv_check_port(void) { zeebo_stub_hit_n("mpdrv_check_port", __builtin_return_address(0)); return 0; }
+long long mpdrv_hreset(void) { zeebo_stub_hit_n("mpdrv_hreset", __builtin_return_address(0)); return 0; }
+long long mpdrv_init_globals(void) { zeebo_stub_hit_n("mpdrv_init_globals", __builtin_return_address(0)); return 0; }
+long long mpdrv_insertnop(void) { zeebo_stub_hit_n("mpdrv_insertnop", __builtin_return_address(0)); return 0; }
+long long mpdrv_make_devicedata(void) { zeebo_stub_hit_n("mpdrv_make_devicedata", __builtin_return_address(0)); return 0; }
+long long mpdrv_memset_l(void) { zeebo_stub_hit_n("mpdrv_memset_l", __builtin_return_address(0)); return 0; }
+long long mpdrv_p2v(void) { zeebo_stub_hit_n("mpdrv_p2v", __builtin_return_address(0)); return 0; }
+long long mpdrv_sdckbdisable(void) { zeebo_stub_hit_n("mpdrv_sdckbdisable", __builtin_return_address(0)); return 0; }
+long long mpdrv_sdckbenable(void) { zeebo_stub_hit_n("mpdrv_sdckbenable", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_allstatreq(void) { zeebo_stub_hit_n("mpdrv_set_allstatreq", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_allstatreq_ns(void) { zeebo_stub_hit_n("mpdrv_set_allstatreq_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_arctrl(void) { zeebo_stub_hit_n("mpdrv_set_arctrl", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_arctrl_ns(void) { zeebo_stub_hit_n("mpdrv_set_arctrl_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_bread(void) { zeebo_stub_hit_n("mpdrv_set_bread", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_bread_ns(void) { zeebo_stub_hit_n("mpdrv_set_bread_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_bwrite(void) { zeebo_stub_hit_n("mpdrv_set_bwrite", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_bwrite_ns(void) { zeebo_stub_hit_n("mpdrv_set_bwrite_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_dkill(void) { zeebo_stub_hit_n("mpdrv_set_dkill", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_dkill_ns(void) { zeebo_stub_hit_n("mpdrv_set_dkill_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_dreq(void) { zeebo_stub_hit_n("mpdrv_set_dreq", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_dreq_ns(void) { zeebo_stub_hit_n("mpdrv_set_dreq_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_dreset(void) { zeebo_stub_hit_n("mpdrv_set_dreset", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_dreset_ns(void) { zeebo_stub_hit_n("mpdrv_set_dreset_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_end(void) { zeebo_stub_hit_n("mpdrv_set_end", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_end_ns(void) { zeebo_stub_hit_n("mpdrv_set_end_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_ft4ctrl(void) { zeebo_stub_hit_n("mpdrv_set_ft4ctrl", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_ft4ctrl_ns(void) { zeebo_stub_hit_n("mpdrv_set_ft4ctrl_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_getcond(void) { zeebo_stub_hit_n("mpdrv_set_getcond", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_getcond_ns(void) { zeebo_stub_hit_n("mpdrv_set_getcond_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_getlerr(void) { zeebo_stub_hit_n("mpdrv_set_getlerr", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_getlerr_ns(void) { zeebo_stub_hit_n("mpdrv_set_getlerr_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_getminfo(void) { zeebo_stub_hit_n("mpdrv_set_getminfo", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_getminfo_ns(void) { zeebo_stub_hit_n("mpdrv_set_getminfo_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_hreset(void) { zeebo_stub_hit_n("mpdrv_set_hreset", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_hreset_ns(void) { zeebo_stub_hit_n("mpdrv_set_hreset_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_setcond(void) { zeebo_stub_hit_n("mpdrv_set_setcond", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_setcond_ns(void) { zeebo_stub_hit_n("mpdrv_set_setcond_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_transagain(void) { zeebo_stub_hit_n("mpdrv_set_transagain", __builtin_return_address(0)); return 0; }
+long long mpdrv_set_transagain_ns(void) { zeebo_stub_hit_n("mpdrv_set_transagain_ns", __builtin_return_address(0)); return 0; }
+long long mpdrv_setcmd(void) { zeebo_stub_hit_n("mpdrv_setcmd", __builtin_return_address(0)); return 0; }
+long long mpdrv_setcmd_force(void) { zeebo_stub_hit_n("mpdrv_setcmd_force", __builtin_return_address(0)); return 0; }
+long long mpdrv_v2p(void) { zeebo_stub_hit_n("mpdrv_v2p", __builtin_return_address(0)); return 0; }
+long long mpeg_block_samples(void) { zeebo_stub_hit_n("mpeg_block_samples", __builtin_return_address(0)); return 0; }
+long long mpeg_buffer_sample(void) { zeebo_stub_hit_n("mpeg_buffer_sample", __builtin_return_address(0)); return 0; }
+long long mpeg_buffer_sample_args(void) { zeebo_stub_hit_n("mpeg_buffer_sample_args", __builtin_return_address(0)); return 0; }
+long long mpeg_channel_pan(void) { zeebo_stub_hit_n("mpeg_channel_pan", __builtin_return_address(0)); return 0; }
+long long mpeg_channels(void) { zeebo_stub_hit_n("mpeg_channels", __builtin_return_address(0)); return 0; }
+long long mpeg_create(void) { zeebo_stub_hit_n("mpeg_create", __builtin_return_address(0)); return 0; }
+long long mpeg_crs_init(void) { zeebo_stub_hit_n("mpeg_crs_init", __builtin_return_address(0)); return 0; }
+long long mpeg_crs_lock(void) { zeebo_stub_hit_n("mpeg_crs_lock", __builtin_return_address(0)); return 0; }
+long long mpeg_crs_unlock(void) { zeebo_stub_hit_n("mpeg_crs_unlock", __builtin_return_address(0)); return 0; }
+long long mpeg_decode_bitalloc(void) { zeebo_stub_hit_n("mpeg_decode_bitalloc", __builtin_return_address(0)); return 0; }
+long long mpeg_decode_bitalloc_args(void) { zeebo_stub_hit_n("mpeg_decode_bitalloc_args", __builtin_return_address(0)); return 0; }
+long long mpeg_decode_granule(void) { zeebo_stub_hit_n("mpeg_decode_granule", __builtin_return_address(0)); return 0; }
+long long mpeg_decode_info(void) { zeebo_stub_hit_n("mpeg_decode_info", __builtin_return_address(0)); return 0; }
+long long mpeg_decode_samples(void) { zeebo_stub_hit_n("mpeg_decode_samples", __builtin_return_address(0)); return 0; }
+long long mpeg_decode_scale(void) { zeebo_stub_hit_n("mpeg_decode_scale", __builtin_return_address(0)); return 0; }
+long long mpeg_decode_scale_args(void) { zeebo_stub_hit_n("mpeg_decode_scale_args", __builtin_return_address(0)); return 0; }
+long long mpeg_denormalize_sample(void) { zeebo_stub_hit_n("mpeg_denormalize_sample", __builtin_return_address(0)); return 0; }
+long long mpeg_denormalize_sample_args(void) { zeebo_stub_hit_n("mpeg_denormalize_sample_args", __builtin_return_address(0)); return 0; }
+long long mpeg_dequantize_sample(void) { zeebo_stub_hit_n("mpeg_dequantize_sample", __builtin_return_address(0)); return 0; }
+long long mpeg_dequantize_sample_args(void) { zeebo_stub_hit_n("mpeg_dequantize_sample_args", __builtin_return_address(0)); return 0; }
+long long mpeg_dequantize_scale_sample(void) { zeebo_stub_hit_n("mpeg_dequantize_scale_sample", __builtin_return_address(0)); return 0; }
+long long mpeg_destroy(void) { zeebo_stub_hit_n("mpeg_destroy", __builtin_return_address(0)); return 0; }
+long long mpeg_drct_lvl(void) { zeebo_stub_hit_n("mpeg_drct_lvl", __builtin_return_address(0)); return 0; }
+long long mpeg_finish(void) { zeebo_stub_hit_n("mpeg_finish", __builtin_return_address(0)); return 0; }
+long long mpeg_frame_done(void) { zeebo_stub_hit_n("mpeg_frame_done", __builtin_return_address(0)); return 0; }
+long long mpeg_frame_samples(void) { zeebo_stub_hit_n("mpeg_frame_samples", __builtin_return_address(0)); return 0; }
+long long mpeg_fx(void) { zeebo_stub_hit_n("mpeg_fx", __builtin_return_address(0)); return 0; }
+long long mpeg_granule_samples(void) { zeebo_stub_hit_n("mpeg_granule_samples", __builtin_return_address(0)); return 0; }
+long long mpeg_init(void) { zeebo_stub_hit_n("mpeg_init", __builtin_return_address(0)); return 0; }
+long long mpeg_out_vol(void) { zeebo_stub_hit_n("mpeg_out_vol", __builtin_return_address(0)); return 0; }
+long long mpeg_pick_table(void) { zeebo_stub_hit_n("mpeg_pick_table", __builtin_return_address(0)); return 0; }
+long long mpeg_read_bit_alloc(void) { zeebo_stub_hit_n("mpeg_read_bit_alloc", __builtin_return_address(0)); return 0; }
+long long mpeg_read_frame_header(void) { zeebo_stub_hit_n("mpeg_read_frame_header", __builtin_return_address(0)); return 0; }
+long long mpeg_read_stream_header(void) { zeebo_stub_hit_n("mpeg_read_stream_header", __builtin_return_address(0)); return 0; }
+long long mpeg_reset(void) { zeebo_stub_hit_n("mpeg_reset", __builtin_return_address(0)); return 0; }
+long long mpeg_sample_bits(void) { zeebo_stub_hit_n("mpeg_sample_bits", __builtin_return_address(0)); return 0; }
+long long mpeg_sample_rate(void) { zeebo_stub_hit_n("mpeg_sample_rate", __builtin_return_address(0)); return 0; }
+long long mpeg_set_frame(void) { zeebo_stub_hit_n("mpeg_set_frame", __builtin_return_address(0)); return 0; }
+long long mpeg_set_stream(void) { zeebo_stub_hit_n("mpeg_set_stream", __builtin_return_address(0)); return 0; }
+long long mpeg_timer_count(void) { zeebo_stub_hit_n("mpeg_timer_count", __builtin_return_address(0)); return 0; }
+long long mpeg_timer_elapsed(void) { zeebo_stub_hit_n("mpeg_timer_elapsed", __builtin_return_address(0)); return 0; }
+long long mpeg_timer_microseconds(void) { zeebo_stub_hit_n("mpeg_timer_microseconds", __builtin_return_address(0)); return 0; }
+long long mpeg_total_samples(void) { zeebo_stub_hit_n("mpeg_total_samples", __builtin_return_address(0)); return 0; }
+long long mpvbdec_SetupIxa(void) { zeebo_stub_hit_n("mpvbdec_SetupIxa", __builtin_return_address(0)); return 0; }
+long long mpvdec_InitIqm(void) { zeebo_stub_hit_n("mpvdec_InitIqm", __builtin_return_address(0)); return 0; }
+long long mpvdec_InitNqm(void) { zeebo_stub_hit_n("mpvdec_InitNqm", __builtin_return_address(0)); return 0; }
+long long mpverr_SetCodeSub(void) { zeebo_stub_hit_n("mpverr_SetCodeSub", __builtin_return_address(0)); return 0; }
+long long mpvlib_InitUseLib(void) { zeebo_stub_hit_n("mpvlib_InitUseLib", __builtin_return_address(0)); return 0; }
+long long mpvmdec_AwayIntraCblock(void) { zeebo_stub_hit_n("mpvmdec_AwayIntraCblock", __builtin_return_address(0)); return 0; }
+long long mpvmdec_AwayIntraYblock(void) { zeebo_stub_hit_n("mpvmdec_AwayIntraYblock", __builtin_return_address(0)); return 0; }
+long long mpvmdec_AwayNintraBlock(void) { zeebo_stub_hit_n("mpvmdec_AwayNintraBlock", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitCbp(void) { zeebo_stub_hit_n("mpvvlc_InitCbp", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitCbpSub1(void) { zeebo_stub_hit_n("mpvvlc_InitCbpSub1", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitCbpSub2(void) { zeebo_stub_hit_n("mpvvlc_InitCbpSub2", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitDcSiz(void) { zeebo_stub_hit_n("mpvvlc_InitDcSiz", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitDcSizC(void) { zeebo_stub_hit_n("mpvvlc_InitDcSizC", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitDcSizY(void) { zeebo_stub_hit_n("mpvvlc_InitDcSizY", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitIntRunLevel(void) { zeebo_stub_hit_n("mpvvlc_InitIntRunLevel", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitMbType(void) { zeebo_stub_hit_n("mpvvlc_InitMbType", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitMbTypeBpic(void) { zeebo_stub_hit_n("mpvvlc_InitMbTypeBpic", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitMbTypePpic(void) { zeebo_stub_hit_n("mpvvlc_InitMbTypePpic", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitMbai(void) { zeebo_stub_hit_n("mpvvlc_InitMbai", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitMbaiBpic(void) { zeebo_stub_hit_n("mpvvlc_InitMbaiBpic", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitMbaiIpic(void) { zeebo_stub_hit_n("mpvvlc_InitMbaiIpic", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitMbaiPpic(void) { zeebo_stub_hit_n("mpvvlc_InitMbaiPpic", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitMotion(void) { zeebo_stub_hit_n("mpvvlc_InitMotion", __builtin_return_address(0)); return 0; }
+long long mpvvlc_InitRunLevel(void) { zeebo_stub_hit_n("mpvvlc_InitRunLevel", __builtin_return_address(0)); return 0; }
+long long mpvvlc_SetDflPtr(void) { zeebo_stub_hit_n("mpvvlc_SetDflPtr", __builtin_return_address(0)); return 0; }
+long long mpvvlc_SetVlcDcSiz(void) { zeebo_stub_hit_n("mpvvlc_SetVlcDcSiz", __builtin_return_address(0)); return 0; }
+long long mpvvlc_SetVlcMbType(void) { zeebo_stub_hit_n("mpvvlc_SetVlcMbType", __builtin_return_address(0)); return 0; }
+long long mpvvlc_SetVlcMotion(void) { zeebo_stub_hit_n("mpvvlc_SetVlcMotion", __builtin_return_address(0)); return 0; }
+long long mpvvlc_SetVlcRunLevel(void) { zeebo_stub_hit_n("mpvvlc_SetVlcRunLevel", __builtin_return_address(0)); return 0; }
+long long mpvvlc_SetupVlc(void) { zeebo_stub_hit_n("mpvvlc_SetupVlc", __builtin_return_address(0)); return 0; }
+long long mwEntryErrFunc(void) { zeebo_stub_hit_n("mwEntryErrFunc", __builtin_return_address(0)); return 0; }
+long long mwExecIdleSvr(void) { zeebo_stub_hit_n("mwExecIdleSvr", __builtin_return_address(0)); return 0; }
+long long mwExecMainServer(void) { zeebo_stub_hit_n("mwExecMainServer", __builtin_return_address(0)); return 0; }
+long long mwExitSystem(void) { zeebo_stub_hit_n("mwExitSystem", __builtin_return_address(0)); return 0; }
+long long mwGscClose(void) { zeebo_stub_hit_n("mwGscClose", __builtin_return_address(0)); return 0; }
+long long mwGscCloseG(void) { zeebo_stub_hit_n("mwGscCloseG", __builtin_return_address(0)); return 0; }
+long long mwGscEntryErrFunc(void) { zeebo_stub_hit_n("mwGscEntryErrFunc", __builtin_return_address(0)); return 0; }
+long long mwGscExecServer(void) { zeebo_stub_hit_n("mwGscExecServer", __builtin_return_address(0)); return 0; }
+long long mwGscExecServerG(void) { zeebo_stub_hit_n("mwGscExecServerG", __builtin_return_address(0)); return 0; }
+long long mwGscFinish(void) { zeebo_stub_hit_n("mwGscFinish", __builtin_return_address(0)); return 0; }
+long long mwGscFinishG(void) { zeebo_stub_hit_n("mwGscFinishG", __builtin_return_address(0)); return 0; }
+long long mwGscFinishStatic(void) { zeebo_stub_hit_n("mwGscFinishStatic", __builtin_return_address(0)); return 0; }
+long long mwGscFsgChangeDir(void) { zeebo_stub_hit_n("mwGscFsgChangeDir", __builtin_return_address(0)); return 0; }
+long long mwGscFsgCheckEof(void) { zeebo_stub_hit_n("mwGscFsgCheckEof", __builtin_return_address(0)); return 0; }
+long long mwGscFsgClose(void) { zeebo_stub_hit_n("mwGscFsgClose", __builtin_return_address(0)); return 0; }
+long long mwGscFsgCreateDirhn(void) { zeebo_stub_hit_n("mwGscFsgCreateDirhn", __builtin_return_address(0)); return 0; }
+long long mwGscFsgEntryErrFunc(void) { zeebo_stub_hit_n("mwGscFsgEntryErrFunc", __builtin_return_address(0)); return 0; }
+long long mwGscFsgExecServer(void) { zeebo_stub_hit_n("mwGscFsgExecServer", __builtin_return_address(0)); return 0; }
+long long mwGscFsgFinish(void) { zeebo_stub_hit_n("mwGscFsgFinish", __builtin_return_address(0)); return 0; }
+long long mwGscFsgGetErrStat(void) { zeebo_stub_hit_n("mwGscFsgGetErrStat", __builtin_return_address(0)); return 0; }
+long long mwGscFsgGetFileSctSize(void) { zeebo_stub_hit_n("mwGscFsgGetFileSctSize", __builtin_return_address(0)); return 0; }
+long long mwGscFsgGetFileSize(void) { zeebo_stub_hit_n("mwGscFsgGetFileSize", __builtin_return_address(0)); return 0; }
+long long mwGscFsgGetNumRd(void) { zeebo_stub_hit_n("mwGscFsgGetNumRd", __builtin_return_address(0)); return 0; }
+long long mwGscFsgGetStat(void) { zeebo_stub_hit_n("mwGscFsgGetStat", __builtin_return_address(0)); return 0; }
+long long mwGscFsgInit(void) { zeebo_stub_hit_n("mwGscFsgInit", __builtin_return_address(0)); return 0; }
+long long mwGscFsgLoadDir(void) { zeebo_stub_hit_n("mwGscFsgLoadDir", __builtin_return_address(0)); return 0; }
+long long mwGscFsgOpen(void) { zeebo_stub_hit_n("mwGscFsgOpen", __builtin_return_address(0)); return 0; }
+long long mwGscFsgOpenRange(void) { zeebo_stub_hit_n("mwGscFsgOpenRange", __builtin_return_address(0)); return 0; }
+long long mwGscFsgReinit(void) { zeebo_stub_hit_n("mwGscFsgReinit", __builtin_return_address(0)); return 0; }
+long long mwGscFsgReqRd32(void) { zeebo_stub_hit_n("mwGscFsgReqRd32", __builtin_return_address(0)); return 0; }
+long long mwGscFsgSeek(void) { zeebo_stub_hit_n("mwGscFsgSeek", __builtin_return_address(0)); return 0; }
+long long mwGscFsgSetDir(void) { zeebo_stub_hit_n("mwGscFsgSetDir", __builtin_return_address(0)); return 0; }
+long long mwGscFsgStopRd(void) { zeebo_stub_hit_n("mwGscFsgStopRd", __builtin_return_address(0)); return 0; }
+long long mwGscFsgTell(void) { zeebo_stub_hit_n("mwGscFsgTell", __builtin_return_address(0)); return 0; }
+long long mwGscFsiChangeDir(void) { zeebo_stub_hit_n("mwGscFsiChangeDir", __builtin_return_address(0)); return 0; }
+long long mwGscFsiCheckEof(void) { zeebo_stub_hit_n("mwGscFsiCheckEof", __builtin_return_address(0)); return 0; }
+long long mwGscFsiClose(void) { zeebo_stub_hit_n("mwGscFsiClose", __builtin_return_address(0)); return 0; }
+long long mwGscFsiCreateDirhn(void) { zeebo_stub_hit_n("mwGscFsiCreateDirhn", __builtin_return_address(0)); return 0; }
+long long mwGscFsiEntryErrFunc(void) { zeebo_stub_hit_n("mwGscFsiEntryErrFunc", __builtin_return_address(0)); return 0; }
+long long mwGscFsiExecServer(void) { zeebo_stub_hit_n("mwGscFsiExecServer", __builtin_return_address(0)); return 0; }
+long long mwGscFsiFinish(void) { zeebo_stub_hit_n("mwGscFsiFinish", __builtin_return_address(0)); return 0; }
+long long mwGscFsiGetErrStat(void) { zeebo_stub_hit_n("mwGscFsiGetErrStat", __builtin_return_address(0)); return 0; }
+long long mwGscFsiGetFileSctSize(void) { zeebo_stub_hit_n("mwGscFsiGetFileSctSize", __builtin_return_address(0)); return 0; }
+long long mwGscFsiGetFileSize(void) { zeebo_stub_hit_n("mwGscFsiGetFileSize", __builtin_return_address(0)); return 0; }
+long long mwGscFsiGetNumRd(void) { zeebo_stub_hit_n("mwGscFsiGetNumRd", __builtin_return_address(0)); return 0; }
+long long mwGscFsiGetStat(void) { zeebo_stub_hit_n("mwGscFsiGetStat", __builtin_return_address(0)); return 0; }
+long long mwGscFsiInit(void) { zeebo_stub_hit_n("mwGscFsiInit", __builtin_return_address(0)); return 0; }
+long long mwGscFsiLoadDir(void) { zeebo_stub_hit_n("mwGscFsiLoadDir", __builtin_return_address(0)); return 0; }
+long long mwGscFsiOpen(void) { zeebo_stub_hit_n("mwGscFsiOpen", __builtin_return_address(0)); return 0; }
+long long mwGscFsiOpenRange(void) { zeebo_stub_hit_n("mwGscFsiOpenRange", __builtin_return_address(0)); return 0; }
+long long mwGscFsiReinit(void) { zeebo_stub_hit_n("mwGscFsiReinit", __builtin_return_address(0)); return 0; }
+long long mwGscFsiReqRd32(void) { zeebo_stub_hit_n("mwGscFsiReqRd32", __builtin_return_address(0)); return 0; }
+long long mwGscFsiSeek(void) { zeebo_stub_hit_n("mwGscFsiSeek", __builtin_return_address(0)); return 0; }
+long long mwGscFsiSetDir(void) { zeebo_stub_hit_n("mwGscFsiSetDir", __builtin_return_address(0)); return 0; }
+long long mwGscFsiStopRd(void) { zeebo_stub_hit_n("mwGscFsiStopRd", __builtin_return_address(0)); return 0; }
+long long mwGscFsiTell(void) { zeebo_stub_hit_n("mwGscFsiTell", __builtin_return_address(0)); return 0; }
+long long mwGscGdClose(void) { zeebo_stub_hit_n("mwGscGdClose", __builtin_return_address(0)); return 0; }
+long long mwGscGdExecServer(void) { zeebo_stub_hit_n("mwGscGdExecServer", __builtin_return_address(0)); return 0; }
+long long mwGscGdFinish(void) { zeebo_stub_hit_n("mwGscGdFinish", __builtin_return_address(0)); return 0; }
+long long mwGscGdGetFsiStat(void) { zeebo_stub_hit_n("mwGscGdGetFsiStat", __builtin_return_address(0)); return 0; }
+long long mwGscGdGetNumRd(void) { zeebo_stub_hit_n("mwGscGdGetNumRd", __builtin_return_address(0)); return 0; }
+long long mwGscGdInit(void) { zeebo_stub_hit_n("mwGscGdInit", __builtin_return_address(0)); return 0; }
+long long mwGscGdIsComplete(void) { zeebo_stub_hit_n("mwGscGdIsComplete", __builtin_return_address(0)); return 0; }
+long long mwGscGdIsFsiStatErr(void) { zeebo_stub_hit_n("mwGscGdIsFsiStatErr", __builtin_return_address(0)); return 0; }
+long long mwGscGdOpenFname(void) { zeebo_stub_hit_n("mwGscGdOpenFname", __builtin_return_address(0)); return 0; }
+long long mwGscGdOpenRange(void) { zeebo_stub_hit_n("mwGscGdOpenRange", __builtin_return_address(0)); return 0; }
+long long mwGscGdReqRd(void) { zeebo_stub_hit_n("mwGscGdReqRd", __builtin_return_address(0)); return 0; }
+long long mwGscGdReset(void) { zeebo_stub_hit_n("mwGscGdReset", __builtin_return_address(0)); return 0; }
+long long mwGscGdSeek(void) { zeebo_stub_hit_n("mwGscGdSeek", __builtin_return_address(0)); return 0; }
+long long mwGscGdStop(void) { zeebo_stub_hit_n("mwGscGdStop", __builtin_return_address(0)); return 0; }
+long long mwGscGetCurOfst(void) { zeebo_stub_hit_n("mwGscGetCurOfst", __builtin_return_address(0)); return 0; }
+long long mwGscGetFlowLimit(void) { zeebo_stub_hit_n("mwGscGetFlowLimit", __builtin_return_address(0)); return 0; }
+long long mwGscGetFsHn(void) { zeebo_stub_hit_n("mwGscGetFsHn", __builtin_return_address(0)); return 0; }
+long long mwGscGetRdSct(void) { zeebo_stub_hit_n("mwGscGetRdSct", __builtin_return_address(0)); return 0; }
+long long mwGscGetSjHn(void) { zeebo_stub_hit_n("mwGscGetSjHn", __builtin_return_address(0)); return 0; }
+long long mwGscGetStat(void) { zeebo_stub_hit_n("mwGscGetStat", __builtin_return_address(0)); return 0; }
+long long mwGscGetStmSize(void) { zeebo_stub_hit_n("mwGscGetStmSize", __builtin_return_address(0)); return 0; }
+long long mwGscGetTrSct(void) { zeebo_stub_hit_n("mwGscGetTrSct", __builtin_return_address(0)); return 0; }
+long long mwGscInit(void) { zeebo_stub_hit_n("mwGscInit", __builtin_return_address(0)); return 0; }
+long long mwGscInitG(void) { zeebo_stub_hit_n("mwGscInitG", __builtin_return_address(0)); return 0; }
+long long mwGscInitOvl(void) { zeebo_stub_hit_n("mwGscInitOvl", __builtin_return_address(0)); return 0; }
+long long mwGscInitStatic(void) { zeebo_stub_hit_n("mwGscInitStatic", __builtin_return_address(0)); return 0; }
+long long mwGscIsFsStatErr(void) { zeebo_stub_hit_n("mwGscIsFsStatErr", __builtin_return_address(0)); return 0; }
+long long mwGscIsHnNull(void) { zeebo_stub_hit_n("mwGscIsHnNull", __builtin_return_address(0)); return 0; }
+long long mwGscOpenFname(void) { zeebo_stub_hit_n("mwGscOpenFname", __builtin_return_address(0)); return 0; }
+long long mwGscOpenFnameG(void) { zeebo_stub_hit_n("mwGscOpenFnameG", __builtin_return_address(0)); return 0; }
+long long mwGscOpenRange(void) { zeebo_stub_hit_n("mwGscOpenRange", __builtin_return_address(0)); return 0; }
+long long mwGscOpenRangeG(void) { zeebo_stub_hit_n("mwGscOpenRangeG", __builtin_return_address(0)); return 0; }
+long long mwGscReset(void) { zeebo_stub_hit_n("mwGscReset", __builtin_return_address(0)); return 0; }
+long long mwGscSeekSct(void) { zeebo_stub_hit_n("mwGscSeekSct", __builtin_return_address(0)); return 0; }
+long long mwGscSetErrCode(void) { zeebo_stub_hit_n("mwGscSetErrCode", __builtin_return_address(0)); return 0; }
+long long mwGscSetFlowLimit(void) { zeebo_stub_hit_n("mwGscSetFlowLimit", __builtin_return_address(0)); return 0; }
+long long mwGscSetOfstRange(void) { zeebo_stub_hit_n("mwGscSetOfstRange", __builtin_return_address(0)); return 0; }
+long long mwGscSetRdSct(void) { zeebo_stub_hit_n("mwGscSetRdSct", __builtin_return_address(0)); return 0; }
+long long mwGscSetTrSct(void) { zeebo_stub_hit_n("mwGscSetTrSct", __builtin_return_address(0)); return 0; }
+long long mwGscSjChkBuf(void) { zeebo_stub_hit_n("mwGscSjChkBuf", __builtin_return_address(0)); return 0; }
+long long mwGscSjGetDataBsize(void) { zeebo_stub_hit_n("mwGscSjGetDataBsize", __builtin_return_address(0)); return 0; }
+long long mwGscSjGetFreeBsize(void) { zeebo_stub_hit_n("mwGscSjGetFreeBsize", __builtin_return_address(0)); return 0; }
+long long mwGscSjGetFreeChunk(void) { zeebo_stub_hit_n("mwGscSjGetFreeChunk", __builtin_return_address(0)); return 0; }
+long long mwGscSjGetTotBufSize(void) { zeebo_stub_hit_n("mwGscSjGetTotBufSize", __builtin_return_address(0)); return 0; }
+long long mwGscSjIsGetFreeChunk(void) { zeebo_stub_hit_n("mwGscSjIsGetFreeChunk", __builtin_return_address(0)); return 0; }
+long long mwGscSjPutDataChunk(void) { zeebo_stub_hit_n("mwGscSjPutDataChunk", __builtin_return_address(0)); return 0; }
+long long mwGscSjReset(void) { zeebo_stub_hit_n("mwGscSjReset", __builtin_return_address(0)); return 0; }
+long long mwGscSjUngetFreeChunk(void) { zeebo_stub_hit_n("mwGscSjUngetFreeChunk", __builtin_return_address(0)); return 0; }
+long long mwGscStart(void) { zeebo_stub_hit_n("mwGscStart", __builtin_return_address(0)); return 0; }
+long long mwGscStop(void) { zeebo_stub_hit_n("mwGscStop", __builtin_return_address(0)); return 0; }
+long long mwInitSystem(void) { zeebo_stub_hit_n("mwInitSystem", __builtin_return_address(0)); return 0; }
+long long mwMngConfigUsingKmWaitVsyncCb(void) { zeebo_stub_hit_n("mwMngConfigUsingKmWaitVsyncCb", __builtin_return_address(0)); return 0; }
+long long mwMngDelayedSwitchToMain(void) { zeebo_stub_hit_n("mwMngDelayedSwitchToMain", __builtin_return_address(0)); return 0; }
+long long mwMngDeleteIdleFunc(void) { zeebo_stub_hit_n("mwMngDeleteIdleFunc", __builtin_return_address(0)); return 0; }
+long long mwMngDeleteServerFunc(void) { zeebo_stub_hit_n("mwMngDeleteServerFunc", __builtin_return_address(0)); return 0; }
+long long mwMngDeleteStartFrameFunc(void) { zeebo_stub_hit_n("mwMngDeleteStartFrameFunc", __builtin_return_address(0)); return 0; }
+long long mwMngDeleteVsyncFunc(void) { zeebo_stub_hit_n("mwMngDeleteVsyncFunc", __builtin_return_address(0)); return 0; }
+long long mwMngEntryErrFn(void) { zeebo_stub_hit_n("mwMngEntryErrFn", __builtin_return_address(0)); return 0; }
+long long mwMngEntryIdleFunc(void) { zeebo_stub_hit_n("mwMngEntryIdleFunc", __builtin_return_address(0)); return 0; }
+long long mwMngEntryServerFunc(void) { zeebo_stub_hit_n("mwMngEntryServerFunc", __builtin_return_address(0)); return 0; }
+long long mwMngEntryStartFrameFunc(void) { zeebo_stub_hit_n("mwMngEntryStartFrameFunc", __builtin_return_address(0)); return 0; }
+long long mwMngEntryVsyncFunc(void) { zeebo_stub_hit_n("mwMngEntryVsyncFunc", __builtin_return_address(0)); return 0; }
+long long mwMngError(void) { zeebo_stub_hit_n("mwMngError", __builtin_return_address(0)); return 0; }
+long long mwMngExecServer(void) { zeebo_stub_hit_n("mwMngExecServer", __builtin_return_address(0)); return 0; }
+long long mwMngFinish(void) { zeebo_stub_hit_n("mwMngFinish", __builtin_return_address(0)); return 0; }
+long long mwMngIdle(void) { zeebo_stub_hit_n("mwMngIdle", __builtin_return_address(0)); return 0; }
+long long mwMngIdleThread(void) { zeebo_stub_hit_n("mwMngIdleThread", __builtin_return_address(0)); return 0; }
+long long mwMngInit(void) { zeebo_stub_hit_n("mwMngInit", __builtin_return_address(0)); return 0; }
+long long mwMngPreInit(void) { zeebo_stub_hit_n("mwMngPreInit", __builtin_return_address(0)); return 0; }
+long long mwMngSleepIdle(void) { zeebo_stub_hit_n("mwMngSleepIdle", __builtin_return_address(0)); return 0; }
+long long mwMngStartFrame(void) { zeebo_stub_hit_n("mwMngStartFrame", __builtin_return_address(0)); return 0; }
+long long mwMngSwitchToIdle(void) { zeebo_stub_hit_n("mwMngSwitchToIdle", __builtin_return_address(0)); return 0; }
+long long mwMngVsync(void) { zeebo_stub_hit_n("mwMngVsync", __builtin_return_address(0)); return 0; }
+long long mwMvfCalcImgSize(void) { zeebo_stub_hit_n("mwMvfCalcImgSize", __builtin_return_address(0)); return 0; }
+long long mwMvfGetDispFrm(void) { zeebo_stub_hit_n("mwMvfGetDispFrm", __builtin_return_address(0)); return 0; }
+long long mwMvfGetFmt(void) { zeebo_stub_hit_n("mwMvfGetFmt", __builtin_return_address(0)); return 0; }
+long long mwMvfGetFreeFrm(void) { zeebo_stub_hit_n("mwMvfGetFreeFrm", __builtin_return_address(0)); return 0; }
+long long mwMvfGetTime(void) { zeebo_stub_hit_n("mwMvfGetTime", __builtin_return_address(0)); return 0; }
+long long mwMvfLock(void) { zeebo_stub_hit_n("mwMvfLock", __builtin_return_address(0)); return 0; }
+long long mwMvfRelDispFrm(void) { zeebo_stub_hit_n("mwMvfRelDispFrm", __builtin_return_address(0)); return 0; }
+long long mwMvfRelFreeFrm(void) { zeebo_stub_hit_n("mwMvfRelFreeFrm", __builtin_return_address(0)); return 0; }
+long long mwMvfSetFmt(void) { zeebo_stub_hit_n("mwMvfSetFmt", __builtin_return_address(0)); return 0; }
+long long mwMvfSetSize(void) { zeebo_stub_hit_n("mwMvfSetSize", __builtin_return_address(0)); return 0; }
+long long mwMvfSetTime(void) { zeebo_stub_hit_n("mwMvfSetTime", __builtin_return_address(0)); return 0; }
+long long mwMvfUngetDispFrm(void) { zeebo_stub_hit_n("mwMvfUngetDispFrm", __builtin_return_address(0)); return 0; }
+long long mwMvfUngetFreeFrm(void) { zeebo_stub_hit_n("mwMvfUngetFreeFrm", __builtin_return_address(0)); return 0; }
+long long mwMvfUnlock(void) { zeebo_stub_hit_n("mwMvfUnlock", __builtin_return_address(0)); return 0; }
+long long mwPlyCalcCompoBufSize(void) { zeebo_stub_hit_n("mwPlyCalcCompoBufSize", __builtin_return_address(0)); return 0; }
+long long mwPlyCalcWorkCompo(void) { zeebo_stub_hit_n("mwPlyCalcWorkCompo", __builtin_return_address(0)); return 0; }
+long long mwPlyCalcWorkCprmSfd(void) { zeebo_stub_hit_n("mwPlyCalcWorkCprmSfd", __builtin_return_address(0)); return 0; }
+long long mwPlyCalcWorkSfd(void) { zeebo_stub_hit_n("mwPlyCalcWorkSfd", __builtin_return_address(0)); return 0; }
+long long mwPlyCalcWorkSofdec(void) { zeebo_stub_hit_n("mwPlyCalcWorkSofdec", __builtin_return_address(0)); return 0; }
+long long mwPlyCreateSofdec(void) { zeebo_stub_hit_n("mwPlyCreateSofdec", __builtin_return_address(0)); return 0; }
+long long mwPlyEntryDecExecCb(void) { zeebo_stub_hit_n("mwPlyEntryDecExecCb", __builtin_return_address(0)); return 0; }
+long long mwPlyEntryDecSkipCb(void) { zeebo_stub_hit_n("mwPlyEntryDecSkipCb", __builtin_return_address(0)); return 0; }
+long long mwPlyEntryErrFunc(void) { zeebo_stub_hit_n("mwPlyEntryErrFunc", __builtin_return_address(0)); return 0; }
+long long mwPlyEntryFxCb(void) { zeebo_stub_hit_n("mwPlyEntryFxCb", __builtin_return_address(0)); return 0; }
+long long mwPlyExecDrawSvr(void) { zeebo_stub_hit_n("mwPlyExecDrawSvr", __builtin_return_address(0)); return 0; }
+long long mwPlyExecServer(void) { zeebo_stub_hit_n("mwPlyExecServer", __builtin_return_address(0)); return 0; }
+long long mwPlyExecTexSvr(void) { zeebo_stub_hit_n("mwPlyExecTexSvr", __builtin_return_address(0)); return 0; }
+long long mwPlyExitSystem(void) { zeebo_stub_hit_n("mwPlyExitSystem", __builtin_return_address(0)); return 0; }
+long long mwPlyFinishNj2(void) { zeebo_stub_hit_n("mwPlyFinishNj2", __builtin_return_address(0)); return 0; }
+long long mwPlyFinishSfdFx(void) { zeebo_stub_hit_n("mwPlyFinishSfdFx", __builtin_return_address(0)); return 0; }
+long long mwPlyFinishSofdec(void) { zeebo_stub_hit_n("mwPlyFinishSofdec", __builtin_return_address(0)); return 0; }
+long long mwPlyGetBright(void) { zeebo_stub_hit_n("mwPlyGetBright", __builtin_return_address(0)); return 0; }
+long long mwPlyGetBrightOfst(void) { zeebo_stub_hit_n("mwPlyGetBrightOfst", __builtin_return_address(0)); return 0; }
+long long mwPlyGetDispZ(void) { zeebo_stub_hit_n("mwPlyGetDispZ", __builtin_return_address(0)); return 0; }
+long long mwPlyGetInputSj(void) { zeebo_stub_hit_n("mwPlyGetInputSj", __builtin_return_address(0)); return 0; }
+long long mwPlyGetMskFrm(void) { zeebo_stub_hit_n("mwPlyGetMskFrm", __builtin_return_address(0)); return 0; }
+long long mwPlyGetMvFrm(void) { zeebo_stub_hit_n("mwPlyGetMvFrm", __builtin_return_address(0)); return 0; }
+long long mwPlyGetNumDecPool(void) { zeebo_stub_hit_n("mwPlyGetNumDecPool", __builtin_return_address(0)); return 0; }
+long long mwPlyGetNumDispWait(void) { zeebo_stub_hit_n("mwPlyGetNumDispWait", __builtin_return_address(0)); return 0; }
+long long mwPlyGetNumDropFrm(void) { zeebo_stub_hit_n("mwPlyGetNumDropFrm", __builtin_return_address(0)); return 0; }
+long long mwPlyGetNumIbufRoom(void) { zeebo_stub_hit_n("mwPlyGetNumIbufRoom", __builtin_return_address(0)); return 0; }
+long long mwPlyGetNumLoadFrm(void) { zeebo_stub_hit_n("mwPlyGetNumLoadFrm", __builtin_return_address(0)); return 0; }
+long long mwPlyGetNumRend(void) { zeebo_stub_hit_n("mwPlyGetNumRend", __builtin_return_address(0)); return 0; }
+long long mwPlyGetNumTotalDec(void) { zeebo_stub_hit_n("mwPlyGetNumTotalDec", __builtin_return_address(0)); return 0; }
+long long mwPlyGetNumTotalSkip(void) { zeebo_stub_hit_n("mwPlyGetNumTotalSkip", __builtin_return_address(0)); return 0; }
+long long mwPlyGetRnvImg(void) { zeebo_stub_hit_n("mwPlyGetRnvImg", __builtin_return_address(0)); return 0; }
+long long mwPlyGetRnvMsk(void) { zeebo_stub_hit_n("mwPlyGetRnvMsk", __builtin_return_address(0)); return 0; }
+long long mwPlyGetVideoSw(void) { zeebo_stub_hit_n("mwPlyGetVideoSw", __builtin_return_address(0)); return 0; }
+long long mwPlyInitSfdFx(void) { zeebo_stub_hit_n("mwPlyInitSfdFx", __builtin_return_address(0)); return 0; }
+long long mwPlyInitSfdNj2(void) { zeebo_stub_hit_n("mwPlyInitSfdNj2", __builtin_return_address(0)); return 0; }
+long long mwPlyInitSofdec(void) { zeebo_stub_hit_n("mwPlyInitSofdec", __builtin_return_address(0)); return 0; }
+long long mwPlyInitSystem(void) { zeebo_stub_hit_n("mwPlyInitSystem", __builtin_return_address(0)); return 0; }
+long long mwPlyLinkStm(void) { zeebo_stub_hit_n("mwPlyLinkStm", __builtin_return_address(0)); return 0; }
+long long mwPlyLock(void) { zeebo_stub_hit_n("mwPlyLock", __builtin_return_address(0)); return 0; }
+long long mwPlyPreInitSofdec(void) { zeebo_stub_hit_n("mwPlyPreInitSofdec", __builtin_return_address(0)); return 0; }
+long long mwPlyResetSfdFx(void) { zeebo_stub_hit_n("mwPlyResetSfdFx", __builtin_return_address(0)); return 0; }
+long long mwPlySetAdjustY16(void) { zeebo_stub_hit_n("mwPlySetAdjustY16", __builtin_return_address(0)); return 0; }
+long long mwPlySetAlphTbl(void) { zeebo_stub_hit_n("mwPlySetAlphTbl", __builtin_return_address(0)); return 0; }
+long long mwPlySetAsync(void) { zeebo_stub_hit_n("mwPlySetAsync", __builtin_return_address(0)); return 0; }
+long long mwPlySetAudioSw(void) { zeebo_stub_hit_n("mwPlySetAudioSw", __builtin_return_address(0)); return 0; }
+long long mwPlySetBright(void) { zeebo_stub_hit_n("mwPlySetBright", __builtin_return_address(0)); return 0; }
+long long mwPlySetBrightOfst(void) { zeebo_stub_hit_n("mwPlySetBrightOfst", __builtin_return_address(0)); return 0; }
+long long mwPlySetCompoMode(void) { zeebo_stub_hit_n("mwPlySetCompoMode", __builtin_return_address(0)); return 0; }
+long long mwPlySetDispMode(void) { zeebo_stub_hit_n("mwPlySetDispMode", __builtin_return_address(0)); return 0; }
+long long mwPlySetDispPos(void) { zeebo_stub_hit_n("mwPlySetDispPos", __builtin_return_address(0)); return 0; }
+long long mwPlySetDispSize(void) { zeebo_stub_hit_n("mwPlySetDispSize", __builtin_return_address(0)); return 0; }
+long long mwPlySetDispZ(void) { zeebo_stub_hit_n("mwPlySetDispZ", __builtin_return_address(0)); return 0; }
+long long mwPlySetFastHalfpel(void) { zeebo_stub_hit_n("mwPlySetFastHalfpel", __builtin_return_address(0)); return 0; }
+long long mwPlySetIpicOnly(void) { zeebo_stub_hit_n("mwPlySetIpicOnly", __builtin_return_address(0)); return 0; }
+long long mwPlySetMat(void) { zeebo_stub_hit_n("mwPlySetMat", __builtin_return_address(0)); return 0; }
+long long mwPlySetNeverSkip(void) { zeebo_stub_hit_n("mwPlySetNeverSkip", __builtin_return_address(0)); return 0; }
+long long mwPlySetVertexBuffer(void) { zeebo_stub_hit_n("mwPlySetVertexBuffer", __builtin_return_address(0)); return 0; }
+long long mwPlySetVideoSw(void) { zeebo_stub_hit_n("mwPlySetVideoSw", __builtin_return_address(0)); return 0; }
+long long mwPlySfdAddWritePtr(void) { zeebo_stub_hit_n("mwPlySfdAddWritePtr", __builtin_return_address(0)); return 0; }
+long long mwPlySfdCalcWorkStmBuf(void) { zeebo_stub_hit_n("mwPlySfdCalcWorkStmBuf", __builtin_return_address(0)); return 0; }
+long long mwPlySfdCreate(void) { zeebo_stub_hit_n("mwPlySfdCreate", __builtin_return_address(0)); return 0; }
+long long mwPlySfdCreateSj(void) { zeebo_stub_hit_n("mwPlySfdCreateSj", __builtin_return_address(0)); return 0; }
+long long mwPlySfdDestroy(void) { zeebo_stub_hit_n("mwPlySfdDestroy", __builtin_return_address(0)); return 0; }
+long long mwPlySfdFinish(void) { zeebo_stub_hit_n("mwPlySfdFinish", __builtin_return_address(0)); return 0; }
+long long mwPlySfdGetWritePtr(void) { zeebo_stub_hit_n("mwPlySfdGetWritePtr", __builtin_return_address(0)); return 0; }
+long long mwPlySfdInit(void) { zeebo_stub_hit_n("mwPlySfdInit", __builtin_return_address(0)); return 0; }
+long long mwPlySfdIsEndDec(void) { zeebo_stub_hit_n("mwPlySfdIsEndDec", __builtin_return_address(0)); return 0; }
+long long mwPlySfdSetCond(void) { zeebo_stub_hit_n("mwPlySfdSetCond", __builtin_return_address(0)); return 0; }
+long long mwPlySfdSjCopyToSfd(void) { zeebo_stub_hit_n("mwPlySfdSjCopyToSfd", __builtin_return_address(0)); return 0; }
+long long mwPlySfdStandby(void) { zeebo_stub_hit_n("mwPlySfdStandby", __builtin_return_address(0)); return 0; }
+long long mwPlySfdStart(void) { zeebo_stub_hit_n("mwPlySfdStart", __builtin_return_address(0)); return 0; }
+long long mwPlySfdStop(void) { zeebo_stub_hit_n("mwPlySfdStop", __builtin_return_address(0)); return 0; }
+long long mwPlyStartFrame(void) { zeebo_stub_hit_n("mwPlyStartFrame", __builtin_return_address(0)); return 0; }
+long long mwPlyUnlock(void) { zeebo_stub_hit_n("mwPlyUnlock", __builtin_return_address(0)); return 0; }
+long long mwReturnToMain(void) { zeebo_stub_hit_n("mwReturnToMain", __builtin_return_address(0)); return 0; }
+long long mwReturnToMainFromIntr(void) { zeebo_stub_hit_n("mwReturnToMainFromIntr", __builtin_return_address(0)); return 0; }
+long long mwRnaAdjustBuf(void) { zeebo_stub_hit_n("mwRnaAdjustBuf", __builtin_return_address(0)); return 0; }
+long long mwRnaClearOvrflwFlg(void) { zeebo_stub_hit_n("mwRnaClearOvrflwFlg", __builtin_return_address(0)); return 0; }
+long long mwRnaContinue(void) { zeebo_stub_hit_n("mwRnaContinue", __builtin_return_address(0)); return 0; }
+long long mwRnaCreate(void) { zeebo_stub_hit_n("mwRnaCreate", __builtin_return_address(0)); return 0; }
+long long mwRnaDestroy(void) { zeebo_stub_hit_n("mwRnaDestroy", __builtin_return_address(0)); return 0; }
+long long mwRnaDiscardData(void) { zeebo_stub_hit_n("mwRnaDiscardData", __builtin_return_address(0)); return 0; }
+long long mwRnaEntryErrFunc(void) { zeebo_stub_hit_n("mwRnaEntryErrFunc", __builtin_return_address(0)); return 0; }
+long long mwRnaErrCallFunc(void) { zeebo_stub_hit_n("mwRnaErrCallFunc", __builtin_return_address(0)); return 0; }
+long long mwRnaErrEntryFunc(void) { zeebo_stub_hit_n("mwRnaErrEntryFunc", __builtin_return_address(0)); return 0; }
+long long mwRnaExecServer(void) { zeebo_stub_hit_n("mwRnaExecServer", __builtin_return_address(0)); return 0; }
+long long mwRnaFinish(void) { zeebo_stub_hit_n("mwRnaFinish", __builtin_return_address(0)); return 0; }
+long long mwRnaFinishCs(void) { zeebo_stub_hit_n("mwRnaFinishCs", __builtin_return_address(0)); return 0; }
+long long mwRnaFlush(void) { zeebo_stub_hit_n("mwRnaFlush", __builtin_return_address(0)); return 0; }
+long long mwRnaGetAutoSw(void) { zeebo_stub_hit_n("mwRnaGetAutoSw", __builtin_return_address(0)); return 0; }
+long long mwRnaGetBitPerSmpl(void) { zeebo_stub_hit_n("mwRnaGetBitPerSmpl", __builtin_return_address(0)); return 0; }
+long long mwRnaGetDrctLvl(void) { zeebo_stub_hit_n("mwRnaGetDrctLvl", __builtin_return_address(0)); return 0; }
+long long mwRnaGetFilter(void) { zeebo_stub_hit_n("mwRnaGetFilter", __builtin_return_address(0)); return 0; }
+long long mwRnaGetFx(void) { zeebo_stub_hit_n("mwRnaGetFx", __builtin_return_address(0)); return 0; }
+long long mwRnaGetNumData(void) { zeebo_stub_hit_n("mwRnaGetNumData", __builtin_return_address(0)); return 0; }
+long long mwRnaGetNumRoom(void) { zeebo_stub_hit_n("mwRnaGetNumRoom", __builtin_return_address(0)); return 0; }
+long long mwRnaGetOutPan(void) { zeebo_stub_hit_n("mwRnaGetOutPan", __builtin_return_address(0)); return 0; }
+long long mwRnaGetOutVol(void) { zeebo_stub_hit_n("mwRnaGetOutVol", __builtin_return_address(0)); return 0; }
+long long mwRnaGetPitch(void) { zeebo_stub_hit_n("mwRnaGetPitch", __builtin_return_address(0)); return 0; }
+long long mwRnaGetPlaySw(void) { zeebo_stub_hit_n("mwRnaGetPlaySw", __builtin_return_address(0)); return 0; }
+long long mwRnaGetSfreq(void) { zeebo_stub_hit_n("mwRnaGetSfreq", __builtin_return_address(0)); return 0; }
+long long mwRnaGetStat(void) { zeebo_stub_hit_n("mwRnaGetStat", __builtin_return_address(0)); return 0; }
+long long mwRnaGetTime(void) { zeebo_stub_hit_n("mwRnaGetTime", __builtin_return_address(0)); return 0; }
+long long mwRnaGetTransSw(void) { zeebo_stub_hit_n("mwRnaGetTransSw", __builtin_return_address(0)); return 0; }
+long long mwRnaInit(void) { zeebo_stub_hit_n("mwRnaInit", __builtin_return_address(0)); return 0; }
+long long mwRnaInitCs(void) { zeebo_stub_hit_n("mwRnaInitCs", __builtin_return_address(0)); return 0; }
+long long mwRnaIsOvrflw(void) { zeebo_stub_hit_n("mwRnaIsOvrflw", __builtin_return_address(0)); return 0; }
+long long mwRnaIsPause(void) { zeebo_stub_hit_n("mwRnaIsPause", __builtin_return_address(0)); return 0; }
+long long mwRnaLockCs(void) { zeebo_stub_hit_n("mwRnaLockCs", __builtin_return_address(0)); return 0; }
+long long mwRnaPause(void) { zeebo_stub_hit_n("mwRnaPause", __builtin_return_address(0)); return 0; }
+long long mwRnaSetBitPerSmpl(void) { zeebo_stub_hit_n("mwRnaSetBitPerSmpl", __builtin_return_address(0)); return 0; }
+long long mwRnaSetDrctLvl(void) { zeebo_stub_hit_n("mwRnaSetDrctLvl", __builtin_return_address(0)); return 0; }
+long long mwRnaSetFilter(void) { zeebo_stub_hit_n("mwRnaSetFilter", __builtin_return_address(0)); return 0; }
+long long mwRnaSetFx(void) { zeebo_stub_hit_n("mwRnaSetFx", __builtin_return_address(0)); return 0; }
+long long mwRnaSetNumChan(void) { zeebo_stub_hit_n("mwRnaSetNumChan", __builtin_return_address(0)); return 0; }
+long long mwRnaSetOutPan(void) { zeebo_stub_hit_n("mwRnaSetOutPan", __builtin_return_address(0)); return 0; }
+long long mwRnaSetOutVol(void) { zeebo_stub_hit_n("mwRnaSetOutVol", __builtin_return_address(0)); return 0; }
+long long mwRnaSetPitch(void) { zeebo_stub_hit_n("mwRnaSetPitch", __builtin_return_address(0)); return 0; }
+long long mwRnaSetPlaySw(void) { zeebo_stub_hit_n("mwRnaSetPlaySw", __builtin_return_address(0)); return 0; }
+long long mwRnaSetSfreq(void) { zeebo_stub_hit_n("mwRnaSetSfreq", __builtin_return_address(0)); return 0; }
+long long mwRnaSetStartSmpl(void) { zeebo_stub_hit_n("mwRnaSetStartSmpl", __builtin_return_address(0)); return 0; }
+long long mwRnaSetStmHdInfo(void) { zeebo_stub_hit_n("mwRnaSetStmHdInfo", __builtin_return_address(0)); return 0; }
+long long mwRnaSetTransSw(void) { zeebo_stub_hit_n("mwRnaSetTransSw", __builtin_return_address(0)); return 0; }
+long long mwRnaSetupSnd(void) { zeebo_stub_hit_n("mwRnaSetupSnd", __builtin_return_address(0)); return 0; }
+long long mwRnaStart(void) { zeebo_stub_hit_n("mwRnaStart", __builtin_return_address(0)); return 0; }
+long long mwRnaStop(void) { zeebo_stub_hit_n("mwRnaStop", __builtin_return_address(0)); return 0; }
+long long mwRnaUnlockCs(void) { zeebo_stub_hit_n("mwRnaUnlockCs", __builtin_return_address(0)); return 0; }
+long long mwRnv2AllocTex(void) { zeebo_stub_hit_n("mwRnv2AllocTex", __builtin_return_address(0)); return 0; }
+long long mwRnv2CalcMvfWork(void) { zeebo_stub_hit_n("mwRnv2CalcMvfWork", __builtin_return_address(0)); return 0; }
+long long mwRnv2CalcSrfBufSize(void) { zeebo_stub_hit_n("mwRnv2CalcSrfBufSize", __builtin_return_address(0)); return 0; }
+long long mwRnv2CalcWork(void) { zeebo_stub_hit_n("mwRnv2CalcWork", __builtin_return_address(0)); return 0; }
+long long mwRnv2ChangeTex(void) { zeebo_stub_hit_n("mwRnv2ChangeTex", __builtin_return_address(0)); return 0; }
+long long mwRnv2Create(void) { zeebo_stub_hit_n("mwRnv2Create", __builtin_return_address(0)); return 0; }
+long long mwRnv2Destroy(void) { zeebo_stub_hit_n("mwRnv2Destroy", __builtin_return_address(0)); return 0; }
+long long mwRnv2DispTex(void) { zeebo_stub_hit_n("mwRnv2DispTex", __builtin_return_address(0)); return 0; }
+long long mwRnv2Draw(void) { zeebo_stub_hit_n("mwRnv2Draw", __builtin_return_address(0)); return 0; }
+long long mwRnv2EntryDispCallbackFn(void) { zeebo_stub_hit_n("mwRnv2EntryDispCallbackFn", __builtin_return_address(0)); return 0; }
+long long mwRnv2EntryDrawCallbackFn(void) { zeebo_stub_hit_n("mwRnv2EntryDrawCallbackFn", __builtin_return_address(0)); return 0; }
+long long mwRnv2ExecServer(void) { zeebo_stub_hit_n("mwRnv2ExecServer", __builtin_return_address(0)); return 0; }
+long long mwRnv2Finish(void) { zeebo_stub_hit_n("mwRnv2Finish", __builtin_return_address(0)); return 0; }
+long long mwRnv2FreeTex(void) { zeebo_stub_hit_n("mwRnv2FreeTex", __builtin_return_address(0)); return 0; }
+long long mwRnv2GetCurSrf(void) { zeebo_stub_hit_n("mwRnv2GetCurSrf", __builtin_return_address(0)); return 0; }
+long long mwRnv2GetDispSw(void) { zeebo_stub_hit_n("mwRnv2GetDispSw", __builtin_return_address(0)); return 0; }
+long long mwRnv2GetImgPos(void) { zeebo_stub_hit_n("mwRnv2GetImgPos", __builtin_return_address(0)); return 0; }
+long long mwRnv2GetImgSize(void) { zeebo_stub_hit_n("mwRnv2GetImgSize", __builtin_return_address(0)); return 0; }
+long long mwRnv2GetNumRoomTex(void) { zeebo_stub_hit_n("mwRnv2GetNumRoomTex", __builtin_return_address(0)); return 0; }
+long long mwRnv2GetNumTxfrm(void) { zeebo_stub_hit_n("mwRnv2GetNumTxfrm", __builtin_return_address(0)); return 0; }
+long long mwRnv2GetSrf(void) { zeebo_stub_hit_n("mwRnv2GetSrf", __builtin_return_address(0)); return 0; }
+long long mwRnv2GetSrfBright(void) { zeebo_stub_hit_n("mwRnv2GetSrfBright", __builtin_return_address(0)); return 0; }
+long long mwRnv2GetSrfBrightOfst(void) { zeebo_stub_hit_n("mwRnv2GetSrfBrightOfst", __builtin_return_address(0)); return 0; }
+long long mwRnv2GetSrfCtrl(void) { zeebo_stub_hit_n("mwRnv2GetSrfCtrl", __builtin_return_address(0)); return 0; }
+long long mwRnv2GetSrfPos(void) { zeebo_stub_hit_n("mwRnv2GetSrfPos", __builtin_return_address(0)); return 0; }
+long long mwRnv2GetStat(void) { zeebo_stub_hit_n("mwRnv2GetStat", __builtin_return_address(0)); return 0; }
+long long mwRnv2GetWndBright(void) { zeebo_stub_hit_n("mwRnv2GetWndBright", __builtin_return_address(0)); return 0; }
+long long mwRnv2GetWndBrightOfst(void) { zeebo_stub_hit_n("mwRnv2GetWndBrightOfst", __builtin_return_address(0)); return 0; }
+long long mwRnv2Init(void) { zeebo_stub_hit_n("mwRnv2Init", __builtin_return_address(0)); return 0; }
+long long mwRnv2InitDisp(void) { zeebo_stub_hit_n("mwRnv2InitDisp", __builtin_return_address(0)); return 0; }
+long long mwRnv2InitVertexContextOpaq(void) { zeebo_stub_hit_n("mwRnv2InitVertexContextOpaq", __builtin_return_address(0)); return 0; }
+long long mwRnv2Load(void) { zeebo_stub_hit_n("mwRnv2Load", __builtin_return_address(0)); return 0; }
+long long mwRnv2LoadPltARGB8888(void) { zeebo_stub_hit_n("mwRnv2LoadPltARGB8888", __builtin_return_address(0)); return 0; }
+long long mwRnv2LoadTex(void) { zeebo_stub_hit_n("mwRnv2LoadTex", __builtin_return_address(0)); return 0; }
+long long mwRnv2LoadTexYuv420(void) { zeebo_stub_hit_n("mwRnv2LoadTexYuv420", __builtin_return_address(0)); return 0; }
+long long mwRnv2LoadTexYuv422(void) { zeebo_stub_hit_n("mwRnv2LoadTexYuv422", __builtin_return_address(0)); return 0; }
+long long mwRnv2LockCs(void) { zeebo_stub_hit_n("mwRnv2LockCs", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetCompoMode(void) { zeebo_stub_hit_n("mwRnv2SetCompoMode", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetDispSw(void) { zeebo_stub_hit_n("mwRnv2SetDispSw", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetImgPos(void) { zeebo_stub_hit_n("mwRnv2SetImgPos", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetImgSize(void) { zeebo_stub_hit_n("mwRnv2SetImgSize", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetLatency(void) { zeebo_stub_hit_n("mwRnv2SetLatency", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetSrfBright(void) { zeebo_stub_hit_n("mwRnv2SetSrfBright", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetSrfBrightOfst(void) { zeebo_stub_hit_n("mwRnv2SetSrfBrightOfst", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetSrfCtrl(void) { zeebo_stub_hit_n("mwRnv2SetSrfCtrl", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetSrfPntBuf(void) { zeebo_stub_hit_n("mwRnv2SetSrfPntBuf", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetSrfPos(void) { zeebo_stub_hit_n("mwRnv2SetSrfPos", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetVctxBlendingMode(void) { zeebo_stub_hit_n("mwRnv2SetVctxBlendingMode", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetVctxFilterMode(void) { zeebo_stub_hit_n("mwRnv2SetVctxFilterMode", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetVertexBuffer(void) { zeebo_stub_hit_n("mwRnv2SetVertexBuffer", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetVertexContextPlt8(void) { zeebo_stub_hit_n("mwRnv2SetVertexContextPlt8", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetVtex(void) { zeebo_stub_hit_n("mwRnv2SetVtex", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetWndBright(void) { zeebo_stub_hit_n("mwRnv2SetWndBright", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetWndBrightOfst(void) { zeebo_stub_hit_n("mwRnv2SetWndBrightOfst", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetWndDefConf(void) { zeebo_stub_hit_n("mwRnv2SetWndDefConf", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetWndExpand(void) { zeebo_stub_hit_n("mwRnv2SetWndExpand", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetWndImgPos(void) { zeebo_stub_hit_n("mwRnv2SetWndImgPos", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetWndImgSize(void) { zeebo_stub_hit_n("mwRnv2SetWndImgSize", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetWndPos(void) { zeebo_stub_hit_n("mwRnv2SetWndPos", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetWndSize(void) { zeebo_stub_hit_n("mwRnv2SetWndSize", __builtin_return_address(0)); return 0; }
+long long mwRnv2SetWndZ(void) { zeebo_stub_hit_n("mwRnv2SetWndZ", __builtin_return_address(0)); return 0; }
+long long mwRnv2SrfToVtex(void) { zeebo_stub_hit_n("mwRnv2SrfToVtex", __builtin_return_address(0)); return 0; }
+long long mwRnv2SrfToVtexAll(void) { zeebo_stub_hit_n("mwRnv2SrfToVtexAll", __builtin_return_address(0)); return 0; }
+long long mwRnv2Start(void) { zeebo_stub_hit_n("mwRnv2Start", __builtin_return_address(0)); return 0; }
+long long mwRnv2Stop(void) { zeebo_stub_hit_n("mwRnv2Stop", __builtin_return_address(0)); return 0; }
+long long mwRnv2Transfer(void) { zeebo_stub_hit_n("mwRnv2Transfer", __builtin_return_address(0)); return 0; }
+long long mwRnv2UnlockCs(void) { zeebo_stub_hit_n("mwRnv2UnlockCs", __builtin_return_address(0)); return 0; }
+long long mwRnv2WndToSrf(void) { zeebo_stub_hit_n("mwRnv2WndToSrf", __builtin_return_address(0)); return 0; }
+long long mwSbAdjstBufDscrd(void) { zeebo_stub_hit_n("mwSbAdjstBufDscrd", __builtin_return_address(0)); return 0; }
+long long mwSbAdjstBufPause(void) { zeebo_stub_hit_n("mwSbAdjstBufPause", __builtin_return_address(0)); return 0; }
+long long mwSbClosePort(void) { zeebo_stub_hit_n("mwSbClosePort", __builtin_return_address(0)); return 0; }
+long long mwSbFinish(void) { zeebo_stub_hit_n("mwSbFinish", __builtin_return_address(0)); return 0; }
+long long mwSbGetBitPerSmpl(void) { zeebo_stub_hit_n("mwSbGetBitPerSmpl", __builtin_return_address(0)); return 0; }
+long long mwSbGetBufSize(void) { zeebo_stub_hit_n("mwSbGetBufSize", __builtin_return_address(0)); return 0; }
+long long mwSbGetExPrm(void) { zeebo_stub_hit_n("mwSbGetExPrm", __builtin_return_address(0)); return 0; }
+long long mwSbGetPan(void) { zeebo_stub_hit_n("mwSbGetPan", __builtin_return_address(0)); return 0; }
+long long mwSbGetPlayPos(void) { zeebo_stub_hit_n("mwSbGetPlayPos", __builtin_return_address(0)); return 0; }
+long long mwSbGetSfreq(void) { zeebo_stub_hit_n("mwSbGetSfreq", __builtin_return_address(0)); return 0; }
+long long mwSbGetTrnsStat(void) { zeebo_stub_hit_n("mwSbGetTrnsStat", __builtin_return_address(0)); return 0; }
+long long mwSbGetVol(void) { zeebo_stub_hit_n("mwSbGetVol", __builtin_return_address(0)); return 0; }
+long long mwSbInit(void) { zeebo_stub_hit_n("mwSbInit", __builtin_return_address(0)); return 0; }
+long long mwSbOpenPort(void) { zeebo_stub_hit_n("mwSbOpenPort", __builtin_return_address(0)); return 0; }
+long long mwSbPlay(void) { zeebo_stub_hit_n("mwSbPlay", __builtin_return_address(0)); return 0; }
+long long mwSbSetBitPerSmpl(void) { zeebo_stub_hit_n("mwSbSetBitPerSmpl", __builtin_return_address(0)); return 0; }
+long long mwSbSetExPrm(void) { zeebo_stub_hit_n("mwSbSetExPrm", __builtin_return_address(0)); return 0; }
+long long mwSbSetNumChan(void) { zeebo_stub_hit_n("mwSbSetNumChan", __builtin_return_address(0)); return 0; }
+long long mwSbSetPan(void) { zeebo_stub_hit_n("mwSbSetPan", __builtin_return_address(0)); return 0; }
+long long mwSbSetSfreq(void) { zeebo_stub_hit_n("mwSbSetSfreq", __builtin_return_address(0)); return 0; }
+long long mwSbSetVol(void) { zeebo_stub_hit_n("mwSbSetVol", __builtin_return_address(0)); return 0; }
+long long mwSbStop(void) { zeebo_stub_hit_n("mwSbStop", __builtin_return_address(0)); return 0; }
+long long mwSbStopTrns(void) { zeebo_stub_hit_n("mwSbStopTrns", __builtin_return_address(0)); return 0; }
+long long mwSbTrns(void) { zeebo_stub_hit_n("mwSbTrns", __builtin_return_address(0)); return 0; }
+long long mwSfdDestroy(void) { zeebo_stub_hit_n("mwSfdDestroy", __builtin_return_address(0)); return 0; }
+long long mwSfdExecDecServer(void) { zeebo_stub_hit_n("mwSfdExecDecServer", __builtin_return_address(0)); return 0; }
+long long mwSfdExecServer(void) { zeebo_stub_hit_n("mwSfdExecServer", __builtin_return_address(0)); return 0; }
+long long mwSfdSetErrCode(void) { zeebo_stub_hit_n("mwSfdSetErrCode", __builtin_return_address(0)); return 0; }
+long long mwSfdStartFrame(void) { zeebo_stub_hit_n("mwSfdStartFrame", __builtin_return_address(0)); return 0; }
+long long mwSfdVsync(void) { zeebo_stub_hit_n("mwSfdVsync", __builtin_return_address(0)); return 0; }
+long long mwSndBufCreate(void) { zeebo_stub_hit_n("mwSndBufCreate", __builtin_return_address(0)); return 0; }
+long long mwSndBufDestroy(void) { zeebo_stub_hit_n("mwSndBufDestroy", __builtin_return_address(0)); return 0; }
+long long mwSndBufGetNo(void) { zeebo_stub_hit_n("mwSndBufGetNo", __builtin_return_address(0)); return 0; }
+long long mwSndBufInit(void) { zeebo_stub_hit_n("mwSndBufInit", __builtin_return_address(0)); return 0; }
+long long mwSndBufSetNo(void) { zeebo_stub_hit_n("mwSndBufSetNo", __builtin_return_address(0)); return 0; }
+long long mwSndGetLibHn(void) { zeebo_stub_hit_n("mwSndGetLibHn", __builtin_return_address(0)); return 0; }
+long long mwStartFrame(void) { zeebo_stub_hit_n("mwStartFrame", __builtin_return_address(0)); return 0; }
+long long mwYuvConvMblkToTwdl256(void) { zeebo_stub_hit_n("mwYuvConvMblkToTwdl256", __builtin_return_address(0)); return 0; }
+long long mwYuvConvMblkToTwdlRctngl(void) { zeebo_stub_hit_n("mwYuvConvMblkToTwdlRctngl", __builtin_return_address(0)); return 0; }
+long long mwYuvConvMblkToTwdlRctngl2(void) { zeebo_stub_hit_n("mwYuvConvMblkToTwdlRctngl2", __builtin_return_address(0)); return 0; }
+long long mwYuvGetPltTbl(void) { zeebo_stub_hit_n("mwYuvGetPltTbl", __builtin_return_address(0)); return 0; }
+long long mwYuvSetPltTbl(void) { zeebo_stub_hit_n("mwYuvSetPltTbl", __builtin_return_address(0)); return 0; }
+long long mwlMngLockCs(void) { zeebo_stub_hit_n("mwlMngLockCs", __builtin_return_address(0)); return 0; }
+long long mwlMngUnlockCs(void) { zeebo_stub_hit_n("mwlMngUnlockCs", __builtin_return_address(0)); return 0; }
+long long mwlRnv2ExecOne(void) { zeebo_stub_hit_n("mwlRnv2ExecOne", __builtin_return_address(0)); return 0; }
+long long mwlSbAlign256(void) { zeebo_stub_hit_n("mwlSbAlign256", __builtin_return_address(0)); return 0; }
+long long mwlSbAlloc(void) { zeebo_stub_hit_n("mwlSbAlloc", __builtin_return_address(0)); return 0; }
+long long mwlSbCalcNumTrans(void) { zeebo_stub_hit_n("mwlSbCalcNumTrans", __builtin_return_address(0)); return 0; }
+long long mwlSbCopySndToWrk(void) { zeebo_stub_hit_n("mwlSbCopySndToWrk", __builtin_return_address(0)); return 0; }
+long long mwlSbFlushCmd(void) { zeebo_stub_hit_n("mwlSbFlushCmd", __builtin_return_address(0)); return 0; }
+long long mwlSbGetDrctLvl(void) { zeebo_stub_hit_n("mwlSbGetDrctLvl", __builtin_return_address(0)); return 0; }
+long long mwlSbGetFx(void) { zeebo_stub_hit_n("mwlSbGetFx", __builtin_return_address(0)); return 0; }
+long long mwlSbGetPitch(void) { zeebo_stub_hit_n("mwlSbGetPitch", __builtin_return_address(0)); return 0; }
+long long mwlSbReplaceDat(void) { zeebo_stub_hit_n("mwlSbReplaceDat", __builtin_return_address(0)); return 0; }
+long long mwlSbSetDrctLvl(void) { zeebo_stub_hit_n("mwlSbSetDrctLvl", __builtin_return_address(0)); return 0; }
+long long mwlSbSetFx(void) { zeebo_stub_hit_n("mwlSbSetFx", __builtin_return_address(0)); return 0; }
+long long mwlSbSetPitch(void) { zeebo_stub_hit_n("mwlSbSetPitch", __builtin_return_address(0)); return 0; }
+long long mwlSbTrnsDat(void) { zeebo_stub_hit_n("mwlSbTrnsDat", __builtin_return_address(0)); return 0; }
+long long mwlSbTrnsEx(void) { zeebo_stub_hit_n("mwlSbTrnsEx", __builtin_return_address(0)); return 0; }
+long long mwl_sfd_dmy(void) { zeebo_stub_hit_n("mwl_sfd_dmy", __builtin_return_address(0)); return 0; }
+long long mwl_sfd_wait_vsync(void) { zeebo_stub_hit_n("mwl_sfd_wait_vsync", __builtin_return_address(0)); return 0; }
+long long mwlrnv2_calc_texsize(void) { zeebo_stub_hit_n("mwlrnv2_calc_texsize", __builtin_return_address(0)); return 0; }
+long long pdExecPeripheralServerUser(void) { zeebo_stub_hit_n("pdExecPeripheralServerUser", __builtin_return_address(0)); return 0; }
+long long pdExitPeripheral(void) { zeebo_stub_hit_n("pdExitPeripheral", __builtin_return_address(0)); return 0; }
+long long pdGetMode(void) { zeebo_stub_hit_n("pdGetMode", __builtin_return_address(0)); return 0; }
+long long pdGetOptimize(void) { zeebo_stub_hit_n("pdGetOptimize", __builtin_return_address(0)); return 0; }
+long long pdGetPeripheralInfo(void) { zeebo_stub_hit_n("pdGetPeripheralInfo", __builtin_return_address(0)); return 0; }
+long long pdGunCheck(void) { zeebo_stub_hit_n("pdGunCheck", __builtin_return_address(0)); return 0; }
+long long pdGunEnter(void) { zeebo_stub_hit_n("pdGunEnter", __builtin_return_address(0)); return 0; }
+long long pdGunGetFlashColor(void) { zeebo_stub_hit_n("pdGunGetFlashColor", __builtin_return_address(0)); return 0; }
+long long pdGunGetLatchedPort(void) { zeebo_stub_hit_n("pdGunGetLatchedPort", __builtin_return_address(0)); return 0; }
+long long pdGunGetPosition(void) { zeebo_stub_hit_n("pdGunGetPosition", __builtin_return_address(0)); return 0; }
+long long pdGunLeave(void) { zeebo_stub_hit_n("pdGunLeave", __builtin_return_address(0)); return 0; }
+long long pdGunSetCallback(void) { zeebo_stub_hit_n("pdGunSetCallback", __builtin_return_address(0)); return 0; }
+long long pdGunSetFlashColor(void) { zeebo_stub_hit_n("pdGunSetFlashColor", __builtin_return_address(0)); return 0; }
+long long pdGunSetTrigger(void) { zeebo_stub_hit_n("pdGunSetTrigger", __builtin_return_address(0)); return 0; }
+long long pdInitPeripheralEx(void) { zeebo_stub_hit_n("pdInitPeripheralEx", __builtin_return_address(0)); return 0; }
+long long pdSetMode(void) { zeebo_stub_hit_n("pdSetMode", __builtin_return_address(0)); return 0; }
+long long pdSetOptimize(void) { zeebo_stub_hit_n("pdSetOptimize", __builtin_return_address(0)); return 0; }
+long long pdSetThreshold(void) { zeebo_stub_hit_n("pdSetThreshold", __builtin_return_address(0)); return 0; }
+long long pflt_calc_coef(void) { zeebo_stub_hit_n("pflt_calc_coef", __builtin_return_address(0)); return 0; }
+long long pflt_calc_gain(void) { zeebo_stub_hit_n("pflt_calc_gain", __builtin_return_address(0)); return 0; }
+long long pflt_create(void) { zeebo_stub_hit_n("pflt_create", __builtin_return_address(0)); return 0; }
+long long pflt_destroy(void) { zeebo_stub_hit_n("pflt_destroy", __builtin_return_address(0)); return 0; }
+long long pflt_get_rsig(void) { zeebo_stub_hit_n("pflt_get_rsig", __builtin_return_address(0)); return 0; }
+long long pflt_get_rsig_q(void) { zeebo_stub_hit_n("pflt_get_rsig_q", __builtin_return_address(0)); return 0; }
+long long pflt_put_sig(void) { zeebo_stub_hit_n("pflt_put_sig", __builtin_return_address(0)); return 0; }
+long long pflt_set_coef(void) { zeebo_stub_hit_n("pflt_set_coef", __builtin_return_address(0)); return 0; }
+long long pflt_set_delay(void) { zeebo_stub_hit_n("pflt_set_delay", __builtin_return_address(0)); return 0; }
+long long pflt_set_rsig_q(void) { zeebo_stub_hit_n("pflt_set_rsig_q", __builtin_return_address(0)); return 0; }
 long long sdArm7ResetKeep(void) { zsd_hit("sdArm7ResetKeep", __builtin_return_address(0)); return 0; }
 long long sdArm7ResetRel(void) { zsd_hit("sdArm7ResetRel", __builtin_return_address(0)); return 0; }
 long long sdDrvCheckExecute(void) { zsd_hit("sdDrvCheckExecute", __builtin_return_address(0)); return 0; }
@@ -2212,181 +2213,181 @@ long long sdSysSetSlotMax(void) { zsd_hit("sdSysSetSlotMax", __builtin_return_ad
 long long sdSysVsyncServer(void) { zsd_hit("sdSysVsyncServer", __builtin_return_address(0)); return 0; }
 long long sdSysWrkInit(void) { zsd_hit("sdSysWrkInit", __builtin_return_address(0)); return 0; }
 long long sdUtilCalculationFade(void) { zsd_hit("sdUtilCalculationFade", __builtin_return_address(0)); return 0; }
-long long sfply_ResetHn(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syChainClx1Handler(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syChainInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syChainMasterHandler(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syChainMasterHandlerPVR_H(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syChainMasterHandlerPVR_V(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syExtChkConnect(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syExtChkExit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syExtChkInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syExtChkModemCountry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syExtChkModemSpeed(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syG2DmaEndIntrruptHandler(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syG2DmaSetProtect(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syG2SysInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syHwCacheFinish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syHwFinish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syHwInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syHwInit2(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syIntAdrChk_finish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syIntAdrChk_getchar(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syIntAdrChk_init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syIntAdrChk_printh(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syIntAdrChk_prints(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syIntAdrChk_putchar(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syIntChkDump(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syMmuAddEntry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syMmuCacheCtrl(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syMmuDeleteEntry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syMmuInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcAicaGetCount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcAicaSetDateHi(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcAicaSetDateLo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcAicaSetWriteFlag(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcCompareDate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcCountToDate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcDateToCount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcDbgSetLogAddr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcDbgWriteLog(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcExecServer(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcFinish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcGetAndCheckCount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcGetCountForce(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcGetDate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcGetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcMakeAgeOfMoon(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcMakeDayOfWeek(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcSetDate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syRtcSetServerMode(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long sySqEnd(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long sySqFinish(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long sySqInit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long sySqStart(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syTmrGenCancelInt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syTmrGenCountToMicro(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syTmrGenDiffCount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syTmrGenGetCount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syTmrGenMicroToCount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syTmrGenSetClock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syTmrGenSetCount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syTmrGenSetInt(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syTmrGenStart(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syTmrGenStop(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syTmrInt1Cancel(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syTmrInt1Set(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long syTmrInt1SetEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfb_create(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfb_end(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfb_exec(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfb_exit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfb_init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfb_sleep(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_bank_change_retry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_bank_info_retry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_bank_lock_retry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_dispatch(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_execcallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_exit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_fiber0(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_fiber1(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_fiber2(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_fiber3(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_fiber4(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_fiber5(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_fiber6(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_fiber7(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_getstate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_progress(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_setcallbackparam(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_setcompletecallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_setfname(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_setfunc(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_setparam(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_setprogresscallback(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_settime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_setvolume(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_c_synch(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_changebank(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_connect(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_diskfree(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_dpf(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_exit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fclose(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fcreate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fdelete(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fdelete_ex(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fgetinfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fgetsize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fgettime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_findfirst(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_findfirst_ex(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_findnext(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_findnext_ex(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fisexist(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fopen(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_format(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_foverwrite1(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fread(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fread1(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_frename(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fseek(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fsetattr(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fsetparam(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fsettime(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fwrite(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_fwrite1(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_getbankinfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_getinfo(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_getvolume(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_init_work_new(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_init_work_normal(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_isformat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_ismount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_isready(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_load_file(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_load_file_ex(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_lockbank(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_mediainfo_retry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_memcmp(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_mount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_mount2(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_read_disk_image(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_read_retry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_resetwork(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_rewrite_exec_file(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_rewrite_file(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_save_exec_file(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_save_exec_file_verify(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_save_file(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_save_file_verify(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_scanfile(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_setdevicetype(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_setretry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_setvolume(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_setwork(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_stat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_sysdiskfree(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_unmount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_write_disk_image(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_write_retry(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_xcreate(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_xdefrag(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_xfind(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsfs_xwrite1(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsio_bank_change(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsio_bank_info(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsio_bank_lock(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsio_block_read(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsio_block_write(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsio_exit(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsio_get_media_info(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsio_init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsio_ismount(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsio_isready(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long vmsio_kd_bank_command(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
+long long sfply_ResetHn(void) { zeebo_stub_hit_n("sfply_ResetHn", __builtin_return_address(0)); return 0; }
+long long syChainClx1Handler(void) { zeebo_stub_hit_n("syChainClx1Handler", __builtin_return_address(0)); return 0; }
+long long syChainInit(void) { zeebo_stub_hit_n("syChainInit", __builtin_return_address(0)); return 0; }
+long long syChainMasterHandler(void) { zeebo_stub_hit_n("syChainMasterHandler", __builtin_return_address(0)); return 0; }
+long long syChainMasterHandlerPVR_H(void) { zeebo_stub_hit_n("syChainMasterHandlerPVR_H", __builtin_return_address(0)); return 0; }
+long long syChainMasterHandlerPVR_V(void) { zeebo_stub_hit_n("syChainMasterHandlerPVR_V", __builtin_return_address(0)); return 0; }
+long long syExtChkConnect(void) { zeebo_stub_hit_n("syExtChkConnect", __builtin_return_address(0)); return 0; }
+long long syExtChkExit(void) { zeebo_stub_hit_n("syExtChkExit", __builtin_return_address(0)); return 0; }
+long long syExtChkInit(void) { zeebo_stub_hit_n("syExtChkInit", __builtin_return_address(0)); return 0; }
+long long syExtChkModemCountry(void) { zeebo_stub_hit_n("syExtChkModemCountry", __builtin_return_address(0)); return 0; }
+long long syExtChkModemSpeed(void) { zeebo_stub_hit_n("syExtChkModemSpeed", __builtin_return_address(0)); return 0; }
+long long syG2DmaEndIntrruptHandler(void) { zeebo_stub_hit_n("syG2DmaEndIntrruptHandler", __builtin_return_address(0)); return 0; }
+long long syG2DmaSetProtect(void) { zeebo_stub_hit_n("syG2DmaSetProtect", __builtin_return_address(0)); return 0; }
+long long syG2SysInit(void) { zeebo_stub_hit_n("syG2SysInit", __builtin_return_address(0)); return 0; }
+long long syHwCacheFinish(void) { zeebo_stub_hit_n("syHwCacheFinish", __builtin_return_address(0)); return 0; }
+long long syHwFinish(void) { zeebo_stub_hit_n("syHwFinish", __builtin_return_address(0)); return 0; }
+long long syHwInit(void) { zeebo_stub_hit_n("syHwInit", __builtin_return_address(0)); return 0; }
+long long syHwInit2(void) { zeebo_stub_hit_n("syHwInit2", __builtin_return_address(0)); return 0; }
+long long syIntAdrChk_finish(void) { zeebo_stub_hit_n("syIntAdrChk_finish", __builtin_return_address(0)); return 0; }
+long long syIntAdrChk_getchar(void) { zeebo_stub_hit_n("syIntAdrChk_getchar", __builtin_return_address(0)); return 0; }
+long long syIntAdrChk_init(void) { zeebo_stub_hit_n("syIntAdrChk_init", __builtin_return_address(0)); return 0; }
+long long syIntAdrChk_printh(void) { zeebo_stub_hit_n("syIntAdrChk_printh", __builtin_return_address(0)); return 0; }
+long long syIntAdrChk_prints(void) { zeebo_stub_hit_n("syIntAdrChk_prints", __builtin_return_address(0)); return 0; }
+long long syIntAdrChk_putchar(void) { zeebo_stub_hit_n("syIntAdrChk_putchar", __builtin_return_address(0)); return 0; }
+long long syIntChkDump(void) { zeebo_stub_hit_n("syIntChkDump", __builtin_return_address(0)); return 0; }
+long long syMmuAddEntry(void) { zeebo_stub_hit_n("syMmuAddEntry", __builtin_return_address(0)); return 0; }
+long long syMmuCacheCtrl(void) { zeebo_stub_hit_n("syMmuCacheCtrl", __builtin_return_address(0)); return 0; }
+long long syMmuDeleteEntry(void) { zeebo_stub_hit_n("syMmuDeleteEntry", __builtin_return_address(0)); return 0; }
+long long syMmuInit(void) { zeebo_stub_hit_n("syMmuInit", __builtin_return_address(0)); return 0; }
+long long syRtcAicaGetCount(void) { zeebo_stub_hit_n("syRtcAicaGetCount", __builtin_return_address(0)); return 0; }
+long long syRtcAicaSetDateHi(void) { zeebo_stub_hit_n("syRtcAicaSetDateHi", __builtin_return_address(0)); return 0; }
+long long syRtcAicaSetDateLo(void) { zeebo_stub_hit_n("syRtcAicaSetDateLo", __builtin_return_address(0)); return 0; }
+long long syRtcAicaSetWriteFlag(void) { zeebo_stub_hit_n("syRtcAicaSetWriteFlag", __builtin_return_address(0)); return 0; }
+long long syRtcCompareDate(void) { zeebo_stub_hit_n("syRtcCompareDate", __builtin_return_address(0)); return 0; }
+long long syRtcCountToDate(void) { zeebo_stub_hit_n("syRtcCountToDate", __builtin_return_address(0)); return 0; }
+long long syRtcDateToCount(void) { zeebo_stub_hit_n("syRtcDateToCount", __builtin_return_address(0)); return 0; }
+long long syRtcDbgSetLogAddr(void) { zeebo_stub_hit_n("syRtcDbgSetLogAddr", __builtin_return_address(0)); return 0; }
+long long syRtcDbgWriteLog(void) { zeebo_stub_hit_n("syRtcDbgWriteLog", __builtin_return_address(0)); return 0; }
+long long syRtcExecServer(void) { zeebo_stub_hit_n("syRtcExecServer", __builtin_return_address(0)); return 0; }
+long long syRtcFinish(void) { zeebo_stub_hit_n("syRtcFinish", __builtin_return_address(0)); return 0; }
+long long syRtcGetAndCheckCount(void) { zeebo_stub_hit_n("syRtcGetAndCheckCount", __builtin_return_address(0)); return 0; }
+long long syRtcGetCountForce(void) { zeebo_stub_hit_n("syRtcGetCountForce", __builtin_return_address(0)); return 0; }
+long long syRtcGetDate(void) { zeebo_stub_hit_n("syRtcGetDate", __builtin_return_address(0)); return 0; }
+long long syRtcGetStat(void) { zeebo_stub_hit_n("syRtcGetStat", __builtin_return_address(0)); return 0; }
+long long syRtcInit(void) { zeebo_stub_hit_n("syRtcInit", __builtin_return_address(0)); return 0; }
+long long syRtcMakeAgeOfMoon(void) { zeebo_stub_hit_n("syRtcMakeAgeOfMoon", __builtin_return_address(0)); return 0; }
+long long syRtcMakeDayOfWeek(void) { zeebo_stub_hit_n("syRtcMakeDayOfWeek", __builtin_return_address(0)); return 0; }
+long long syRtcSetDate(void) { zeebo_stub_hit_n("syRtcSetDate", __builtin_return_address(0)); return 0; }
+long long syRtcSetServerMode(void) { zeebo_stub_hit_n("syRtcSetServerMode", __builtin_return_address(0)); return 0; }
+long long sySqEnd(void) { zeebo_stub_hit_n("sySqEnd", __builtin_return_address(0)); return 0; }
+long long sySqFinish(void) { zeebo_stub_hit_n("sySqFinish", __builtin_return_address(0)); return 0; }
+long long sySqInit(void) { zeebo_stub_hit_n("sySqInit", __builtin_return_address(0)); return 0; }
+long long sySqStart(void) { zeebo_stub_hit_n("sySqStart", __builtin_return_address(0)); return 0; }
+long long syTmrGenCancelInt(void) { zeebo_stub_hit_n("syTmrGenCancelInt", __builtin_return_address(0)); return 0; }
+long long syTmrGenCountToMicro(void) { zeebo_stub_hit_n("syTmrGenCountToMicro", __builtin_return_address(0)); return 0; }
+long long syTmrGenDiffCount(void) { zeebo_stub_hit_n("syTmrGenDiffCount", __builtin_return_address(0)); return 0; }
+long long syTmrGenGetCount(void) { zeebo_stub_hit_n("syTmrGenGetCount", __builtin_return_address(0)); return 0; }
+long long syTmrGenMicroToCount(void) { zeebo_stub_hit_n("syTmrGenMicroToCount", __builtin_return_address(0)); return 0; }
+long long syTmrGenSetClock(void) { zeebo_stub_hit_n("syTmrGenSetClock", __builtin_return_address(0)); return 0; }
+long long syTmrGenSetCount(void) { zeebo_stub_hit_n("syTmrGenSetCount", __builtin_return_address(0)); return 0; }
+long long syTmrGenSetInt(void) { zeebo_stub_hit_n("syTmrGenSetInt", __builtin_return_address(0)); return 0; }
+long long syTmrGenStart(void) { zeebo_stub_hit_n("syTmrGenStart", __builtin_return_address(0)); return 0; }
+long long syTmrGenStop(void) { zeebo_stub_hit_n("syTmrGenStop", __builtin_return_address(0)); return 0; }
+long long syTmrInt1Cancel(void) { zeebo_stub_hit_n("syTmrInt1Cancel", __builtin_return_address(0)); return 0; }
+long long syTmrInt1Set(void) { zeebo_stub_hit_n("syTmrInt1Set", __builtin_return_address(0)); return 0; }
+long long syTmrInt1SetEx(void) { zeebo_stub_hit_n("syTmrInt1SetEx", __builtin_return_address(0)); return 0; }
+long long vmsfb_create(void) { zeebo_stub_hit_n("vmsfb_create", __builtin_return_address(0)); return 0; }
+long long vmsfb_end(void) { zeebo_stub_hit_n("vmsfb_end", __builtin_return_address(0)); return 0; }
+long long vmsfb_exec(void) { zeebo_stub_hit_n("vmsfb_exec", __builtin_return_address(0)); return 0; }
+long long vmsfb_exit(void) { zeebo_stub_hit_n("vmsfb_exit", __builtin_return_address(0)); return 0; }
+long long vmsfb_init(void) { zeebo_stub_hit_n("vmsfb_init", __builtin_return_address(0)); return 0; }
+long long vmsfb_sleep(void) { zeebo_stub_hit_n("vmsfb_sleep", __builtin_return_address(0)); return 0; }
+long long vmsfs_bank_change_retry(void) { zeebo_stub_hit_n("vmsfs_bank_change_retry", __builtin_return_address(0)); return 0; }
+long long vmsfs_bank_info_retry(void) { zeebo_stub_hit_n("vmsfs_bank_info_retry", __builtin_return_address(0)); return 0; }
+long long vmsfs_bank_lock_retry(void) { zeebo_stub_hit_n("vmsfs_bank_lock_retry", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_dispatch(void) { zeebo_stub_hit_n("vmsfs_c_dispatch", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_execcallback(void) { zeebo_stub_hit_n("vmsfs_c_execcallback", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_exit(void) { zeebo_stub_hit_n("vmsfs_c_exit", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_fiber0(void) { zeebo_stub_hit_n("vmsfs_c_fiber0", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_fiber1(void) { zeebo_stub_hit_n("vmsfs_c_fiber1", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_fiber2(void) { zeebo_stub_hit_n("vmsfs_c_fiber2", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_fiber3(void) { zeebo_stub_hit_n("vmsfs_c_fiber3", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_fiber4(void) { zeebo_stub_hit_n("vmsfs_c_fiber4", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_fiber5(void) { zeebo_stub_hit_n("vmsfs_c_fiber5", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_fiber6(void) { zeebo_stub_hit_n("vmsfs_c_fiber6", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_fiber7(void) { zeebo_stub_hit_n("vmsfs_c_fiber7", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_getstate(void) { zeebo_stub_hit_n("vmsfs_c_getstate", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_init(void) { zeebo_stub_hit_n("vmsfs_c_init", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_progress(void) { zeebo_stub_hit_n("vmsfs_c_progress", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_setcallbackparam(void) { zeebo_stub_hit_n("vmsfs_c_setcallbackparam", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_setcompletecallback(void) { zeebo_stub_hit_n("vmsfs_c_setcompletecallback", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_setfname(void) { zeebo_stub_hit_n("vmsfs_c_setfname", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_setfunc(void) { zeebo_stub_hit_n("vmsfs_c_setfunc", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_setparam(void) { zeebo_stub_hit_n("vmsfs_c_setparam", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_setprogresscallback(void) { zeebo_stub_hit_n("vmsfs_c_setprogresscallback", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_settime(void) { zeebo_stub_hit_n("vmsfs_c_settime", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_setvolume(void) { zeebo_stub_hit_n("vmsfs_c_setvolume", __builtin_return_address(0)); return 0; }
+long long vmsfs_c_synch(void) { zeebo_stub_hit_n("vmsfs_c_synch", __builtin_return_address(0)); return 0; }
+long long vmsfs_changebank(void) { zeebo_stub_hit_n("vmsfs_changebank", __builtin_return_address(0)); return 0; }
+long long vmsfs_connect(void) { zeebo_stub_hit_n("vmsfs_connect", __builtin_return_address(0)); return 0; }
+long long vmsfs_diskfree(void) { zeebo_stub_hit_n("vmsfs_diskfree", __builtin_return_address(0)); return 0; }
+long long vmsfs_dpf(void) { zeebo_stub_hit_n("vmsfs_dpf", __builtin_return_address(0)); return 0; }
+long long vmsfs_exit(void) { zeebo_stub_hit_n("vmsfs_exit", __builtin_return_address(0)); return 0; }
+long long vmsfs_fclose(void) { zeebo_stub_hit_n("vmsfs_fclose", __builtin_return_address(0)); return 0; }
+long long vmsfs_fcreate(void) { zeebo_stub_hit_n("vmsfs_fcreate", __builtin_return_address(0)); return 0; }
+long long vmsfs_fdelete(void) { zeebo_stub_hit_n("vmsfs_fdelete", __builtin_return_address(0)); return 0; }
+long long vmsfs_fdelete_ex(void) { zeebo_stub_hit_n("vmsfs_fdelete_ex", __builtin_return_address(0)); return 0; }
+long long vmsfs_fgetinfo(void) { zeebo_stub_hit_n("vmsfs_fgetinfo", __builtin_return_address(0)); return 0; }
+long long vmsfs_fgetsize(void) { zeebo_stub_hit_n("vmsfs_fgetsize", __builtin_return_address(0)); return 0; }
+long long vmsfs_fgettime(void) { zeebo_stub_hit_n("vmsfs_fgettime", __builtin_return_address(0)); return 0; }
+long long vmsfs_findfirst(void) { zeebo_stub_hit_n("vmsfs_findfirst", __builtin_return_address(0)); return 0; }
+long long vmsfs_findfirst_ex(void) { zeebo_stub_hit_n("vmsfs_findfirst_ex", __builtin_return_address(0)); return 0; }
+long long vmsfs_findnext(void) { zeebo_stub_hit_n("vmsfs_findnext", __builtin_return_address(0)); return 0; }
+long long vmsfs_findnext_ex(void) { zeebo_stub_hit_n("vmsfs_findnext_ex", __builtin_return_address(0)); return 0; }
+long long vmsfs_fisexist(void) { zeebo_stub_hit_n("vmsfs_fisexist", __builtin_return_address(0)); return 0; }
+long long vmsfs_fopen(void) { zeebo_stub_hit_n("vmsfs_fopen", __builtin_return_address(0)); return 0; }
+long long vmsfs_format(void) { zeebo_stub_hit_n("vmsfs_format", __builtin_return_address(0)); return 0; }
+long long vmsfs_foverwrite1(void) { zeebo_stub_hit_n("vmsfs_foverwrite1", __builtin_return_address(0)); return 0; }
+long long vmsfs_fread(void) { zeebo_stub_hit_n("vmsfs_fread", __builtin_return_address(0)); return 0; }
+long long vmsfs_fread1(void) { zeebo_stub_hit_n("vmsfs_fread1", __builtin_return_address(0)); return 0; }
+long long vmsfs_frename(void) { zeebo_stub_hit_n("vmsfs_frename", __builtin_return_address(0)); return 0; }
+long long vmsfs_fseek(void) { zeebo_stub_hit_n("vmsfs_fseek", __builtin_return_address(0)); return 0; }
+long long vmsfs_fsetattr(void) { zeebo_stub_hit_n("vmsfs_fsetattr", __builtin_return_address(0)); return 0; }
+long long vmsfs_fsetparam(void) { zeebo_stub_hit_n("vmsfs_fsetparam", __builtin_return_address(0)); return 0; }
+long long vmsfs_fsettime(void) { zeebo_stub_hit_n("vmsfs_fsettime", __builtin_return_address(0)); return 0; }
+long long vmsfs_fwrite(void) { zeebo_stub_hit_n("vmsfs_fwrite", __builtin_return_address(0)); return 0; }
+long long vmsfs_fwrite1(void) { zeebo_stub_hit_n("vmsfs_fwrite1", __builtin_return_address(0)); return 0; }
+long long vmsfs_getbankinfo(void) { zeebo_stub_hit_n("vmsfs_getbankinfo", __builtin_return_address(0)); return 0; }
+long long vmsfs_getinfo(void) { zeebo_stub_hit_n("vmsfs_getinfo", __builtin_return_address(0)); return 0; }
+long long vmsfs_getvolume(void) { zeebo_stub_hit_n("vmsfs_getvolume", __builtin_return_address(0)); return 0; }
+long long vmsfs_init(void) { zeebo_stub_hit_n("vmsfs_init", __builtin_return_address(0)); return 0; }
+long long vmsfs_init_work_new(void) { zeebo_stub_hit_n("vmsfs_init_work_new", __builtin_return_address(0)); return 0; }
+long long vmsfs_init_work_normal(void) { zeebo_stub_hit_n("vmsfs_init_work_normal", __builtin_return_address(0)); return 0; }
+long long vmsfs_isformat(void) { zeebo_stub_hit_n("vmsfs_isformat", __builtin_return_address(0)); return 0; }
+long long vmsfs_ismount(void) { zeebo_stub_hit_n("vmsfs_ismount", __builtin_return_address(0)); return 0; }
+long long vmsfs_isready(void) { zeebo_stub_hit_n("vmsfs_isready", __builtin_return_address(0)); return 0; }
+long long vmsfs_load_file(void) { zeebo_stub_hit_n("vmsfs_load_file", __builtin_return_address(0)); return 0; }
+long long vmsfs_load_file_ex(void) { zeebo_stub_hit_n("vmsfs_load_file_ex", __builtin_return_address(0)); return 0; }
+long long vmsfs_lockbank(void) { zeebo_stub_hit_n("vmsfs_lockbank", __builtin_return_address(0)); return 0; }
+long long vmsfs_mediainfo_retry(void) { zeebo_stub_hit_n("vmsfs_mediainfo_retry", __builtin_return_address(0)); return 0; }
+long long vmsfs_memcmp(void) { zeebo_stub_hit_n("vmsfs_memcmp", __builtin_return_address(0)); return 0; }
+long long vmsfs_mount(void) { zeebo_stub_hit_n("vmsfs_mount", __builtin_return_address(0)); return 0; }
+long long vmsfs_mount2(void) { zeebo_stub_hit_n("vmsfs_mount2", __builtin_return_address(0)); return 0; }
+long long vmsfs_read_disk_image(void) { zeebo_stub_hit_n("vmsfs_read_disk_image", __builtin_return_address(0)); return 0; }
+long long vmsfs_read_retry(void) { zeebo_stub_hit_n("vmsfs_read_retry", __builtin_return_address(0)); return 0; }
+long long vmsfs_resetwork(void) { zeebo_stub_hit_n("vmsfs_resetwork", __builtin_return_address(0)); return 0; }
+long long vmsfs_rewrite_exec_file(void) { zeebo_stub_hit_n("vmsfs_rewrite_exec_file", __builtin_return_address(0)); return 0; }
+long long vmsfs_rewrite_file(void) { zeebo_stub_hit_n("vmsfs_rewrite_file", __builtin_return_address(0)); return 0; }
+long long vmsfs_save_exec_file(void) { zeebo_stub_hit_n("vmsfs_save_exec_file", __builtin_return_address(0)); return 0; }
+long long vmsfs_save_exec_file_verify(void) { zeebo_stub_hit_n("vmsfs_save_exec_file_verify", __builtin_return_address(0)); return 0; }
+long long vmsfs_save_file(void) { zeebo_stub_hit_n("vmsfs_save_file", __builtin_return_address(0)); return 0; }
+long long vmsfs_save_file_verify(void) { zeebo_stub_hit_n("vmsfs_save_file_verify", __builtin_return_address(0)); return 0; }
+long long vmsfs_scanfile(void) { zeebo_stub_hit_n("vmsfs_scanfile", __builtin_return_address(0)); return 0; }
+long long vmsfs_setdevicetype(void) { zeebo_stub_hit_n("vmsfs_setdevicetype", __builtin_return_address(0)); return 0; }
+long long vmsfs_setretry(void) { zeebo_stub_hit_n("vmsfs_setretry", __builtin_return_address(0)); return 0; }
+long long vmsfs_setvolume(void) { zeebo_stub_hit_n("vmsfs_setvolume", __builtin_return_address(0)); return 0; }
+long long vmsfs_setwork(void) { zeebo_stub_hit_n("vmsfs_setwork", __builtin_return_address(0)); return 0; }
+long long vmsfs_stat(void) { zeebo_stub_hit_n("vmsfs_stat", __builtin_return_address(0)); return 0; }
+long long vmsfs_sysdiskfree(void) { zeebo_stub_hit_n("vmsfs_sysdiskfree", __builtin_return_address(0)); return 0; }
+long long vmsfs_unmount(void) { zeebo_stub_hit_n("vmsfs_unmount", __builtin_return_address(0)); return 0; }
+long long vmsfs_write_disk_image(void) { zeebo_stub_hit_n("vmsfs_write_disk_image", __builtin_return_address(0)); return 0; }
+long long vmsfs_write_retry(void) { zeebo_stub_hit_n("vmsfs_write_retry", __builtin_return_address(0)); return 0; }
+long long vmsfs_xcreate(void) { zeebo_stub_hit_n("vmsfs_xcreate", __builtin_return_address(0)); return 0; }
+long long vmsfs_xdefrag(void) { zeebo_stub_hit_n("vmsfs_xdefrag", __builtin_return_address(0)); return 0; }
+long long vmsfs_xfind(void) { zeebo_stub_hit_n("vmsfs_xfind", __builtin_return_address(0)); return 0; }
+long long vmsfs_xwrite1(void) { zeebo_stub_hit_n("vmsfs_xwrite1", __builtin_return_address(0)); return 0; }
+long long vmsio_bank_change(void) { zeebo_stub_hit_n("vmsio_bank_change", __builtin_return_address(0)); return 0; }
+long long vmsio_bank_info(void) { zeebo_stub_hit_n("vmsio_bank_info", __builtin_return_address(0)); return 0; }
+long long vmsio_bank_lock(void) { zeebo_stub_hit_n("vmsio_bank_lock", __builtin_return_address(0)); return 0; }
+long long vmsio_block_read(void) { zeebo_stub_hit_n("vmsio_block_read", __builtin_return_address(0)); return 0; }
+long long vmsio_block_write(void) { zeebo_stub_hit_n("vmsio_block_write", __builtin_return_address(0)); return 0; }
+long long vmsio_exit(void) { zeebo_stub_hit_n("vmsio_exit", __builtin_return_address(0)); return 0; }
+long long vmsio_get_media_info(void) { zeebo_stub_hit_n("vmsio_get_media_info", __builtin_return_address(0)); return 0; }
+long long vmsio_init(void) { zeebo_stub_hit_n("vmsio_init", __builtin_return_address(0)); return 0; }
+long long vmsio_ismount(void) { zeebo_stub_hit_n("vmsio_ismount", __builtin_return_address(0)); return 0; }
+long long vmsio_isready(void) { zeebo_stub_hit_n("vmsio_isready", __builtin_return_address(0)); return 0; }
+long long vmsio_kd_bank_command(void) { zeebo_stub_hit_n("vmsio_kd_bank_command", __builtin_return_address(0)); return 0; }
 

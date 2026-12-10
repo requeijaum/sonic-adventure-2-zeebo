@@ -347,6 +347,15 @@ int game_mode_step(void)
         if (game_state.mode != last_mode || (++steps % 200) == 0) {
             last_mode = game_state.mode;
             zeebo_note("SA2G game mode", (unsigned)game_state.mode);
+            {
+                extern void zeebo_stub_dump(void);
+                extern unsigned zeebo_ta_frames;
+
+                zeebo_note("SA2G ta frames at mode", zeebo_ta_frames);
+                if (steps % 1000 == 0) {
+                    zeebo_stub_dump();
+                }
+            }
         }
     }
 #endif

@@ -817,6 +817,23 @@ static void message_end(void)
 int stage_step(void)
 {
     int result;
+#ifdef ZEEBO
+    {
+        extern void zeebo_note(const char *, unsigned);
+        static int last_mode = -1;
+        static unsigned n;
+
+        if (stage_mode != last_mode) {
+            last_mode = stage_mode;
+            zeebo_note("SA2G stage_mode", (unsigned)stage_mode);
+            zeebo_note("SA2G stage id", (unsigned)stage_current_id());
+            zeebo_note("SA2G stage rings", (unsigned)game_state.rings[0]);
+        } else if (++n % 300 == 0) {
+            zeebo_note("SA2G stage rings", (unsigned)game_state.rings[0]);
+            zeebo_note("SA2G stage clock sec", (unsigned)(game_state.minute * 60 + game_state.second));
+        }
+    }
+#endif
 
     switch (stage_mode) {
     case STAGE_TITLE_CARD: {

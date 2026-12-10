@@ -80,6 +80,11 @@ void pdExecPeripheralServer(void)
     pad.x1 = (Sint16)hid_axes[0];
     pad.y1 = (Sint16)hid_axes[1];
     pad.x2 = (Sint16)hid_axes[2];
+    /* no analog from the applet's keys: the d-pad keys drive the left stick (the player reads x1/y1, not the d-pad bits) */
+    if (pad.x1 == 0 && pad.y1 == 0) {
+        pad.x1 = (now & (1u << 7)) ? 127 : ((now & (1u << 6)) ? -128 : 0);
+        pad.y1 = (now & (1u << 5)) ? 127 : ((now & (1u << 4)) ? -128 : 0);
+    }
     pad.y2 = (Sint16)hid_axes[3];
     /* The game calls this more than once a frame (frame_wait, frame_wait_step) and reads the pad after the last: an edge seen by the
      * first call would be gone by then. So a press stays until the next frame is rendered (zeebo_ta_frames moves), and so does a release */
