@@ -8,6 +8,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#ifdef ZEEBO
+#include "zquality.h"
+#endif
 #include "camera/camera.h"
 #include "camera/motion.h"
 #include "camera/stack.h"
@@ -872,6 +875,8 @@ int stage_step(void)
             zeebo_note("SA2G stage id", (unsigned)stage_current_id());
             zeebo_note("SA2G stage rings", (unsigned)game_state.rings[0]);
         } else if (++n % 150 == 0) {
+            zeebo_note("SA2G zc logic steps", zc_logic_total);
+            zeebo_note("SA2G zc draws", zc_draw_total);
             if (player_tasks[0] != NULL) {
                 struct player *pl = PLAYER_RECORD(0);
 
@@ -2310,6 +2315,11 @@ static int stage_run(void)
     if (game_state.two_players != 0 && frame_step_count <= SOLO_STEPS) {
         frame_step_count = PAIR_STEPS;
     }
+#ifdef ZEEBO
+    if (zc_enable) {
+        frame_step_count = zc_steps();
+    }
+#endif
     frame_step = 0;
     if (game_state.display == DISPLAY_PAL) {
         pal_frames++;
@@ -2329,6 +2339,7 @@ static int stage_run(void)
         collision_collide_all();
         collision_mesh_update();
         stage_clock_step();
+
         if (((player_pads[0]->press & PDD_DGT_ST) ||
              ((player_pads[1]->press & PDD_DGT_ST) &&
               game_state.two_players != 0)) &&

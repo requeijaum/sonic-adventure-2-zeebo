@@ -21,4 +21,7 @@ int zq_skip_sphere(int cat, Float cx, Float cy, Float cz, Float r);
 /* nonzero: skip this model (call with the model's matrix current) */
 int zq_skip_model(const NJS_CNK_MODEL *model);
 void zq_frame_begin(void);
+extern int zc_enable, zc_fixed, zc_max;
+extern unsigned zc_logic_total, zc_draw_total;
+int zc_steps(void); /* logic steps to run before the next drawn frame */
 #endif

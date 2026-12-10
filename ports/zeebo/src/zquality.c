@@ -80,3 +80,104 @@ int zq_name_eq(const char *a, const char *b)
     }
     return *a == *b;
 }
+
+/* ZEEBO logic/draw decoupling (catch-up). The Dreamcast game runs one 60 Hz logic step per vsync; here a drawn frame takes
+ * ~70 ms, so with one step per frame the game clock runs at ~0.2x. stage_run asks zc_steps() how many logic steps (no draw,
+ * no TA submit) to run before the next drawn frame: the steps owed by the clock (zeebo_uptime_ms, the clock of syTmr).
+ * knobs (data): zc_enable 0/1, zc_fixed (>0: always that many steps per drawn frame), zc_max (cap of the dynamic count) */
+#ifndef ZC_ENABLE
+#define ZC_ENABLE 0
+#endif
+#ifndef ZC_MAX
+#define ZC_MAX 3
+#endif
+#ifndef ZC_FIXED
+#define ZC_FIXED 0
+#endif
+int zc_enable = ZC_ENABLE;
+int zc_fixed = ZC_FIXED;
+int zc_max = ZC_MAX;
+unsigned zc_logic_total;
+unsigned zc_draw_total;
+static unsigned zc_last_ms;
+static int zc_have_last;
+static int zc_owed_us;
+extern unsigned zeebo_uptime_ms(void);
+
+extern void *zeebo_file_open(const char *path, int *size);
+extern int zeebo_file_read(void *file, int offset, void *buf, int bytes);
+extern void zeebo_file_close(void *file);
+
+/* test knob: staged file zc.txt "ENABLE FIXED MAX" (decimal ints), e.g. "1 0 3"; absent = the defaults above */
+static void zc_load(void)
+{
+    int size = 0;
+    void *f = zeebo_file_open("zc.txt", &size);
+    char b[32];
+    int v[3] = {zc_enable, zc_fixed, zc_max}, k = 0, i, n, in = 0;
+
+    if (f == 0) {
+        return;
+    }
+    n = zeebo_file_read(f, 0, b, size < 31 ? size : 31);
+    zeebo_file_close(f);
+    for (i = 0; i < n && k < 3; i++) {
+        if (b[i] >= '0' && b[i] <= '9') {
+            if (!in) {
+                v[k] = 0;
+                in = 1;
+            }
+            v[k] = v[k] * 10 + (b[i] - '0');
+        } else if (in) {
+            in = 0;
+            k++;
+        }
+    }
+    zc_enable = v[0];
+    zc_fixed = v[1];
+    zc_max = v[2];
+}
+
+int zc_steps(void)
+{
+    unsigned now = zeebo_uptime_ms();
+    int n;
+    static int loaded;
+
+    if (!loaded) {
+        loaded = 1;
+        zc_load();
+    }
+
+    zc_draw_total++;
+    if (zc_fixed > 0) {
+        zc_have_last = 0;
+        zc_logic_total += (unsigned)zc_fixed;
+        return zc_fixed;
+    }
+    if (!zc_have_last) {
+        zc_have_last = 1;
+        zc_last_ms = now;
+        zc_owed_us = 0;
+        zc_logic_total++;
+        return 1;
+    }
+    zc_owed_us += (int)(now - zc_last_ms) * 1000;
+    zc_last_ms = now;
+    n = zc_owed_us / 16667;
+    zc_owed_us -= n * 16667;
+    if (n < 1) {
+        n = 1;
+        zc_owed_us -= 16667;
+        if (zc_owed_us < -33334) {
+            zc_owed_us = -33334;
+        }
+    }
+    if (n > zc_max) {
+        n = zc_max;
+        zc_owed_us = 0; /* lag beyond the cap is dropped (the game slows down instead of spiralling) */
+    }
+    zc_logic_total += (unsigned)n;
+    return n;
+}
+

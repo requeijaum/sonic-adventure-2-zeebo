@@ -108,6 +108,13 @@ void frame_wait(void)
 
 void frame_wait_step(int left)
 {
+#ifdef ZEEBO
+    /* catch-up steps (zquality.c zc_steps) run back to back: no wait for a blank between them */
+    extern int zc_enable;
+    if (zc_enable) {
+        return; /* the pad server and sound run once per drawn frame (frame_wait, main loop) */
+    }
+#endif
     while (frame_countdown > left) {
         ZEEBO_YIELD();
     }
