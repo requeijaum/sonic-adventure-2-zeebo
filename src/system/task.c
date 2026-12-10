@@ -14,6 +14,10 @@
 #include "system/game_state.h"
 #include "system/task.h"
 #include "system/timer.h"
+#ifdef ZEEBO
+#include "zquality.h"
+int zq_level;
+#endif
 
 /* task_step_all and task_draw_all walk levels 0 to 5 */
 #define TASK_WALKED_LEVELS 6
@@ -387,6 +391,9 @@ static void task_draw_level(int level)
 {
 #ifdef NONMATCHING
     /* walk_tasks, as in task_step_level, with each task's draw */
+#ifdef ZEEBO
+    zq_level = level;
+#endif
     walk_tasks(task_levels[level], task_draw_one);
 #else
     struct task *task;
@@ -434,6 +441,20 @@ void task_timed(struct task *task, void (*call)(struct task *task), int draw)
 static void task_draw_one(struct task *task)
 {
     void (*draw)(struct task *task) = task->draw;
+#ifdef ZEEBO
+    int zq_saved = zq_cat;
+    int zq_player = task->work != NULL && (task->work->id == WORK_ID_PLAYER || task->work->id == WORK_ID_RIVAL);
+
+    zq_cat = zq_player ? ZQ_PLAYER : ZQ_OBJ;
+    if (zq_skipname != NULL && !zq_player && task->name != NULL && zq_name_eq(task->name, zq_skipname)) {
+        zq_cat = zq_saved;
+        return;
+    }
+    if (!zq_player && (zq_abl & (0x100u << zq_level))) {
+        zq_cat = zq_saved;
+        return;
+    }
+#endif
 
     task_current_call = draw;
     profile_draw_start(draw);
@@ -451,6 +472,9 @@ static void task_draw_one(struct task *task)
     }
     profile_draw_end(draw);
     task_current_call = NULL;
+#ifdef ZEEBO
+    zq_cat = zq_saved;
+#endif
 }
 #else
 static void task_draw_children(struct task *task)
@@ -523,6 +547,9 @@ void task_draw_all(void)
 {
     int level;
 
+#ifdef ZEEBO
+    zq_frame_begin();
+#endif
     task_draw_level(0);
     task_draw_level(1);
     if (game_state.hidden_cameras == HIDDEN_CAMERA_0 &&

@@ -74,8 +74,12 @@ static void packed(unsigned argb, unsigned char *c)
     c[3] = (unsigned char)(argb >> 24);
 }
 
+extern unsigned zq_abl2;
 static void put(const struct sv *s)
 {
+    if (zq_abl2 & 2u) {
+        return;
+    }
     if (ta_count < TA_MAX_VERTS) {
         ta_pos[ta_count][0] = s->x;
         ta_pos[ta_count][1] = s->y;
@@ -290,6 +294,9 @@ static void list(const unsigned *w, unsigned n, unsigned list_no)
  * then translucent (2) draw in that order; modifier volumes (1, 3) are skipped */
 void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
 {
+    if (zq_abl2 & 1u) {
+        return;
+    }
     static const int order[3] = {0, 4, 2};
     int k;
 

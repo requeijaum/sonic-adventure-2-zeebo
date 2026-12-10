@@ -1,5 +1,8 @@
 /* the simple chunk drawer. one light gives each vertex a diffuse and a
  * specular intensity. they scale its strip's polygon and offset colors */
+#ifdef ZEEBO
+#include "zquality.h"
+#endif
 #include <machine.h>
 #include <ninja.h>
 #include <nj_cnk.h>
@@ -435,6 +438,11 @@ Sint32 _njCnkSimpleDrawModel(NJS_CNK_MODEL *model)
 
     vbuf = (NJS_CNK_SIMPLE_BUF *)_nj_vertex_buf_;
     vlist = model->vlist;
+#ifdef ZEEBO
+    if (zq_skip_model(model)) {
+        return -1;
+    }
+#endif
     if ((_nj_control_3d_flag_ & NJD_CONTROL_3D_MODEL_CLIP) && model->r > 0.0F &&
         njCnkModelClip(model)) {
         return -1;
@@ -447,6 +455,9 @@ Sint32 _njCnkSimpleDrawModel(NJS_CNK_MODEL *model)
     if (plist) {
         njCnkSimplePlist(plist, clipnum, vbuf);
     }
+#ifdef ZEEBO
+    zq_vtx_frame += _nj_cnk_clip_vtx_;
+#endif
     return 0;
 }
 

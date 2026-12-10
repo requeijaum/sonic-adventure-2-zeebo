@@ -1,5 +1,8 @@
 /* the easy chunk drawer. one light gives each vertex an intensity, which
  * scales its strip's polygon color */
+#ifdef ZEEBO
+#include "zquality.h"
+#endif
 #include <machine.h>
 #include <ninja.h>
 #include <nj_cnk.h>
@@ -447,6 +450,11 @@ Sint32 _njCnkEasyDrawModel(NJS_CNK_MODEL *model)
     /* @hack type: clipnum a Uint32, where an Sint32 would do */
     register Uint32 clipnum;
 
+#ifdef ZEEBO
+    if (zq_skip_model(model)) {
+        return -1;
+    }
+#endif
     if ((_nj_control_3d_flag_ & NJD_CONTROL_3D_MODEL_CLIP) && model->r > 0.0F &&
         njCnkModelClip(model)) {
         return -1;
@@ -470,6 +478,9 @@ Sint32 _njCnkEasyDrawModel(NJS_CNK_MODEL *model)
         _nj_cnk_easy_vtype_ = vtype;
         njCnkEasyPlist(plist, vtype, clipnum, vbuf);
     }
+#ifdef ZEEBO
+    zq_vtx_frame += _nj_cnk_clip_vtx_;
+#endif
     return 0;
 }
 

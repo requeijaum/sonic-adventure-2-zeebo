@@ -1,0 +1,24 @@
+/* ZEEBO quality policy: what the 528 MHz soft-float ARM11 cannot afford to draw. Every knob is a data
+ * variable (zquality.c) at its shipping value; ablation builds change the defaults there. */
+#ifndef ZQUALITY_H
+#define ZQUALITY_H
+#include <ninja.h>
+
+/* categories of a Chunk model draw: who asked for it */
+enum { ZQ_OBJ, ZQ_PLAYER, ZQ_LAND, ZQ_LANDD, ZQ_NCAT };
+extern int zq_cat;
+extern unsigned zq_abl;        /* ablation mask: bit n set = draw of category n skipped (bit 8+level = task draws of that level) */
+extern unsigned zq_abl2;       /* 1 = skip TA submit, 2 = skip direct-draw land */
+extern int zq_task_cat_set;    /* nonzero: the task draw sets zq_cat itself */
+extern int zq_vtx_frame;       /* chunk vertices drawn this frame (budget accounting) */
+extern Float zq_far[ZQ_NCAT];  /* far limit (view depth) per category, 0 = off */
+extern Float zq_min_px[ZQ_NCAT]; /* smallest on-screen radius (pixels) drawn, 0 = off */
+extern int zq_budget;          /* vertices per frame; 0 = off */
+extern Float zq_budget_floor;  /* far limit never falls below this fraction when the budget is used up */
+extern const char *zq_skipname; /* ablation only: skip the draw of tasks of this name (NULL = none) */
+int zq_name_eq(const char *a, const char *b);
+int zq_skip_sphere(int cat, Float cx, Float cy, Float cz, Float r);
+/* nonzero: skip this model (call with the model's matrix current) */
+int zq_skip_model(const NJS_CNK_MODEL *model);
+void zq_frame_begin(void);
+#endif

@@ -2,6 +2,9 @@
  * and a specular color. a strip's material scales the diffuse color. the
  * material's ambient times the lights' ambient gives the strip's ambient
  * light */
+#ifdef ZEEBO
+#include "zquality.h"
+#endif
 #include <machine.h>
 #include <ninja.h>
 #include <nj_cnk.h>
@@ -505,6 +508,11 @@ Sint32 _njCnkSimpleMultiDrawModel(NJS_CNK_MODEL *model)
     Sint16 *plist;
     Sint32 clipnum;
 
+#ifdef ZEEBO
+    if (zq_skip_model(model)) {
+        return -1;
+    }
+#endif
     if ((_nj_control_3d_flag_ & NJD_CONTROL_3D_MODEL_CLIP) && model->r > 0.0F &&
         njCnkModelClip(model)) {
         return -1;

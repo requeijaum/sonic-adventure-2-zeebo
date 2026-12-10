@@ -30,6 +30,12 @@
 #ifdef NONMATCHING
 /* port_wide, which grows this side's clip under 16:9 */
 #include "engine/dc/port.h"
+#ifdef ZEEBO
+#include "zquality.h"
+#define ZQ_LANDD_OFF (zq_abl & (1u << ZQ_LANDD))
+#else
+#define ZQ_LANDD_OFF 0
+#endif
 #endif
 
 /* the capacities of the world's arrays. world_collect_near_players keeps up
@@ -916,6 +922,9 @@ static void world_land_draw_entries(void)
     njPushMatrixEx();
     njSetTexture(world_land->texlist);
     njSetDirectClip();
+#ifdef ZEEBO
+    zq_cat = ZQ_LAND;
+#endif
     light_apply(LIGHT_LAND);
     drawn = world_drawn;
     if (world_land->flags & LAND_AT_ORIGIN) {
@@ -927,7 +936,9 @@ static void world_land_draw_entries(void)
             if (game_state.builds_drawn == 1 && (entry->flags & LAND_BUILT)) {
                 njTranslateEx((NJS_VECTOR *)object->pos);
                 njRotateEx(object->ang, 0);
-                njDirectDrawObject(entry->built);
+                if (!ZQ_LANDD_OFF) {
+                    njDirectDrawObject(entry->built);
+                }
                 matrix_load_parent();
             } else {
                 njTranslateEx((NJS_VECTOR *)object->pos);
@@ -951,7 +962,9 @@ static void world_land_draw_entries(void)
             entry = *drawn;
             object = entry->object;
             if (game_state.builds_drawn == 1 && (entry->flags & LAND_BUILT)) {
-                njDirectDrawObject(entry->built);
+                if (!ZQ_LANDD_OFF) {
+                    njDirectDrawObject(entry->built);
+                }
             } else {
                 njTranslateEx((NJS_VECTOR *)object->pos);
                 njRotateEx(object->ang, 0);
@@ -971,6 +984,9 @@ static void world_land_draw_entries(void)
         }
     }
     njPopMatrixEx();
+#ifdef ZEEBO
+    zq_cat = ZQ_OBJ;
+#endif
     draw_control_clear(DRAW_CONTROL_SHADOW);
 }
 
@@ -987,9 +1003,15 @@ static void world_land_draw_motions(void)
     left = world_land->motion_count;
     njSetTexture(world_land->texlist);
     draw_control_set(DRAW_CONTROL_SHADOW);
+#ifdef ZEEBO
+    zq_cat = ZQ_LAND;
+#endif
     for (; left > 0; left--, motion++) {
         njCnkEasyDrawMotion(motion->object, motion->motion, motion->frame);
     }
+#ifdef ZEEBO
+    zq_cat = ZQ_OBJ;
+#endif
     draw_control_clear(DRAW_CONTROL_SHADOW);
 }
 
@@ -1282,6 +1304,22 @@ static void world_land_list_drawn(void)
         if (distance > reach) {
             continue;
         }
+#ifdef ZEEBO
+        /* quality policy: depth along the view axis (offset / clip is its unit vector); drop an entry
+         * wholly beyond zq_far[ZQ_LAND], or whose sphere is under zq_min_px[ZQ_LAND] pixels across */
+        if (!(flags & LAND_FAR) && (zq_far[ZQ_LAND] > 0.0F || zq_min_px[ZQ_LAND] > 0.0F)) {
+            Float depth = ((entry->center.x - x) * offset.x + (entry->center.y - camera->pos.y) * offset.y +
+                           (entry->center.z - z) * offset.z) / clip;
+
+            if (zq_far[ZQ_LAND] > 0.0F && depth - entry->radius > zq_far[ZQ_LAND]) {
+                continue;
+            }
+            if (zq_min_px[ZQ_LAND] > 0.0F && depth > 0.0F &&
+                entry->radius * _nj_screen_.dist < zq_min_px[ZQ_LAND] * depth) {
+                continue;
+            }
+        }
+#endif
         world_drawn[count++] = entry;
         /* @hack spelling: the count stored and the function left at
          * DRAWN_MAX, where a break to the store after the loop would do */
