@@ -1083,6 +1083,8 @@ def convert_src(path, outdir):
     skipped = []
     funcs = []
     for ex in exports:
+        if os.path.exists(os.path.join("ports/zeebo/src", ex[1:] + ".c")):
+            continue    # a hand-written C body in ports/zeebo/src replaces this export (njDirectDrawD8.c, njDirectDrawD8Clip.c)
         # the C declaration in the comment above the label
         proto = None
         coms = comments.get(ex, [])

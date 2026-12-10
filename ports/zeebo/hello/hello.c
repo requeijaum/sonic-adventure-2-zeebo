@@ -55,7 +55,7 @@ static struct {
     GLuint id;
     unsigned used, stamp, serial;
 } texcache[TEXCACHE];
-static unsigned char texbuf[1024 * 1024 * 4];
+static unsigned char texbuf[2 * 1024 * 1024] /* high-water 1.0 MiB (512x512 RGBA); bigger textures are skipped below */;
 static unsigned texclock;
 extern unsigned zeebo_vram_serial; /* kmiCopyToFrameBuffer's writes into the video memory */
 static unsigned drawframe; /* the draws so far: a texture checked in this one has not changed (the video memory is written by the game's step, not between draws) */
@@ -97,6 +97,9 @@ static GLuint sa2z_texture(unsigned tex, unsigned tsp)
         texcache[slot].stamp = drawframe;
         texcache[slot].serial = zeebo_vram_serial;
         return texcache[slot].id;
+    }
+    if ((unsigned)w * (unsigned)h * 4u > sizeof(texbuf)) {
+        return 0; /* does not fit texbuf: draw untextured rather than overflow */
     }
     zeebo_ta_decode(tex, tsp, texbuf, &w, &h, &sum);
     if (slot < 0) {

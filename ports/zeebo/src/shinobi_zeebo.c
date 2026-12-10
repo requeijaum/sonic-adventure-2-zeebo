@@ -342,7 +342,7 @@ KMSTATUS kmFlipFrameBuffer(void)
 #include <kamui_internal.h>
 #include <string.h>
 
-#define VRAM_BYTES 0x800000u
+#define VRAM_BYTES 0x600000u /* 6 MiB; high-water 3.9 MiB; kmiTXalloc fails with NOT_ENOUGH_MEMORY beyond */
 #define VRAM_BLOCKS 3000
 #define VRAM_ALIGN 32u
 
@@ -387,6 +387,14 @@ KMSTATUS kmiTXalloc(KMINT32 bytes, PKMSURFACEDESC surface)
             vblock[i].used = 1;
             surface->pSurface = (KMDWORD *)vblock[i].off;
             return 0;
+        }
+    }
+    {
+        extern void zeebo_note(const char *, unsigned);
+        static unsigned failed;
+
+        if (failed++ < 8) {
+            zeebo_note("SA2G vram alloc failed, bytes", want); /* the game gets NOT_ENOUGH_MEMORY */
         }
     }
     return 3; /* KMSTATUS_NOT_ENOUGH_MEMORY */

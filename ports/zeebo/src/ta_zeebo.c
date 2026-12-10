@@ -409,6 +409,7 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
                         }
                     }
                     zeebo_note("SA2G first bad row", first);
+#ifdef ZEEBO_SQ_OWNER
                     {
                         extern const char *zeebo_sq_owner_file[];
                         extern int zeebo_sq_owner_line[];
@@ -422,6 +423,7 @@ void zeebo_ta_submit(unsigned *const *base, unsigned *const *cursor, int lists)
                             }
                         }
                     }
+#endif
                     if (first != 0xFFFFFFFFu) {
                         for (i2 = 0; i2 < 32; i2++) {
                             unsigned rr = (first >= 16 ? first - 16 : 0) + i2, c = 0;
@@ -735,7 +737,7 @@ int zeebo_ta_decode(unsigned tex, unsigned tsp, unsigned char *out, int *w_out, 
     const unsigned char *src;
     unsigned lw = ilog2(w);
 
-    if (w > TEX_MAX || h > TEX_MAX || addr >= 0x800000u) {
+    if (w > TEX_MAX || h > TEX_MAX || addr >= 0x600000u /* VRAM_BYTES */) {
         return 0;
     }
     src = &zeebo_vram[addr];
