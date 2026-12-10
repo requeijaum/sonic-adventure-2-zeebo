@@ -7,10 +7,13 @@
  *  - StartFname with a name that has an MP3 -> PLAYING at once (the DECINFO and PREP states are not shown), PLAYEND where the
  *    media says it is done (a track with a loop never is, until stopped), STOP after ADXT_Stop;
  *  - no MP3 for the name -> STOP, as a stream that failed to open does after the error;
- *  - the voices (StartAfs, ADX clips inside event_adx.afs) are not played yet: they show PLAYEND at once, a clip that is over;
+ *  - the voices (StartAfs, clips inside event_adx[_e].afs: AHX, MPEG-2 layer II) are decoded by zvoice.c (ahx_dec.c, integer) into a PCM buffer that
+ *    the platform plays (zpcm_*): PREP while decoding (time-sliced by GetStat), PLAYING, PLAYEND; a clip that cannot be played shows PLAYEND at once;
  *  - GetTime is in milliseconds of the platform's clock (scale 1000), less the time paused.
  * One MP3 stream plays at a time: the DSP has one MP3 decoder (4 encoded objects, 4 MIDI in all). */
 #include <cri_adxt.h>
+#include <cri_adxf.h>
+#include "zvoice.h"
 
 extern const char *zeebo_gdfs_cwd(void);
 extern int zmedia_exists(const char *path);
@@ -34,10 +37,16 @@ struct zadxt {
     int stopped_by_game;
     int vol; /* tenths of a dB, as ADXT_SetOutVol takes it */
     int voice_done;
+    int vslot; /* a voice handle's zvoice slot, -1 for the music handle (or no slot left) */
 };
 
 static struct zadxt handles[HANDLES];
 static int init_count;
+static unsigned voice_starts; /* ADXT_StartAfs calls, for the log */
+extern void zeebo_note(const char *what, unsigned value);
+
+/* the voice-volume percent of a handle: same curve as the music's */
+static int vol_percent(int db10);
 
 static int slot_of(ADXT t)
 {
@@ -83,6 +92,7 @@ void ADXT_Finish(void)
             zmedia_stop(i);
             handles[i].used = 0;
         }
+        zvoice_shutdown();
     }
 }
 
@@ -105,6 +115,22 @@ ADXT ADXT_Create(Sint32 maxnch, void *work, Sint32 worksize)
             handles[i].started = 0;
             handles[i].vol = 0;
             handles[i].voice_done = 0;
+            handles[i].vslot = -1;
+            if (maxnch < 2) {
+                int v, j;
+
+                for (v = 0; v < ZVOICE_SLOTS; v++) {
+                    for (j = 0; j < HANDLES; j++) {
+                        if (handles[j].used && j != i && handles[j].vslot == v) {
+                            break;
+                        }
+                    }
+                    if (j == HANDLES) {
+                        handles[i].vslot = v;
+                        break;
+                    }
+                }
+            }
             return (ADXT)&handles[i];
         }
     }
@@ -117,6 +143,9 @@ void ADXT_Destroy(ADXT adxt)
 
     if (h != NULL) {
         zmedia_stop(slot_of(adxt));
+        if (h->vslot >= 0) {
+            zvoice_stop(h->vslot);
+        }
         h->used = 0;
     }
 }
@@ -139,7 +168,11 @@ void ADXT_SetOutVol(ADXT adxt, Sint32 vol)
 
     if (h != NULL) {
         h->vol = vol;
-        zmedia_volume(slot_of(adxt), vol_percent(vol));
+        if (h->vslot >= 0) {
+            zvoice_volume(h->vslot, vol_percent(vol));
+        } else {
+            zmedia_volume(slot_of(adxt), vol_percent(vol));
+        }
     }
 }
 
@@ -213,10 +246,42 @@ void ADXT_StartAfs(ADXT adxt, Sint32 ptid, Sint32 flid)
     struct zadxt *h = live(adxt);
 
     (void)ptid;
-    (void)flid;
     if (h != NULL) {
-        h->voice_done = 1;
+        if (++voice_starts <= 8) {
+            zeebo_note("SA2G ADXT_StartAfs clip", (unsigned)flid);
+        }
+        if (h->vslot >= 0) {
+            zvoice_start(h->vslot, flid, vol_percent(h->vol));
+            if (voice_starts <= 8) {
+                zeebo_note("SA2G voice stat after start", (unsigned)zvoice_stat(h->vslot));
+            }
+        } else {
+            h->voice_done = 1;
+        }
     }
+}
+
+/* the voice partition: the game gives the archive's name ("event_adx_e.afs"); it is opened at the first clip */
+Sint32 ADXF_LoadPartition(Sint32 ptid, char *fname, void *ptinfo, Sint32 nfile)
+{
+    char path[64];
+    int n = 0, i;
+    const char *dir = "SONIC2/";
+
+    (void)ptid;
+    (void)ptinfo;
+    (void)nfile;
+    if (fname == NULL) {
+        return ADXF_ERR_FATAL;
+    }
+    for (i = 0; dir[i] != 0; i++) {
+        path[n++] = dir[i];
+    }
+    for (i = 0; fname[i] != 0 && n < (int)sizeof path - 1; i++) {
+        path[n++] = fname[i];
+    }
+    path[n] = 0;
+    return zvoice_set_archive(path) == 0 ? ADXF_ERR_OK : ADXF_ERR_FATAL;
 }
 
 void ADXT_Stop(ADXT adxt)
@@ -225,6 +290,9 @@ void ADXT_Stop(ADXT adxt)
 
     if (h != NULL) {
         zmedia_stop(slot_of(adxt));
+        if (h->vslot >= 0) {
+            zvoice_stop(h->vslot);
+        }
         h->started = 0;
         h->voice_done = 0;
     }
@@ -232,7 +300,11 @@ void ADXT_Stop(ADXT adxt)
 
 void ADXT_Pause(ADXT adxt, Sint32 sw)
 {
-    if (live(adxt) != NULL) {
+    struct zadxt *h = live(adxt);
+
+    if (h != NULL && h->vslot >= 0) {
+        zvoice_pause(h->vslot, sw != 0);
+    } else if (h != NULL) {
         zmedia_pause(slot_of(adxt), sw != 0);
     }
 }
@@ -243,6 +315,21 @@ Sint32 ADXT_GetStat(ADXT adxt)
 
     if (h == NULL) {
         return ADXT_STAT_STOP;
+    }
+    if (h->vslot >= 0) {
+        {
+            static int last[ZVOICE_SLOTS];
+            static unsigned changes;
+            int st = zvoice_poll(h->vslot);
+
+            if (st != last[h->vslot]) {
+                last[h->vslot] = st;
+                if (++changes <= 24) {
+                    zeebo_note("SA2G voice stat change", (unsigned)(h->vslot << 8 | st));
+                }
+            }
+            return st;
+        }
     }
     if (h->started) {
         switch (zmedia_stat(slot_of(adxt))) {
@@ -262,6 +349,11 @@ void ADXT_GetTime(ADXT adxt, Sint32 *ncount, Sint32 *tscale)
 {
     struct zadxt *h = live(adxt);
 
+    if (h != NULL && h->vslot >= 0) {
+        *ncount = (Sint32)zvoice_time_ms(h->vslot);
+        *tscale = 1000;
+        return;
+    }
     *ncount = (h != NULL && h->started) ? (Sint32)zmedia_time_ms(slot_of(adxt)) : 0;
     *tscale = 1000;
 }

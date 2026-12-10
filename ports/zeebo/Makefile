@@ -32,7 +32,7 @@ BREW := $(COMMON) -DDYNAMIC_APP -DBREW_STATIC_APP -DAEE_SIMULATOR=0 -D'__declspe
 TREE := $(COMMON) -DNONMATCHING -DZEEBO -DNDEBUG -I$(SRC)/include -isystem $(ROOT)/tools/sh4zam/include -include $(SRC)/include/zeebo_prelude.h \
        -I$(ROOT)/sdk/include -I$(ROOT)/src
 
-OBJS := $(BUILD)/hello.o $(BUILD)/selftest.o $(BUILD)/prs_zeebo.o $(BUILD)/setjmp_zeebo.o $(BUILD)/vmsasm_zeebo.o $(BUILD)/fiber_zeebo_s.o $(BUILD)/fiber_zeebo.o $(BUILD)/sg_syfb.o $(BUILD)/memset.o $(BUILD)/memcpy.o $(BUILD)/zfile_zeebo.o $(BUILD)/zaudio_zeebo.o $(BUILD)/zeebo_egl.o $(BUILD)/sdk-egl-1x.o $(BUILD)/sdk-gles-1x.o $(BUILD)/sdk-gles-ext.o $(BUILD)/AEEModGen.o $(BUILD)/AEEAppGen.o
+OBJS := $(BUILD)/hello.o $(BUILD)/selftest.o $(BUILD)/prs_zeebo.o $(BUILD)/setjmp_zeebo.o $(BUILD)/softfloat_arm.o $(BUILD)/vmsasm_zeebo.o $(BUILD)/fiber_zeebo_s.o $(BUILD)/fiber_zeebo.o $(BUILD)/sg_syfb.o $(BUILD)/memset.o $(BUILD)/memcpy.o $(BUILD)/zfile_zeebo.o $(BUILD)/zaudio_zeebo.o $(BUILD)/zeebo_egl.o $(BUILD)/sdk-egl-1x.o $(BUILD)/sdk-gles-1x.o $(BUILD)/sdk-gles-ext.o $(BUILD)/AEEModGen.o $(BUILD)/AEEAppGen.o
 
 LIBGCC := $(dir $(shell $(CC) $(ARCH) -print-libgcc-file-name))
 LDLIBS := -L$(LIBGCC) -lgcc
@@ -58,6 +58,9 @@ $(BUILD)/prs_zeebo.o: $(SRC)/src/prs_zeebo.c | $(BUILD)
 	@$(CC) $(TREE) -o $@ $<
 $(BUILD)/setjmp_zeebo.o: $(SRC)/src/setjmp_zeebo.S | $(BUILD)
 	@echo "  AS   setjmp_zeebo.S"
+	@$(CC) $(ARCH) -c -o $@ $<
+$(BUILD)/softfloat_arm.o: $(SRC)/src/softfloat_arm.S | $(BUILD)
+	@echo "  AS   softfloat_arm.S"
 	@$(CC) $(ARCH) -c -o $@ $<
 $(BUILD)/fiber_zeebo_s.o: $(SRC)/src/fiber_zeebo.S | $(BUILD)
 	@echo "  AS   fiber_zeebo.S"

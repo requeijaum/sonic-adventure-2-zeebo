@@ -491,7 +491,6 @@ long long ADXF_GetPtStat(void) { zeebo_stub_hit(__builtin_return_address(0)); re
 long long ADXF_GetPtinfoSize(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long ADXF_GetStat(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long ADXF_Init(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
-long long ADXF_LoadPartition(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long ADXF_LoadPartitionEx(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long ADXF_LoadPartitionNw(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
 long long ADXF_Open(void) { zeebo_stub_hit(__builtin_return_address(0)); return 0; }
