@@ -23,5 +23,13 @@ int zq_skip_model(const NJS_CNK_MODEL *model);
 void zq_frame_begin(void);
 extern int zc_enable, zc_fixed, zc_max;
 extern unsigned zc_logic_total, zc_draw_total;
+void zc_init(void);
+/* logic-step phases: ZP_PAD, ZP_TASK0..5, ZP_COLL (+ ZP_C_* parts), ZP_MESH, ZP_CLOCK. zp_acc = virtual ms spent (bench), zc_abl bit = skip */
+enum { ZP_PAD, ZP_TASK0, ZP_TASK1, ZP_TASK2, ZP_TASK3, ZP_TASK4, ZP_TASK5, ZP_COLL, ZP_MESH, ZP_CLOCK,
+       ZP_C_PLAYERS, ZP_C_ATTACKS, ZP_C_UNK9, ZP_C_ENEMIES, ZP_C_OBJECTS, ZP_C_MUTUAL, ZP_LOOP, ZP_FADE, ZP_CYCLE, ZP_GAP, ZP_WAITSTEP, ZP_PRESENT, ZP_N };
+extern unsigned zc_abl, zp_acc[ZP_N];
+extern unsigned zeebo_uptime_ms(void);
+#define ZP_ON(i) (!(zc_abl & (1u << (i))))
+#define ZP_RUN(i, stmt) do { if (ZP_ON(i)) { unsigned zp_t = zeebo_uptime_ms(); stmt; zp_acc[i] += zeebo_uptime_ms() - zp_t; } } while (0)
 int zc_steps(void); /* logic steps to run before the next drawn frame */
 #endif

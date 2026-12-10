@@ -94,6 +94,8 @@ int zq_name_eq(const char *a, const char *b)
 #ifndef ZC_FIXED
 #define ZC_FIXED 0
 #endif
+unsigned zc_abl; /* ablation mask (bench only): bit n set = logic phase n skipped (zquality.h ZP_*) */
+unsigned zp_acc[ZP_N];
 int zc_enable = ZC_ENABLE;
 int zc_fixed = ZC_FIXED;
 int zc_max = ZC_MAX;
@@ -113,15 +115,15 @@ static void zc_load(void)
 {
     int size = 0;
     void *f = zeebo_file_open("zc.txt", &size);
-    char b[32];
-    int v[3] = {zc_enable, zc_fixed, zc_max}, k = 0, i, n, in = 0;
+    char b[48];
+    int v[4] = {zc_enable, zc_fixed, zc_max, 0}, k = 0, i, n, in = 0;
 
     if (f == 0) {
         return;
     }
-    n = zeebo_file_read(f, 0, b, size < 31 ? size : 31);
+    n = zeebo_file_read(f, 0, b, size < 47 ? size : 47);
     zeebo_file_close(f);
-    for (i = 0; i < n && k < 3; i++) {
+    for (i = 0; i < n && k < 4; i++) {
         if (b[i] >= '0' && b[i] <= '9') {
             if (!in) {
                 v[k] = 0;
@@ -136,19 +138,31 @@ static void zc_load(void)
     zc_enable = v[0];
     zc_fixed = v[1];
     zc_max = v[2];
+    zc_abl = (unsigned)v[3];
 }
 
-int zc_steps(void)
+void zc_init(void)
 {
-    unsigned now = zeebo_uptime_ms();
-    int n;
     static int loaded;
 
     if (!loaded) {
         loaded = 1;
         zc_load();
     }
+}
 
+int zc_steps(void)
+{
+    unsigned now = zeebo_uptime_ms();
+    int n;
+    zc_init();
+    {
+        static unsigned last_call;
+        if (last_call) {
+            zp_acc[ZP_CYCLE] += now - last_call;
+        }
+        last_call = now;
+    }
     zc_draw_total++;
     if (zc_fixed > 0) {
         zc_have_last = 0;

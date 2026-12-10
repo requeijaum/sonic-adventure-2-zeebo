@@ -817,6 +817,34 @@ static void message_end(void)
     }
 }
 
+#ifdef ZEEBO
+/* bit-exactness probe: rolling hash of the player's pos/spd bits per logic step, noted every 600 steps (zc_logic_total counts draws*steps) */
+static unsigned zp_hash, zp_steps, zp_loop_t, zp_end_t;
+
+static void zp_check(void)
+{
+    extern void zeebo_note(const char *, unsigned);
+    const unsigned *a;
+    int i;
+
+    if (player_tasks[0] == NULL || stage_mode != STAGE_PLAY) {
+        return;
+    }
+    a = (const unsigned *)&player_tasks[0]->work->pos;
+    for (i = 0; i < 3; i++) {
+        zp_hash = (zp_hash * 16777619u) ^ a[i];
+    }
+    a = (const unsigned *)&PLAYER_RECORD(0)->spd;
+    for (i = 0; i < 3; i++) {
+        zp_hash = (zp_hash * 16777619u) ^ a[i];
+    }
+    if (++zp_steps % 600 == 0) {
+        zeebo_note("SA2G zp hash", zp_hash);
+        zeebo_note("SA2G zp steps", zp_steps);
+    }
+}
+#endif
+
 int stage_step(void)
 {
     int result;
@@ -877,6 +905,12 @@ int stage_step(void)
         } else if (++n % 150 == 0) {
             zeebo_note("SA2G zc logic steps", zc_logic_total);
             zeebo_note("SA2G zc draws", zc_draw_total);
+            {
+                int q;
+                for (q = 0; q < ZP_N; q++) {
+                    zeebo_note("SA2G zp ms", ((unsigned)q << 24) | (zp_acc[q] & 0xffffff));
+                }
+            }
             if (player_tasks[0] != NULL) {
                 struct player *pl = PLAYER_RECORD(0);
 
@@ -2316,6 +2350,7 @@ static int stage_run(void)
         frame_step_count = PAIR_STEPS;
     }
 #ifdef ZEEBO
+    zc_init();
     if (zc_enable) {
         frame_step_count = zc_steps();
     }
@@ -2331,6 +2366,23 @@ static int stage_run(void)
         }
     }
     while (frame_step < frame_step_count) {
+#ifdef ZEEBO
+        zp_loop_t = zeebo_uptime_ms();
+        if (frame_step > 0) {
+            zp_acc[ZP_GAP] += zp_loop_t - zp_end_t;
+        }
+        ZP_RUN(ZP_PAD, pad_scan());
+        if (stage_mode == STAGE_PLAY) {
+            ZP_RUN(ZP_FADE, fade_idle_step());
+        }
+        task_step_all();
+        ZP_RUN(ZP_COLL, collision_collide_all());
+        ZP_RUN(ZP_MESH, collision_mesh_update());
+        ZP_RUN(ZP_CLOCK, stage_clock_step());
+        zp_check();
+        zp_end_t = zeebo_uptime_ms();
+        zp_acc[ZP_LOOP] += zp_end_t - zp_loop_t;
+#else
         pad_scan();
         if (stage_mode == STAGE_PLAY) {
             fade_idle_step();
@@ -2339,6 +2391,7 @@ static int stage_run(void)
         collision_collide_all();
         collision_mesh_update();
         stage_clock_step();
+#endif
 
         if (((player_pads[0]->press & PDD_DGT_ST) ||
              ((player_pads[1]->press & PDD_DGT_ST) &&
@@ -2368,10 +2421,17 @@ static int stage_run(void)
         frame_step++;
 #ifdef NONMATCHING
         /* this side shows the step's picture, as stage_run_solo's does */
+#ifdef ZEEBO
+        /* ZEEBO: no in-loop picture. stage_run draws the frame's picture once after its steps (below); the per-step picture
+         * drew it again for every step (task_draw_all + fade_draw, ~22 ms each) into the same frame. the logic reads
+         * bit-identical state either way (hash of the player's pos/spd per step, zp_check) */
+        present_step(frame_step, NULL);
+#else
         present_step(frame_step, PLAY_SPLITS() ? play_draw_step : NULL);
 #endif
+#endif
         if (frame_step < frame_step_count) {
-            frame_wait_step(frame_step_count - frame_step);
+            ZP_RUN(ZP_WAITSTEP, frame_wait_step(frame_step_count - frame_step));
         }
     }
     timer_mark();

@@ -539,7 +539,11 @@ void task_step_all(void)
     int level;
 
     for (level = 0; level < TASK_WALKED_LEVELS; level++) {
+#ifdef ZEEBO
+        ZP_RUN(ZP_TASK0 + level, task_step_level(level));
+#else
         task_step_level(level);
+#endif
     }
 }
 

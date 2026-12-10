@@ -1512,6 +1512,7 @@ void world_collect_near_players(void)
     int player_count;
     int i;
     int count;
+    int continue_next_player = 0;
 
     players = player_work;
     pos = positions;
@@ -1671,6 +1672,39 @@ added_done:
                 dx -= *coord++;
                 dy -= *coord++;
                 dz -= *coord;
+#ifdef ZEEBO
+                /* exact early out (no sqrt, no squares): near needs |d| < reach + radius <= 2 * max(reach, radius) on each
+                 * axis the length uses, tested on the float bits (non-negative floats order as integers; a negative or
+                 * non-finite reach takes the full test below). the skipped entries are exactly those the full test rejects */
+                {
+                    union { Float f; Uint32 u; } lim, a;
+                    Float rr = radius;
+
+                    lim.f = entry->radius;
+                    if ((Sint32)lim.u >= 0) {
+                        a.f = rr;
+                        if (a.u > lim.u) {
+                            lim.u = a.u;
+                        }
+                        lim.u += 0x00800000u; /* x 2 */
+                        a.f = dx;
+                        a.u &= 0x7fffffffu;
+                        if (a.u > lim.u) {
+                            continue_next_player = 1;
+                        } else {
+                            a.f = dz;
+                            a.u &= 0x7fffffffu;
+                            if (a.u > lim.u) {
+                                continue_next_player = 1;
+                            }
+                        }
+                        if (continue_next_player) {
+                            continue_next_player = 0;
+                            continue;
+                        }
+                    }
+                }
+#endif
 #ifdef NONMATCHING
                 /* faster: SH4ZAM's length in place of the shipped sum and root
                  */

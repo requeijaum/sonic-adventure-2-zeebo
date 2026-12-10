@@ -1,5 +1,8 @@
 /* collision records, the checks that test them each step, and the calls that
  * read what the checks found */
+#ifdef ZEEBO
+#include "zquality.h"
+#endif
 #include <mathf.h>
 #include <ninja.h>
 #include <sg_xpt.h>
@@ -4159,12 +4162,21 @@ void collision_collide_all(void)
     collision_restart_scans();
     near_clear();
     njPushMatrixEx();
+#ifdef ZEEBO
+    ZP_RUN(ZP_C_PLAYERS, collide_players());
+    ZP_RUN(ZP_C_ATTACKS, collide_attacks());
+    ZP_RUN(ZP_C_UNK9, collide_unk_9s());
+    ZP_RUN(ZP_C_ENEMIES, collide_enemies());
+    ZP_RUN(ZP_C_OBJECTS, collide_objects());
+    ZP_RUN(ZP_C_MUTUAL, collide_mutual_objects());
+#else
     collide_players();
     collide_attacks();
     collide_unk_9s();
     collide_enemies();
     collide_objects();
     collide_mutual_objects();
+#endif
     njPopMatrixEx();
     collision_empty_lists();
 }
